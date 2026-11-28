@@ -218,6 +218,7 @@ main{max-width:760px;margin:0 auto;padding:6px 14px 0}
   z-index:5;
 }
 .pin:active{transform:translate(-50%,-50%) scale(.98)}
+.pin::after{content:"";position:absolute;inset:-9px;border-radius:inherit}
 .pdot{
   width:7px;height:7px;border-radius:50%;flex:0 0 auto;
   background:var(--graydot);
@@ -530,7 +531,7 @@ ul.tasks.sync-tasks li.done .t{color:#8A94A3}
   .brand .sub{font-size:.69rem}
   .logo{width:37px;height:37px;flex:0 0 37px;border-radius:12px;font-size:14px}
   .sync-badge{padding:6px 9px;font-size:.66rem;gap:5px}
-  .sync-badge .sb-lab{display:none}
+  .sync-badge .sb-lab{font-size:.63rem}
   .icon-btn{width:35px;height:35px;flex:0 0 35px;border-radius:11px}
   .tab{font-size:.77rem;padding:9px 4px}
   .hero{padding:16px 16px 14px;border-radius:21px}
@@ -538,7 +539,7 @@ ul.tasks.sync-tasks li.done .t{color:#8A94A3}
   .map-card{padding:8px 8px 0;border-radius:22px}
   .map-wrap{border-radius:16px}
   .map-wrap::after{border-radius:16px}
-  .pin{font-size:.6rem;line-height:1.4;padding:3px 7px 3px 6px;gap:4px;box-shadow:0 3px 9px rgba(17,24,39,.26)}
+  .pin{font-size:.62rem;line-height:1.4;padding:3px 8px 3px 6px;gap:4px;box-shadow:0 3px 9px rgba(17,24,39,.26)}
   .pdot{width:6px;height:6px}
   .pin-full{display:none}
   .pin-short{display:inline}
