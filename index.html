@@ -181,10 +181,10 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 0}
 /* meeting room */
 .meeting{grid-row:span 1;display:flex;flex-direction:column;position:relative}
 .meeting .visual{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 0 14px;min-height:150px}
-.chair-col{display:flex;flex-direction:column;justify-content:space-between;height:min(56vh,240px);min-height:120px}
+.chair-col{display:flex;flex-direction:column;justify-content:space-between;height:min(58vh,280px);min-height:120px}
 .chair-col i{display:block;width:16px;height:20px;border-radius:5px;background:#e6d3b3;border:1px solid #dcc39d;box-shadow:inset 0 -2px 0 rgba(0,0,0,.04)}
 .mtable{
-  width:58px;height:min(60vh,258px);min-height:130px;border-radius:30px;
+  width:58px;height:min(62vh,300px);min-height:130px;border-radius:30px;
   background:linear-gradient(160deg,#a8672f,#7d4a23 70%);
   box-shadow:inset 0 3px 0 rgba(255,255,255,.28), inset 0 -6px 10px rgba(0,0,0,.16), 0 8px 16px rgba(122,78,36,.2);
   position:relative;
@@ -220,6 +220,11 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 0}
   border:3px solid #3d3d3d;box-shadow:0 3px 6px rgba(0,0,0,.14);
 }
 .stand{width:16px;height:5px;border-radius:0 0 3px 3px;background:#cbb894;margin:0 auto}
+.desk-body{display:flex;flex-direction:column;align-items:center;gap:2px}
+.desk-text{text-align:center;min-width:0}
+.room.wide .desk-body{flex-direction:row;justify-content:center;gap:16px;align-items:center}
+.room.wide .desk-text{text-align:left}
+.room.wide .screen{margin:0}
 .room-name{font-size:.82rem;font-weight:800;margin-top:5px;text-align:center}
 .room-role{font-size:.65rem;color:var(--muted);text-align:center;line-height:1.35;margin-top:1px;min-height:1.7em}
 .room-meta{font-size:.62rem;color:#a8937a;text-align:center;margin-top:3px}
@@ -581,6 +586,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
         <textarea id="memoInput" maxlength="1000" placeholder="떠오른 생각, 지시할 일, 기억해 둘 것을 적어 두세요." aria-label="메모 입력"></textarea>
         <div class="row-end" style="margin-top:0"><button class="btn primary small" type="submit">메모 추가</button></div>
       </form>
+      <p class="muted tiny" style="margin-top:8px">Ctrl(⌘) + Enter 로 바로 추가할 수 있어요.</p>
       <ul class="memo-list" id="memoList"></ul>
     </div>
 
@@ -764,10 +770,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       html += '<button class="room desk-room" data-room="' + esc(a.id) + '" aria-label="' + esc(a.name) + ' 방 열기">'
         + '<div class="room-top"><span class="room-label">💼 ' + esc(a.name) + ' 방</span>'
         + '<span class="badge ' + badgeClass(a.status) + '">' + esc(a.status) + '</span></div>'
-        + '<div class="screen" aria-hidden="true"></div><div class="stand" aria-hidden="true"></div>'
-        + '<div class="room-name">' + esc(a.name) + '</div>'
+        + '<div class="desk-body"><div class="desk-art"><div class="screen" aria-hidden="true"></div><div class="stand" aria-hidden="true"></div></div>'
+        + '<div class="desk-text"><div class="room-name">' + esc(a.name) + '</div>'
         + '<div class="room-role">' + esc(a.role) + '</div>'
-        + '<div class="room-meta">남은 작업 ' + open + '건</div>'
+        + '<div class="room-meta">남은 작업 ' + open + '건</div></div></div>'
         + '</button>';
     });
     wrap.innerHTML = html;
@@ -1097,6 +1103,14 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     state.memos.push({ id: uid(), text: v, at: Date.now() });
     save(); input.value = ""; renderMemos(); toast("메모를 남겼어요");
   });
+  $("#memoInput").addEventListener("keydown", function(e){
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)){
+      e.preventDefault();
+      var f = $("#memoForm");
+      if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", { cancelable: true }));
+    }
+  });
+
   $("#memoList").addEventListener("click", function(e){
     var b = e.target.closest("[data-del-memo]");
     if (!b) return;
