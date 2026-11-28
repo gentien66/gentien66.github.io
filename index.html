@@ -179,12 +179,12 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 0}
 .badge.meet{background:var(--blue-bg);color:#3d68a8;border-color:#d3e0f6}
 
 /* meeting room */
-.meeting{grid-row:span 1;display:flex;flex-direction:column}
-.meeting .visual{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 0 12px;min-height:150px}
-.chair-col{display:flex;flex-direction:column;justify-content:space-between;height:132px}
-.chair-col i{display:block;width:15px;height:18px;border-radius:5px;background:#e6d3b3;border:1px solid #dcc39d;box-shadow:inset 0 -2px 0 rgba(0,0,0,.04)}
+.meeting{grid-row:span 1;display:flex;flex-direction:column;position:relative}
+.meeting .visual{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 0 14px;min-height:150px}
+.chair-col{display:flex;flex-direction:column;justify-content:space-between;height:min(56vh,240px);min-height:120px}
+.chair-col i{display:block;width:16px;height:20px;border-radius:5px;background:#e6d3b3;border:1px solid #dcc39d;box-shadow:inset 0 -2px 0 rgba(0,0,0,.04)}
 .mtable{
-  width:54px;height:150px;border-radius:30px;
+  width:58px;height:min(60vh,258px);min-height:130px;border-radius:30px;
   background:linear-gradient(160deg,#a8672f,#7d4a23 70%);
   box-shadow:inset 0 3px 0 rgba(255,255,255,.28), inset 0 -6px 10px rgba(0,0,0,.16), 0 8px 16px rgba(122,78,36,.2);
   position:relative;
@@ -226,6 +226,8 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 0}
 
 /* lounge */
 .lounge{grid-column:span 2}
+.room.wide{grid-column:span 2}
+.plant{position:absolute;right:10px;bottom:8px;font-size:13px;opacity:.85;pointer-events:none}
 .lounge .visual{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 0 10px}
 .sofa{
   width:104px;height:30px;border-radius:12px;
@@ -421,8 +423,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .tabs{top:59px;padding:9px 12px 10px}
   .office{grid-template-columns:1fr;padding:10px;border-radius:22px}
   .meeting .visual{min-height:132px;padding:2px 0 8px}
-  .chair-col{height:112px}
-  .mtable{height:126px;width:46px}
+  .chair-col{height:150px;min-height:100px}
+  .mtable{height:166px;min-height:110px;width:48px}
   .rooms{grid-template-columns:1fr 1fr}
   .banner h2{font-size:1.06rem}
   .live{font-size:.7rem;padding:5px 9px}
@@ -475,8 +477,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     </div>
     <div class="chips">
       <span class="chip green">🌿 움직임 ON</span>
-      <span class="chip">🚪 <span id="chipRooms">3</span>개 방 가동</span>
-      <span class="chip">👥 ON <span id="chipOn">4</span>명</span>
+      <span class="chip" id="chipRooms">🚪 3개 방 가동</span>
+      <span class="chip" id="chipOn">👥 ON 4명</span>
     </div>
 
     <div class="office" id="office">
@@ -489,6 +491,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
         </div>
         <div class="room-name">대회의실</div>
         <div class="room-role">여섯 자리 긴 테이블 · 전체 회의</div>
+        <span class="plant" aria-hidden="true">🪴</span>
       </button>
 
       <div class="right-col">
@@ -508,6 +511,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
           <div class="room-top"><span class="room-label">☕ 라운지</span><span class="badge free">쉼</span></div>
           <div class="visual"><div class="sofa"></div><span class="cup" aria-hidden="true">☕</span></div>
           <div class="room-role" style="text-align:left;font-size:.68rem;color:#9a866d">잠깐 쉬어 가는 자리 · 잡담 환영</div>
+          <span class="plant" aria-hidden="true">🌿</span>
         </button>
       </div>
     </div>
@@ -768,10 +772,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     });
     wrap.innerHTML = html;
 
+    var cards = wrap.querySelectorAll(".room");
+    if (cards.length % 2 === 1) cards[cards.length - 1].classList.add("wide");
+
     var n = state.assistants.length;
     $("#bannerTitle").textContent = "대장님, 비서 " + n + "명이 대기 중이에요";
-    $("#chipRooms").textContent = String(n);
-    $("#chipOn").textContent = String(n + 1);
+    $("#chipRooms").textContent = "🚪 " + n + "개 방 가동";
+    $("#chipOn").textContent = "👥 ON " + (n + 1) + "명";
   }
 
   function openRoom(id){
