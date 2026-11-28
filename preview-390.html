@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모바일 미리보기 (390px)</title>
+<style>
+  html,body{margin:0;padding:0;background:#dfe3e8;font-family:sans-serif}
+  .wrap{width:390px;margin:0 auto;background:#fff;box-shadow:0 0 24px rgba(0,0,0,.15)}
+  iframe{width:390px;height:4200px;border:0;display:block}
+</style>
+</head>
+<body>
+<div class="wrap"><iframe id="fr" src="index.html?preview=1" scrolling="no" title="모바일 미리보기"></iframe></div>
+<script>
+  var fr = document.getElementById('fr');
+  function fit(){
+    try{
+      var h = fr.contentDocument.documentElement.scrollHeight;
+      if (h > 200) fr.style.height = (h + 20) + 'px';
+    }catch(e){}
+  }
+  fr.addEventListener('load', function(){ setTimeout(fit, 1200); setTimeout(fit, 3000); });
+</script>
+</body>
+</html>
