@@ -1382,7 +1382,7 @@ ul.tasks.sync-tasks li.done .t{color:#8a7a64}
     var b = e.target.closest("[data-manual-del]");
     if (!b) return;
     delete local.manualUsage[b.getAttribute("data-manual-del")];
-    saveLocal(); renderUsage(); toast("직접 기록을 지웠어요");
+    saveLocal(); renderUsage(); toast("내 보정을 지웠어요");
   });
   $("#touchUsage").addEventListener("click", function(){
     local.usageUpdatedAt = Date.now(); saveLocal(); renderUsage(); toast("갱신 시각을 기록했어요");
@@ -1587,7 +1587,7 @@ ul.tasks.sync-tasks li.done .t{color:#8a7a64}
   });
 
   $("#btnReset").addEventListener("click", function(){
-    if (!window.confirm("메모·회의실·내 작업·직접 기록을 처음 상태로 되돌릴까요? (되돌릴 수 없어요)")) return;
+    if (!window.confirm("메모·회의실·내 작업·한도 보정을 처음 상태로 되돌릴까요? (되돌릴 수 없어요)")) return;
     var auto = local.autoRefresh;
     local = LOCAL_DEFAULT();
     local.autoRefresh = auto;
