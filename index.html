@@ -1025,6 +1025,7 @@ ul.tasks.sync-tasks li.done .t{color:#8a7a64}
         var open = a.tasks.filter(function(t){ return t.state !== "done"; }).length;
         var done = a.tasks.filter(function(t){ return t.state === "done"; }).length;
         var meta = "🔄 " + (a.updatedAt ? fmtRel(a.updatedAt) : "기록 없음");
+        if (a.schedules.length) meta += " · 🗓 " + a.schedules.length;
         if (a.tasks.length) meta += " · 작업 " + done + "/" + a.tasks.length;
         html += '<button class="room" data-room="' + esc(a.key) + '" aria-label="' + esc(a.name) + ' 방 열기">'
           + '<div class="room-top"><span class="room-label">💼 ' + esc(a.name) + ' 방</span>'
