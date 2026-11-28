@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "zzang3",
+  "name": "짱비서 3",
+  "role": "대기 · 신규 업무 배정용",
+  "status": "standby",
+  "focus": "아직 배정된 업무 없음 — 투입 대기",
+  "summary": "3호는 준비만 된 상태입니다. 업무가 배정되면 이 파일에 담당 스케줄과 작업을 기록합니다.",
+  "quota": {
+    "used_percent": null,
+    "reset_at": "04:00",
+    "quota_note": "사용 기록 없음. 배정 후 갱신."
+  },
+  "tasks": [],
+  "schedules": [],
+  "updated_at": "2026-11-28T14:10:00+09:00"
+}
