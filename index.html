@@ -252,7 +252,7 @@ body.motion-off .pdot.on{animation:none;box-shadow:0 0 0 3px rgba(34,197,94,.16)
 }
 .person:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#DCE2E9}
 .person:active{transform:translateY(0) scale(.995)}
-.person-top{display:flex;align-items:center;gap:10px}
+.person-top{display:flex;align-items:flex-start;gap:10px}
 .avatar{
   width:37px;height:37px;flex:0 0 37px;border-radius:12px;
   display:grid;place-items:center;
@@ -264,7 +264,7 @@ body.motion-off .pdot.on{animation:none;box-shadow:0 0 0 3px rgba(34,197,94,.16)
 .avatar.meet{background:var(--blue-soft);color:#2563EB}
 .pwho{flex:1;min-width:0}
 .pname{font-size:.93rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prole{font-size:.72rem;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prole{font-size:.72rem;color:var(--muted);margin-top:1px;word-break:keep-all;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .badge{
   flex:0 0 auto;font-size:.65rem;font-weight:800;letter-spacing:-.01em;
   padding:3px 9px;border-radius:999px;border:1px solid transparent;
@@ -275,10 +275,10 @@ body.motion-off .pdot.on{animation:none;box-shadow:0 0 0 3px rgba(34,197,94,.16)
 .badge.meet{background:var(--blue-soft);color:#2563EB;border-color:#D8E5FD}
 .badge.meeting{background:var(--blue-soft);color:#2563EB;border-color:#D8E5FD}
 .badge.err{background:var(--red-soft);color:var(--red-ink);border-color:#FBD9D6}
-.pfocus{font-size:.82rem;color:#39424E;line-height:1.5;margin-top:10px}
+.pfocus{font-size:.82rem;color:#39424E;line-height:1.5;margin-top:10px;word-break:keep-all}
 .prow{display:flex;gap:8px;margin-top:8px;font-size:.77rem;align-items:flex-start;line-height:1.45}
 .prow>span{flex:0 0 auto;color:var(--muted);font-weight:700}
-.prow>b{font-weight:600;color:#46505C;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prow>b{font-weight:600;color:#46505C;min-width:0;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pfeet{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
 .pfoot{font-size:.7rem;font-weight:700;color:#5A6675;background:#F5F7FA;border-radius:8px;padding:3px 8px}
 .pfoot.est{background:var(--blue-soft);color:#2563EB}
