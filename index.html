@@ -759,13 +759,8 @@ ul.tasks.sync-tasks li.done .t{color:#8a7a64}
     var out = LOCAL_DEFAULT();
     out.meeting = Array.isArray(d.meeting) ? d.meeting : [];
     out.memos = Array.isArray(d.memos) ? d.memos : [];
-    out.usageUpdatedAt = d.usageUpdatedAt || null;
-    if (d.assistants && typeof d.assistants === "object"){
-      d.assistants.forEach(function(a){
-        var key = ({a1:"zzang1", a2:"zzang2", a3:"zzang3"})[a.id] || null;
-        if (key && a.usage != null) out.manualUsage[key] = Number(a.usage) || 0;
-      });
-    }
+    out.usageUpdatedAt = null;
+    // 이전 버전의 한도 숫자는 예시값이었으므로 기록으로 옮기지 않는다.
     return out;
   }
   function normalizeLocal(d){
