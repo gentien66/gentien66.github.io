@@ -405,6 +405,20 @@ ul.tasks.sync-tasks li.done .t{color:#8a7a64}
 .meter span{font-size:.72rem;font-weight:800;color:var(--ink-2);flex:0 0 auto}
 .usage-card .card-head h3{font-size:.92rem}
 .usage-num{font-size:1.02rem;font-weight:900;color:var(--wood)}
+.usage-num.est{color:#3d68a8}
+.usage-tagline{display:flex;align-items:center;gap:7px;margin-top:8px;flex-wrap:wrap}
+.ubadge{display:inline-block;font-size:.63rem;font-weight:800;border-radius:999px;padding:2px 8px;border:1px solid transparent;letter-spacing:.01em}
+.ubadge.real,.ubadge.manual{background:var(--green-bg);color:#2f7d53;border-color:#cfe9da}
+.ubadge.est{background:var(--blue-bg);color:#3d68a8;border-color:#d3e0f6}
+.ubadge.none{background:var(--gray-bg);color:#7d7568;border-color:#e4dccd}
+.meter-bar.est{background:#eaf1fb;border:1px dashed #bcd3f3}
+.meter-bar.est i{background:repeating-linear-gradient(45deg,#8fb3e6 0 5px,#bcd3f3 5px 10px)}
+.quota-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}
+.quota-facts>div{background:#fdf8ef;border:1px solid #f0e5d2;border-radius:11px;padding:7px 8px}
+.quota-facts span{display:block;font-size:.62rem;font-weight:800;color:var(--muted)}
+.quota-facts b{display:block;font-size:.86rem;font-weight:900;color:var(--wood);margin-top:2px}
+.basis{font-size:.7rem;color:var(--ink-2);line-height:1.5;margin-top:8px}
+.basis b{color:#3d68a8;font-weight:800}
 .usage-row{display:flex;align-items:center;gap:10px;margin-top:10px}
 .num-in{
   width:70px;flex:0 0 70px;text-align:center;border:1px solid var(--line);border-radius:9px;
@@ -659,7 +673,7 @@ ul.tasks.sync-tasks li.done .t{color:#8a7a64}
   <section class="panel" id="tab-usage" aria-label="AI한도">
     <div class="notice">
       <span class="ico">⚡</span>
-      <div><b>비서가 JSON에 적은 사용량은 자동 반영</b>됩니다. 아직 비어 있으면 직접 기록해 두세요 — 직접 기록은 이 브라우저에만 저장되고 동기화 값이 들어오면 함께 보여요. 한도 리셋은 매일 04:00.</div>
+      <div><b>실측값이 있으면 실측</b>으로, 없으면 <b>오늘 작업·실행량으로 자동 추정한 값(추정 ~%)</b>을 보여 줍니다. 추정은 근사치이니 정확한 잔여량은 피클 앱의 '일일 사용량 한도'에서 확인하세요. 한도 리셋은 매일 04:00.</div>
     </div>
     <div class="card">
       <div class="reset-line">
@@ -945,12 +959,67 @@ ul.tasks.sync-tasks li.done .t{color:#8a7a64}
   }
 
   /* ── 데이터 정리 ───────────────────────── */
+  /* 한도 자동 추정 가중치 — 화면 폴백 계산용 */
+  var EST_W_TASK = 4;      // 오늘 작업 1건 ≈ 4%
+  var EST_W_RUN = 2;       // 오늘 실행 1회(없으면 가동 스케줄 1개) ≈ 2%
+  var EST_CAP = 95;        // 추정 상한
+
+  /* 한국 시간(UTC+9) 기준 날짜 키 — 기기 시간대와 무관하게 "오늘"을 판단 */
+  function dayKey(v){
+    var d = toDate(v);
+    if (!d) return null;
+    var k = new Date(d.getTime() + 9 * 3600000);
+    return k.getUTCFullYear() + "-" + pad(k.getUTCMonth() + 1) + "-" + pad(k.getUTCDate());
+  }
+  function todayKey(){ return dayKey(Date.now()); }
+  function clampPct(v){
+    var n = Math.round(Number(v));
+    if (!isFinite(n)) return null;
+    return Math.max(0, Math.min(100, n));
+  }
+
   function normalizeAssistant(d, key){
     if (!d || typeof d !== "object") return null;
     var st = String(d.status || "idle");
     var quota = (d.quota && typeof d.quota === "object") ? d.quota : {};
     var used = (typeof quota.used_percent === "number") ? quota.used_percent
              : (typeof d.usage === "number" ? d.usage : null);
+    var tasks = Array.isArray(d.tasks) ? d.tasks.filter(function(t){ return t && t.title; }).map(function(t){
+      return { title: String(t.title), state: String(t.state || "queued"), at: t.at || null };
+    }) : [];
+    var schedules = Array.isArray(d.schedules) ? d.schedules.filter(function(s){ return s && s.title; }).map(function(s){
+      return { title: String(s.title), when: String(s.when || ""), state: String(s.state || "active") };
+    }) : [];
+
+    /* ── 활동량 기반 자동 추정 ── */
+    var today = todayKey();
+    var tasksToday = tasks.filter(function(t){ return dayKey(t.at) === today; }).length;
+    var activeSched = schedules.filter(function(s){ return s.state === "active"; }).length;
+
+    var declaredTasks = (typeof quota.today_tasks === "number") ? quota.today_tasks : null;
+    var declaredRuns  = (typeof quota.today_runs === "number") ? quota.today_runs : null;
+    var declaredEst   = (typeof quota.estimated_percent === "number") ? clampPct(quota.estimated_percent) : null;
+
+    var todayTasks = (declaredTasks != null) ? declaredTasks : tasksToday;
+    var todayRuns  = (declaredRuns != null) ? declaredRuns : activeSched;
+    var basis = String(quota.basis || "");
+    var est = declaredEst;
+    var estSource = (declaredEst != null) ? "json" : null;
+
+    /* 비서가 아직 추정치를 안 넣었으면 화면이 오늘 작업·실행량으로 직접 계산 */
+    if (est == null){
+      var calc = Math.round(todayTasks * EST_W_TASK + todayRuns * EST_W_RUN);
+      if (calc > 0){
+        est = Math.min(EST_CAP, calc);
+        estSource = "auto";
+      }
+    }
+    if (!basis){
+      basis = estSource === "auto"
+        ? "오늘 작업 " + todayTasks + "건 · 가동 스케줄 " + activeSched + "개 기준 자동 추정 (비서 미기록)"
+        : (est != null ? "비서 기록 기준 추정" : "");
+    }
+
     return {
       key: key,
       name: String(d.name || ("짱비서 " + key.slice(-1))),
@@ -959,14 +1028,16 @@ ul.tasks.sync-tasks li.done .t{color:#8a7a64}
       statusText: STATUS_TEXT[st] || st,
       focus: String(d.focus || ""),
       summary: String(d.summary || ""),
-      tasks: Array.isArray(d.tasks) ? d.tasks.filter(function(t){ return t && t.title; }).map(function(t){
-        return { title: String(t.title), state: String(t.state || "queued"), at: t.at || null };
-      }) : [],
-      schedules: Array.isArray(d.schedules) ? d.schedules.filter(function(s){ return s && s.title; }).map(function(s){
-        return { title: String(s.title), when: String(s.when || ""), state: String(s.state || "active") };
-      }) : [],
+      tasks: tasks,
+      schedules: schedules,
       quotaNote: String(quota.quota_note || d.quota_note || ""),
-      used: used,
+      used: (used == null ? null : clampPct(used)),
+      est: est,
+      estSource: estSource,
+      todayTasks: todayTasks,
+      todayRuns: todayRuns,
+      basis: basis,
+      resetAt: String(quota.reset_at || "04:00"),
       updatedAt: d.updated_at || null
     };
   }
@@ -987,6 +1058,18 @@ ul.tasks.sync-tasks li.done .t{color:#8a7a64}
   }
   function usageClass(v){ return v >= 85 ? "hot" : (v >= 60 ? "warn" : ""); }
   function badgeOf(status){ return STATUS_BADGE[status] || "idle"; }
+
+  /* 한도 표시값 결정 — 실측(동기화) > 실측(내 보정) > 추정 */
+  function quotaView(a, manual){
+    if (a.used != null) return { pct: a.used, kind: "real", label: "실측", note: "동기화 값" };
+    if (manual != null) return { pct: manual, kind: "manual", label: "실측", note: "내 보정" };
+    if (a.est != null) return { pct: a.est, kind: "est", label: "추정", note: (a.estSource === "auto" ? "자동 계산" : "비서 기록") };
+    return { pct: null, kind: "none", label: "미기록", note: "" };
+  }
+  function pctText(q){
+    if (q.pct == null) return "—";
+    return (q.kind === "est" ? "~" : "") + q.pct + "%";
+  }
 
   /* ── 탭 ────────────────────────────────── */
   function switchTab(tab){
@@ -1027,6 +1110,8 @@ ul.tasks.sync-tasks li.done .t{color:#8a7a64}
         var meta = "🔄 " + (a.updatedAt ? fmtRel(a.updatedAt) : "기록 없음");
         if (a.schedules.length) meta += " · 🗓 " + a.schedules.length;
         if (a.tasks.length) meta += " · 작업 " + done + "/" + a.tasks.length;
+        var rq = quotaView(a, local.manualUsage[a.key]);
+        if (rq.pct != null) meta += " · ⚡ " + (rq.kind === "est" ? "추정 " : "") + pctText(rq);
         html += '<button class="room" data-room="' + esc(a.key) + '" aria-label="' + esc(a.name) + ' 방 열기">'
           + '<div class="room-top"><span class="room-label">💼 ' + esc(a.name) + ' 방</span>'
           + '<span class="badge ' + badgeOf(a.status) + '">' + esc(a.statusText) + '</span></div>'
@@ -1206,7 +1291,10 @@ ul.tasks.sync-tasks li.done .t{color:#8a7a64}
           + '<span class="st ' + st + '">' + esc(SCHED_TEXT[st]) + '</span></li>';
       }).join("") + '</ul>' : '<p class="empty-note">등록된 스케줄이 없어요</p>';
 
-      var usageTxt = (a.used == null) ? "미기록" : a.used + "%";
+      var qv = quotaView(a, local.manualUsage[a.key]);
+      var usageTxt = (qv.pct == null) ? "미기록"
+        : (qv.kind === "est" ? "추정 " + pctText(qv) + " (작업 " + a.todayTasks + "건 · 실행 " + a.todayRuns + "회)"
+                             : "실측 " + pctText(qv));
 
       return '<div class="card">'
         + '<div class="card-head"><h3>' + esc(a.name) + '</h3>'
@@ -1246,19 +1334,31 @@ ul.tasks.sync-tasks li.done .t{color:#8a7a64}
     grid.innerHTML = list.map(function(a){
       var manual = local.manualUsage[a.key];
       var hasManual = (manual != null);
-      var shown = (a.used != null) ? a.used : manual;
+      var q = quotaView(a, manual);
+      var barCls = (q.pct == null) ? "" : (usageClass(q.pct) + (q.kind === "est" ? " est" : ""));
       return '<div class="card usage-card">'
         + '<div class="card-head"><h3>' + esc(a.name) + '</h3>'
-        + '<strong class="usage-num">' + (shown == null ? "—" : shown + "%") + '</strong></div>'
+        + '<strong class="usage-num' + (q.kind === "est" ? " est" : "") + '">' + pctText(q) + '</strong></div>'
         + '<p class="muted tiny">' + esc(a.role) + '</p>'
-        + '<div class="meter"><div class="meter-bar ' + (shown == null ? "" : usageClass(shown)) + '"><i style="width:' + (shown == null ? 0 : shown) + '%"></i></div>'
-        + '<span>' + (a.used != null ? "동기화 값" : (hasManual ? "내 기록" : "미기록")) + '</span></div>'
+        + '<div class="usage-tagline"><span class="ubadge ' + q.kind + '">' + esc(q.label) + '</span>'
+        + (q.note ? '<span class="muted tiny">' + esc(q.note) + '</span>' : '') + '</div>'
+        + '<div class="meter"><div class="meter-bar ' + barCls + '"><i style="width:' + (q.pct == null ? 0 : q.pct) + '%"></i></div>'
+        + '<span>' + esc(q.label) + '</span></div>'
+        + '<div class="quota-facts">'
+        +   '<div><span>오늘 작업</span><b>' + a.todayTasks + '건</b></div>'
+        +   '<div><span>오늘 실행</span><b>' + a.todayRuns + '회</b></div>'
+        +   '<div><span>리셋</span><b>' + esc(a.resetAt) + '</b></div>'
+        + '</div>'
+        + (a.basis ? '<p class="basis"><b>근거</b> · ' + esc(a.basis) + '</p>' : '')
+        + ((q.kind !== "est" && a.est != null)
+            ? '<p class="basis"><b>참고</b> · 활동량 자동 추정 ' + (a.estSource === "auto" ? "~" : "") + a.est + '%' + (a.estSource === "auto" ? '' : ' (비서 기록)') + '</p>'
+            : '')
         + (a.quotaNote ? '<p class="small" style="margin-top:10px;color:var(--ink-2)">' + esc(a.quotaNote) + '</p>' : '')
-        + '<div class="usage-row"><span class="muted tiny">직접 기록</span>'
-        + '<input type="number" min="0" max="100" step="1" class="num-in" data-manual="' + esc(a.key) + '" value="' + (hasManual ? manual : "") + '" placeholder="%" aria-label="' + esc(a.name) + ' 사용량 직접 기록">'
+        + '<div class="usage-row"><span class="muted tiny">실측 % 직접 보정(선택)</span>'
+        + '<input type="number" min="0" max="100" step="1" class="num-in" data-manual="' + esc(a.key) + '" value="' + (hasManual ? manual : "") + '" placeholder="%" aria-label="' + esc(a.name) + ' 실측 사용량 직접 보정">'
         + (hasManual ? '<button class="btn ghost tiny-btn" data-manual-del="' + esc(a.key) + '" type="button">지우기</button>' : '')
         + '</div>'
-        + (hasManual ? '<p class="muted tiny" style="margin-top:6px">내 기록 ' + manual + '% · ' + esc(fmtDT(local.usageUpdatedAt)) + '</p>' : '')
+        + (hasManual ? '<p class="muted tiny" style="margin-top:6px">내 보정 ' + manual + '% · ' + esc(fmtDT(local.usageUpdatedAt)) + '</p>' : '')
         + '</div>';
     }).join("");
     $("#usageUpdated").textContent = local.usageUpdatedAt ? fmtDT(local.usageUpdatedAt) : "기록 없음";
@@ -1379,6 +1479,11 @@ ul.tasks.sync-tasks li.done .t{color:#8a7a64}
 
     if (a){
       var open = a.tasks.filter(function(t){ return t.state !== "done"; });
+      var rq = quotaView(a, local.manualUsage[a.key]);
+      var quotaTxt = (rq.pct == null)
+        ? "미기록"
+        : (rq.kind === "est" ? "추정 ~" + rq.pct + "% (오늘 작업 " + a.todayTasks + "건 · 실행 " + a.todayRuns + "회)"
+                              : "실측 " + rq.pct + "% (" + rq.note + ")");
       body.innerHTML =
         '<h3 id="modalTitle">💼 ' + esc(a.name) + ' 방</h3>'
         + '<p class="role">' + esc(a.role) + '</p>'
@@ -1387,6 +1492,7 @@ ul.tasks.sync-tasks li.done .t{color:#8a7a64}
         + '<div class="kv"><span>최근 작업</span><b>' + (open.length ? esc(open[0].title) : (a.tasks.length ? "완료된 작업만 있어요" : "기록 없음")) + '</b></div>'
         + '<div class="kv"><span>남은 작업</span><b>' + open.length + '건</b></div>'
         + '<div class="kv"><span>스케줄</span><b>' + a.schedules.length + '건</b></div>'
+        + '<div class="kv"><span>AI 한도</span><b>' + esc(quotaTxt) + '</b></div>'
         + '<div class="kv"><span>동기화</span><b>' + esc(a.updatedAt ? fmtDT(a.updatedAt) : "기록 없음") + '</b></div>'
         + '<div class="actions"><button class="btn ghost small" data-go="status" type="button">📊 비서현황</button>'
         + '<button class="btn primary small" data-go="tasks" type="button">📋 작업실</button></div>';
