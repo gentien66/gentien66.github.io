@@ -1371,7 +1371,7 @@ ul.tasks.sync-tasks li.done .t{color:#8a7a64}
     var v = n.value.trim();
     if (v === ""){ delete local.manualUsage[key]; }
     else { local.manualUsage[key] = Math.max(0, Math.min(100, Math.round(Number(v) || 0))); }
-    local.usageUpdatedAt = Date.now();
+    local.usageUpdatedAt = Object.keys(local.manualUsage).length ? Date.now() : null;
     saveLocal();
   });
   $("#usageGrid").addEventListener("change", function(e){
@@ -1382,6 +1382,7 @@ ul.tasks.sync-tasks li.done .t{color:#8a7a64}
     var b = e.target.closest("[data-manual-del]");
     if (!b) return;
     delete local.manualUsage[b.getAttribute("data-manual-del")];
+    if (!Object.keys(local.manualUsage).length) local.usageUpdatedAt = null;
     saveLocal(); renderUsage(); toast("내 보정을 지웠어요");
   });
   $("#touchUsage").addEventListener("click", function(){
