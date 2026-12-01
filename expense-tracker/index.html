@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>지출정리 — 카드·은행 내역 한 번에</title>
+<meta name="description" content="삼성·현대·롯데·우리카드 이용내역과 은행 거래내역을 브라우저에서 바로 정리하는 지출 관리 대시보드">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💳</text></svg>">
+<!-- SheetJS (xlsx 파싱). 실패하면 브라우저가 vendor/ 사본을 불러옵니다. -->
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#0f172a; --ink-2:#475569; --ink-3:#94a3b8;
+    --line:#e5e9f2; --brand:#3b5bdb; --brand-2:#4c6ef5; --brand-soft:#eef2ff;
+    --ok:#0ca678; --warn:#f08c00; --dup:#94a3b8; --radius:16px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.14);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 64px}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* header */
+  .top{position:sticky;top:0;z-index:20;background:rgba(244,246,251,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:1180px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .brand .mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,#4c6ef5,#3b5bdb);color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 6px 14px -6px rgba(59,91,219,.7)}
+  .brand small{display:block;font-size:11.5px;font-weight:600;color:var(--ink-3);letter-spacing:0}
+  .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px;font-size:13.5px;font-weight:650;cursor:pointer;transition:.15s;font-family:inherit}
+  .btn:hover{border-color:#cbd5e1;transform:translateY(-1px)}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 18px -10px rgba(59,91,219,.8)}
+  .btn.primary:hover{background:var(--brand-2)}
+  .btn.subtle{background:transparent;color:var(--ink-3)}
+  .btn.subtle:hover{color:#e03131;border-color:#ffc9c9}
+
+  /* cards */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .card h2{margin:0 0 14px;font-size:14px;font-weight:750;color:var(--ink-2);letter-spacing:-.01em}
+
+  /* upload */
+  .upload{margin:22px 0 18px;padding:0;overflow:hidden}
+  .dropzone{
+    border:1.5px dashed #c7d2e4;border-radius:var(--radius);margin:0;padding:30px 20px;text-align:center;
+    background:linear-gradient(180deg,#fbfcff,#f7f9ff);transition:.18s;cursor:pointer;
+  }
+  .dropzone.over{border-color:var(--brand);background:var(--brand-soft);transform:scale(1.005)}
+  .dropzone .ico{font-size:30px;line-height:1}
+  .dropzone .dz-title{margin:8px 0 2px;font-weight:750;font-size:16px}
+  .dropzone .dz-sub{margin:0;color:var(--ink-2);font-size:13.5px}
+  .dropzone .dz-formats{margin:10px 0 0;color:var(--ink-3);font-size:12.5px}
+  .pick{display:inline-block;margin-top:14px;background:var(--brand);color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;font-size:14px;box-shadow:0 8px 18px -10px rgba(59,91,219,.8)}
+  .pick:hover{background:var(--brand-2)}
+  #fileInput{display:none}
+  .chips{display:none;flex-wrap:wrap;gap:8px;padding:0 20px 18px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:#f1f5f9;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 12px;font-size:12.5px;color:var(--ink-2)}
+  .chip b{color:var(--ink)}
+  .chip em{font-style:normal;color:var(--warn);font-size:11.5px}
+  .chip-x{border:0;background:#e2e8f0;width:20px;height:20px;border-radius:50%;cursor:pointer;color:var(--ink-2);line-height:1;font-size:13px}
+  .chip-x:hover{background:#fecaca;color:#b91c1c}
+  .src-select{border:1px solid #c7d2e4;background:#fff;border-radius:8px;font-size:12.5px;font-family:inherit;padding:3px 6px;color:var(--ink)}
+
+  /* empty */
+  .empty{text-align:center;padding:46px 20px;color:var(--ink-2)}
+  .empty h3{margin:10px 0 6px;font-size:17px;color:var(--ink)}
+  .empty p{margin:0 auto;max-width:520px;font-size:13.5px}
+  .empty ol{display:inline-block;text-align:left;margin:16px 0 0;padding-left:20px;font-size:13.5px;color:var(--ink-2)}
+  .empty ol li{margin:4px 0}
+
+  #dashboard{display:none}
+
+  /* kpi */
+  .kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px;min-width:0}
+  .kpi.main{background:linear-gradient(135deg,#3b5bdb,#4c6ef5);border-color:transparent;color:#fff}
+  .kpi.main .kpi-label,.kpi.main .kpi-sub{color:#dbe4ff}
+  .kpi-label{font-size:12px;font-weight:650;color:var(--ink-3)}
+  .kpi-value{font-size:21px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+  .kpi-sub{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .note{margin:0 0 14px;font-size:12.5px;color:var(--ink-2);background:#fff8e6;border:1px solid #ffe8a3;border-radius:10px;padding:9px 12px}
+  .note:empty{display:none}
+
+  /* charts */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .bars{display:flex;flex-direction:column;gap:14px}
+  .bar-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;gap:10px}
+  .bar-head em{font-style:normal;color:var(--ink-3);margin-left:4px}
+  .bar-track{height:9px;background:#eef2f8;border-radius:99px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#4c6ef5,#748ffc);transition:width .4s ease}
+  .donut-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .donut-svg{width:150px;height:150px;flex:0 0 auto}
+  .donut-total{font-size:15px;font-weight:800;fill:var(--ink)}
+  .donut-sub{font-size:10.5px;fill:var(--ink-3)}
+  .legend{list-style:none;margin:0;padding:0;flex:1 1 200px;display:flex;flex-direction:column;gap:7px;min-width:190px}
+  .legend li{display:flex;align-items:center;gap:8px;font-size:12.5px}
+  .legend i{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+  .lg-name{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lg-val{color:var(--ink-2)}
+  .lg-pct{color:var(--ink-3);width:46px;text-align:right}
+
+  /* toolbar & table */
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  .toolbar input[type=search],.toolbar select{
+    border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:13.5px;font-family:inherit;color:var(--ink);
+  }
+  .toolbar input[type=search]{flex:1 1 200px;min-width:150px}
+  .toolbar input.name-input{width:150px}
+  .toolbar input[type=search]:focus,.toolbar select:focus,.toolbar input.name-input:focus{outline:2px solid #c7d6ff;border-color:#9db4ff}
+  .switch{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+  .switch input{accent-color:var(--brand);width:15px;height:15px}
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table.tx{width:100%;border-collapse:collapse;font-size:13.5px;min-width:840px}
+  table.tx th{position:sticky;top:0;background:#f8fafc;text-align:left;font-size:12px;font-weight:700;color:var(--ink-2);padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  table.tx th.sortable{cursor:pointer;user-select:none}
+  table.tx th.sortable:hover{color:var(--brand)}
+  .arrow{color:#cbd5e1;font-size:10px}
+  .arrow.on{color:var(--brand)}
+  table.tx td{padding:11px 12px;border-bottom:1px solid #f1f4f9;vertical-align:middle}
+  table.tx tbody tr:hover{background:#fafbff}
+  table.tx tbody tr.is-dup{opacity:.55}
+  table.tx td.num,table.tx th.num{text-align:right}
+  .amount{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .nowrap{white-space:nowrap}
+  .muted{color:var(--ink-3)}
+  .small{font-size:12px}
+  .src{font-weight:650}
+  .card-mask{display:block;font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .merchant{display:block;font-weight:600;color:var(--ink);max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .industry{display:block;font-size:11.5px;color:var(--ink-3)}
+  .cat-select{border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 8px;font-size:12.5px;font-family:inherit;color:var(--ink);max-width:132px}
+  .cat-select:hover{border-color:#9db4ff}
+  .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap}
+  .badge.ok{background:#e6fcf5;color:#0ca678}
+  .badge.dup{background:#f1f5f9;color:#64748b}
+  .badge.manual{background:#fff4e6;color:#e8590c}
+  .badge.in{background:#e7f5ff;color:#1c7ed6}
+  .kpi.income{background:#f0fbff;border-color:#c9edff}
+  .kpi.income .kpi-value{color:#0b7285}
+  table.tx tbody tr.is-in{background:#fbfeff}
+  .amount.in{color:#1c7ed6}
+  .t-time{display:block;font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .chip em.in{color:#1c7ed6}
+  .empty-row{text-align:center;color:var(--ink-3);padding:30px !important}
+  .table-foot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px;color:var(--ink-3);flex-wrap:wrap}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:13px 18px;border-radius:12px;font-size:13.5px;max-width:min(92vw,620px);white-space:pre-line;opacity:0;pointer-events:none;transition:.22s;z-index:50;box-shadow:0 18px 40px -16px rgba(15,23,42,.6)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:#b45309}
+
+  footer{max-width:1180px;margin:0 auto;padding:0 18px 40px;color:var(--ink-3);font-size:12px;text-align:center;line-height:1.7}
+
+  @media (max-width:900px){
+    .kpi-grid{grid-template-columns:repeat(3,1fr)}
+    .grid2{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    body{font-size:14.5px}
+    .wrap{padding:0 12px 56px}
+    .top-in{padding:11px 12px;gap:10px}
+    .brand{font-size:17px}
+    .actions{width:100%;margin-left:0}
+    .actions .btn{flex:1 1 0;padding:9px 8px;font-size:12.5px;text-align:center}
+    .card{padding:16px;border-radius:14px}
+    .kpi-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+    .kpi{padding:13px 12px}
+    .kpi-value{font-size:17px}
+    .dropzone{padding:22px 14px}
+    .donut-wrap{justify-content:center}
+    .legend{min-width:0;flex-basis:100%}
+    .merchant{max-width:200px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="mark">💳</span>
+      <span>지출정리<small>카드·은행 내역을 한 장으로</small></span>
+    </div>
+    <div class="actions">
+      <button id="btnTsv" class="btn" type="button">구글시트용 복사</button>
+      <button id="btnCsv" class="btn primary" type="button">CSV 내려받기</button>
+      <button id="btnReset" class="btn subtle" type="button">초기화</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="upload card">
+    <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="카드·은행 내역 파일 올리기">
+      <div class="ico">📂</div>
+      <p class="dz-title">이용내역 파일을 여기로 끌어다 놓으세요</p>
+      <p class="dz-sub">여러 개를 한 번에 올려도 카드사·은행을 자동으로 알아봅니다.</p>
+      <label class="pick" for="fileInput">파일 선택</label>
+      <input id="fileInput" type="file" multiple accept=".xlsx,.xls,.csv,.txt,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+      <p class="dz-formats">삼성 · 현대 · 롯데 · 우리카드 이용내역 (.xlsx/.xls) · 은행 입출금 거래내역 (.xlsx/.xls/.csv)</p>
+    </div>
+    <div id="fileChips" class="chips"></div>
+  </section>
+
+  <section id="emptyState" class="empty">
+    <div style="font-size:34px">🧾</div>
+    <h3>아직 불러온 내역이 없습니다</h3>
+    <p>카드사 홈페이지에서 내려받은 이용내역 파일을 그대로 올리면, 중복을 걸러내고 카테고리까지 자동으로 나눠 드립니다.</p>
+    <ol>
+      <li>카드사 앱·홈페이지 → 이용내역 → 엑셀(.xls/.xlsx) 내려받기</li>
+      <li>위 칸에 파일을 끌어다 놓기 (여러 개 동시 가능)</li>
+      <li>합계·카테고리를 확인하고, 필요하면 CSV·구글시트로 내보내기</li>
+    </ol>
+  </section>
+
+  <div id="dashboard">
+    <section id="kpiGrid" class="kpi-grid"></section>
+    <p id="note" class="note"></p>
+
+    <section class="grid2">
+      <div class="card">
+        <h2>카드사별 합계</h2>
+        <div id="sourceBars" class="bars"></div>
+      </div>
+      <div class="card">
+        <h2>카테고리 비중</h2>
+        <div class="donut-wrap">
+          <div id="donut"></div>
+          <ul id="legend" class="legend"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <select id="monthSelect" aria-label="기간"></select>
+        <input id="searchInput" type="search" placeholder="가맹점·내용 검색" aria-label="검색">
+        <select id="sourceSelect" aria-label="결제수단"></select>
+        <select id="categorySelect" aria-label="카테고리"></select>
+        <label class="switch" title="카드대금 출금·본인 계좌이체처럼 겹치는 지출을 합계에서 뺍니다"><input id="dupToggle" type="checkbox" checked> 카드대금·이체 제외</label>
+        <label class="switch" title="은행 내역의 입금 건을 표에 표시합니다 (지출 합계에는 들어가지 않음)"><input id="depositToggle" type="checkbox"> 입금 포함</label>
+        <input id="myNameInput" class="name-input" type="text" placeholder="내 이름 (이체 제외용)" aria-label="내 이름" autocomplete="off" spellcheck="false">
+        <button id="btnReclassify" class="btn" type="button" title="직접 바꾼 분류를 지우고 자동 분류로 되돌립니다">자동분류 다시</button>
+      </div>
+      <div class="table-scroll">
+        <table id="txTable" class="tx">
+          <thead><tr><th>일자</th><th>결제수단</th><th>가맹점 / 내용</th><th>카테고리</th><th class="num">금액</th><th>구분</th><th>상태</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="table-foot"><span id="tableInfo"></span><span id="status"></span></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  모든 계산은 이 브라우저 안에서만 이루어지고, 올린 파일은 어디로도 전송되지 않습니다.<br>
+  같은 브라우저에 마지막 정리 결과가 저장되어, 창을 닫았다 열어도 이어서 볼 수 있습니다.
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
