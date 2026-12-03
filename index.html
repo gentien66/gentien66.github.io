@@ -562,6 +562,24 @@ ul.tasks.sync-tasks li.done .t{color:#8A94A3}
   .usage-grid{grid-template-columns:1fr 1fr}
   .tab{font-size:.86rem}
 }
+/* ── 프로젝트 카드 (작업실 상단) ─────────── */
+.proj{border:1px solid var(--line);border-radius:14px;padding:12px 13px 11px;margin-bottom:10px;background:var(--card)}
+.proj:last-child{margin-bottom:0}
+.proj-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:3px}
+.proj-title{font-size:.95rem;font-weight:700;margin:0;color:var(--ink)}
+.proj-badge{font-size:.68rem;padding:2px 8px;border-radius:999px;background:var(--blue-soft);color:#1D4ED8;font-weight:700}
+.proj-badge.done{background:var(--green-soft);color:var(--green-ink)}
+.proj-badge.wait{background:var(--gray-soft);color:var(--gray-ink)}
+.proj-meta{font-size:.73rem;color:var(--muted);margin:0 0 6px;line-height:1.5}
+.proj-sum{font-size:.82rem;color:var(--ink-2);margin:0 0 8px;line-height:1.55}
+.proj-table{width:100%;border-collapse:collapse;font-size:.75rem;margin:2px 0 8px}
+.proj-table th,.proj-table td{border-bottom:1px solid var(--line-2);padding:5px 4px;text-align:left;vertical-align:top}
+.proj-table th{color:var(--muted);font-weight:600;font-size:.69rem;white-space:nowrap}
+.proj-table td.who{font-weight:600;color:var(--ink);white-space:nowrap}
+.proj-table td.tm{font-variant-numeric:tabular-nums;color:#1D4ED8;font-weight:700;white-space:nowrap}
+.proj-rules{margin:0;padding-left:17px;font-size:.76rem;color:var(--ink-2);line-height:1.6}
+.proj-rules li{margin-bottom:2px}
+.proj-expand{margin:8px 0 0;font-size:.73rem;color:var(--muted);background:var(--gray-soft);border-radius:9px;padding:6px 9px}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
@@ -697,6 +715,14 @@ body.motion-off *{animation-duration:0s!important}
     <div class="notice">
       <span class="ico">🗂️</span>
       <div>위쪽은 각 비서가 <b>자기 JSON에 기록한 작업</b>이고, 아래쪽은 대장님이 직접 추가하는 <b>내 작업</b>이에요. 동기화된 작업은 비서가 고치면 자동으로 바뀝니다.</div>
+    </div>
+    <div class="card" id="projectCard">
+      <div class="card-head">
+        <h3>🏛️ 진행 중인 프로젝트</h3>
+        <span class="muted tiny" id="projectUpdated">—</span>
+      </div>
+      <p class="muted small" style="margin-bottom:10px">shared.json의 <code>projects</code>에 적힌 현황입니다. 접견처럼 여러 비서가 나눠 맡는 일은 담당·시각까지 표로 남깁니다.</p>
+      <div id="projectList"></div>
     </div>
     <div class="task-grid" id="taskGrid"></div>
   </section>
@@ -1278,6 +1304,48 @@ body.motion-off *{animation-duration:0s!important}
     if (cur && names.indexOf(cur) >= 0) sel.value = cur;
   }
 
+  /* ── 렌더: 프로젝트 (작업실 상단) ──────── */
+  function projects(){
+    var s = sharedData();
+    return Array.isArray(s.projects) ? s.projects.filter(function(p){ return p && p.title; }) : [];
+  }
+  function renderProjects(){
+    var box = $("#projectList");
+    if (!box) return;
+    var list = projects();
+    if (!list.length){
+      box.innerHTML = '<p class="empty-note">' + (SYNC.shared ? "등록된 프로젝트가 없어요" : "프로젝트를 불러오지 못했어요") + '</p>';
+    } else {
+      box.innerHTML = list.map(function(p){
+        var st = String(p.status || "진행중");
+        var cls = /완료/.test(st) ? "done" : (/대기|보류/.test(st) ? "wait" : "");
+        var html = '<div class="proj">'
+          + '<div class="proj-top"><h4 class="proj-title">' + esc((p.emoji ? p.emoji + " " : "") + p.title) + '</h4>'
+          + '<span class="proj-badge ' + cls + '">' + esc(st) + '</span></div>'
+          + '<p class="proj-meta">' + [p.owner, p.when].filter(Boolean).map(function(x){ return esc(x); }).join(" · ") + '</p>'
+          + (p.summary ? '<p class="proj-sum">' + esc(p.summary) + '</p>' : '');
+        var team = Array.isArray(p.team) ? p.team.filter(function(t){ return t && t.name; }) : [];
+        if (team.length){
+          html += '<table class="proj-table"><thead><tr><th>담당</th><th>정각 클릭</th><th>맡는 시간대 · 비고</th></tr></thead><tbody>'
+            + team.map(function(t){
+                return '<tr><td class="who">' + esc(t.name) + '</td>'
+                  + '<td class="tm">' + esc(t.click || "—") + '</td>'
+                  + '<td>' + esc(t.slot || "") + (t.note ? '<br><span class="muted tiny">' + esc(t.note) + '</span>' : '') + '</td></tr>';
+              }).join("")
+            + '</tbody></table>';
+        }
+        var rules = Array.isArray(p.rules) ? p.rules.filter(Boolean) : [];
+        if (rules.length){
+          html += '<ul class="proj-rules">' + rules.map(function(r){ return '<li>' + esc(r) + '</li>'; }).join("") + '</ul>';
+        }
+        if (p.expand) html += '<p class="proj-expand">📈 ' + esc(p.expand) + '</p>';
+        return html + '</div>';
+      }).join("");
+    }
+    var up = $("#projectUpdated");
+    if (up) up.textContent = sharedData().updated_at ? "공유 갱신 " + fmtDT(sharedData().updated_at) : "—";
+  }
+
   /* ── 렌더: 작업실 ──────────────────────── */
   function renderTasks(){
     var grid = $("#taskGrid");
@@ -1760,6 +1828,7 @@ body.motion-off *{animation-duration:0s!important}
     renderNotices();
     renderAuthors();
     renderMeeting();
+    renderProjects();
     renderTasks();
     renderStatus();
     renderUsage();
