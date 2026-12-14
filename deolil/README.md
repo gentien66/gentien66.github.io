@@ -15,9 +15,16 @@ GitHub Pages(무료)로 배포합니다. 서버·도메인·비용 없이 운영
 ```
 index.html              랜딩 (요금표·리포트 예시·FAQ·환불 규정·신청)
 calculator/index.html   마감 계산기 (순이익·본전가·손익분기 ROAS)
-404.html                없는 주소 안내
+404.html                없는 주소 안내 (GitHub Pages가 자동 사용하는 것은 사이트 맨 루트의 404.html뿐이라, 현재는 직접 열 때만 보인다)
 .nojekyll               Jekyll 처리 없이 파일 그대로 서빙
 ```
+
+## 배포 위치
+
+이 페이지는 `gentien66/gentien66.github.io` 저장소의 `deolil/` 폴더로 배포한다(GitHub Pages 무료).
+GitHub 연결에 저장소 생성 권한이 없어 별도 저장소(`gentien66/deolil`) 대신 기존 Pages 저장소 하위 폴더를 썼고,
+덕분에 주소가 https://gentien66.github.io/deolil/ 로 바로 나온다.
+나중에 전용 저장소를 만들 경우 이 폴더를 그대로 옮기고 Pages를 켜면 같은 경로가 유지된다.
 
 ## 수정 방법
 
