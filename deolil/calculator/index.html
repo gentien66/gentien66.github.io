@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311150f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c8f04b'/%3E%3C/svg%3E">
+<title>마감 계산기 · 덜일</title>
+<meta name="description" content="스마트스토어·쿠팡 셀러를 위한 건당 순이익·손익분기 판매가·손익분기 ROAS 계산기. 수수료·원가·택배비·광고비를 한 번에.">
+<style>
+:root{--ink:#11150f;--paper:#f7f4ec;--card:#fff;--lime:#c8f04b;--line:#dcd6c6;--muted:#6b6a5f;--neg:#c0392b;--ok:#2e7d32}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.55;font-size:16px}
+.wrap{max-width:680px;margin:0 auto;padding:28px 18px 96px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.logo i{display:inline-block;width:8px;height:8px;background:var(--lime);border-radius:50%;margin-left:3px;vertical-align:super;font-style:normal}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.08em;margin-top:-2px}
+.badge{font-size:12px;background:var(--ink);color:var(--paper);padding:5px 10px;border-radius:999px}
+h1{font-size:22px;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px;margin:0 0 14px}
+legend{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--muted);padding:0 6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.input{position:relative}
+.input span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--muted);pointer-events:none}
+input,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fdfcf8;
+font-size:16px;font-variant-numeric:tabular-nums;color:var(--ink);font-family:inherit}
+input{padding-right:34px}
+input:focus,select:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+.result{background:var(--ink);color:var(--paper);border-radius:16px;padding:20px;margin:18px 0 14px}
+.result .big{font-size:34px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.result .big small{font-size:15px;font-weight:600;color:#b9bdae;margin-left:4px}
+.result .cap{font-size:12px;letter-spacing:.1em;color:#b9bdae;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;border-top:1px solid #2b2f27;padding-top:14px}
+.grid2 div small{display:block;font-size:11px;color:#8d9184;margin-bottom:2px}
+.grid2 div b{font-size:18px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+td,th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#efeade;font-size:12px;color:#4a4a3f;font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.neg{color:var(--neg);font-weight:700}
+.cta{background:var(--lime);border-radius:14px;padding:18px;margin-top:16px}
+.cta b{display:block;font-size:16px;margin-bottom:4px}
+.cta p{margin:0 0 12px;font-size:14px;color:#2a2f20}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+footer{margin-top:34px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.tip{font-size:12px;color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">덜일<i></i><small>DEOLIL STUDIO</small></div>
+    <div class="badge">무료 도구</div>
+  </div>
+
+  <h1>마감 계산기</h1>
+  <p class="sub">수수료·원가·택배비·광고비를 넣으면 <b>건당 진짜 남는 돈</b>과 <b>본전 판매가</b>가 나옵니다.</p>
+
+  <form id="f" autocomplete="off">
+    <fieldset>
+      <legend>채널</legend>
+      <select id="channel" aria-label="판매 채널">
+        <option value="smartstore">스마트스토어 (결제+매출연동)</option>
+        <option value="coupang">쿠팡 (카테고리별)</option>
+        <option value="11st">11번가</option>
+        <option value="own">자체몰 (PG)</option>
+        <option value="custom">직접 입력</option>
+      </select>
+      <div class="row" style="margin-top:10px">
+        <div><label for="fee">수수료율 (%)</label>
+          <div class="input"><input id="fee" type="number" step="0.01" min="0" max="60" value="5.63"><span>%</span></div>
+        </div>
+        <div><label for="target">목표 마진율 (%)</label>
+          <div class="input"><input id="target" type="number" step="1" min="0" max="60" value="15"><span>%</span></div>
+        </div>
+      </div>
+      <p class="hint" id="feeHint">기본값은 대략치입니다. 실제 정산서에 찍힌 요율로 바꾸세요.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>한 건 팔 때</legend>
+      <div class="row">
+        <div><label for="price">판매가</label>
+          <div class="input"><input id="price" type="number" min="0" step="100" value="19900"><span>원</span></div></div>
+        <div><label for="shipIn">고객이 낸 배송비</label>
+          <div class="input"><input id="shipIn" type="number" min="0" step="100" value="0"><span>원</span></div></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label for="cost">매입 원가</label>
+          <div class="input"><input id="cost" type="number" min="0" step="100" value="7800"><span>원</span></div></div>
+        <div><label for="pack">포장비</label>
+          <div class="input"><input id="pack" type="number" min="0" step="100" value="600"><span>원</span></div></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label for="shipOut">내가 내는 택배비</label>
+          <div class="input"><input id="shipOut" type="number" min="0" step="100" value="3500"><span>원</span></div></div>
+        <div><label for="ad">건당 광고비</label>
+          <div class="input"><input id="ad" type="number" min="0" step="100" value="1200"><span>원</span></div></div>
+      </div>
+      <p class="hint">광고비는 ‘이번 달 광고비 ÷ 이번 달 판매 건수’로 넣으면 정확합니다.</p>
+    </fieldset>
+  </form>
+
+  <div class="result" id="result" aria-live="polite">
+    <div class="cap">건당 순이익</div>
+    <div class="big" id="profit">—<small>원</small></div>
+    <div class="grid2">
+      <div><small>마진율</small><b id="margin">—</b></div>
+      <div><small>본전 판매가</small><b id="be">—</b></div>
+      <div><small>손익분기 ROAS</small><b id="roas">—</b></div>
+      <div><small>월 순이익 (30건 기준)</small><b id="month">—</b></div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>항목</th><th class="n">금액</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="actions">
+    <button class="btn" type="button" id="copy">결과 복사</button>
+    <button class="btn ghost" type="button" id="reset">초기화</button>
+  </div>
+
+  <div class="cta">
+    <b>이 계산, 매달 12개 상품으로 하시나요?</b>
+    <p>정산서 두 개만 올리면 상품별·채널별 순이익과 “적자 상품” 경고까지 담긴 리포트를 보내드립니다. 체험 1회 49,000원.</p>
+    <a class="btn" href="../index.html#apply">체험 마감 신청하기</a>
+  </div>
+
+  <footer>
+    덜일 (Deolil) · 짱컴퍼니1 — 계산 결과는 입력하신 값 기준의 추정치이며, 수수료·정책은 채널 공지가 우선합니다. 세금(부가세·소득세)은 계산하지 않습니다.<br>
+    입력값은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var RATES = {smartstore:5.63, coupang:10.8, "11st":12.0, own:3.3, custom:0};
+  var HINTS = {
+    smartstore:"스마트스토어는 결제수수료(Npay 등)와 매출연동수수료가 따로 붙습니다. 정산서의 ‘차감금액 ÷ 정산기준금액’으로 실효 요율을 구해 넣으세요.",
+    coupang:"쿠팡은 카테고리별로 다릅니다(대략 4~11%). 판매자센터의 내 카테고리 요율을 확인하세요.",
+    "11st":"11번가도 카테고리·판매 방식에 따라 다릅니다. 정산서 실측값을 권장합니다.",
+    own:"자체몰은 PG 수수료(카드 약 3%대)만 듭니다.",
+    custom:"직접 입력한 요율로 계산합니다."
+  };
+  var KEYS = ["channel","fee","target","price","shipIn","cost","pack","shipOut","ad"];
+  var el = {};
+  KEYS.forEach(function(k){ el[k] = document.getElementById(k); });
+
+  function n(id){ var v = parseFloat(el[id].value); return isNaN(v) ? 0 : v; }
+  function won(x){ return Math.round(x).toLocaleString("ko-KR"); }
+
+  function calc(){
+    var feeRate = n("fee")/100;
+    var revenue = n("price") + n("shipIn");
+    var fee = revenue * feeRate;
+    var variable = n("cost") + n("pack") + n("shipOut") + n("ad");
+    var profit = revenue - fee - variable;
+    var margin = revenue > 0 ? profit/revenue*100 : 0;
+
+    // 본전 판매가: 순이익 0이 되는 판매가 (고객 배송비는 고정 수입으로 취급)
+    var bePrice = feeRate < 1 ? (variable/(1-feeRate)) - n("shipIn") : NaN;
+    // 목표 마진을 남기는 판매가
+    var t = n("target")/100;
+    var targetPrice = (1 - feeRate - t) > 0 ? (variable/(1-feeRate-t)) - n("shipIn") : NaN;
+    // 손익분기 ROAS = 매출 / 광고비 한도, 광고 전 마진 기준
+    var preAdMargin = revenue > 0 ? (revenue - fee - (variable - n("ad")))/revenue : 0;
+    var beRoas = preAdMargin > 0 ? 1/preAdMargin : NaN;
+
+    document.getElementById("profit").innerHTML = won(profit) + "<small>원</small>";
+    document.getElementById("profit").className = "big";
+    document.getElementById("profit").style.color = profit < 0 ? "#ff9b8a" : "";
+    document.getElementById("margin").textContent = margin.toFixed(1) + "%";
+    document.getElementById("margin").style.color = margin < 0 ? "#ff9b8a" : "";
+    document.getElementById("be").textContent = isFinite(bePrice) ? won(Math.max(bePrice,0)) + "원" : "—";
+    document.getElementById("roas").textContent = isFinite(beRoas) ? beRoas.toFixed(2) + "배" : "흑자 불가";
+    document.getElementById("month").textContent = won(profit*30) + "원";
+    document.getElementById("month").style.color = profit < 0 ? "#ff9b8a" : "";
+
+    var rows = [
+      ["판매가", n("price")],
+      ["고객 배송비", n("shipIn")],
+      ["− 수수료 (" + n("fee").toFixed(2) + "%)", -fee],
+      ["− 매입 원가", -n("cost")],
+      ["− 포장비", -n("pack")],
+      ["− 택배비(내 부담)", -n("shipOut")],
+      ["− 광고비(건당)", -n("ad")]
+    ];
+    var html = rows.map(function(r){
+      return "<tr><td>" + r[0] + "</td><td class='n" + (r[1] < 0 ? " neg" : "") + "'>" + won(r[1]) + "원</td></tr>";
+    }).join("");
+    html += "<tr><td><b>순이익</b></td><td class='n" + (profit < 0 ? " neg" : "") + "'><b>" + won(profit) + "원</b></td></tr>";
+    if (isFinite(targetPrice) && targetPrice > 0) {
+      html += "<tr><td>목표 마진 " + n("target") + "% 판매가</td><td class='n'>" + won(targetPrice) + "원</td></tr>";
+    }
+    document.getElementById("tbody").innerHTML = html;
+
+    try { localStorage.setItem("deolil_calc", JSON.stringify(KEYS.reduce(function(o,k){ o[k]=el[k].value; return o; }, {}))); } catch(e){}
+  }
+
+  el.channel.addEventListener("change", function(){
+    var v = el.channel.value;
+    if (v !== "custom") el.fee.value = RATES[v];
+    document.getElementById("feeHint").textContent = HINTS[v];
+    calc();
+  });
+  KEYS.forEach(function(k){ el[k].addEventListener("input", calc); });
+
+  document.getElementById("copy").addEventListener("click", function(){
+    var txt = "판매가 " + won(n("price")) + "원 / 수수료 " + n("fee").toFixed(2) + "% / 순이익 " + won(
+      (n("price")+n("shipIn"))*(1-n("fee")/100) - n("cost") - n("pack") - n("shipOut") - n("ad")
+    ) + "원 — 덜일 마감 계산기";
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){
+      var b = document.getElementById("copy"); b.textContent = "복사됨"; setTimeout(function(){ b.textContent="결과 복사"; }, 1500);
+    });
+  });
+
+  document.getElementById("reset").addEventListener("click", function(){
+    try { localStorage.removeItem("deolil_calc"); } catch(e){}
+    location.reload();
+  });
+
+  try {
+    var saved = JSON.parse(localStorage.getItem("deolil_calc") || "null");
+    if (saved) { KEYS.forEach(function(k){ if (saved[k] !== undefined) el[k].value = saved[k]; }); }
+  } catch(e){}
+  calc();
+})();
+</script>
+</body>
+</html>

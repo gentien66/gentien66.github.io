@@ -1,6 +1,14 @@
 # gentien66.github.io
 
-GitHub Pages 저장소입니다. 현재 이 저장소가 배포하는 앱은 하나입니다.
+GitHub Pages 저장소입니다. 아래 앱들을 하위 폴더로 배포합니다.
+
+## 🌐 덜일 (deolil) — 월 정산·마감 대행 서비스 페이지
+
+온라인 셀러의 월 정산·마감 운영 대행 '덜일' 공개 페이지와 무료 마감 계산기입니다.
+
+- 랜딩: [https://gentien66.github.io/deolil/](https://gentien66.github.io/deolil/)
+- 마감 계산기: [https://gentien66.github.io/deolil/calculator/](https://gentien66.github.io/deolil/calculator/)
+- 문서: [`deolil/README.md`](deolil/README.md)
 
 ## 💳 지출정리 (expense-tracker)
 

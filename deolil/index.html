@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311150f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c8f04b'/%3E%3C/svg%3E">
+<title>덜일 — 매달 마감, 파일 두 개로 끝냅니다</title>
+<meta name="description" content="스마트스토어·쿠팡 셀러의 월 정산·마감을 대신 운영합니다. 정산서 그대로 쓰는 검증된 순이익 리포트, 적자 상품 경고, 다음 달 조정안까지. 체험 1회 49,000원.">
+<meta property="og:title" content="덜일 — 매달 마감, 파일 두 개로 끝냅니다">
+<meta property="og:description" content="셀러를 위한 월 정산·마감 운영 대행. 정산서 대조 검증까지.">
+<style>
+:root{--ink:#11150f;--paper:#f7f4ec;--card:#fff;--lime:#c8f04b;--line:#dcd6c6;--muted:#6b6a5f;--neg:#c0392b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.65;font-size:17px;letter-spacing:-.01em}
+.wrap{max-width:940px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;background:rgba(247,244,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-size:23px;font-weight:800;letter-spacing:-.03em}
+.logo i{display:inline-block;width:8px;height:8px;background:var(--lime);border-radius:50%;margin-left:3px;vertical-align:super;font-style:normal}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;margin-left:18px}
+nav .cta-sm{background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:9px;font-weight:700}
+header.hero{padding:64px 0 44px}
+.eyebrow{display:inline-block;background:var(--lime);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.04em}
+h1{font-size:clamp(32px,5.4vw,54px);line-height:1.14;letter-spacing:-.045em;margin:18px 0 16px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 62%)}
+.lede{font-size:19px;color:#3c4038;max-width:640px;margin:0 0 26px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;padding:14px 22px;border-radius:11px;font-weight:700;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn-note{font-size:13px;color:var(--muted)}
+section{padding:52px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.035em;margin:0 0 8px;font-weight:800}
+.section-sub{color:var(--muted);margin:0 0 28px;font-size:16px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.02em}
+.card p{margin:0;color:#40443c;font-size:15px}
+.card .num{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted);display:block;margin-bottom:10px}
+ul.checks{list-style:none;padding:0;margin:14px 0 0}
+ul.checks li{padding-left:26px;position:relative;margin:9px 0;font-size:15px}
+ul.checks li:before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:5px;background:var(--lime)}
+ul.checks li:after{content:"";position:absolute;left:5px;top:9px;width:5px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(40deg)}
+.quote{border-left:5px solid var(--lime);padding:6px 0 6px 18px;font-size:17px;color:#3c4038;margin:0}
+.quote cite{display:block;font-size:13px;color:var(--muted);font-style:normal;margin-top:8px}
+table.price{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+table.price th,table.price td{padding:16px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.price thead th{background:#efeade;font-size:13px;letter-spacing:.04em}
+table.price td.p{font-size:22px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+table.price tr:last-child td{border-bottom:0}
+.pick{background:#fbfff0}
+.tag{display:inline-block;background:var(--ink);color:var(--paper);font-size:11px;padding:3px 8px;border-radius:999px;font-weight:700;margin-left:6px;vertical-align:middle}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mock .bar{display:flex;gap:6px;padding:11px 14px;background:#efeade;border-bottom:1px solid var(--line)}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:#cfc9b8;display:block}
+.mock .body{padding:20px}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:12px}
+.kpi small{display:block;font-size:11px;color:var(--muted)}
+.kpi b{font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.kpi.dark small{color:#b9bdae}
+.mini-table{width:100%;border-collapse:collapse;font-size:13px}
+.mini-table th,.mini-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.mini-table td.n,.mini-table th.n{text-align:right;font-variant-numeric:tabular-nums}
+.mini-table tr.bad td{background:#fff1ee;color:var(--neg)}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+details summary{font-weight:700;cursor:pointer;font-size:16px}
+details p{margin:10px 0 0;color:#40443c;font-size:15px}
+.apply{background:var(--ink);color:var(--paper);border-radius:20px;padding:38px 28px;text-align:center}
+.apply h2{color:var(--paper)}
+.apply p{color:#c3c7ba;max-width:560px;margin:0 auto 22px}
+.apply .btn.lime{font-size:17px;padding:16px 26px}
+.apply .small{font-size:13px;color:#8d9184;margin-top:14px}
+footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
+footer b{color:var(--ink)}
+@media(max-width:640px){body{font-size:16px}header.hero{padding:44px 0 34px}section{padding:40px 0}table.price th,table.price td{padding:13px 12px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo">덜일<i></i></div>
+  <div>
+    <a href="#how">진행 방식</a>
+    <a href="#price">요금</a>
+    <a href="#faq">질문</a>
+    <a class="cta-sm" href="#apply">체험 신청</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">온라인 셀러 전용 · 월 정산 대행</span>
+  <h1>매달 이틀 걸리던 마감,<br><em>파일 두 개</em>면 끝납니다.</h1>
+  <p class="lede">스마트스토어·쿠팡 정산서를 올리면 48시간 안에 <b>상품별 순이익</b>, <b>적자 상품 경고</b>, <b>다음 달 조정안</b>이 담긴 리포트가 도착합니다. 수수료율을 추정하지 않고, 정산서에 찍힌 숫자만 씁니다.</p>
+  <div class="hero-actions">
+    <a class="btn lime" href="#apply">체험 마감 49,000원</a>
+    <a class="btn ghost" href="calculator/">무료 계산기 써보기</a>
+    <span class="btn-note">결제 전 상담 무료 · 첫 달 불만족 시 전액 환불</span>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>이런 적 있으시죠</h2>
+  <p class="section-sub">셀러 커뮤니티에서 반복해서 나오는 말입니다.</p>
+  <div class="grid g2">
+    <blockquote class="quote">"정산일이랑 수수료가 채널마다 달라서 현금흐름 맞추기가 헷갈려요. 실제로 어디서 더 남는지 모르겠어요."
+      <cite>셀러 커뮤니티 게시글, 2026-11</cite></blockquote>
+    <blockquote class="quote">"정산 파일 열고, 원가 찾고, 건별로 이익 계산하고. 매달 이 짓 하고 있어요."
+      <cite>온라인 셀러 실무 칼럼, 2026-07</cite></blockquote>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card"><span class="num">01</span><h3>얼마 남는지 모른다</h3><p>매출은 느는데 통장은 그대로. 수수료·쿠폰·반품·택배비가 다 빠진 뒤의 숫자를 아무도 안 알려줍니다.</p></div>
+    <div class="card"><span class="num">02</span><h3>매달 같은 일을 반복한다</h3><p>엑셀 파일을 사도, 다음 달엔 또 손으로 붙여넣어야 합니다. 파일은 반복을 줄여주지 않습니다.</p></div>
+    <div class="card"><span class="num">03</span><h3>숫자를 못 믿는다</h3><p>수수료율을 직접 입력하는 계산기는 실제 정산서와 금액이 어긋납니다. 그럼 결국 다시 손으로 확인합니다.</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>사장님이 하는 일은 세 가지</h2>
+  <p class="section-sub">나머지는 저희가 합니다.</p>
+  <div class="grid g3">
+    <div class="card"><span class="num">STEP 1</span><h3>정산서 내려받기</h3><p>스마트스토어센터·쿠팡 판매자센터에서 이번 달 정산 내역을 내려받습니다. 평소 하시던 그대로입니다.</p></div>
+    <div class="card"><span class="num">STEP 2</span><h3>공유 폴더에 올리기</h3><p>정해드린 폴더에 파일을 올리면 끝. 원가표는 처음 한 번만 만들어 드립니다.</p></div>
+    <div class="card"><span class="num">STEP 3</span><h3>리포트 받기</h3><p>48시간 안에 리포트와 장부 시트가 도착합니다. 매달 자동으로 누적됩니다.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>리포트는 이렇게 생겼습니다</h2>
+  <p class="section-sub">아래는 가상 데이터로 만든 실제 출력 예시입니다.</p>
+  <div class="grid g2">
+    <div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+      <div class="kpi-row">
+        <div class="kpi dark"><small>순이익 (세전)</small><b>197,268원</b></div>
+        <div class="kpi"><small>정산금</small><b>592,368원</b></div>
+        <div class="kpi"><small>마진율</small><b>33.3%</b></div>
+      </div>
+      <table class="mini-table">
+        <thead><tr><th>상품</th><th class="n">순이익</th><th class="n">마진</th></tr></thead>
+        <tbody>
+          <tr><td>스테인리스 텀블러</td><td class="n">54,043</td><td class="n">36.2%</td></tr>
+          <tr><td>대나무 도마 세트</td><td class="n">29,503</td><td class="n">37.5%</td></tr>
+          <tr><td>실리콘 접이식 컵</td><td class="n">14,218</td><td class="n">21.9%</td></tr>
+        </tbody>
+      </table>
+      <p class="note">정산서 대조 결과: 전 채널 일치 (차이 0원)</p>
+    </div></div>
+    <div>
+      <ul class="checks">
+        <li><b>정산서 대조</b> — 정산서 합계와 재계산 합계를 비교해 차이를 표시합니다. 숫자가 어긋나면 알려드립니다.</li>
+        <li><b>적자 상품 경고</b> — 팔수록 손해인 상품을 이름으로 짚어드립니다.</li>
+        <li><b>다음 달 조정안</b> — 목표 마진을 남기려면 얼마에 팔아야 하는지 계산해 드립니다.</li>
+        <li><b>원가 미등록 표시</b> — 모르는 값은 추정하지 않고 "미등록"으로 표시합니다.</li>
+        <li><b>누적 장부</b> — 12개월치가 한 시트에 쌓입니다.</li>
+      </ul>
+      <p class="btn-note" style="margin-top:16px">세금(부가세·소득세)은 계산하지 않습니다. 신고는 세무사·홈택스 영역이라 손대지 않습니다.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <h2>요금</h2>
+  <p class="section-sub">처음엔 한 달만 써보세요. 맞지 않으면 그걸로 끝입니다.</p>
+  <table class="price">
+    <thead><tr><th>플랜</th><th>가격</th><th>대상</th><th>포함</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>체험</b></td><td class="p">49,000원</td>
+        <td>처음 확인해보는 분</td>
+        <td>1개월·채널 1개 · 리포트 1장 · 72시간 내</td>
+      </tr>
+      <tr class="pick">
+        <td><b>스탠다드</b><span class="tag">추천</span></td><td class="p">199,000원<span style="font-size:14px;font-weight:600">/월</span></td>
+        <td>채널 2개, 매달 마감이 필요한 분</td>
+        <td>매월 마감 리포트 · 장부 시트 자동 갱신 · 평일 메시지 지원 · 48시간 내</td>
+      </tr>
+      <tr>
+        <td><b>프로</b></td><td class="p">349,000원<span style="font-size:14px;font-weight:600">/월</span></td>
+        <td>채널 4개, 광고를 같이 보는 분</td>
+        <td>스탠다드 + 주간 손익 + 적자 상품 경고 + 가격·광고 조정안</td>
+      </tr>
+      <tr>
+        <td><b>연간</b></td><td class="p">1,990,000원<span style="font-size:14px;font-weight:600">/년</span></td>
+        <td>1년 고정으로 쓰는 분</td>
+        <td>스탠다드 12개월 (2개월분 할인)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="btn-note" style="margin-top:12px">· 첫 달 결과물을 받고 7일 안에 불만족하시면 전액 환불합니다. · 계산 오류는 14일 안에 무상 수정합니다. · 언제든 해지할 수 있습니다. · 계좌이체·카카오페이로 결제하며, 세금계산서는 발행되지 않습니다(1인 스튜디오).</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>왜 ‘덜일’인가</h2>
+  <div class="grid g2">
+    <div class="card"><h3>파일을 파는 게 아니라 운영을 맡습니다</h3><p>엑셀 파일은 다음 달에 또 손이 갑니다. 저희는 매달 반복되는 그 일 자체를 가져갑니다. 사장님은 파일만 올리면 됩니다.</p></div>
+    <div class="card"><h3>수수료율을 추정하지 않습니다</h3><p>시중 계산기는 “수수료 10%” 같은 가정값을 씁니다. 저희는 정산서에 실제로 찍힌 차감액을 그대로 씁니다. 그래서 통장 입금액과 맞습니다.</p></div>
+    <div class="card"><h3>모르는 건 모른다고 씁니다</h3><p>원가가 없는 상품은 임의로 추정하지 않고 “미등록”으로 표시합니다. 그럴듯한 숫자보다 맞는 숫자가 낫습니다.</p></div>
+    <div class="card"><h3>세무는 건드리지 않습니다</h3><p>부가세·소득세 신고는 세무사 영역입니다. 저희는 신고에 쓸 수 있는 ‘정리된 숫자’까지만 만듭니다.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>자주 묻는 질문</h2>
+  <details><summary>어떤 파일을 준비해야 하나요?</summary><p>스마트스토어는 ‘정산관리 → 정산 내역 → 건별 엑셀’, 쿠팡은 ‘판매자센터 → 정산 → 매출내역’ 파일이면 됩니다. 원가표는 상품명·매입가만 있으면 저희가 양식에 맞춰 드립니다. 주문자 이름·주소는 필요 없습니다(받지 않습니다).</p></details>
+  <details><summary>제 상품이 100개가 넘는데 되나요?</summary><p>됩니다. 상품 수는 계산량일 뿐이라 제한을 두지 않습니다. 다만 원가표에 없는 상품은 순이익에서 빠지고 “미등록”으로 표시되니, 처음 한 번은 원가표를 채워주셔야 합니다.</p></details>
+  <details><summary>수수료율이 바뀌면 어떻게 되나요?</summary><p>정산서에 찍힌 값을 쓰기 때문에 요율이 바뀌어도 자동으로 반영됩니다. 이게 파일 상품과 다른 점입니다.</p></details>
+  <details><summary>부가세 신고 자료도 만들어 주나요?</summary><p>아니요. 세무 신고·대리는 세무사 업무라 하지 않습니다. 정리된 매출·원가 숫자까지만 제공하고, 신고는 세무사나 홈택스에서 하셔야 합니다.</p></details>
+  <details><summary>제 계정에 로그인해야 하나요?</summary><p>아니요. 계정 비밀번호는 받지 않습니다. 사장님이 내려받은 파일만 받습니다.</p></details>
+  <details><summary>자료는 어떻게 보관하나요?</summary><p>납품 후 30일 안에 삭제합니다. 그 전에 삭제를 요청하시면 바로 지웁니다. 주문자 개인정보가 담긴 열은 받지 않는 것을 원칙으로 합니다.</p></details>
+</div></section>
+
+<section id="apply"><div class="wrap" style="padding:0">
+  <div class="apply">
+    <h2>체험 마감 49,000원</h2>
+    <p>이번 달 정산서 1개월치와 원가표만 보내주세요. 72시간 안에 리포트를 보내드립니다. 맞지 않으면 환불하시면 됩니다.</p>
+    <a class="btn lime" href="mailto:gentien66@gmail.com?subject=%5B%EB%8D%9C%EC%9D%BC%5D%20%EC%B2%B4%ED%97%98%20%EB%A7%88%EA%B0%90%20%EC%8B%A0%EC%B2%AD&body=%EC%83%81%ED%98%B8%EB%AA%85%3A%20%0A%EC%B1%84%EB%84%90%3A%20(%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%2F%EC%BF%A0%ED%8C%A1%20%EB%93%B1)%0A%EC%9B%94%20%EC%A3%BC%EB%AC%B8%20%EA%B1%B4%EC%88%98%3A%20%0A%EC%83%81%ED%92%88%20%EC%88%98%3A%20%0A%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%3A%20">메일로 신청하기</a>
+    <div class="small">또는 무료 도구로 먼저 확인해보세요 → <a href="calculator/" style="color:#c8f04b">마감 계산기</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>덜일</b> (Deolil) — 1인 스튜디오 · 짱컴퍼니1<br>
+  문의·신청: <a href="mailto:gentien66@gmail.com" style="color:inherit">gentien66@gmail.com</a><br>
+  온라인 셀러의 월 정산·마감을 대신 운영합니다. 세금 신고·대리는 하지 않습니다.<br>
+  개인사업자 미등록 상태로 운영되며, 세금계산서 발행이 불가합니다(계좌이체·카카오페이 결제, 현금영수증 미발급).<br>
+  © 2026 덜일. 이 페이지의 리포트 화면은 가상 데이터로 만든 예시입니다.
+</div></footer>
+
+</body>
+</html>
