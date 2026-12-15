@@ -110,6 +110,112 @@
   #co-print .sign div{flex:1;border-top:1px solid #555;padding-top:6px}
   #co-print .note{font-size:9pt;color:#555;margin-top:26px}
 </style>
+<meta property="og:title" content="Fixed-Price Reality Check — what your quote really pays per hour">
+<meta property="og:description" content="Free calculator for fixed-price projects: the true hourly rate behind your quote, the hours the fee can afford, the cost of waiting to be paid, and a printable change order.">
+<meta property="og:url" content="https://gentien66.github.io/scopeledger/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deolil Tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "ScopeLedger — Fixed-Price Reality Check",
+      "url": "https://gentien66.github.io/scopeledger/",
+      "description": "A free calculator for fixed-price projects: the true hourly rate behind your quote, the production hours the fee can afford at a target rate, the unpaid scope absorbed, the cost of waiting to be paid, and a printable change order.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Effective hourly rate behind a fixed-price quote",
+        "Production hours a fee can afford at a target rate",
+        "Unpaid scope absorbed at your own rate",
+        "Change order priced with admin, unknowns, rush and approver uplifts",
+        "Printable change order document",
+        "Cost of waiting to be paid",
+        "Runs offline in the browser with no sign-up"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "짱컴퍼니1 (JJANG COMPANY)",
+        "url": "https://gentien66.github.io/tools/",
+        "email": "gentien66@gmail.com"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this calculator free, and does it send my numbers anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a free tool with no sign-up. Nothing you type leaves the page: no account, no tracking pixel, no data sent, stored or logged. Reload and it is gone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the effective hourly rate calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Production hours + admin share + revision rounds + contingency = the hours the fee actually buys. The fee divided by that total is the rate the price really pays per hour worked."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are ‘affordable production hours’?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The same arithmetic inverted: at your target rate, how many production hours this fee can cover once admin, revisions and contingency are inside it. That is the number to compare with your estimate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the change order price built?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hours the change really takes × the rate for changes, with each uplift applied as a multiplier — admin and comms, unknowns, rush and extra approvers — rounded up to your increment, with a minimum billable block. It prints as a document you can sign and send."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does waiting to be paid cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fee × your annual cost of money × days until you get paid ÷ 365. The page shows that number next to the rate so a 45-day payment term is priced, not endured."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this legal, tax or accounting advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a pricing and record-keeping tool. Contracts, taxes and statutory payment rules differ by country and client — check them where you are."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is in the ScopeLedger Studio Kit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The offline ScopeLedger app (one HTML file, no install), a change log with approved / pending / declined, a quote audit, a printable change order, scope brief and revision policy, 16 client scripts, and a pricing model in a spreadsheet with the formulas visible. $39."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -301,6 +407,16 @@
   </section>
 
 </main>
+<section id="faq" class="wrap" style="padding-bottom:34px">
+  <h2 style="font-size:24px;letter-spacing:-.02em;margin:0 0 10px">Questions</h2>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">Is this calculator free, and does it send my numbers anywhere?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">It is a free tool with no sign-up. Nothing you type leaves the page: no account, no tracking pixel, no data sent, stored or logged. Reload and it is gone.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">How is the effective hourly rate calculated?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">Production hours + admin share + revision rounds + contingency = the hours the fee actually buys. The fee divided by that total is the rate the price really pays per hour worked.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">What are ‘affordable production hours’?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">The same arithmetic inverted: at your target rate, how many production hours this fee can cover once admin, revisions and contingency are inside it. That is the number to compare with your estimate.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">How is the change order price built?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">Hours the change really takes × the rate for changes, with each uplift applied as a multiplier — admin and comms, unknowns, rush and extra approvers — rounded up to your increment, with a minimum billable block. It prints as a document you can sign and send.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">What does waiting to be paid cost?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">Fee × your annual cost of money × days until you get paid ÷ 365. The page shows that number next to the rate so a 45-day payment term is priced, not endured.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">Is this legal, tax or accounting advice?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">No. It is a pricing and record-keeping tool. Contracts, taxes and statutory payment rules differ by country and client — check them where you are.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">What is in the ScopeLedger Studio Kit?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">The offline ScopeLedger app (one HTML file, no install), a change log with approved / pending / declined, a quote audit, a printable change order, scope brief and revision policy, 16 client scripts, and a pricing model in a spreadsheet with the formulas visible. $39.</p></details>
+</section>
 
 <footer>
   <div class="wrap">

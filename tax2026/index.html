@@ -61,6 +61,105 @@ details p,details li{font-size:12.5px;color:var(--sub)}
 .err{color:var(--warn);font-size:12px;margin-top:6px;display:none}
 @media print{.result{position:static}.cta,details{display:none}}
 </style>
+<link rel="canonical" href="https://gentien66.github.io/tax2026/">
+<meta property="og:title" content="2026년 귀속 연말정산 환급 시뮬레이터">
+<meta property="og:description" content="총급여와 공제 항목만 넣으면 2026년 귀속 연말정산 예상 환급액과, 12월 31일 전에 하면 더 돌려받는 금액을 바로 계산합니다.">
+<meta property="og:url" content="https://gentien66.github.io/tax2026/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deolil Tools">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "2026년 귀속 연말정산 환급 시뮬레이터",
+      "url": "https://gentien66.github.io/tax2026/",
+      "description": "총급여와 공제 항목을 넣으면 2026년 귀속 연말정산 예상 환급액과 12월 31일 전에 더 넣었을 때 늘어나는 금액을 계산하는 무료 시뮬레이터입니다.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "예상 환급액(소득세 + 지방소득세)",
+        "근로소득공제·인적공제·4대보험료 공제",
+        "신용카드등 소득공제(자녀 수 한도 확대)",
+        "연금계좌·보장성보험·의료비·교육비·월세·기부금 세액공제",
+        "자녀·출산입양·혼인 세액공제",
+        "표준세액공제 13만원 자동 비교",
+        "12월 31일 전 추가 납입 효과"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "짱컴퍼니1 (JJANG COMPANY)",
+        "url": "https://gentien66.github.io/tools/",
+        "email": "gentien66@gmail.com"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "이 계산기는 무엇을 반영하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "근로소득공제, 인적공제(기본·추가), 4대보험료 공제, 신용카드등 소득공제(자녀 수에 따른 한도 확대 포함), 기본세율, 근로소득세액공제, 자녀·출산입양·혼인 세액공제, 연금계좌, 보장성보험, 의료비, 교육비, 월세, 기부금(일반·고향사랑), 표준세액공제 13만원 자동 비교입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "반영하지 않는 항목은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "중소기업 취업자 소득세 감면, 주택자금·청약저축 공제, 외국인 감면, 종교단체 기부금 한도, 부녀자·한부모 공제, 연금계좌 연금저축 600만원/IRP 900만원 개별 한도 구분, 이월공제입니다. 해당되면 실제 환급액은 더 클 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "4대보험료를 모르면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입력하지 않으면 2026년 근로자 부담률(국민연금 4.75%, 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%)로 추정합니다. 급여명세서 합계를 넣으면 더 정확합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "왜 더 넣어도 환급이 늘지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "세액공제는 산출세액을 넘지 않습니다. 그래서 결정세액이 0원이면 더 넣어도 환급이 늘지 않습니다. 근로소득세액공제 한도도 총급여 구간에 따라 20만~74만원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "12월 31일 이후에 낸 돈도 반영되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이미 낸 돈이 아니라 12월 31일까지 실제로 넣은 돈만 반영됩니다. 한도와 요건은 2026년 귀속 기준입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 금액이 확정 금액인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 입력값 기준 추정치이고, 회사가 실제로 적용하는 공제·감면, 12월 남은 급여와 상여, 부양가족 변동에 따라 달라집니다. 최종 금액은 홈택스 연말정산 미리보기와 회사 정산 결과로 확인하세요. 세무 자문이 아닙니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -221,6 +320,15 @@ details p,details li{font-size:12.5px;color:var(--sub)}
     <p><b>참고</b>: 근로소득세액공제 한도는 총급여 구간에 따라 20만~74만원이고, 세액공제는 산출세액을 넘지 않습니다(그래서 결정세액이 0원이면 더 넣어도 환급이 늘지 않습니다).</p>
   </details>
 
+  <section id="faq" style="margin:18px 0 0">
+    <h2 style="font-size:15px;letter-spacing:0;margin:0 0 10px">자주 묻는 질문</h2>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">이 계산기는 무엇을 반영하나요?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">근로소득공제, 인적공제(기본·추가), 4대보험료 공제, 신용카드등 소득공제(자녀 수에 따른 한도 확대 포함), 기본세율, 근로소득세액공제, 자녀·출산입양·혼인 세액공제, 연금계좌, 보장성보험, 의료비, 교육비, 월세, 기부금(일반·고향사랑), 표준세액공제 13만원 자동 비교입니다.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">반영하지 않는 항목은 무엇인가요?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">중소기업 취업자 소득세 감면, 주택자금·청약저축 공제, 외국인 감면, 종교단체 기부금 한도, 부녀자·한부모 공제, 연금계좌 연금저축 600만원/IRP 900만원 개별 한도 구분, 이월공제입니다. 해당되면 실제 환급액은 더 클 수 있습니다.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">4대보험료를 모르면 어떻게 하나요?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">입력하지 않으면 2026년 근로자 부담률(국민연금 4.75%, 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%)로 추정합니다. 급여명세서 합계를 넣으면 더 정확합니다.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">왜 더 넣어도 환급이 늘지 않나요?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">세액공제는 산출세액을 넘지 않습니다. 그래서 결정세액이 0원이면 더 넣어도 환급이 늘지 않습니다. 근로소득세액공제 한도도 총급여 구간에 따라 20만~74만원입니다.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">12월 31일 이후에 낸 돈도 반영되나요?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">아니요. 이미 낸 돈이 아니라 12월 31일까지 실제로 넣은 돈만 반영됩니다. 한도와 요건은 2026년 귀속 기준입니다.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">이 금액이 확정 금액인가요?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">아닙니다. 입력값 기준 추정치이고, 회사가 실제로 적용하는 공제·감면, 12월 남은 급여와 상여, 부양가족 변동에 따라 달라집니다. 최종 금액은 홈택스 연말정산 미리보기와 회사 정산 결과로 확인하세요. 세무 자문이 아닙니다.</p></details>
+  </section>
   <footer>
     <p>이 화면의 금액은 입력값 기준 <b>추정치</b>입니다. 회사가 실제로 적용하는 공제·감면, 12월 남은 급여와 상여, 부양가족 변동에 따라 달라집니다. 최종 금액은 홈택스 연말정산 미리보기와 회사 정산 결과로 확인하세요. 세무 자문이 아닙니다.</p>
     <p>기준: 소득세법 제47조·제50조~제59조의4, 조세특례제한법 제58조·제95조의2·제126조의2, 국세청 2026년 귀속 연말정산 안내. © 2026 짱컴퍼니</p>

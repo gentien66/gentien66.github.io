@@ -55,6 +55,105 @@
   footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 40px;font-size:13px;color:var(--ink3)}
   @media (max-width:820px){.calc{grid-template-columns:1fr}h1{font-size:31px}.out{grid-template-columns:1fr 1fr}}
 </style>
+<link rel="canonical" href="https://gentien66.github.io/cashshelf/">
+<meta property="og:title" content="Inventory cash calculator — how much money is sitting on your shelf?">
+<meta property="og:description" content="Free calculator for online sellers: stock at cost, inventory turns, days of stock, reorder point, cash conversion cycle and the order an MOQ forces. No sign-up.">
+<meta property="og:url" content="https://gentien66.github.io/cashshelf/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deolil Tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "CashShelf — inventory cash calculator",
+      "url": "https://gentien66.github.io/cashshelf/",
+      "description": "Free calculator for one-person online stores: landed cost, average stock at cost, contribution per unit, days of stock, reorder point, the order an MOQ forces, and the cash conversion cycle.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Landed cost per unit",
+        "Average stock at cost and working capital locked",
+        "Contribution per unit and per cent",
+        "Safety stock and reorder point",
+        "Order quantity the MOQ forces",
+        "Days of stock, inventory turns and cash conversion cycle",
+        "Runs offline, no sign-up"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "짱컴퍼니1 (JJANG COMPANY)",
+        "url": "https://gentien66.github.io/tools/",
+        "email": "gentien66@gmail.com"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is CashShelf free, and does it send my numbers anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Free, with no sign-up. Nothing you type is sent anywhere: the page has no network requests, no cookies and no analytics. Close the tab and it is gone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between contribution and stock at cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Contribution is what one sale leaves after the platform fee, the processor, returns and ads — the money that has to cover your fixed costs. Stock at cost is money that has already left the bank account and will come back at the speed you sell."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the calculator care about the MOQ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Economic order quantity says how much to buy if you could buy any amount; your supplier does not care. When the MOQ is larger, the difference is extra units you pay for now, hold for months, and pay insurance, storage and interest on. The page shows both the unconstrained order and the order the MOQ actually forces."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are safety stock and the reorder point worked out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Safety stock = z × √(lead time × σ²daily demand + daily demand² × σ²lead time). Reorder point = daily demand × lead time + safety stock."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the cash conversion cycle calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Days of stock (DIO) + marketplace payout delay − supplier payment terms. That is how many days your own money is in the goods before it is back in the bank."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is in the CashShelf Kit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The workbench behind this page: landed-cost build-up, reorder point and order size, inventory turns and cash cycle, a twelve-month bank-account plan, nine scenarios (demand, lead time, FX, duty, MOQ, payout holds), an offline app, an Excel model and 130 engine tests. $39, one payment, refund if the arithmetic does not fit your store."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap"><div class="brand">Cash<span>Shelf</span></div><nav>free calculator · no sign-up · nothing leaves your browser</nav></div></header>
@@ -128,6 +227,16 @@
     <a class="btn" href="https://gentien.gumroad.com/l/cashshelf-kit">Open the kit on Gumroad</a>
     <p style="margin-top:12px;font-size:13px;color:#9d9488">One payment, no subscription. Refund if the arithmetic does not fit your store.</p>
   </div>
+
+  <section id="faq" style="margin:30px 0 0">
+    <h2 style="font:700 26px/1.2 Georgia,serif;margin:0 0 12px">Questions</h2>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">Is CashShelf free, and does it send my numbers anywhere?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">Free, with no sign-up. Nothing you type is sent anywhere: the page has no network requests, no cookies and no analytics. Close the tab and it is gone.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">What is the difference between contribution and stock at cost?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">Contribution is what one sale leaves after the platform fee, the processor, returns and ads — the money that has to cover your fixed costs. Stock at cost is money that has already left the bank account and will come back at the speed you sell.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">Why does the calculator care about the MOQ?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">Economic order quantity says how much to buy if you could buy any amount; your supplier does not care. When the MOQ is larger, the difference is extra units you pay for now, hold for months, and pay insurance, storage and interest on. The page shows both the unconstrained order and the order the MOQ actually forces.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">How are safety stock and the reorder point worked out?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">Safety stock = z × √(lead time × σ²daily demand + daily demand² × σ²lead time). Reorder point = daily demand × lead time + safety stock.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">How is the cash conversion cycle calculated?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">Days of stock (DIO) + marketplace payout delay − supplier payment terms. That is how many days your own money is in the goods before it is back in the bank.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">What is in the CashShelf Kit?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">The workbench behind this page: landed-cost build-up, reorder point and order size, inventory turns and cash cycle, a twelve-month bank-account plan, nine scenarios (demand, lead time, FX, duty, MOQ, payout holds), an offline app, an Excel model and 130 engine tests. $39, one payment, refund if the arithmetic does not fit your store.</p></details>
+  </section>
 
   <p class="note">Nothing you type is sent anywhere: the page has no network requests, no cookies and no analytics. Close the tab and it is gone.</p>
 </main>

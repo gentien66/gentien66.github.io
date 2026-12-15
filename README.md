@@ -2,8 +2,10 @@
 
 GitHub Pages 저장소입니다. 아래 무료 도구·서비스 페이지를 하위 폴더로 배포합니다.
 
-> **무료 계산기 8종 한눈에 보기 → [https://gentien66.github.io/tools/](https://gentien66.github.io/tools/)**
-> 정산·마진(한/영), 프리랜서 고정가 실질 시급, AI 앱 토큰 원가, 재고가 잡아먹는 현금, 구독 서비스의 현금 소진일, 2026년 연말정산 환급, 2026년 1월 부가세. 전부 가입 없이 브라우저에서만 동작합니다.
+> **무료 계산기 9종 한눈에 보기 → [https://gentien66.github.io/tools/](https://gentien66.github.io/tools/)**
+> 정산·마진(한/영), 프리랜서 고정가 실질 시급, AI 앱 토큰 원가, 재고가 잡아먹는 현금, 구독 서비스의 현금 소진일, 2026년 연말정산 환급, 2026년 1월 부가세, 단기임대 1박당 순수익. 전부 가입 없이 브라우저에서만 동작합니다.
+>
+> AI·검색 엔진용 안내: [`/llms.txt`](https://gentien66.github.io/llms.txt) · [`/llms-full.txt`](https://gentien66.github.io/llms-full.txt) · [`/sitemap.xml`](https://gentien66.github.io/sitemap.xml)
 
 ## 🧰 무료 도구 (free tools)
 

@@ -55,6 +55,96 @@
   a{color:var(--accent)}
   @media (max-width:560px){.row{grid-template-columns:1fr 108px}h1{font-size:24px}}
 </style>
+<link rel="canonical" href="https://gentien66.github.io/stayledger/">
+<meta property="og:title" content="Short-term rental check — what a booked night actually pays">
+<meta property="og:description" content="Free simulator for an Airbnb, Booking.com or Vrbo host: channel fees on the same nights, the cash left per booked night, break-even occupancy, and the buffer the off-season needs.">
+<meta property="og:url" content="https://gentien66.github.io/stayledger/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deolil Tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "StayLedger — short-term rental per-night check",
+      "url": "https://gentien66.github.io/stayledger/",
+      "description": "Free simulator for short-term rental hosts: channel fees on the same nights, net cash per booked night, break-even occupancy, what the guest pays and the cash buffer the off-season needs.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Net cash per month and net per booked night",
+        "Airbnb split and host-only, Booking.com, Vrbo and direct booking side by side",
+        "Guest price versus host payout",
+        "Break-even occupancy",
+        "Cleaning, supplies and maintenance reserve",
+        "Seasonality and off-season cash buffer in the kit"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "짱컴퍼니1 (JJANG COMPANY)",
+        "url": "https://gentien66.github.io/tools/",
+        "email": "gentien66@gmail.com"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is StayLedger free, and is my data uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Free, with no sign-up. All arithmetic runs in this page and nothing is sent anywhere."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a booked night actually pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The guest pays the rate plus fees and tax; you keep the subtotal minus the channel, the changeover (cleaning and supplies), maintenance reserve and your running and fixed costs. The page gives net cash per month, net per booked night and what the guest pays."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do the channels differ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A percentage is not a payout. Airbnb's split fee charges the host 3% and the guest about 14.2%; host-only charges the host 15% and the guest nothing. Booking.com is 15%, Vrbo 8%, and a direct booking only pays card processing. The table compares fee, guest price, host payout and annual net on the same nights."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is break-even occupancy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The occupancy at which the property stops eating money — the share of available nights that has to be booked before the month covers its fixed costs. Below it, every booked night still leaves you short."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is in the StayLedger Kit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The offline version: per-night and per-hour economics, five channels side by side, a changeover and minimum-stay solver, a 12-month seasonality model with the cash buffer the off-season needs, nine scenarios, a formula-visible workbook and a 16-page guide. $34, one HTML file, works with the Wi-Fi off."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -126,6 +216,14 @@
     </ul>
   </div>
 
+  <section id="faq" style="margin:26px 0 0">
+    <h2 style="font:700 17px/1.3 Georgia,serif;margin:0 0 12px">Questions</h2>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">Is StayLedger free, and is my data uploaded?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">Free, with no sign-up. All arithmetic runs in this page and nothing is sent anywhere.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">What does a booked night actually pay?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">The guest pays the rate plus fees and tax; you keep the subtotal minus the channel, the changeover (cleaning and supplies), maintenance reserve and your running and fixed costs. The page gives net cash per month, net per booked night and what the guest pays.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">How do the channels differ?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">A percentage is not a payout. Airbnb's split fee charges the host 3% and the guest about 14.2%; host-only charges the host 15% and the guest nothing. Booking.com is 15%, Vrbo 8%, and a direct booking only pays card processing. The table compares fee, guest price, host payout and annual net on the same nights.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">What is break-even occupancy?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">The occupancy at which the property stops eating money — the share of available nights that has to be booked before the month covers its fixed costs. Below it, every booked night still leaves you short.</p></details>
+  <details style="border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:11px 14px;margin:0 0 10px;background:#fff"><summary style="cursor:pointer;font-weight:600;font-size:15.5px">What is in the StayLedger Kit?</summary><p style="margin:8px 0 0;font-size:15px;line-height:1.65;opacity:.85">The offline version: per-night and per-hour economics, five channels side by side, a changeover and minimum-stay solver, a 12-month seasonality model with the cash buffer the off-season needs, nine scenarios, a formula-visible workbook and a 16-page guide. $34, one HTML file, works with the Wi-Fi off.</p></details>
+  </section>
   <footer>
     StayLedger · free check · all arithmetic runs in this page, nothing is sent anywhere.
     Free tools: <a href="https://gentien66.github.io/tools/">gentien66.github.io/tools</a>
