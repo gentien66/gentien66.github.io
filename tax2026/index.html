@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026년 귀속 연말정산 환급 시뮬레이터 | 짱컴퍼니</title>
+<meta name="description" content="총급여와 공제 항목만 넣으면 2026년 귀속 연말정산 예상 환급액과, 12월 31일 전에 하면 더 돌려받는 금액을 바로 계산합니다.">
+<style>
+:root{
+  --ink:#12151c; --sub:#5b6577; --line:#e6e9f0; --bg:#f6f7fb; --card:#fff;
+  --brand:#1f5eff; --brand-dark:#1544c4; --accent:#ff6b3d; --ok:#0f9d6a; --warn:#c2410c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.55; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 120px}
+header{padding:28px 0 12px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:#eaf0ff;border-radius:999px;padding:4px 10px;letter-spacing:.2px}
+h1{font-size:23px;line-height:1.35;margin:12px 0 8px;letter-spacing:-.4px}
+.lead{color:var(--sub);font-size:14px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.card h2 .n{display:inline-flex;width:22px;height:22px;border-radius:8px;background:#eef2ff;color:var(--brand);font-size:12px;align-items:center;justify-content:center;font-weight:800}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #eef0f5}
+.row:last-child{border-bottom:0}
+.row label{font-size:14px;color:#2b3242;flex:1}
+.row .hint{display:block;font-size:11.5px;color:var(--sub);margin-top:2px;font-weight:400}
+.inp{display:flex;align-items:center;gap:6px}
+input[type=number]{width:110px;padding:9px 10px;font-size:15px;text-align:right;border:1px solid #d9dee9;border-radius:10px;background:#fbfcfe;font-variant-numeric:tabular-nums}
+input[type=number]:focus{outline:2px solid #c7d7ff;border-color:var(--brand)}
+.unit{font-size:12px;color:var(--sub);width:26px}
+select{padding:9px 8px;border-radius:10px;border:1px solid #d9dee9;background:#fbfcfe;font-size:14px}
+.toggle{display:flex;gap:6px}
+.toggle button{border:1px solid #d9dee9;background:#fbfcfe;border-radius:9px;padding:7px 11px;font-size:13px;color:var(--sub);cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.result{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#1f5eff,#3f7bff);color:#fff;border-radius:0 0 18px 18px;padding:16px;margin:0 -16px 14px;box-shadow:0 8px 24px rgba(31,94,255,.25)}
+.result .t{font-size:12.5px;opacity:.85}
+.result .big{font-size:30px;font-weight:800;letter-spacing:-1px;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.result .sub{font-size:12.5px;opacity:.9}
+.result .neg{color:#ffe0d6}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 4px;border-bottom:1px solid #f0f2f7;text-align:right}
+th:first-child,td:first-child{text-align:left;color:#3a4254;font-weight:500}
+thead th{color:var(--sub);font-weight:600;font-size:12px}
+tfoot td{font-weight:800;border-bottom:0}
+.more{display:grid;gap:8px}
+.more .item{display:flex;justify-content:space-between;align-items:center;background:#f8faff;border:1px solid #e5ecff;border-radius:12px;padding:10px 12px;font-size:13.5px}
+.more .item b{color:var(--ok);font-variant-numeric:tabular-nums}
+.more .item small{display:block;color:var(--sub);font-size:11.5px}
+.cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;padding:15px;border-radius:14px;margin:18px 0 8px;font-size:15.5px}
+.cta small{display:block;font-weight:500;font-size:12px;opacity:.92;margin-top:3px}
+.note{font-size:12px;color:var(--sub);line-height:1.6}
+.note b{color:#3a4254}
+footer{color:var(--sub);font-size:11.5px;padding:18px 0 40px;border-top:1px solid var(--line);margin-top:10px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;margin-top:10px}
+summary{cursor:pointer;font-size:13.5px;font-weight:600}
+details p,details li{font-size:12.5px;color:var(--sub)}
+.err{color:var(--warn);font-size:12px;margin-top:6px;display:none}
+@media print{.result{position:static}.cta,details{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026년 귀속 · 2027년 1월 정산</span>
+    <h1>연말정산, 얼마나 돌려받을까?</h1>
+    <p class="lead">총급여와 아는 항목만 넣으면 예상 환급액이 나옵니다. 아래 <b>12월에 더 넣을 수 있는 돈</b>까지 같이 보세요.</p>
+  </header>
+
+  <div class="result" id="resultBox">
+    <div class="t">예상 환급액 (소득세 + 지방소득세)</div>
+    <div class="big" id="refundBig">— 원</div>
+    <div class="sub" id="refundSub">값을 입력하면 바로 계산됩니다.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">1</span>소득</h2>
+    <div class="row">
+      <label>총급여 <span class="hint">급여명세서의 과세 대상 급여 합계(비과세 제외)</span></label>
+      <div class="inp"><input type="number" id="gross" value="5200" min="0" step="10" inputmode="numeric"><span class="unit">만원</span></div>
+    </div>
+    <div class="row">
+      <label>기납부 소득세 <span class="hint">1년간 급여에서 뗀 소득세 합계(지방소득세 제외)</span></label>
+      <div class="inp"><input type="number" id="prepaid" value="190" min="0" step="1" inputmode="numeric"><span class="unit">만원</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>가족</h2>
+    <div class="row">
+      <label>기본공제 인원 <span class="hint">본인 포함. 부양가족 중 소득 100만원 이하</span></label>
+      <div class="inp"><input type="number" id="dependents" value="4" min="1" max="10" step="1"><span class="unit">명</span></div>
+    </div>
+    <div class="row">
+      <label>65세 이상·장애인 <span class="hint">추가공제 1명당 150만원</span></label>
+      <div class="inp"><input type="number" id="elderly" value="0" min="0" max="6" step="1"><span class="unit">명</span></div>
+    </div>
+    <div class="row">
+      <label>자녀 <span class="hint">20세 이하(기본공제 대상). 카드 공제 한도에 반영</span></label>
+      <div class="inp"><input type="number" id="children20" value="2" min="0" max="6" step="1"><span class="unit">명</span></div>
+    </div>
+    <div class="row">
+      <label>자녀세액공제 대상 <span class="hint">2026년 귀속은 9세 이상~20세 이하, <b>2017년생 제외</b></span></label>
+      <div class="inp"><input type="number" id="childrenTax" value="2" min="0" max="6" step="1"><span class="unit">명</span></div>
+    </div>
+    <div class="row">
+      <label>올해 혼인신고 <span class="hint">생애 1회 50만원 세액공제(2024~2026 혼인분)</span></label>
+      <div class="toggle" id="marriageToggle">
+        <button type="button" data-v="0" aria-pressed="true">아니요</button>
+        <button type="button" data-v="1" aria-pressed="false">예</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>연금·보험</h2>
+    <div class="row">
+      <label>연금저축 + IRP 납입액 <span class="hint">연 900만원까지 공제(연금저축만이면 600만원)</span></label>
+      <div class="inp"><input type="number" id="pension" value="120" min="0" step="10"><span class="unit">만원</span></div>
+    </div>
+    <div class="row">
+      <label>보장성보험료 <span class="hint">연 100만원까지 12%</span></label>
+      <div class="inp"><input type="number" id="insurance" value="90" min="0" step="1"><span class="unit">만원</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">4</span>의료비·교육비</h2>
+    <div class="row">
+      <label>의료비 <span class="hint">총급여의 3%를 넘는 금액부터 15%</span></label>
+      <div class="inp"><input type="number" id="medical" value="180" min="0" step="1"><span class="unit">만원</span></div>
+    </div>
+    <div class="row">
+      <label>취학 전·초중고 교육비 <span class="hint">1명당 300만원까지 15%</span></label>
+      <div class="inp"><input type="number" id="eduChild" value="300" min="0" step="1"><span class="unit">만원</span></div>
+    </div>
+    <div class="row">
+      <label>대학 교육비 <span class="hint">1명당 900만원까지 15%</span></label>
+      <div class="inp"><input type="number" id="eduCollege" value="0" min="0" step="1"><span class="unit">만원</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">5</span>월세·기부</h2>
+    <div class="row">
+      <label>연간 월세액 <span class="hint">무주택 세대주·세대원, 총급여 8,000만원 이하</span></label>
+      <div class="inp"><input type="number" id="rent" value="0" min="0" step="10"><span class="unit">만원</span></div>
+    </div>
+    <div class="row">
+      <label>고향사랑기부금 <span class="hint">10만원까지 전액, 10~20만원 40%, 초과분 15%</span></label>
+      <div class="inp"><input type="number" id="hometown" value="0" min="0" step="1"><span class="unit">만원</span></div>
+    </div>
+    <div class="row">
+      <label>일반 기부금 <span class="hint">1,000만원까지 15%, 초과분 30%</span></label>
+      <div class="inp"><input type="number" id="donation" value="0" min="0" step="1"><span class="unit">만원</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">6</span>카드 사용액 (1~12월 합계)</h2>
+    <div class="row">
+      <label>신용카드 <span class="hint">공제율 15%</span></label>
+      <div class="inp"><input type="number" id="cardCredit" value="1600" min="0" step="10"><span class="unit">만원</span></div>
+    </div>
+    <div class="row">
+      <label>체크카드·현금영수증 <span class="hint">공제율 30%</span></label>
+      <div class="inp"><input type="number" id="cardDebit" value="600" min="0" step="10"><span class="unit">만원</span></div>
+    </div>
+    <div class="row">
+      <label>전통시장·대중교통 <span class="hint">공제율 40%</span></label>
+      <div class="inp"><input type="number" id="cardMarket" value="60" min="0" step="10"><span class="unit">만원</span></div>
+    </div>
+    <div class="row">
+      <label>도서·공연·문화 <span class="hint">총급여 7,000만원 이하만 30%</span></label>
+      <div class="inp"><input type="number" id="cardCulture" value="0" min="0" step="10"><span class="unit">만원</span></div>
+    </div>
+    <div class="row">
+      <label>4대보험료 <span class="hint">모르면 비워두세요. 자동 추정합니다</span></label>
+      <div class="inp"><input type="number" id="fourIns" value="" placeholder="자동" min="0" step="10"><span class="unit">만원</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>계산 결과</h2>
+    <table>
+      <tbody>
+        <tr><td>총급여</td><td id="rGross">—</td></tr>
+        <tr><td>근로소득공제</td><td id="rEid">—</td></tr>
+        <tr><td>인적공제</td><td id="rPersonal">—</td></tr>
+        <tr><td>4대보험료 공제</td><td id="rFour">—</td></tr>
+        <tr><td>신용카드 등 공제</td><td id="rCard">—</td></tr>
+        <tr><td><b>과세표준</b></td><td id="rBase">—</td></tr>
+        <tr><td>산출세액</td><td id="rCalc">—</td></tr>
+        <tr><td>세액공제 합계</td><td id="rCredit">—</td></tr>
+        <tr><td><b>결정세액</b></td><td id="rDet">—</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td>기납부 소득세</td><td id="rPrepaid">—</td></tr>
+        <tr><td>환급액(소득세)</td><td id="rRefund">—</td></tr>
+        <tr><td>지방소득세 환급</td><td id="rLocal">—</td></tr>
+        <tr><td>합계</td><td id="rTotal">—</td></tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>12월 31일 전, 이걸 하면 더 받습니다</h2>
+    <div class="more" id="moreList"></div>
+    <p class="note" style="margin:10px 0 0">한도와 요건은 <b>2026년 귀속 기준</b>입니다. 이미 낸 돈이 아니라, 12월 31일까지 실제로 넣은 돈만 반영됩니다.</p>
+    <a class="cta" href="https://www.taling.me/talent/64872" id="kitLink" target="_blank" rel="noopener">12월 실행 순서가 담긴 전자책 보기<small>연말정산 12월 실행 키트 · 짱컴퍼니 · 탈잉 클래스 64872</small></a>
+  </div>
+
+  <details>
+    <summary>이 계산기가 반영한 것 / 반영하지 않은 것</summary>
+    <p><b>반영</b>: 근로소득공제, 인적공제(기본·추가), 4대보험료 공제, 신용카드등 소득공제(자녀 수에 따른 한도 확대 포함), 기본세율, 근로소득세액공제, 자녀·출산입양·혼인 세액공제, 연금계좌, 보장성보험, 의료비, 교육비, 월세, 기부금(일반·고향사랑), 표준세액공제 13만원 자동 비교.</p>
+    <p><b>미반영</b>: 중소기업 취업자 소득세 감면, 주택자금·청약저축 공제, 외국인 감면, 종교단체 기부금 한도, 부녀자·한부모 공제, 연금계좌 연금저축 600만원/IRP 900만원 개별 한도 구분, 이월공제. 해당되면 실제 환급액은 더 클 수 있습니다.</p>
+    <p><b>4대보험료</b>: 입력하지 않으면 2026년 근로자 부담률(국민연금 4.75%, 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%)로 추정합니다. 급여명세서 합계를 넣으면 더 정확합니다.</p>
+    <p><b>참고</b>: 근로소득세액공제 한도는 총급여 구간에 따라 20만~74만원이고, 세액공제는 산출세액을 넘지 않습니다(그래서 결정세액이 0원이면 더 넣어도 환급이 늘지 않습니다).</p>
+  </details>
+
+  <footer>
+    <p>이 화면의 금액은 입력값 기준 <b>추정치</b>입니다. 회사가 실제로 적용하는 공제·감면, 12월 남은 급여와 상여, 부양가족 변동에 따라 달라집니다. 최종 금액은 홈택스 연말정산 미리보기와 회사 정산 결과로 확인하세요. 세무 자문이 아닙니다.</p>
+    <p>기준: 소득세법 제47조·제50조~제59조의4, 조세특례제한법 제58조·제95조의2·제126조의2, 국세청 2026년 귀속 연말정산 안내. © 2026 짱컴퍼니</p>
+    <p><a href="https://www.taling.me/talent/64872" target="_blank" rel="noopener">2026 연말정산 12월 실행 키트 (탈잉 클래스 64872)</a> · <a href="/tokenmargin/">AI 앱 원가·마진 계산기</a></p>
+  </footer>
+</div>
+
+<script>
+/* 2026년 귀속 근로소득 연말정산 추정 엔진 (브라우저/노드 공용)
+ * build/tax2026.py 의 참조 구현과 같은 규칙을 쓴다.
+ * 금액 단위: 원. 결과는 추정치이며 신고 효력이 없다.
+ */
+(function (root) {
+  'use strict';
+  var MAN = 10000;
+  function won(x) { return Math.round(x); }
+
+  function earnedIncomeDeduction(gross) {
+    var d;
+    if (gross <= 500 * MAN) d = gross * 0.70;
+    else if (gross <= 1500 * MAN) d = 350 * MAN + (gross - 500 * MAN) * 0.40;
+    else if (gross <= 4500 * MAN) d = 750 * MAN + (gross - 1500 * MAN) * 0.15;
+    else if (gross <= 10000 * MAN) d = 1200 * MAN + (gross - 4500 * MAN) * 0.05;
+    else d = 1475 * MAN + (gross - 10000 * MAN) * 0.02;
+    return won(Math.min(d, 2000 * MAN));
+  }
+
+  var BRACKETS = [
+    [1400 * MAN, 0.06, 0],
+    [5000 * MAN, 0.15, 126 * MAN],
+    [8800 * MAN, 0.24, 576 * MAN],
+    [15000 * MAN, 0.35, 1544 * MAN],
+    [30000 * MAN, 0.38, 1994 * MAN],
+    [50000 * MAN, 0.42, 3594 * MAN],
+    [100000 * MAN, 0.45, 6594 * MAN],
+    [Infinity, 0.45, 6594 * MAN]
+  ];
+
+  function basicTax(base) {
+    base = Math.max(0, base);
+    for (var i = 0; i < BRACKETS.length; i++) {
+      if (base <= BRACKETS[i][0]) return won(base * BRACKETS[i][1] - BRACKETS[i][2]);
+    }
+    return 0;
+  }
+
+  function marginalRate(base) {
+    base = Math.max(0, base);
+    for (var i = 0; i < BRACKETS.length; i++) {
+      if (base <= BRACKETS[i][0]) return BRACKETS[i][1];
+    }
+    return 0.45;
+  }
+
+  function earnedTaxCredit(calculatedTax, gross) {
+    var credit;
+    if (calculatedTax <= 130 * MAN) credit = calculatedTax * 0.55;
+    else credit = 715000 + (calculatedTax - 130 * MAN) * 0.30;
+    var cap;
+    if (gross <= 3300 * MAN) cap = 740000;
+    else if (gross <= 7000 * MAN) cap = Math.max(740000 - (gross - 3300 * MAN) * 0.008, 660000);
+    else if (gross <= 12000 * MAN) cap = Math.max(660000 - (gross - 7000 * MAN) * 0.5, 500000);
+    else cap = Math.max(500000 - (gross - 12000 * MAN) * 0.5, 200000);
+    return won(Math.min(credit, cap));
+  }
+
+  function cardDeduction(gross, credit, debit, market, transit, culture, children20) {
+    var threshold = won(gross * 0.25);
+    var low = gross <= 7000 * MAN;
+    var order = [
+      [credit, 0.15],
+      [debit, 0.30],
+      [culture, low ? 0.30 : 0.15],
+      [market, 0.40],
+      [transit, 0.40]
+    ];
+    var remain = threshold, ded = 0;
+    for (var i = 0; i < order.length; i++) {
+      var amount = order[i][0], rate = order[i][1];
+      ded += Math.max(0, amount - remain) * rate;
+      remain = Math.max(0, remain - amount);
+    }
+    ded = won(ded);
+    var baseCap = (low ? 300 * MAN : 250 * MAN) + Math.min(children20, 2) * (low ? 50 * MAN : 25 * MAN);
+    var extraPool = low
+      ? (market + transit + culture) * 0.40
+      : market * 0.40 + transit * 0.40;
+    var extraCap = low ? 300 * MAN : 200 * MAN;
+    var basePart = Math.min(ded, baseCap);
+    var extraPart = Math.min(Math.max(0, ded - basePart), extraPool, extraCap);
+    return { threshold: threshold, deduction: won(basePart + extraPart), baseCap: baseCap, extraPart: won(extraPart) };
+  }
+
+  function estimateFourInsurance(gross) {
+    var monthly = gross / 12;
+    var pensionBase = Math.min(monthly, 6590000);
+    var np = pensionBase * 0.0475 * 12;
+    var hi = monthly * 0.03595 * 12;
+    var ltc = hi * 0.1314;
+    var ei = monthly * 0.009 * 12;
+    return won(np + hi + ltc + ei);
+  }
+
+  function childTaxCredit(n) {
+    if (n <= 0) return 0;
+    if (n === 1) return 250000;
+    if (n === 2) return 550000;
+    return 550000 + (n - 2) * 400000;
+  }
+
+  function birthCredit(order) {
+    return order >= 3 ? 700000 : (order === 2 ? 500000 : (order === 1 ? 300000 : 0));
+  }
+
+  function hometownCredit(amount) {
+    if (amount <= 0) return 0;
+    var first = Math.min(amount, 100000);
+    var credit = first * 100 / 110;
+    var second = Math.min(Math.max(0, amount - 100000), 100000);
+    credit += second * 0.40;
+    var third = Math.max(0, amount - 200000);
+    credit += third * 0.15;
+    return won(credit);
+  }
+
+  var DEFAULTS = {
+    gross: 4000 * MAN, prepaidTax: 0, dependents: 1, elderlyDisabled: 0,
+    children20: 0, childrenTax: 0, birthOrder: 0, marriage: false,
+    pension: 0, insurance: 0, medical: 0, medicalSpecial: 0,
+    eduChild: 0, eduCollege: 0, rent: 0, donation: 0, hometown: 0,
+    cardCredit: 0, cardDebit: 0, cardMarket: 0, cardTransit: 0, cardCulture: 0,
+    fourInsurance: -1, houseOwner: false
+  };
+
+  function withDefaults(input) {
+    var o = {};
+    for (var k in DEFAULTS) o[k] = (input && input[k] !== undefined) ? input[k] : DEFAULTS[k];
+    return o;
+  }
+
+  function calculate(input) {
+    var i = withDefaults(input);
+    var gross = Math.max(0, i.gross);
+    var eid = earnedIncomeDeduction(gross);
+    var earnedIncome = gross - eid;
+
+    var fourIns = i.fourInsurance >= 0 ? i.fourInsurance : estimateFourInsurance(gross);
+    fourIns = Math.min(fourIns, earnedIncome);
+
+    var personal = i.dependents * 150 * MAN + i.elderlyDisabled * 150 * MAN;
+    var card = cardDeduction(gross, i.cardCredit, i.cardDebit, i.cardMarket, i.cardTransit, i.cardCulture, i.children20);
+
+    var deductions = personal + fourIns + card.deduction;
+    var taxBase = Math.max(0, earnedIncome - deductions);
+    var calcTax = basicTax(taxBase);
+
+    var etCredit = earnedTaxCredit(calcTax, gross);
+
+    var pensionLimit = Math.min(i.pension, 900 * MAN);
+    var pensionRate = gross <= 5500 * MAN ? 0.15 : 0.12;
+    var pensionCredit = won(pensionLimit * pensionRate);
+
+    var insCredit = won(Math.min(i.insurance, 100 * MAN) * 0.12);
+
+    var medicalBase = Math.max(0, i.medical - won(gross * 0.03));
+    medicalBase = Math.min(medicalBase, 700 * MAN);
+    var medicalCredit = won(medicalBase * 0.15) + won(i.medicalSpecial * 0.30);
+
+    var eduBase = Math.min(i.eduChild, 300 * MAN) + Math.min(i.eduCollege, 900 * MAN);
+    var eduCredit = won(eduBase * 0.15);
+
+    var rentCredit = 0, rentRate = 0;
+    if (i.rent > 0 && gross <= 8000 * MAN && !i.houseOwner) {
+      rentRate = gross <= 5500 * MAN ? 0.17 : 0.15;
+      rentCredit = won(Math.min(i.rent, 1000 * MAN) * rentRate);
+    }
+
+    var donationCredit = won(Math.min(i.donation, 1000 * MAN) * 0.15 + Math.max(0, i.donation - 1000 * MAN) * 0.30);
+    var hometownC = hometownCredit(i.hometown);
+
+    var specialSum = insCredit + medicalCredit + eduCredit + rentCredit + donationCredit;
+    var standard = 130000;
+    var usedStandard = false;
+    if (specialSum < standard) {
+      usedStandard = true;
+      specialSum = standard;
+      insCredit = medicalCredit = eduCredit = rentCredit = donationCredit = 0;
+    }
+
+    var childC = childTaxCredit(i.childrenTax);
+    var birthC = birthCredit(i.birthOrder);
+    var marriageC = i.marriage ? 500000 : 0;
+
+    var credits = etCredit + specialSum + pensionCredit + hometownC + childC + birthC + marriageC;
+    credits = Math.min(credits, calcTax);
+
+    var determined = Math.max(0, calcTax - credits);
+    var local = won(determined * 0.10);
+    var prepaid = Math.max(0, i.prepaidTax);
+    var refund = prepaid - determined;
+    var refundLocal = won(refund * 0.10);
+    var totalRefund = refund + refundLocal;
+
+    return {
+      gross: gross,
+      earnedIncomeDeduction: eid,
+      earnedIncome: earnedIncome,
+      fourInsurance: fourIns,
+      personalDeduction: personal,
+      cardDeduction: card.deduction,
+      cardThreshold: card.threshold,
+      totalIncomeDeduction: personal + fourIns + card.deduction,
+      taxBase: taxBase,
+      marginalRate: marginalRate(taxBase),
+      calculatedTax: calcTax,
+      credits: {
+        earnedTax: etCredit, pension: pensionCredit, insurance: insCredit,
+        medical: medicalCredit, education: eduCredit, rent: rentCredit,
+        donation: donationCredit, hometown: hometownC, child: childC,
+        birth: birthC, marriage: marriageC,
+        standardUsed: usedStandard, standard: usedStandard ? standard : 0
+      },
+      creditTotal: credits,
+      determinedTax: determined,
+      localTax: local,
+      prepaidTax: prepaid,
+      refund: refund,
+      refundLocal: refundLocal,
+      totalRefund: totalRefund,
+      rentRate: rentRate
+    };
+  }
+
+  var api = {
+    MAN: MAN, DEFAULTS: DEFAULTS,
+    earnedIncomeDeduction: earnedIncomeDeduction,
+    basicTax: basicTax, marginalRate: marginalRate,
+    earnedTaxCredit: earnedTaxCredit, cardDeduction: cardDeduction,
+    estimateFourInsurance: estimateFourInsurance,
+    childTaxCredit: childTaxCredit, birthCredit: birthCredit,
+    hometownCredit: hometownCredit, calculate: calculate
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Tax2026 = api;
+})(this);
+
+</script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var WON = 10000;
+  var marriage = false;
+  var KIT_URL = 'https://www.taling.me/talent/64872'; // 탈잉 클래스
+
+  function num(id){ var v = $(id).value.replace(/,/g,'').trim(); var f = parseFloat(v); return isNaN(f) ? 0 : f; }
+
+  function readInput(){
+    var four = $('fourIns').value.trim();
+    return {
+      gross: Math.round(num('gross')*WON),
+      prepaidTax: Math.round(num('prepaid')*WON),
+      dependents: Math.max(1, Math.round(num('dependents'))),
+      elderlyDisabled: Math.round(num('elderly')),
+      children20: Math.round(num('children20')),
+      childrenTax: Math.round(num('childrenTax')),
+      marriage: marriage,
+      pension: Math.round(num('pension')*WON),
+      insurance: Math.round(num('insurance')*WON),
+      medical: Math.round(num('medical')*WON),
+      eduChild: Math.round(num('eduChild')*WON),
+      eduCollege: Math.round(num('eduCollege')*WON),
+      rent: Math.round(num('rent')*WON),
+      hometown: Math.round(num('hometown')*WON),
+      donation: Math.round(num('donation')*WON),
+      cardCredit: Math.round(num('cardCredit')*WON),
+      cardDebit: Math.round(num('cardDebit')*WON),
+      cardMarket: Math.round(num('cardMarket')*WON),
+      cardTransit: 0,
+      cardCulture: Math.round(num('cardCulture')*WON),
+      fourInsurance: four === '' ? -1 : Math.round(num('fourIns')*WON)
+    };
+  }
+
+  function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function won(n){ return fmt(n) + '원'; }
+  function man(n){ return (n/WON).toLocaleString('ko-KR', {maximumFractionDigits:1}) + '만원'; }
+  function signed(n){ return (n>0?'+':'') + fmt(n) + '원'; }
+
+  function render(){
+    var inp = readInput();
+    var r = Tax2026.calculate(inp);
+
+    var big = $('refundBig');
+    var total = r.totalRefund;
+    big.textContent = (total < 0 ? '-' : '') + fmt(Math.abs(total)) + '원';
+    big.classList.toggle('neg', total < 0);
+    if (total >= 0) {
+      $('refundSub').textContent = '결정세액 ' + man(r.determinedTax) + ' · 기납부 ' + man(r.prepaidTax) + ' 기준';
+    } else {
+      $('refundSub').textContent = '오히려 ' + man(Math.abs(total)) + ' 더 낼 수 있습니다(기납부가 적은 경우)';
+    }
+
+    $('rGross').textContent = won(r.gross);
+    $('rEid').textContent = won(r.earnedIncomeDeduction);
+    $('rPersonal').textContent = won(r.personalDeduction);
+    $('rFour').textContent = won(r.fourInsurance) + (inp.fourInsurance < 0 ? ' *' : '');
+    $('rCard').textContent = won(r.cardDeduction) + ' (문턱 ' + man(r.cardThreshold) + ')';
+    $('rBase').textContent = won(r.taxBase);
+    $('rCalc').textContent = won(r.calculatedTax);
+    $('rCredit').textContent = won(r.creditTotal);
+    $('rDet').textContent = won(r.determinedTax);
+    $('rPrepaid').textContent = won(r.prepaidTax);
+    $('rRefund').textContent = signed(r.refund);
+    $('rLocal').textContent = signed(r.refundLocal);
+    $('rTotal').textContent = signed(r.totalRefund);
+
+    renderMore(inp);
+  }
+
+  function renderMore(base){
+    var items = [];
+    function delta(patch){
+      var clone = {};
+      for (var k in base) clone[k] = base[k];
+      for (var p in patch) clone[p] = base[p] + patch[p];
+      var after = Tax2026.calculate(clone).totalRefund;
+      return after - Tax2026.calculate(base).totalRefund;
+    }
+
+    var pensionRoom = Math.max(0, 900*WON - base.pension);
+    if (pensionRoom > 0) {
+      var add = Math.min(100*WON, pensionRoom);
+      items.push({
+        title: '연금저축·IRP ' + man(add) + ' 추가 납입',
+        sub: '한도 ' + man(pensionRoom) + ' 남음 · 12/31 입금분까지 반영',
+        value: delta({pension: add})
+      });
+    }
+    if (base.hometown < 200*WON) {
+      var h = 200*WON - base.hometown;
+      items.push({
+        title: '고향사랑기부금 ' + man(h) + ' 추가 기부',
+        sub: '10만원까지 전액, 20만원까지 40% 세액공제',
+        value: delta({hometown: h})
+      });
+    }
+    var rentRoom = Math.max(0, 1000*WON - base.rent);
+    if (base.gross <= 8000*WON && rentRoom > 0) {
+      var rentAdd = Math.min(100*WON, rentRoom);
+      items.push({
+        title: '월세 ' + man(rentAdd) + ' 더 챙기기',
+        sub: '계좌이체·현금영수증 증빙 필요 · 한도 ' + man(rentRoom) + ' 남음',
+        value: delta({rent: rentAdd})
+      });
+    }
+    var spent = base.cardCredit + base.cardDebit + base.cardMarket + base.cardCulture;
+    var room = Math.max(0, base.gross*0.25 - spent);
+    if (room > 0) {
+      var sw = Math.min(room, 300*WON);
+      items.push({
+        title: '체크카드로 ' + man(sw) + ' 더 쓰기',
+        sub: '25% 문턱까지 ' + man(room) + ' 남았습니다 · 넘긴 뒤부터 공제',
+        value: delta({cardDebit: sw})
+      });
+    }
+    if (base.donation < 1000*WON) {
+      items.push({
+        title: '기부금 10만원 추가',
+        sub: '1,000만원까지 15% 세액공제',
+        value: delta({donation: 100*WON})
+      });
+    }
+
+    var html = items.map(function(it){
+      var v = it.value;
+      return '<div class="item"><div>' + it.title + '<small>' + it.sub + '</small></div><b>' +
+        (v > 0 ? '+' : '') + fmt(v) + '원</b></div>';
+    }).join('') || '<div class="item"><div>더 넣을 항목이 없습니다<small>한도를 이미 채웠습니다</small></div><b>—</b></div>';
+    $('moreList').innerHTML = html;
+  }
+
+  var ids = ['gross','prepaid','dependents','elderly','children20','childrenTax','pension',
+             'insurance','medical','eduChild','eduCollege','rent','hometown','donation',
+             'cardCredit','cardDebit','cardMarket','cardCulture','fourIns'];
+  ids.forEach(function(id){
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  document.querySelectorAll('#marriageToggle button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      marriage = btn.dataset.v === '1';
+      document.querySelectorAll('#marriageToggle button').forEach(function(b){
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      render();
+    });
+  });
+
+  $('kitLink').href = KIT_URL;
+  render();
+})();
+</script>
+</body>
+</html>
