@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runway check — does your subscription business run out of cash?</title>
+<meta name="description" content="Two numbers most subscription founders get wrong: the month the bank account reaches zero, and the annual discount that quietly costs more than it earns. Free calculator, nothing uploaded.">
+<style>
+  :root{--ink:#101418;--ink2:#3a444d;--ink3:#6b7885;--line:#dde3e8;--paper:#f7f9fa;
+        --card:#fff;--accent:#0f5f8a;--accent-d:#0a4463;--accent-bg:#e8f2f8;
+        --warn:#9a3218;--warn-bg:#fbeae5;--teal:#14624f;--teal-bg:#e7f3ef;
+        --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 20px 70px}
+  h1{font:700 30px/1.2 Georgia,serif;letter-spacing:-.02em;margin:0 0 8px}
+  h1 span{color:var(--accent)}
+  .lede{color:var(--ink2);font-size:17px;margin:0 0 22px;max-width:64ch}
+  .kick{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 16px}
+  .card h2{font:700 17px/1.3 Georgia,serif;margin:0 0 4px}
+  .card p.sub{color:var(--ink3);font-size:13.5px;margin:0 0 14px}
+  .row{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:center;margin:0 0 7px}
+  .row label{font-size:14px;color:var(--ink2)}
+  .row small{display:block;font-size:11.5px;color:var(--ink3)}
+  input[type=number]{width:100%;padding:7px 8px;border:1px solid #cdd6dc;border-radius:5px;background:#fdfefe;
+    font:14px/1.3 var(--mono);color:var(--ink);text-align:right}
+  input:focus{outline:2px solid rgba(15,95,138,.25);border-color:var(--accent)}
+  .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:14px 0 0}
+  .out div{background:#fff;padding:11px 13px}
+  .out .k{font:600 10.5px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+  .out .v{font:700 22px/1.25 var(--mono);margin-top:4px;letter-spacing:-.02em}
+  .out .v.bad{color:var(--warn)}
+  .out .v.good{color:var(--teal)}
+  .verdict{margin:14px 0 0;padding:11px 13px;border-left:3px solid var(--accent);background:var(--accent-bg);
+    border-radius:0 6px 6px 0;font-size:14.5px;color:var(--ink2)}
+  .verdict.bad{border-left-color:var(--warn);background:var(--warn-bg)}
+  .verdict.good{border-left-color:var(--teal);background:var(--teal-bg)}
+  .cta{background:var(--accent-d);color:#fff;border-radius:10px;padding:20px 22px;margin:22px 0 0}
+  .cta h2{font:700 18px/1.3 Georgia,serif;margin:0 0 6px;color:#fff}
+  .cta p{margin:0 0 12px;color:#d7e7f1;font-size:14px}
+  .cta a{display:inline-block;background:#fff;color:var(--accent-d);text-decoration:none;font-weight:700;
+    font-size:14px;padding:9px 14px;border-radius:6px}
+  .cta a.ghost{background:transparent;color:#fff;border:1px solid #6fa3bf;margin-left:8px}
+  ul.plain{margin:8px 0 0;padding-left:18px;color:var(--ink2);font-size:14px}
+  ul.plain li{margin:0 0 4px}
+  footer{color:var(--ink3);font-size:12px;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+  a{color:var(--accent)}
+  @media (max-width:560px){.row{grid-template-columns:1fr 96px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kick">Free check · no sign-up · nothing leaves your browser</p>
+  <h1>Your MRR is a promise. Your bank account is a <span>date</span>.</h1>
+  <p class="lede">Two numbers subscription founders get wrong: the month the balance reaches zero, and the annual
+  discount that quietly costs more than it earns. Both are arithmetic, not opinion.</p>
+
+  <div class="card">
+    <h2>1 · When does the money run out?</h2>
+    <p class="sub">Recurring revenue arrives net of the payment processor. Fixed costs do not care how many customers you have.</p>
+    <div class="row"><label for="customers">Paying customers<small>today</small></label><input id="customers" type="number" step="any" value="420"></div>
+    <div class="row"><label for="price">Monthly price<small>USD, blended</small></label><input id="price" type="number" step="any" value="29"></div>
+    <div class="row"><label for="newCust">New customers a month<small>gross adds</small></label><input id="newCust" type="number" step="any" value="16"></div>
+    <div class="row"><label for="churn">Monthly churn<small>%</small></label><input id="churn" type="number" step="any" value="2.6"></div>
+    <div class="row"><label for="expansion">Expansion<small>% of MRR, monthly</small></label><input id="expansion" type="number" step="any" value="2.2"></div>
+    <div class="row"><label for="serve">Cost to serve one customer<small>USD a month</small></label><input id="serve" type="number" step="any" value="3.1"></div>
+    <div class="row"><label for="costs">All fixed costs<small>USD a month, incl. your own pay</small></label><input id="costs" type="number" step="any" value="14900"></div>
+    <div class="row"><label for="cash">Cash in the bank<small>USD</small></label><input id="cash" type="number" step="any" value="38000"></div>
+
+    <div class="out">
+      <div><div class="k">Zero-cash date</div><div class="v" id="o-zeroDate">—</div></div>
+      <div><div class="k">Runway</div><div class="v" id="o-runway">—</div></div>
+      <div><div class="k">Net burn / month</div><div class="v" id="o-burn">—</div></div>
+      <div><div class="k">Break-even MRR</div><div class="v" id="o-breakEvenMrr">—</div></div>
+    </div>
+    <p class="verdict" id="o-verdict">—</p>
+  </div>
+
+  <div class="card">
+    <h2>2 · Is your annual discount paying for itself?</h2>
+    <p class="sub">An annual plan saves eleven per-charge fees and arrives a year early. It also gives away months the
+    customer might have paid for. Below is the discount at which those two come out equal.</p>
+    <div class="row"><label for="a-price">Monthly price<small>USD</small></label><input id="a-price" type="number" step="any" value="29"></div>
+    <div class="row"><label for="a-churn">Monthly churn<small>%</small></label><input id="a-churn" type="number" step="any" value="2.6"></div>
+    <div class="row"><label for="a-disc">Discount you were going to offer<small>%</small></label><input id="a-disc" type="number" step="any" value="20"></div>
+    <div class="out">
+      <div><div class="k">Break-even discount</div><div class="v" id="o-discountBE">—</div></div>
+      <div><div class="k">Annual vs monthly</div><div class="v" id="o-annualDelta">—</div></div>
+      <div><div class="k">Fee saving</div><div class="v" id="o-feeSaving">—</div></div>
+    </div>
+    <p class="verdict" id="o-annualVerdict">—</p>
+  </div>
+
+  <div class="cta">
+    <h2>The kit does the whole ledger, not two boxes</h2>
+    <p>RunwayLedger Kit ($34) is the offline version: MRR waterfall with NDR and GRR, churn-adjusted LTV, CAC payback,
+    processor vs app-store fees side by side, the annual-plan solver, the month-by-month bank account with a
+    zero-cash date, nine scenarios, a formula-visible workbook and a 16-page guide. One HTML file, no account,
+    no subscription, works with the Wi-Fi off. It is what this page is a two-box sample of.</p>
+    <a href="https://gentien.gumroad.com/l/runwayledger-kit">Get the kit — $34</a>
+    <a class="ghost" href="#what">What is inside</a>
+  </div>
+
+  <div class="card" id="what" style="margin-top:16px">
+    <h2>What is inside the kit</h2>
+    <ul class="plain">
+      <li>The same engine as this page, with a test suite and a cross-check you can run yourself.</li>
+      <li>Fees: Stripe (percentage + fixed, international cards, currency, billing, tax), App Store 30/15, Google Play, Paddle.</li>
+      <li>Annual plans: break-even discount and break-even churn solved, not guessed.</li>
+      <li>Cash: 24 months, break-even MRR, zero-cash date, what a price rise or a hiring freeze does to the date.</li>
+      <li>A workbook whose formulas are visible, so you can audit every number in the guide.</li>
+      <li>16-page guide: the rules, the three mistakes, and the arithmetic written out.</li>
+    </ul>
+  </div>
+
+  <footer>
+    RunwayLedger · free check · all arithmetic runs in this page, nothing is sent anywhere.
+    Free tools: <a href="https://gentien66.github.io/tools/">gentien66.github.io/tools</a>
+  </footer>
+</div>
+<script>
+/* RunwayLedger engine v1.0.0
+ *
+ * Subscription cash arithmetic for a one-person subscription business: what a
+ * customer is worth after churn, what a payment processor and an app store
+ * take out of it, what an annual plan really discounts, and the month the bank
+ * account reaches zero.
+ *
+ * Dependency-free ES5. Used by the offline app (inlined), the free web tool
+ * (inlined), the guide and workbook builds (quickjs), and the test suites.
+ *
+ * Conventions
+ *  - Every rate is a percent number (3.1 means 3.1%), every amount is USD.
+ *  - MRR is "recurring revenue as billed" (gross of processor fees).
+ *  - Net revenue means after processor/store fees and before variable cost.
+ *  - Gross profit per customer means after fees AND variable cost.
+ *  - Nothing here reads the clock: dates come from cfg.startDate.
+ */
+var RunwayLedger = (function () {
+  'use strict';
+
+  var VERSION = '1.0.0';
+
+  /* ------------------------------------------------------------ helpers */
+
+  function pick(o, k, d) {
+    var v = o ? o[k] : undefined;
+    if (v === undefined || v === null || v === '') { return d; }
+    if (typeof v === 'number' && isNaN(v)) { return d; }
+    return v;
+  }
+
+  function nn(o, k, d) {
+    var v = Number(pick(o, k, d));
+    return isFinite(v) ? v : d;
+  }
+
+  function clamp(x, lo, hi) {
+    return Math.min(hi, Math.max(lo, x));
+  }
+
+  function round(x, d) {
+    var m = Math.pow(10, d || 0);
+    return Math.round((x + (x >= 0 ? 1 : -1) * 1e-12) * m) / m;
+  }
+
+  /* ------------------------------------------------------- the config */
+
+  function normalize(cfg) {
+    cfg = cfg || {};
+    var channel = String(pick(cfg, 'channel', 'stripe')).toLowerCase();
+    if (['stripe', 'appstore', 'playstore', 'paddle'].indexOf(channel) < 0) {
+      channel = 'stripe';
+    }
+    return {
+      /* pricing */
+      priceMonthly: Math.max(0, nn(cfg, 'priceMonthly', 29)),
+      priceAnnualDiscountPct: clamp(nn(cfg, 'priceAnnualDiscountPct', 20), 0, 90),
+      annualMixPct: clamp(nn(cfg, 'annualMixPct', 0), 0, 100),
+
+      /* customers and movement (per month) */
+      customers: Math.max(0, nn(cfg, 'customers', 420)),
+      newCustomersPerMonth: Math.max(0, nn(cfg, 'newCustomersPerMonth', 16)),
+      acquisitionGrowthPct: nn(cfg, 'acquisitionGrowthPct', 0),
+      churnPct: clamp(nn(cfg, 'churnPct', 2.6), 0, 100),
+      expansionPct: clamp(nn(cfg, 'expansionPct', 2.2), 0, 100),
+      contractionPct: clamp(nn(cfg, 'contractionPct', 0.6), 0, 100),
+      reactivatedPerMonth: Math.max(0, nn(cfg, 'reactivatedPerMonth', 0)),
+
+      /* channel fees */
+      channel: channel,
+      stripePct: clamp(nn(cfg, 'stripePct', 2.9), 0, 30),
+      stripeFixed: Math.max(0, nn(cfg, 'stripeFixed', 0.3)),
+      internationalSharePct: clamp(nn(cfg, 'internationalSharePct', 18), 0, 100),
+      internationalPct: clamp(nn(cfg, 'internationalPct', 1.5), 0, 10),
+      currencySharePct: clamp(nn(cfg, 'currencySharePct', 12), 0, 100),
+      currencyPct: clamp(nn(cfg, 'currencyPct', 1.0), 0, 10),
+      billingFeePct: clamp(nn(cfg, 'billingFeePct', 0.7), 0, 10),
+      taxFeePct: clamp(nn(cfg, 'taxFeePct', 0.5), 0, 10),
+      storeFeePct: clamp(nn(cfg, 'storeFeePct', 30), 0, 50),
+      storeYear2FeePct: clamp(nn(cfg, 'storeYear2FeePct', 15), 0, 50),
+      storeSmallBusinessPct: clamp(nn(cfg, 'storeSmallBusinessPct', 15), 0, 50),
+      useSmallBusinessRate: pick(cfg, 'useSmallBusinessRate', false) === true,
+
+      /* cost of serving one customer, per month */
+      variableCostPerCustomer: Math.max(0, nn(cfg, 'variableCostPerCustomer', 3.1)),
+
+      /* acquisition */
+      salesMarketingPerMonth: Math.max(0, nn(cfg, 'salesMarketingPerMonth', 3900)),
+
+      /* fixed cost of running the company, per month */
+      payrollPerMonth: Math.max(0, nn(cfg, 'payrollPerMonth', 9000)),
+      toolsPerMonth: Math.max(0, nn(cfg, 'toolsPerMonth', 700)),
+      otherFixedPerMonth: Math.max(0, nn(cfg, 'otherFixedPerMonth', 1300)),
+
+      /* cash */
+      startingCash: nn(cfg, 'startingCash', 38000),
+      startDate: String(pick(cfg, 'startDate', '2026-12-01')),
+      months: Math.max(1, Math.round(nn(cfg, 'months', 24))),
+      costOfCapitalPct: clamp(nn(cfg, 'costOfCapitalPct', 8), 0, 60),
+      targetPaybackMonths: Math.max(0.5, nn(cfg, 'targetPaybackMonths', 12)),
+      targetLtvCac: Math.max(0, nn(cfg, 'targetLtvCac', 3)),
+      annualNonRenewalPct: clamp(nn(cfg, 'annualNonRenewalPct', 22), 0, 100)
+    };
+  }
+
+  function sampleConfig() {
+    return normalize({});
+  }
+
+  /* --------------------------------------------------------- channel fees */
+
+  /* What the money actually arrives as. An app store takes a flat cut; a
+   * processor takes a percentage plus a fixed amount per charge, which is why
+   * twelve monthly charges cost more than one annual charge of the same money. */
+  function feeRate(cfg) {
+    var c = normalize(cfg);
+    var base, fixed, intl = 0, currency = 0, billing = 0, tax = 0, store = 0;
+
+    if (c.channel === 'appstore' || c.channel === 'playstore') {
+      store = c.useSmallBusinessRate ? c.storeSmallBusinessPct : c.storeFeePct;
+      base = store;
+      fixed = 0;
+    } else if (c.channel === 'paddle') {
+      base = 5;
+      fixed = 0.5;
+      currency = 0;
+    } else {
+      base = c.stripePct;
+      fixed = c.stripeFixed;
+      intl = c.internationalSharePct / 100 * c.internationalPct;
+      currency = c.currencySharePct / 100 * c.currencyPct;
+      billing = c.billingFeePct;
+      tax = c.taxFeePct;
+    }
+
+    var pct = base + intl + currency + billing + tax;
+    return {
+      channel: c.channel,
+      basePct: base,
+      internationalPct: intl,
+      currencyPct: currency,
+      billingPct: billing,
+      taxPct: tax,
+      storePct: store,
+      pct: pct,
+      fixed: fixed
+    };
+  }
+
+  /* Fee in dollars on one charge of `gross`. */
+  function feeOn(gross, cfg) {
+    var f = feeRate(cfg);
+    var pctFee = Math.max(0, gross) * f.pct / 100;
+    var total = pctFee + f.fixed;
+    return {
+      gross: gross,
+      pctFee: pctFee,
+      fixed: f.fixed,
+      total: total,
+      net: gross - total,
+      effectivePct: gross > 0 ? total / gross * 100 : 0
+    };
+  }
+
+  /* ------------------------------------------------------------ the plan */
+
+  /* One month of the recurring-revenue waterfall, and the same thing rolled
+   * forward. ARPA is derived from the customers actually paying, not from the
+   * list price, so an annual mix or a legacy discount shows up here. */
+  function mrrPlan(cfg) {
+    var c = normalize(cfg);
+    var fee = feeRate(c);
+    var annualPrice = c.priceMonthly * 12 * (1 - c.priceAnnualDiscountPct / 100);
+    var blendedMonthly = c.priceMonthly * (1 - c.annualMixPct / 100)
+      + (annualPrice / 12) * (c.annualMixPct / 100);
+
+    var startMrr = c.customers * blendedMonthly;
+    var startCustomers = c.customers;
+    var mrr = startMrr;
+    var customers = startCustomers;
+    var months = [];
+    var totalNew = 0, totalChurned = 0, totalExpansion = 0, totalContraction = 0;
+    var totalNewCustomers = 0, totalChurnedCustomers = 0;
+    var m, newCustomers, newMrr, churnedMrr, expansionMrr, contractionMrr;
+    var churnedCustomers, endMrr, endCustomers, ndr, grr;
+
+    for (m = 0; m < c.months; m++) {
+      newCustomers = c.newCustomersPerMonth * Math.pow(1 + c.acquisitionGrowthPct / 100, m);
+      churnedCustomers = customers * c.churnPct / 100;
+      churnedMrr = mrr * c.churnPct / 100;
+      expansionMrr = mrr * c.expansionPct / 100;
+      contractionMrr = mrr * c.contractionPct / 100;
+      newMrr = newCustomers * blendedMonthly;
+      endMrr = mrr + newMrr + expansionMrr - churnedMrr - contractionMrr;
+      endCustomers = customers + newCustomers + c.reactivatedPerMonth - churnedCustomers;
+      ndr = mrr > 0 ? (mrr + expansionMrr - churnedMrr - contractionMrr) / mrr * 100 : 0;
+      grr = mrr > 0 ? (mrr - churnedMrr - contractionMrr) / mrr * 100 : 0;
+
+      totalNew += newMrr;
+      totalChurned += churnedMrr;
+      totalExpansion += expansionMrr;
+      totalContraction += contractionMrr;
+      totalNewCustomers += newCustomers;
+      totalChurnedCustomers += churnedCustomers;
+
+      months.push({
+        month: m + 1,
+        startMrr: mrr,
+        startCustomers: customers,
+        arpa: customers > 0 ? mrr / customers : 0,
+        newCustomers: newCustomers,
+        newMrr: newMrr,
+        expansionMrr: expansionMrr,
+        churnedMrr: churnedMrr,
+        churnedCustomers: churnedCustomers,
+        contractionMrr: contractionMrr,
+        endMrr: endMrr,
+        endCustomers: endCustomers,
+        netNewMrr: endMrr - mrr,
+        growthPct: mrr > 0 ? (endMrr - mrr) / mrr * 100 : 0,
+        ndrPct: ndr,
+        grrPct: grr
+      });
+
+      mrr = endMrr;
+      customers = endCustomers;
+    }
+
+    var first = months[0];
+    var last = months[months.length - 1];
+    var quickRatio = (first.churnedMrr + first.contractionMrr) > 0
+      ? (first.newMrr + first.expansionMrr) / (first.churnedMrr + first.contractionMrr)
+      : null;
+
+    return {
+      blendedMonthlyPrice: blendedMonthly,
+      annualPrice: annualPrice,
+      startMrr: startMrr,
+      startArr: startMrr * 12,
+      startCustomers: startCustomers,
+      startArpa: startCustomers > 0 ? startMrr / startCustomers : 0,
+      months: months,
+      first: first,
+      last: last,
+      endMrr: last.endMrr,
+      endArr: last.endMrr * 12,
+      endCustomers: last.endCustomers,
+      netNewMrr: first.netNewMrr,
+      growthPct: first.growthPct,
+      ndrPct: first.ndrPct,
+      grrPct: first.grrPct,
+      quickRatio: quickRatio,
+      cacRatioOfQuick: quickRatio,
+      churnMrrPerMonth: first.churnedMrr,
+      monthsToDouble: first.growthPct > 0 ? Math.log(2) / Math.log(1 + first.growthPct / 100) : null,
+      feePct: fee.pct,
+      avgLifetimeMonths: c.churnPct > 0 ? 100 / c.churnPct : null,
+      cohortAfter12: startCustomers * Math.pow(1 - c.churnPct / 100, 12)
+    };
+  }
+
+  /* ------------------------------------------------------ customer value */
+
+  /* What one customer is worth and what it cost to get one. Both sides are
+   * after fees: comparing a gross LTV with a cash CAC is how payback gets
+   * miscalculated by a third. */
+  function customerValue(cfg) {
+    var c = normalize(cfg);
+    var P = mrrPlan(c);
+    var fee = feeRate(c);
+    var arpa = P.startArpa;
+
+    var feePerCustomer = arpa * fee.pct / 100 + fee.fixed;
+    var netRevenue = arpa - feePerCustomer;
+    var grossProfit = netRevenue - c.variableCostPerCustomer;
+    var grossMarginPct = arpa > 0 ? grossProfit / arpa * 100 : 0;
+    var serviceMarginPct = arpa > 0 ? netRevenue / arpa * 100 : 0;
+
+    var churn = c.churnPct / 100;
+    var disc = c.costOfCapitalPct / 100 / 12;
+    var avgLifetime = churn > 0 ? 1 / churn : null;
+
+    var ltvGross = churn > 0 ? arpa / churn : null;
+    var ltvNet = churn > 0 ? netRevenue / churn : null;
+    var ltvGrossProfit = churn > 0 ? grossProfit / churn : null;
+    /* sum over t>=1 of gp*(1-churn)^(t-1)/(1+disc)^t = gp/(churn+disc) */
+    var ltvDiscounted = (churn + disc) > 0 ? grossProfit / (churn + disc) : null;
+
+    var newPerMonth = c.newCustomersPerMonth;
+    var cac = newPerMonth > 0 ? c.salesMarketingPerMonth / newPerMonth : null;
+    var paybackMonths = (cac !== null && grossProfit > 0) ? cac / grossProfit : null;
+    var paybackGrossMonths = (cac !== null && arpa > 0) ? cac / arpa : null;
+
+    var ltvCac = (cac !== null && cac > 0 && ltvGrossProfit !== null)
+      ? ltvGrossProfit / cac : null;
+
+    /* Magic number: net new ARR bought by a quarter of S&M spend, annualised. */
+    var netNewArr = P.netNewMrr * 12;
+    var magicNumber = c.salesMarketingPerMonth > 0
+      ? netNewArr / c.salesMarketingPerMonth : null;
+
+    return {
+      arpa: arpa,
+      feePerCustomer: feePerCustomer,
+      netRevenue: netRevenue,
+      serviceMarginPct: serviceMarginPct,
+      variableCost: c.variableCostPerCustomer,
+      grossProfit: grossProfit,
+      grossMarginPct: grossMarginPct,
+      avgLifetimeMonths: avgLifetime,
+      ltvGross: ltvGross,
+      ltvNet: ltvNet,
+      ltvGrossProfit: ltvGrossProfit,
+      ltvDiscounted: ltvDiscounted,
+      cac: cac,
+      paybackMonths: paybackMonths,
+      paybackGrossMonths: paybackGrossMonths,
+      ltvCac: ltvCac,
+      magicNumber: magicNumber,
+      quickRatio: P.quickRatio,
+      paybackOk: paybackMonths !== null && paybackMonths <= c.targetPaybackMonths,
+      ltvCacOk: ltvCac !== null && ltvCac >= c.targetLtvCac,
+      monthsToMakeCacBack: paybackMonths
+    };
+  }
+
+  /* ------------------------------------------------------- annual plans */
+
+  /* Twelve monthly charges and one annual charge are not the same money. The
+   * annual charge saves eleven fixed fees and arrives a year early; the
+   * discount is what that is worth to the customer, and it can be computed
+   * instead of guessed. */
+  function annualPlan(cfg) {
+    var c = normalize(cfg);
+    var fee = feeRate(c);
+    var P = mrrPlan(c);
+    var arpa = c.priceMonthly;
+    var disc = c.priceAnnualDiscountPct / 100;
+    var churn = c.churnPct / 100;
+    var d = c.costOfCapitalPct / 100 / 12;
+
+    var annualGross = arpa * 12 * (1 - disc);
+    var annualFee = annualGross * fee.pct / 100 + fee.fixed;
+    var annualNet = annualGross - annualFee;
+
+    /* Expected present value of a monthly payer over the same 12 months: the
+     * customer might leave, so month t only happens with probability
+     * (1-churn)^(t-1). */
+    var monthlyPv = 0, monthlyGrossPv = 0, monthlyFeePv = 0;
+    var t, survive, netCharge, grossCharge;
+    for (t = 1; t <= 12; t++) {
+      survive = Math.pow(1 - churn, t - 1);
+      grossCharge = arpa;
+      netCharge = grossCharge - (grossCharge * fee.pct / 100 + fee.fixed);
+      monthlyPv += survive * netCharge / Math.pow(1 + d, t - 1);
+      monthlyGrossPv += survive * grossCharge / Math.pow(1 + d, t - 1);
+      monthlyFeePv += survive * (grossCharge * fee.pct / 100 + fee.fixed) / Math.pow(1 + d, t - 1);
+    }
+
+    var monthlyFeeNominal = 0;
+    for (t = 1; t <= 12; t++) {
+      monthlyFeeNominal += arpa * fee.pct / 100 + fee.fixed;
+    }
+    var annualFeeNominal = annualFee;
+
+    /* The discount at which the annual plan stops being the better deal. */
+    var breakEvenDiscount = (arpa * 12 * (1 - fee.pct / 100)) > 0
+      ? (1 - (monthlyPv + fee.fixed) / (arpa * 12 * (1 - fee.pct / 100))) * 100
+      : null;
+
+    /* The monthly churn rate at which the two are equal, holding the offered
+     * discount. Bisection: monthlyPv falls as churn rises. */
+    var lo = 0, hi = 0.95, mid, i, pv;
+    var breakEvenChurn = null;
+    for (i = 0; i < 200; i++) {
+      mid = (lo + hi) / 2;
+      pv = 0;
+      for (t = 1; t <= 12; t++) {
+        survive = Math.pow(1 - mid, t - 1);
+        pv += survive * (arpa - (arpa * fee.pct / 100 + fee.fixed)) / Math.pow(1 + d, t - 1);
+      }
+      if (pv < annualNet) { hi = mid; } else { lo = mid; }
+      breakEvenChurn = mid;
+    }
+
+    var equivalentMonthlyChurn = 1 - Math.pow(1 - c.annualNonRenewalPct / 100, 1 / 12);
+
+    return {
+      monthlyPrice: arpa,
+      discountPct: c.priceAnnualDiscountPct,
+      annualGross: annualGross,
+      monthlyGross12: arpa * 12,
+      discountValue: arpa * 12 * disc,
+      monthlyFee12: monthlyFeeNominal,
+      annualFee: annualFeeNominal,
+      feeSavingNominal: monthlyFeeNominal - annualFeeNominal,
+      annualNet: annualNet,
+      monthlyNetPv: monthlyPv,
+      monthlyGrossPv: monthlyGrossPv,
+      monthlyFeePv: monthlyFeePv,
+      advantagePv: annualNet - monthlyPv,
+      breakEvenDiscountPct: breakEvenDiscount,
+      breakEvenChurnPct: breakEvenChurn === null ? null : breakEvenChurn * 100,
+      breakEvenChurnHolds: breakEvenChurn !== null ? (churn <= breakEvenChurn) : null,
+      discountHeadroomPct: breakEvenDiscount !== null
+        ? breakEvenDiscount - c.priceAnnualDiscountPct : null,
+      upfrontCash: annualNet,
+      cashNowVsMonth1: annualNet - (arpa - (arpa * fee.pct / 100 + fee.fixed)),
+      annualNonRenewalPct: c.annualNonRenewalPct,
+      equivalentMonthlyChurnPct: equivalentMonthlyChurn * 100,
+      annualLifetimeMonths: c.annualNonRenewalPct > 0
+        ? 12 / (c.annualNonRenewalPct / 100) : null
+    };
+  }
+
+  /* -------------------------------------------------------------- runway */
+
+  /* The month-by-month bank account. Revenue arrives net of fees, weighted by
+   * the annual mix (an annual customer pays once, so a month with a big annual
+   * mix collects more cash than its MRR suggests). */
+  function runway(cfg) {
+    var c = normalize(cfg);
+    var fee = feeRate(c);
+    var P = mrrPlan(c);
+    var monthDays = 30.4375;
+
+    var cash = c.startingCash;
+    var minCash = cash;
+    var minMonth = 0;
+    var zeroMonth = null;
+    var monthsToProfit = null;
+    var series = [];
+    var totalNet = 0, totalRevenue = 0, totalCost = 0, totalFees = 0, totalGross = 0;
+    var m, row, customers, mrr, feeCost, netRevenue, variableCost, fixedCost, cashOut, net;
+
+    for (m = 0; m < P.months.length; m++) {
+      row = P.months[m];
+      customers = row.startCustomers;
+      mrr = row.startMrr;
+      /* one charge per paying customer per month at the blended price */
+      feeCost = customers * fee.fixed + mrr * fee.pct / 100;
+      netRevenue = mrr - feeCost;
+      variableCost = customers * c.variableCostPerCustomer;
+      fixedCost = c.salesMarketingPerMonth + c.payrollPerMonth
+        + c.toolsPerMonth + c.otherFixedPerMonth;
+      cashOut = variableCost + fixedCost;
+      net = netRevenue - cashOut;
+      cash += net;
+      totalNet += net;
+      totalRevenue += netRevenue;
+      totalCost += cashOut;
+      totalFees += feeCost;
+      totalGross += mrr;
+
+      if (cash < minCash) { minCash = cash; minMonth = m + 1; }
+      if (monthsToProfit === null && net >= 0) { monthsToProfit = m + 1; }
+      if (zeroMonth === null && cash < 0) {
+        var before = cash - net;
+        zeroMonth = before > 0 ? m + before / (before - cash) : m;
+      }
+
+      series.push({
+        month: m + 1,
+        customers: customers,
+        mrr: mrr,
+        feeCost: feeCost,
+        netRevenue: netRevenue,
+        variableCost: variableCost,
+        fixedCost: fixedCost,
+        cashOut: cashOut,
+        net: net,
+        endingCash: cash,
+        breakEvenMrr: netRevenue > 0 ? cashOut / (1 - fee.pct / 100) : null
+      });
+    }
+
+    var first = series[0];
+    var avgNet = series.length > 0 ? totalNet / series.length : 0;
+
+    return {
+      startingCash: c.startingCash,
+      series: series,
+      firstMonthNet: first.net,
+      netBurn: first.net < 0 ? -first.net : 0,
+      grossBurn: first.cashOut,
+      grossMarginPct: first.netRevenue > 0 ? (first.netRevenue - first.variableCost) / first.netRevenue * 100 : 0,
+      breakEvenMrr: first.breakEvenMrr,
+      mrrGap: first.breakEvenMrr !== null ? first.breakEvenMrr - first.mrr : null,
+      monthsToBreakEvenArr: first.breakEvenMrr !== null && first.mrr > 0 && P.growthPct > 1
+        ? Math.log(first.breakEvenMrr / first.mrr) / Math.log(1 + P.growthPct / 100) : null,
+      runwayMonths: zeroMonth,
+      zeroCashMonth: zeroMonth,
+      zeroCashDate: zeroMonth === null ? null : addMonthsFraction(c.startDate, zeroMonth, monthDays),
+      minCash: minCash,
+      minCashMonth: minMonth,
+      endingCash: cash,
+      totalNet: totalNet,
+      avgMonthlyNet: avgNet,
+      monthsToProfit: monthsToProfit,
+      defaultAlive: zeroMonth === null,
+      horizonMonths: c.months,
+      totalRevenue: totalRevenue,
+      totalCost: totalCost,
+      totalFees: totalFees,
+      totalGrossRevenue: totalGross,
+      feeSharePct: totalGross > 0 ? totalFees / totalGross * 100 : 0
+    };
+  }
+
+  /* Add a fractional number of 30.4375-day months to a YYYY-MM-DD string.
+   * Pure arithmetic so the result is the same in every runtime. */
+  function addMonthsFraction(startDate, months, daysPerMonth) {
+    if (!(daysPerMonth > 0)) { daysPerMonth = 30.4375; }
+    var parts = String(startDate).split('-');
+    var y = parseInt(parts[0], 10);
+    var mo = parseInt(parts[1], 10);
+    var d = parseInt(parts[2], 10);
+    if (!isFinite(y) || !isFinite(mo) || !isFinite(d)) { return null; }
+    var monthsPerYear = 12;
+    var whole = Math.floor(months);
+    var frac = months - whole;
+    var totalMonths = (mo - 1) + whole;
+    var year = y + Math.floor(totalMonths / monthsPerYear);
+    var month = (totalMonths % monthsPerYear) + 1;
+    var daysInMonth = daysIn(year, month);
+    var day = Math.min(d, daysInMonth);
+    var added = Math.round(frac * daysPerMonth);
+    /* convert back to a serial day, add, convert forward */
+    var serial = daysFromCivil(year, month, day) + added;
+    var out = civilFromDays(serial);
+    return pad4(out[0]) + '-' + pad2(out[1]) + '-' + pad2(out[2]);
+  }
+
+  function daysIn(y, m) {
+    if (m === 2) {
+      return ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0) ? 29 : 28;
+    }
+    return [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+  }
+
+  /* Howard Hinnant's days_from_civil / civil_from_days, so no Date object is
+   * involved and the answer cannot depend on the machine's timezone. */
+  function daysFromCivil(y, m, d) {
+    y -= m <= 2 ? 1 : 0;
+    var era = Math.floor(y / 400);
+    var yoe = y - era * 400;
+    var mp = (m + 9) % 12;
+    var doy = Math.floor((153 * mp + 2) / 5) + d - 1;
+    var doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;
+    return era * 146097 + doe - 719468;
+  }
+
+  function civilFromDays(z) {
+    z += 719468;
+    var era = Math.floor(z / 146097);
+    var doe = z - era * 146097;
+    var yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524)
+      - Math.floor(doe / 146096)) / 365);
+    var y = yoe + era * 400;
+    var doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));
+    var mp = Math.floor((5 * doy + 2) / 153);
+    var d = doy - Math.floor((153 * mp + 2) / 5) + 1;
+    var m = mp + (mp < 10 ? 3 : -9);
+    return [y + (m <= 2 ? 1 : 0), m, d];
+  }
+
+  function pad2(x) { return (x < 10 ? '0' : '') + x; }
+  function pad4(x) { return String(x); }
+
+  /* ---------------------------------------------------------- scenarios */
+
+  var SCENARIO_DEFS = [
+    { key: 'base', label: 'As entered', note: 'The numbers you typed.' },
+    { key: 'price-up', label: 'Price +10%', note: 'A price test on new customers only.',
+      patch: function (c) { return { priceMonthly: c.priceMonthly * 1.1 }; } },
+    { key: 'churn-down', label: 'Churn -0.5 pt', note: 'Onboarding, annual push, support.',
+      patch: function (c) { return { churnPct: Math.max(0, c.churnPct - 0.5) }; } },
+    { key: 'churn-up', label: 'Churn +1 pt', note: 'A competitor or a broken release.',
+      patch: function (c) { return { churnPct: c.churnPct + 1 }; } },
+    { key: 'cac-up', label: 'CAC +50%', note: 'Ad auction gets more expensive.',
+      patch: function (c) { return { salesMarketingPerMonth: c.salesMarketingPerMonth * 1.5 }; } },
+    { key: 'sm-cut', label: 'Marketing -40%', note: 'Also cuts new customers by 40%.',
+      patch: function (c) {
+        return { salesMarketingPerMonth: c.salesMarketingPerMonth * 0.6,
+                 newCustomersPerMonth: c.newCustomersPerMonth * 0.6 };
+      } },
+    { key: 'annual-60', label: 'Annual mix 60%', note: 'Push annual plans hard.',
+      patch: function (c) { return { annualMixPct: 60 }; } },
+    { key: 'store-fees', label: 'App Store fees', note: 'Sell inside an app store at 30%.',
+      patch: function (c) { return { channel: 'appstore', storeFeePct: 30, useSmallBusinessRate: false }; } },
+    { key: 'payroll-up', label: 'Hire +$8k/mo', note: 'One more person on payroll.',
+      patch: function (c) { return { payrollPerMonth: c.payrollPerMonth + 8000 }; } }
+  ];
+
+  function metricsOf(cfg) {
+    var V = customerValue(cfg);
+    var K = runway(cfg);
+    var P = mrrPlan(cfg);
+    return {
+      mrr: P.startMrr,
+      arr: P.startMrr * 12,
+      ndrPct: P.ndrPct,
+      grrPct: P.grrPct,
+      quickRatio: P.quickRatio,
+      grossProfitPerCustomer: V.grossProfit,
+      grossMarginPct: V.grossMarginPct,
+      cac: V.cac,
+      paybackMonths: V.paybackMonths,
+      ltvGrossProfit: V.ltvGrossProfit,
+      ltvCac: V.ltvCac,
+      magicNumber: V.magicNumber,
+      netBurn: K.netBurn,
+      runwayMonths: K.runwayMonths,
+      zeroCashDate: K.zeroCashDate,
+      breakEvenMrr: K.breakEvenMrr
+    };
+  }
+
+  function scenarios(cfg) {
+    var c = normalize(cfg);
+    var base = metricsOf(c);
+    var rows = [], i, def, patch, m;
+    for (i = 0; i < SCENARIO_DEFS.length; i++) {
+      def = SCENARIO_DEFS[i];
+      patch = def.patch ? def.patch(c) : {};
+      var merged = {};
+      var k;
+      for (k in c) { if (Object.prototype.hasOwnProperty.call(c, k)) { merged[k] = c[k]; } }
+      for (k in patch) { if (Object.prototype.hasOwnProperty.call(patch, k)) { merged[k] = patch[k]; } }
+      m = metricsOf(merged);
+      rows.push({
+        key: def.key,
+        label: def.label,
+        note: def.note,
+        metrics: m,
+        dPayback: (m.paybackMonths === null || base.paybackMonths === null)
+          ? null : m.paybackMonths - base.paybackMonths,
+        dRunway: (m.runwayMonths === null || base.runwayMonths === null)
+          ? null : m.runwayMonths - base.runwayMonths,
+        dMrr: m.mrr - base.mrr,
+        dLtvCac: (m.ltvCac === null || base.ltvCac === null) ? null : m.ltvCac - base.ltvCac,
+        survives: m.runwayMonths === null
+      });
+    }
+    return { base: base, rows: rows };
+  }
+
+  /* ----------------------------------------------------------- the lever */
+
+  /* What it would take to move the zero-cash date out: solve the price rise or
+   * the churn fall that makes the first month break even (the simplest honest
+   * target, since it does not depend on growth continuing). */
+  function lever(cfg) {
+    var c = normalize(cfg);
+    var K = runway(cfg);
+    var P = mrrPlan(cfg);
+    if (K.firstMonthNet >= 0) {
+      return { neededMonthlyNet: K.firstMonthNet, gap: 0, priceRisePct: 0,
+               churnFallPct: 0, churnFeasible: true, already: true };
+    }
+    var gap = -K.firstMonthNet;
+    var fee = feeRate(c);
+    /* Extra MRR needed, net of fees, at the current customer count. */
+    var extraMrr = gap / (1 - fee.pct / 100);
+    var customers = P.startCustomers;
+    var priceRisePct = P.startMrr > 0 ? extraMrr / P.startMrr * 100 : null;
+
+    /* Churn fall: losing fewer customers keeps MRR that would have walked.
+     * Month 1 net is linear in churn, so one probe at zero churn says whether
+     * this lever can reach break-even at all. */
+    function netAtChurn(rate) {
+      var test = {};
+      var k;
+      for (k in c) { if (Object.prototype.hasOwnProperty.call(c, k)) { test[k] = c[k]; } }
+      test.churnPct = rate;
+      return runway(test).firstMonthNet;
+    }
+
+    var atZero = netAtChurn(0);
+    var churnFeasible = atZero >= 0;
+    var breakEvenChurn = null, churnFall = null, iterations = 0;
+    if (churnFeasible) {
+      var lo = 0, hi = c.churnPct, mid, i;
+      for (i = 0; i < 120; i++) {
+        mid = (lo + hi) / 2;
+        if (netAtChurn(mid) < 0) { lo = mid; } else { hi = mid; }
+        iterations++;
+      }
+      breakEvenChurn = hi;
+      churnFall = c.churnPct - hi;
+    }
+
+    /* Fixed cost cut that makes month 1 break even, with nothing else moving. */
+    var fixedTotal = c.salesMarketingPerMonth + c.payrollPerMonth
+      + c.toolsPerMonth + c.otherFixedPerMonth;
+
+    return {
+      neededMonthlyNet: K.firstMonthNet,
+      gap: gap,
+      extraMrr: extraMrr,
+      customers: customers,
+      priceRisePct: priceRisePct,
+      churnFeasible: churnFeasible,
+      churnFallPct: churnFall,
+      breakEvenChurnPct: breakEvenChurn,
+      iterations: iterations,
+      fixedCutNeeded: gap,
+      fixedCutSharePct: fixedTotal > 0 ? gap / fixedTotal * 100 : null,
+      fixedTotal: fixedTotal,
+      already: false
+    };
+  }
+
+  /* --------------------------------------------------------- formatting */
+
+  function fmtUSD(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 2 : d;
+    var neg = x < 0;
+    var s = Math.abs(x).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-$' : '$') + s;
+  }
+
+  function fmtNum(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 0 : d;
+    var neg = x < 0;
+    var s = Math.abs(x).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  }
+
+  function fmtPct(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 1 : d;
+    return fmtNum(x, d) + '%';
+  }
+
+  function fmtMonths(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 1 : d;
+    return fmtNum(x, d) + ' mo';
+  }
+
+  function fmtInt(x) { return fmtNum(Math.round(x), 0); }
+
+  return {
+    VERSION: VERSION,
+    normalize: normalize,
+    sampleConfig: sampleConfig,
+    feeRate: feeRate,
+    feeOn: feeOn,
+    mrrPlan: mrrPlan,
+    customerValue: customerValue,
+    annualPlan: annualPlan,
+    runway: runway,
+    addMonthsFraction: addMonthsFraction,
+    scenarios: scenarios,
+    metricsOf: metricsOf,
+    lever: lever,
+    SCENARIO_DEFS: SCENARIO_DEFS,
+    fmtUSD: fmtUSD,
+    fmtNum: fmtNum,
+    fmtPct: fmtPct,
+    fmtMonths: fmtMonths,
+    fmtInt: fmtInt
+  };
+})();
+
+if (typeof module !== 'undefined' && module.exports) { module.exports = RunwayLedger; }
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = RunwayLedger;
+  function el(id) { return document.getElementById(id); }
+  function val(id) { var v = Number(el(id).value); return isFinite(v) ? v : 0; }
+
+  function runway() {
+    var cfg = E.normalize({
+      customers: val('customers'), priceMonthly: val('price'),
+      newCustomersPerMonth: val('newCust'), churnPct: val('churn'),
+      expansionPct: val('expansion'), contractionPct: 0.6,
+      variableCostPerCustomer: val('serve'),
+      salesMarketingPerMonth: 0, payrollPerMonth: val('costs'),
+      toolsPerMonth: 0, otherFixedPerMonth: 0,
+      startingCash: val('cash'), months: 48
+    });
+    var K = E.runway(cfg), P = E.mrrPlan(cfg);
+    el('o-zeroDate').textContent = K.zeroCashDate || 'no date';
+    el('o-zeroDate').className = 'v ' + (K.zeroCashMonth === null ? 'good' : (K.zeroCashMonth < 12 ? 'bad' : ''));
+    el('o-runway').textContent = K.zeroCashMonth === null ? '48+ mo' : E.fmtMonths(K.zeroCashMonth, 1);
+    el('o-burn').textContent = K.firstMonthNet < 0 ? E.fmtUSD(-K.firstMonthNet, 0) : '$0';
+    el('o-burn').className = 'v ' + (K.firstMonthNet < 0 ? 'bad' : 'good');
+    el('o-breakEvenMrr').textContent = E.fmtUSD(K.breakEvenMrr, 0);
+
+    var v = el('o-verdict');
+    if (K.zeroCashMonth === null) {
+      v.className = 'verdict good';
+      v.innerHTML = 'At this rate you do not run out inside four years. Break-even MRR is <b>' +
+        E.fmtUSD(K.breakEvenMrr, 0) + '</b> against <b>' + E.fmtUSD(P.startMrr, 0) +
+        '</b> today, so the question becomes how fast MRR gets there, not whether the cash holds.';
+    } else {
+      v.className = 'verdict bad';
+      v.innerHTML = 'The balance reaches zero in month <b>' + E.fmtNum(K.zeroCashMonth, 1) + ' (' +
+        K.zeroCashDate + ')</b>. You need <b>' + E.fmtUSD(K.breakEvenMrr, 0) +
+        '</b> of MRR to pay for a month; you have <b>' + E.fmtUSD(P.startMrr, 0) +
+        '</b>, a gap of <b>' + E.fmtUSD(K.mrrGap, 0) + '</b>. Churn of ' + E.fmtPct(cfg.churnPct, 1) +
+        ' takes ' + E.fmtUSD(P.first.churnedMrr, 0) + ' of MRR out this month while ' +
+        E.fmtUSD(P.first.newMrr, 0) + ' comes in.';
+    }
+  }
+
+  function annual() {
+    var cfg = E.normalize({
+      priceMonthly: val('a-price'), churnPct: val('a-churn'),
+      priceAnnualDiscountPct: val('a-disc')
+    });
+    var A = E.annualPlan(cfg);
+    el('o-discountBE').textContent = E.fmtPct(A.breakEvenDiscountPct, 1);
+    el('o-discountBE').className = 'v ' + (A.breakEvenDiscountPct >= cfg.priceAnnualDiscountPct ? 'good' : 'bad');
+    el('o-annualDelta').textContent = (A.advantagePv >= 0 ? '+' : '−') + E.fmtUSD(Math.abs(A.advantagePv), 2);
+    el('o-annualDelta').className = 'v ' + (A.advantagePv >= 0 ? 'good' : 'bad');
+    el('o-feeSaving').textContent = E.fmtUSD(A.feeSavingNominal, 2);
+
+    var v = el('o-annualVerdict');
+    if (A.advantagePv >= 0) {
+      v.className = 'verdict good';
+      v.innerHTML = 'A ' + E.fmtPct(cfg.priceAnnualDiscountPct, 0) + ' discount still leaves the annual plan ahead by <b>' +
+        E.fmtUSD(A.advantagePv, 2) + '</b> of present value per customer. You could go up to ' +
+        E.fmtPct(A.breakEvenDiscountPct, 1) + ' and break even.';
+    } else {
+      v.className = 'verdict bad';
+      v.innerHTML = 'A ' + E.fmtPct(cfg.priceAnnualDiscountPct, 0) + ' discount <b>loses ' +
+        E.fmtUSD(-A.advantagePv, 2) + '</b> per customer against twelve monthly charges, because a customer who churns ' +
+        E.fmtPct(cfg.churnPct, 1) + ' a month stays ' + E.fmtNum(A.annualLifetimeMonths === null ? 0 : A.equivalentMonthlyChurnPct, 2) +
+        '% worth of months anyway. The discount would only pay at churn above ' +
+        E.fmtPct(A.breakEvenChurnPct, 1) + ' a month.';
+    }
+  }
+
+  function draw() { runway(); annual(); }
+
+  var fields = document.querySelectorAll('input[type=number]');
+  for (var i = 0; i < fields.length; i++) {
+    fields[i].addEventListener('input', draw);
+    fields[i].addEventListener('change', draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
