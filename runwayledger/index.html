@@ -609,8 +609,8 @@ var RunwayLedger = (function () {
       grossMarginPct: first.netRevenue > 0 ? (first.netRevenue - first.variableCost) / first.netRevenue * 100 : 0,
       breakEvenMrr: first.breakEvenMrr,
       mrrGap: first.breakEvenMrr !== null ? first.breakEvenMrr - first.mrr : null,
-      monthsToBreakEvenArr: first.breakEvenMrr !== null && first.mrr > 0 && P.growthPct > 1
-        ? Math.log(first.breakEvenMrr / first.mrr) / Math.log(1 + P.growthPct / 100) : null,
+      monthsToBreakEvenArr: breakEvenFromPlan(series, first.breakEvenMrr),
+      monthsToBreakEvenNote: 'first month in the plan whose MRR covers that month, not a closed-form estimate',
       runwayMonths: zeroMonth,
       zeroCashMonth: zeroMonth,
       zeroCashDate: zeroMonth === null ? null : addMonthsFraction(c.startDate, zeroMonth, monthDays),
@@ -628,6 +628,20 @@ var RunwayLedger = (function () {
       totalGrossRevenue: totalGross,
       feeSharePct: totalGross > 0 ? totalFees / totalGross * 100 : 0
     };
+  }
+
+
+  /* The first month in the plan whose own MRR covers that month's cost. The
+   * closed-form answer (log(break-even / MRR) / log(1 + growth)) overstates it,
+   * because the growth rate decays as the base grows and the break-even line
+   * itself moves up with the customer count. */
+  function breakEvenFromPlan(series, breakEvenMrr) {
+    var m;
+    if (breakEvenMrr === null) { return null; }
+    for (m = 0; m < series.length; m++) {
+      if (series[m].mrr >= breakEvenMrr && series[m].net >= 0) { return m + 1; }
+    }
+    return null;
   }
 
   /* Add a fractional number of 30.4375-day months to a YYYY-MM-DD string.
