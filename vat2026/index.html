@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026년 1월 부가세 키트 — 오프라인 계산기 — 무료 부가세 시뮬레이터</title>
+<meta name="description" content="2026년 1월 부가가치세 신고를 앞둔 개인사업자·온라인 셀러용 오프라인 시뮬레이터. 매출·매입 증빙별 세액, 간이과세와 일반과세 비교, 별도통장 적립액.">
+<style>
+:root{
+  --ink:#14181f; --ink2:#3d4653; --ink3:#6b7684; --line:#e3e7ee; --bg:#f6f7fa;
+  --card:#ffffff; --accent:#1b4fd8; --accent2:#eef3ff; --warn:#b3261e; --ok:#1a7f4b;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.5; font-size:15px;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 64px}
+header.top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+h1{font-size:19px;margin:0;letter-spacing:-0.2px}
+.sub{font-size:12.5px;color:var(--ink3)}
+.badge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--accent);border-radius:6px;padding:3px 7px;vertical-align:middle}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -14px 14px;padding:0 14px 4px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+section.panel{display:none}
+section.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h2 small{font-weight:500;color:var(--ink3);font-size:11.5px}
+label.field{display:block;margin-bottom:10px}
+label.field span{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:4px;font-weight:600}
+input[type=number],input[type=text],select{
+  width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);
+  font-size:15px;font-family:inherit;
+}
+input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8b95a1 50%),linear-gradient(135deg,#8b95a1 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.grid3{grid-template-columns:1fr 1fr}}
+.pillrow{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.pillrow button{flex:1 1 0;min-width:120px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:13.5px;color:var(--ink2);cursor:pointer}
+.pillrow button[aria-pressed="true"]{background:var(--accent2);border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:11.5px;color:var(--ink3);font-weight:600;border-bottom:1px solid var(--ink3)}
+tr.total td{font-weight:800;border-top:2px solid var(--ink);border-bottom:none}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+@media(max-width:480px){.kpi{grid-template-columns:1fr}}
+.kpi .box{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.kpi .box .k{font-size:12px;color:var(--ink3);font-weight:600}
+.kpi .box .v{font-size:21px;font-weight:800;letter-spacing:-0.4px;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .box .d{font-size:11.5px;color:var(--ink3);margin-top:2px}
+.v.big{color:var(--accent)}
+.v.warn{color:var(--warn)}
+.v.ok{color:var(--ok)}
+.prow{display:grid;grid-template-columns:1.4fr 1fr 1.1fr 34px;gap:6px;align-items:end;margin-bottom:8px}
+@media(max-width:560px){.prow{grid-template-columns:1fr 1fr;grid-template-areas:"l l" "g e" "c c";}
+ .prow .pl{grid-area:l}.prow .pg{grid-area:g}.prow .pe{grid-area:e}.prow .pc{grid-area:c}}
+.prow input,.prow select{font-size:14px;padding:8px 9px}
+.prow .del{border:1px solid var(--line);background:#fff;color:var(--ink3);border-radius:9px;height:38px;cursor:pointer;font-size:16px;line-height:1}
+.chk{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.chk input{width:auto}
+.note{font-size:12.5px;color:var(--ink3);background:#fafbfd;border:1px dashed var(--line);border-radius:10px;padding:10px;margin-top:10px}
+.note b{color:var(--ink2)}
+ul.warnlist{list-style:none;padding:0;margin:0}
+ul.warnlist li{display:flex;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+ul.warnlist li:last-child{border-bottom:none}
+ul.warnlist li .tag{flex:0 0 auto;font-size:10.5px;font-weight:800;border-radius:5px;padding:2px 6px;height:20px}
+.tag.warn{background:#fdecea;color:var(--warn)}
+.tag.info{background:var(--accent2);color:var(--accent)}
+.bar{height:9px;border-radius:5px;background:#eef1f6;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.actions button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--ink2)}
+.actions button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+footer.cta{border:1px solid var(--line);background:#fff;border-radius:var(--radius);padding:14px;margin-top:6px;font-size:13px;color:var(--ink2)}
+footer.cta a{color:var(--accent);font-weight:700;text-decoration:none}
+details{border-top:1px solid var(--line);padding:9px 0}
+details summary{cursor:pointer;font-weight:700;font-size:13.5px}
+details p{font-size:13px;color:var(--ink2);margin:8px 0 0}
+.src{font-size:11.5px;color:var(--ink3);margin-top:10px}
+@media print{
+  body{background:#fff}
+  nav.tabs,.actions,.pillrow,.prow .del,footer.cta{display:none!important}
+  section.panel{display:block!important}
+  .card{break-inside:avoid;border-color:#ccc}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>2026년 1월 부가세 키트 <span class="badge">OFFLINE</span></h1>
+    <div class="sub">매출·매입 증빙에서 납부세액과 적립액까지 · 인터넷 없이 이 파일 하나로 계산합니다.</div>
+  </div>
+  <div class="sub" id="deadlineLine"></div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="input">① 매출·매입</button>
+  <button role="tab" aria-selected="false" data-tab="result">② 납부세액</button>
+  <button role="tab" aria-selected="false" data-tab="compare">③ 간이 vs 일반</button>
+  <button role="tab" aria-selected="false" data-tab="reserve">④ 적립·가산세</button>
+  <button role="tab" aria-selected="false" data-tab="check">⑤ 신고 전 점검</button>
+</nav>
+
+<!-- ① 입력 -->
+<section class="panel on" id="panel-input">
+  <div class="card">
+    <h2>사업 유형 <small>신고서 기준</small></h2>
+    <div class="pillrow" id="typeRow">
+      <button data-type="general" aria-pressed="true">일반과세자</button>
+      <button data-type="simplified" aria-pressed="false">간이과세자</button>
+    </div>
+    <div class="grid2">
+      <label class="field"><span>과세기간 종료일</span>
+        <select id="periodEnd">
+          <option value="2025-12-31">2025-12-31 (일반 2기 · 간이 연간)</option>
+          <option value="2025-06-30">2025-06-30 (일반 1기)</option>
+        </select>
+      </label>
+      <label class="field"><span>업종(간이과세 부가가치율)</span>
+        <select id="industry"></select>
+      </label>
+    </div>
+    <div class="grid2">
+      <label class="field"><span>직전연도 공급대가(부가세 포함)</span><input type="number" id="priorYearGross" min="0" step="1000"></label>
+      <label class="field"><span>직전연도 공급가액(부가세 제외)</span><input type="number" id="priorYearSupplyValue" min="0" step="1000"></label>
+    </div>
+    <p class="note">공급대가는 <b>간이과세 기준(1억 400만원)</b> 판정에, 공급가액은 <b>전자세금계산서 의무(8천만원)</b>와 <b>카드공제 제외(10억원)</b> 판정에 씁니다. 통장에 들어온 돈이 공급대가입니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>매출 <small>받은 돈(부가세 포함) 기준</small></h2>
+    <div class="grid2">
+      <label class="field"><span>세금계산서 발급</span><input type="number" id="sales_invoice" min="0" step="1000"></label>
+      <label class="field"><span>현금영수증 발급</span><input type="number" id="sales_cash" min="0" step="1000"></label>
+      <label class="field"><span>신용카드 매출</span><input type="number" id="sales_card" min="0" step="1000"></label>
+      <label class="field"><span>증빙 없음(입금만)</span><input type="number" id="sales_none" min="0" step="1000"></label>
+      <label class="field"><span>면세 매출(도서·농산물 등)</span><input type="number" id="sales_exempt" min="0" step="1000"></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>매입 <small>증빙 종류가 세액을 바꿉니다</small></h2>
+    <div id="purchaseRows"></div>
+    <div class="actions">
+      <button id="addPurchase">+ 매입 줄 추가</button>
+      <button id="resetSample">예시 숫자로 되돌리기</button>
+    </div>
+    <p class="note"><b>세금계산서</b>는 공급가액의 10%(=금액의 1/11)를 돌려받습니다. <b>카드·현금영수증</b>은 수령명세서를 내면 같은 금액이 공제됩니다. <b>증빙 없음</b>과 <b>접대비·승용차</b>는 공제가 없습니다. 간이과세자는 증빙을 갖춘 매입의 <b>0.5%</b>만 공제됩니다.</p>
+  </div>
+</section>
+
+<!-- ② 결과 -->
+<section class="panel" id="panel-result">
+  <div class="kpi" id="kpiResult"></div>
+  <div class="card">
+    <h2>계산 과정 <small>신고서 순서대로</small></h2>
+    <table id="calcTable"><tbody></tbody></table>
+    <div class="note" id="resultNote"></div>
+  </div>
+  <div class="card">
+    <h2>매출 증빙별 <small>공급대가 → 매출세액</small></h2>
+    <table id="salesTable"><thead><tr><th>증빙</th><th>공급대가</th><th>공급가액</th><th>매출세액</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="card">
+    <h2>매입 증빙별 <small>공제되는 세액과 못 받는 세액</small></h2>
+    <table id="purchaseTable"><thead><tr><th>항목</th><th>금액</th><th>공제</th><th>못 받음</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<!-- ③ 비교 -->
+<section class="panel" id="panel-compare">
+  <div class="card">
+    <h2>같은 숫자, 두 제도 <small>지금 유형과 상관없이 둘 다 계산</small></h2>
+    <table id="compareTable"><thead><tr><th>항목</th><th>일반과세</th><th>간이과세</th><th>차이</th></tr></thead><tbody></tbody></table>
+    <div class="note" id="compareNote"></div>
+  </div>
+  <div class="card">
+    <h2>대상 판정 <small>법령 기준</small></h2>
+    <table id="eligibleTable"><tbody></tbody></table>
+  </div>
+</section>
+
+<!-- ④ 적립·가산세 -->
+<section class="panel" id="panel-reserve">
+  <div class="kpi" id="kpiReserve"></div>
+  <div class="card">
+    <h2>별도통장 적립 <small>매출의 10%가 아닙니다</small></h2>
+    <table id="reserveTable"><tbody></tbody></table>
+    <div class="note" id="reserveNote"></div>
+  </div>
+  <div class="card">
+    <h2>늦게 신고하면 <small>가산세 어림값</small></h2>
+    <div class="grid2">
+      <label class="field"><span>납부 지연 일수</span><input type="number" id="daysLate" min="0" step="1" value="0"></label>
+      <label class="field"><span>과소신고 비율(%)</span><input type="number" id="underPct" min="0" max="100" step="1" value="0"></label>
+    </div>
+    <table id="penaltyTable"><tbody></tbody></table>
+  </div>
+</section>
+
+<!-- ⑤ 점검 -->
+<section class="panel" id="panel-check">
+  <div class="card">
+    <h2>숫자가 말하는 위험 <small>입력에 따라 자동</small></h2>
+    <ul class="warnlist" id="warnList"></ul>
+  </div>
+  <div class="card">
+    <h2>신고 전에 손으로 확인할 것 <small>계산기가 못 하는 부분</small></h2>
+    <div id="checklist"></div>
+  </div>
+</section>
+
+<footer class="cta" id="cta"><b>여기까지는 무료입니다.</b> 16쪽 실전 가이드(증빙 4종 판정, 간이·일반 비교, 신고서 순서, 가산세 계산)와 엑셀 대조표를 함께 쓰려면 → <a href="https://www.taling.me/talent/64889" rel="noopener">탈잉 「2026년 1월 부가세 실전 대비 키트」</a></footer>
+<p class="src">계산 근거: 부가가치세법 제37조·제46조·제61조·제63조·제69조, 같은 법 시행령 제109조·제111조. 2026-12 확인. 이 계산기는 참고용이며 신고서를 대신하지 않습니다.</p>
+</div>
+
+<script>
+/* VatKit engine v1.0.0
+ *
+ * 2026년 1월 부가가치세 신고를 앞둔 국내 개인사업자·온라인 셀러를 위한 계산 엔진.
+ * 매출 증빙별 매출세액, 매입 증빙별 매입세액, 신용카드매출전표 등 발행세액공제,
+ * 간이과신과 일반과세의 같은 숫자 비교, 증빙 누락이 만드는 추가 부담, 별도통장 적립액.
+ *
+ * 의존성 없는 ES5. 오프라인 앱(인라인), 무료 웹툴(인라인), 가이드 빌드(quickjs),
+ * 테스트 스위트가 모두 이 파일을 쓴다.
+ *
+ * 관례
+ *  - 모든 금액 입력은 "공급대가"(부가가치세가 포함된, 실제로 받은 돈) 원 단위다.
+ *    셀러가 통장에서 보는 숫자가 그것이고, 신고서의 과세표준은 여기서 되돌려 계산한다.
+ *  - 일반과세자: 공급가액 = 공급대가 × 10/110, 매출세액 = 공급가액 × 10% = 공급대가/11.
+ *  - 간이과세자: 과세표준 = 공급대가 합계, 매출세액 = 공급대가 × 업종별 부가가치율 × 10%.
+ *  - 세율은 퍼센트 숫자(10은 10%), 금액은 원(KRW).
+ *  - 시계를 읽지 않는다. 날짜는 cfg.periodEnd에서 온다.
+ *
+ * 근거(2026-12 확인)
+ *  - 부가가치세법 제37조(납부세액 = 매출세액 − 매입세액), 제46조(신용카드등 발행세액공제
+ *    1.3%·연 1,000만원, 2026-12-31까지), 제61조·시행령 제109조(간이과세 기준 1억 400만원),
+ *    제63조(간이과세 과세표준·세액, 매입 공제 0.5%), 제69조(간이과세 납부의무 면제 4,800만원),
+ *    시행령 제111조 제2항(업종별 부가가치율).
+ */
+var VatKit = (function () {
+  'use strict';
+
+  var VERSION = '1.0.0';
+
+  /* 2026년 1월 신고 기준 상수 (법령 값 그대로) */
+  var RULES = {
+    standardRatePct: 10,
+    simplifiedThresholdGross: 104000000,   /* 간이과세 기준 공급대가 1억 400만원 미만 */
+    simplifiedRentalThresholdGross: 48000000, /* 부동산임대업·과세유흥장소 4,800만원 미만 */
+    simplifiedExemptGross: 48000000,       /* 간이과세 납부의무 면제 4,800만원 미만 */
+    simplifiedInputCreditPct: 0.5,         /* 간이과세 매입 공제: 세금계산서등 공급대가 × 0.5% */
+    cardCreditPct: 1.3,                    /* 2026-12-31까지 1.3% */
+    cardCreditCapWon: 10000000,            /* 연 1,000만원 한도 */
+    cardCreditExcludeSupplyValue: 1000000000, /* 직전연도 공급가액 10억 초과 개인사업자 제외 */
+    einvoiceThresholdSupply: 80000000,     /* 직전연도 공급가액 8천만원 이상 개인사업자 전자세금계산서 의무 */
+    receiptOnlyThresholdGross: 48000000,   /* 간이과세자 영수증 발급(세금계산서 발급 불가) 기준 */
+    latePaymentDailyPct: 0.022,            /* 납부지연가산세 1일 0.022% */
+    noReturnPenaltyPct: 20,                /* 무신고 20% (부정 무신고 40%) */
+    underReportPenaltyPct: 10,             /* 과소신고 10% (부정 40%) */
+    invoiceNotIssuedPct: 2,                /* 세금계산서 미발급 가산세 공급가액 2% */
+    invoiceLatePct: 1,                     /* 지연발급 1% */
+    sumTableMissingPct: 0.5,               /* 매입처별 세금계산서합계표 미제출 0.5% */
+    filingDayOfMonth: 25
+  };
+
+  /* 시행령 제111조 제2항 업종별 부가가치율 (2021.7.1 이후 공급분) */
+  var INDUSTRIES = [
+    { key: 'retail', ratePct: 15, label: '소매업·음식점업·재생용 재료수집 및 판매업',
+      note: '통신판매업(온라인 셀러)은 소매업으로 봅니다.' },
+    { key: 'manufacture', ratePct: 20, label: '제조업·농업·임업 및 어업·소화물 전문 운송업',
+      note: '제조업은 간이과세 배제 업종이라 실제 적용은 드뭅니다.' },
+    { key: 'lodging', ratePct: 25, label: '숙박업', note: '' },
+    { key: 'construction', ratePct: 30, label: '건설업·운수 및 창고업·정보통신업',
+      note: '소화물 전문 운송업은 위 20%입니다.' },
+    { key: 'professional', ratePct: 40, label: '전문·과학 및 기술서비스업·부동산 관련 서비스업·부동산임대업 등',
+      note: '인물사진 및 행사용 영상 촬영업은 제외되어 30%입니다.' },
+    { key: 'other-service', ratePct: 30, label: '그 밖의 서비스업', note: '' }
+  ];
+
+  var SALES_KINDS = [
+    { key: 'invoice', label: '세금계산서 발급', evidence: true },
+    { key: 'cash', label: '현금영수증 발급', evidence: true },
+    { key: 'card', label: '신용카드 매출', evidence: true },
+    { key: 'none', label: '증빙 없음(미발급·입금만)', evidence: false },
+    { key: 'exempt', label: '면세 매출(도서·농산물 등)', evidence: false, exempt: true }
+  ];
+
+  /* 매입 증빙 4종. 일반과세자와 간이과세자의 공제 금액이 다르다. */
+  var PURCHASE_KINDS = [
+    { key: 'invoice', label: '세금계산서 수취', general: 'full', simplified: 'half' },
+    { key: 'card', label: '카드·현금영수증 수취', general: 'card', simplified: 'half' },
+    { key: 'none', label: '증빙 없음·간이과세자 영수증', general: 'zero', simplified: 'zero' },
+    { key: 'nondeduct', label: '불공제(접대비·승용차)', general: 'zero', simplified: 'zero' }
+  ];
+
+  /* ---------------------------------------------------------------- helpers */
+
+  function pick(o, k, d) {
+    var v = o ? o[k] : undefined;
+    if (v === undefined || v === null || v === '') { return d; }
+    if (typeof v === 'number' && isNaN(v)) { return d; }
+    return v;
+  }
+
+  function nn(o, k, d) {
+    var v = Number(pick(o, k, d));
+    return isFinite(v) ? v : d;
+  }
+
+  function clamp(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
+
+  function round(x, d) {
+    var m = Math.pow(10, d || 0);
+    return Math.round((x + (x >= 0 ? 1 : -1) * 1e-12) * m) / m;
+  }
+
+  /* 원 미만 절사. 신고서는 원 단위로 적는다. */
+  function floorWon(x) {
+    if (!isFinite(x)) { return 0; }
+    return Math.floor(x + 1e-6);
+  }
+
+  function industryOf(cfg) {
+    var key = String(pick(cfg, 'industry', 'retail'));
+    var i;
+    for (i = 0; i < INDUSTRIES.length; i++) {
+      if (INDUSTRIES[i].key === key) { return INDUSTRIES[i]; }
+    }
+    return INDUSTRIES[0];
+  }
+
+  function zeroSales() {
+    var o = {}, i;
+    for (i = 0; i < SALES_KINDS.length; i++) { o[SALES_KINDS[i].key] = 0; }
+    return o;
+  }
+
+  /* -------------------------------------------------------------- normalize */
+
+  function normalize(cfg) {
+    cfg = cfg || {};
+    var type = String(pick(cfg, 'type', 'general')).toLowerCase();
+    if (type !== 'general' && type !== 'simplified') { type = 'general'; }
+
+    var sales = zeroSales();
+    var i, s = cfg.sales || {};
+    for (i = 0; i < SALES_KINDS.length; i++) {
+      sales[SALES_KINDS[i].key] = Math.max(0, nn(s, SALES_KINDS[i].key, 0));
+    }
+
+    /* 매입은 줄 단위로 받는다. 줄이 없으면 기본 1줄(세금계산서 매입)만 0원. */
+    var lines = [], raw = cfg.purchases || [];
+    if (!raw.length) { raw = [{ label: '상품 매입', gross: 0, evidence: 'invoice' }]; }
+    for (i = 0; i < raw.length; i++) {
+      var ev = String(pick(raw[i], 'evidence', 'invoice'));
+      if (['invoice', 'card', 'none', 'nondeduct'].indexOf(ev) < 0) { ev = 'invoice'; }
+      lines.push({
+        label: String(pick(raw[i], 'label', '매입')),
+        gross: Math.max(0, nn(raw[i], 'gross', 0)),
+        evidence: ev,
+        common: pick(raw[i], 'common', false) === true
+      });
+    }
+
+    return {
+      type: type,
+      industry: industryOf(cfg).key,
+      industryRatePct: industryOf(cfg).ratePct,
+      periodEnd: String(pick(cfg, 'periodEnd', '2025-12-31')),
+      months: Math.max(1, Math.round(nn(cfg, 'months', 12))),
+      priorYearGross: Math.max(0, nn(cfg, 'priorYearGross', 0)),
+      priorYearSupplyValue: Math.max(0, nn(cfg, 'priorYearSupplyValue', 0)),
+      rentalOrEntertainment: pick(cfg, 'rentalOrEntertainment', false) === true,
+      sales: sales,
+      purchases: lines,
+      cardCreditEligible: pick(cfg, 'cardCreditEligible', true) !== false,
+      cardSlipPurchaseCredit: pick(cfg, 'cardSlipPurchaseCredit', true) !== false,
+      exemptRatioAllocation: pick(cfg, 'exemptRatioAllocation', true) !== false,
+      inventoryAddBack: Math.max(0, nn(cfg, 'inventoryAddBack', 0)),
+      alreadyPaid: Math.max(0, nn(cfg, 'alreadyPaid', 0))
+    };
+  }
+
+  function sampleConfig() {
+    return normalize({
+      type: 'general',
+      industry: 'retail',
+      periodEnd: '2025-12-31',
+      months: 12,
+      priorYearGross: 78000000,
+      priorYearSupplyValue: 70909091,
+      sales: {
+        invoice: 24000000,
+        cash: 6000000,
+        card: 39600000,
+        none: 3600000,
+        exempt: 0
+      },
+      purchases: [
+        { label: '상품 매입(세금계산서)', gross: 33000000, evidence: 'invoice' },
+        { label: '오픈마켓 판매수수료', gross: 7920000, evidence: 'invoice' },
+        { label: '광고비(검색·쇼핑광고)', gross: 2640000, evidence: 'invoice' },
+        { label: '포장·부자재', gross: 1320000, evidence: 'card' },
+        { label: '택배비', gross: 3300000, evidence: 'card' },
+        { label: '접대비', gross: 600000, evidence: 'nondeduct' },
+        { label: '증빙 못 받은 매입', gross: 1200000, evidence: 'none' }
+      ]
+    });
+  }
+
+  /* ------------------------------------------------------------------ sales */
+
+  /* 증빙별 매출을 공급대가·공급가액·매출세액으로 나눈다.
+   * 매출세액은 발급 여부와 무관하게 발생한다(미발급이면 가산세가 붙을 뿐). */
+  function salesSummary(c) {
+    c = c && c.sales ? c : normalize(c);
+    var rows = [], i, kind, gross, supply, vat;
+    var taxableGross = 0, exemptGross = 0, totalGross = 0;
+    var outputVat = 0, supplyTotal = 0, cardBase = 0;
+
+    for (i = 0; i < SALES_KINDS.length; i++) {
+      kind = SALES_KINDS[i];
+      gross = c.sales[kind.key] || 0;
+      if (kind.exempt) {
+        supply = gross;
+        vat = 0;
+        exemptGross += gross;
+      } else {
+        supply = gross * 100 / 110;   /* 공급가액 = 공급대가 × 100/110 */
+        vat = gross / 11;
+        taxableGross += gross;
+        outputVat += vat;
+        supplyTotal += supply;
+        if (kind.key === 'card' || kind.key === 'cash') { cardBase += gross; }
+      }
+      totalGross += gross;
+      rows.push({
+        key: kind.key,
+        label: kind.label,
+        gross: gross,
+        supply: supply,
+        vat: vat,
+        sharePct: 0,
+        exempt: !!kind.exempt
+      });
+    }
+    for (i = 0; i < rows.length; i++) {
+      rows[i].sharePct = totalGross > 0 ? rows[i].gross / totalGross * 100 : 0;
+    }
+
+    return {
+      rows: rows,
+      taxableGross: taxableGross,
+      exemptGross: exemptGross,
+      totalGross: totalGross,
+      supplyTotal: supplyTotal,
+      outputVat: outputVat,
+      /* 공급대가 대비 매출세액 비율: 9.09%다. 10%로 착각하는 지점. */
+      outputVatOnGrossPct: taxableGross > 0 ? outputVat / taxableGross * 100 : 0,
+      cardBase: cardBase,
+      exemptSharePct: totalGross > 0 ? exemptGross / totalGross * 100 : 0
+    };
+  }
+
+  /* -------------------------------------------------------------- purchases */
+
+  /* 매입 줄을 증빙별로 합치고, 유형에 따라 공제되는 세액을 계산한다.
+   * 일반과세자: 세금계산서는 전액, 카드는 명세서 제출 시 전액, 나머지는 0.
+   * 간이과세자: 세금계산서·카드 모두 공급대가의 0.5%(합계표·명세서 제출 시). */
+  function purchasesSummary(c) {
+    c = c && c.purchases ? c : normalize(c);
+    var S = salesSummary(c);
+    var taxableShare = (S.taxableGross + S.exemptGross) > 0
+      ? S.taxableGross / (S.taxableGross + S.exemptGross) : 1;
+    var allocPct = c.exemptRatioAllocation ? taxableShare : 1;
+
+    var rows = [], i, line, vatFull, vatGeneral, creditSimplified, lost;
+    var totals = {
+      gross: 0, deductibleGross: 0, generalInputVat: 0, simplifiedCredit: 0,
+      nondeductGross: 0, noEvidenceGross: 0, cardGross: 0, invoiceGross: 0,
+      commonGross: 0, commonAllocPct: allocPct * 100
+    };
+
+    for (i = 0; i < c.purchases.length; i++) {
+      line = c.purchases[i];
+      vatFull = line.gross / 11;                       /* 부가세 포함액의 1/11 */
+      if (line.evidence === 'invoice') {
+        vatGeneral = vatFull;
+        creditSimplified = line.gross * RULES.simplifiedInputCreditPct / 100;
+        totals.invoiceGross += line.gross;
+      } else if (line.evidence === 'card') {
+        vatGeneral = c.cardSlipPurchaseCredit ? vatFull : 0;
+        creditSimplified = line.gross * RULES.simplifiedInputCreditPct / 100;
+        totals.cardGross += line.gross;
+      } else if (line.evidence === 'nondeduct') {
+        vatGeneral = 0;                                   /* 제39조 불공제 */
+        creditSimplified = 0;
+        totals.nondeductGross += line.gross;
+      } else {
+        vatGeneral = 0;                                   /* 증빙 없음 = 공제 없음 */
+        creditSimplified = 0;
+        totals.noEvidenceGross += line.gross;
+      }
+      if (line.common) {
+        vatGeneral = vatGeneral * allocPct;               /* 공통매입세액 안분 */
+        creditSimplified = creditSimplified * allocPct;
+        totals.commonGross += line.gross;
+      }
+      lost = vatFull - vatGeneral;                        /* 못 받은 매입세액 */
+      totals.gross += line.gross;
+      totals.generalInputVat += vatGeneral;
+      totals.simplifiedCredit += creditSimplified;
+
+      rows.push({
+        label: line.label,
+        gross: line.gross,
+        evidence: line.evidence,
+        common: !!line.common,
+        vatFull: vatFull,
+        generalVat: vatGeneral,
+        simplifiedCredit: creditSimplified,
+        lostVat: lost,
+        deductible: vatGeneral > 0
+      });
+    }
+
+    totals.deductibleGross = totals.invoiceGross + totals.cardGross;
+    totals.lostGeneralVat = totals.gross / 11 - totals.generalInputVat;
+    totals.lostSharePct = totals.gross > 0 ? totals.lostGeneralVat / (totals.gross / 11) * 100 : 0;
+
+    return { rows: rows, totals: totals, taxableShare: taxableShare };
+  }
+
+  /* ------------------------------------------------------- credit & compute */
+
+  /* 신용카드매출전표 등 발행세액공제. 납부세액을 한도로 하고 초과분은 사라진다. */
+  function cardCredit(c, baseBeforeCredit) {
+    var S = salesSummary(c);
+    var raw = S.cardBase * RULES.cardCreditPct / 100;
+    var capped = Math.min(raw, RULES.cardCreditCapWon);
+    var eligible = c.cardCreditEligible && c.priorYearSupplyValue <= RULES.cardCreditExcludeSupplyValue;
+    var before = baseBeforeCredit;
+    if (!eligible) {
+      return { eligible: false, base: S.cardBase, raw: raw, cappedByLimit: capped,
+               applied: 0, lostToCap: 0, lostToTax: 0, capReached: false };
+    }
+    if (before <= 0) {
+      return { eligible: true, base: S.cardBase, raw: raw, cappedByLimit: capped,
+               applied: 0, lostToCap: raw - capped, lostToTax: capped, capReached: raw > RULES.cardCreditCapWon };
+    }
+    var applied = Math.min(capped, before);
+    return {
+      eligible: true,
+      base: S.cardBase,
+      raw: raw,
+      cappedByLimit: capped,
+      applied: applied,
+      lostToCap: raw - capped,
+      lostToTax: capped - applied,
+      capReached: raw > RULES.cardCreditCapWon
+    };
+  }
+
+  function generalVat(cfg) {
+    var c = normalize(cfg);
+    var S = salesSummary(c);
+    var P = purchasesSummary(c);
+    var beforeCredit = S.outputVat - P.totals.generalInputVat;
+    var credit = cardCredit(c, beforeCredit);
+    var rawTax = beforeCredit - credit.applied;
+    return {
+      type: 'general',
+      sales: S,
+      purchases: P,
+      outputVat: S.outputVat,
+      inputVat: P.totals.generalInputVat,
+      beforeCredit: beforeCredit,
+      cardCredit: credit,
+      rawTax: rawTax,
+      payable: Math.max(0, rawTax),
+      refund: Math.max(0, -rawTax),
+      payableWon: floorWon(Math.max(0, rawTax)),
+      refundWon: floorWon(Math.max(0, -rawTax)),
+      taxableBase: S.supplyTotal
+    };
+  }
+
+  function simplifiedVat(cfg) {
+    var c = normalize(cfg);
+    var S = salesSummary(c);
+    var P = purchasesSummary(c);
+    var rate = c.industryRatePct;
+    var outputVat = S.taxableGross * rate / 100 * RULES.standardRatePct / 100;
+    var exempt = S.taxableGross < RULES.simplifiedExemptGross;
+    var inventoryAdd = exempt ? c.inventoryAddBack / 11 : 0;
+    var beforeCredit = outputVat - P.totals.simplifiedCredit;
+    var credit = cardCredit(c, beforeCredit);
+    var rawTax = exempt ? 0 : (beforeCredit - credit.applied) + inventoryAdd;
+    return {
+      type: 'simplified',
+      sales: S,
+      purchases: P,
+      valueAddRatePct: rate,
+      outputVat: outputVat,
+      inputCredit: P.totals.simplifiedCredit,
+      beforeCredit: beforeCredit,
+      cardCredit: credit,
+      exemptFromPayment: exempt,
+      inventoryAddBack: inventoryAdd,
+      rawTax: Math.max(0, rawTax),
+      payable: Math.max(0, rawTax),
+      refund: 0,
+      payableWon: floorWon(Math.max(0, rawTax)),
+      refundWon: 0,
+      taxableBase: S.taxableGross
+    };
+  }
+
+  /* -------------------------------------------------------------- eligibility */
+
+  function eligibility(cfg) {
+    var c = normalize(cfg);
+    /* 부동산임대업·과세유흥장소만 기준금액이 4,800만원이다. */
+    var threshold = c.rentalOrEntertainment
+      ? RULES.simplifiedRentalThresholdGross : RULES.simplifiedThresholdGross;
+    var excluded = c.industry === 'manufacture'; /* 제조업은 간이과세 배제 업종(국세청 고시) */
+    var eligible = c.priorYearGross < threshold;
+    return {
+      thresholdGross: threshold,
+      priorYearGross: c.priorYearGross,
+      simplifiedEligible: eligible && !excluded,
+      overThreshold: c.priorYearGross >= threshold,
+      gapToThreshold: Math.max(0, threshold - c.priorYearGross),
+      excludedIndustry: excluded,
+      rentalOrEntertainment: c.rentalOrEntertainment,
+      einvoiceRequired: c.priorYearSupplyValue >= RULES.einvoiceThresholdSupply,
+      einvoiceThresholdSupply: RULES.einvoiceThresholdSupply,
+      receiptOnly: c.type === 'simplified' && c.priorYearGross < RULES.receiptOnlyThresholdGross,
+      cardCreditEligible: c.priorYearSupplyValue <= RULES.cardCreditExcludeSupplyValue,
+      filingDeadline: filingDeadline(c.periodEnd),
+      filingPeriod: filingPeriodLabel(c)
+    };
+  }
+
+  /* 과세기간 종료일 + 25일. 그 날이 토·일요일이면 다음 평일로 밀린다.
+   * 2025-12-31 종료 → 2026-01-25(일) → 2026-01-26(월). */
+  function filingDeadline(periodEnd) {
+    var s = parseDate(periodEnd);
+    if (s === null) { return null; }
+    s += RULES.filingDayOfMonth;
+    var w = weekdaySerial(s);
+    var guard = 0;
+    while ((w === 0 || w === 6) && guard < 7) {
+      s += 1;
+      w = weekdaySerial(s);
+      guard++;
+    }
+    var d = civilFromDays(s);
+    return {
+      date: pad4(d[0]) + '-' + pad2(d[1]) + '-' + pad2(d[2]),
+      weekday: ['일', '월', '화', '수', '목', '금', '토'][w],
+      shiftedDays: guard
+    };
+  }
+
+  function filingPeriodLabel(c) {
+    if (c.type === 'simplified') {
+      return String(c.periodEnd).slice(0, 4) + '년 1월 1일~12월 31일 (간이과세 연간)';
+    }
+    var p = String(c.periodEnd).split('-');
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10);
+    if (m === 6) { return y + '년 1월 1일~6월 30일 (제1기 확정)'; }
+    return y + '년 7월 1일~12월 31일 (제2기 확정)';
+  }
+
+  /* ------------------------------------------------------------ date helpers */
+
+  function daysInMonth(y, m) {
+    if (m === 2) { return ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0) ? 29 : 28; }
+    return [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+  }
+
+  function daysFromCivil(y, m, d) {
+    y -= m <= 2 ? 1 : 0;
+    var era = Math.floor(y / 400);
+    var yoe = y - era * 400;
+    var mp = (m + 9) % 12;
+    var doy = Math.floor((153 * mp + 2) / 5) + d - 1;
+    var doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;
+    return era * 146097 + doe - 719468;
+  }
+
+  function civilFromDays(z) {
+    z += 719468;
+    var era = Math.floor(z / 146097);
+    var doe = z - era * 146097;
+    var yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524)
+      - Math.floor(doe / 146096)) / 365);
+    var y = yoe + era * 400;
+    var doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));
+    var mp = Math.floor((5 * doy + 2) / 153);
+    var d = doy - Math.floor((153 * mp + 2) / 5) + 1;
+    var m = mp + (mp < 10 ? 3 : -9);
+    return [y + (m <= 2 ? 1 : 0), m, d];
+  }
+
+  function serial(y, m, d) { return daysFromCivil(y, m, d); }
+
+  function parseDate(dateStr) {
+    var p = String(dateStr).split('-');
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if (!isFinite(y) || !isFinite(m) || !isFinite(d)) { return null; }
+    if (m < 1 || m > 12 || d < 1 || d > daysInMonth(y, m)) { return null; }
+    return daysFromCivil(y, m, d);
+  }
+
+  /* 1970-01-01(serial 0)은 목요일(4). */
+  function weekdaySerial(z) { return ((z % 7) + 11) % 7; }
+
+  function weekday(y, m, d) { return weekdaySerial(daysFromCivil(y, m, d)); }
+
+  /* "YYYY-MM-DD" + 일수 → "YYYY-MM-DD" */
+  function addDays(dateStr, days) {
+    var s = parseDate(dateStr);
+    if (s === null) { return null; }
+    var out = civilFromDays(s + (days || 0));
+    return pad4(out[0]) + '-' + pad2(out[1]) + '-' + pad2(out[2]);
+  }
+
+  function pad2(x) { return (x < 10 ? '0' : '') + x; }
+  function pad4(x) { return String(x); }
+
+  /* ------------------------------------------------------------- penalties */
+
+  /* 신고를 늦게 하거나 적게 신고했을 때의 추가 부담(가산세).
+   * 납부지연가산세는 납부할 세액 × 0.022% × 일수. */
+  function penalty(cfg, daysLate, underPct) {
+    var R = calculate(cfg);
+    var tax = R.payableWon;
+    daysLate = Math.max(0, Math.round(Number(daysLate) || 0));
+    underPct = clamp(Number(underPct === undefined ? 0 : underPct) || 0, 0, 100);
+    var lateInterest = tax * RULES.latePaymentDailyPct / 100 * daysLate;
+    var noReturn = daysLate > 0 ? tax * RULES.noReturnPenaltyPct / 100 : 0;
+    var under = tax * underPct / 100 * RULES.underReportPenaltyPct / 100;
+    var total = lateInterest + noReturn + under;
+    return {
+      tax: tax,
+      daysLate: daysLate,
+      lateInterest: lateInterest,
+      noReturnPenalty: noReturn,
+      underReportPenalty: under,
+      underPct: underPct,
+      total: total,
+      totalWon: floorWon(total),
+      grandTotalWon: floorWon(tax + total)
+    };
+  }
+
+  /* ---------------------------------------------------------------- compare */
+
+  /* 같은 매출·매입을 일반과세와 간이과세로 각각 계산해 차이를 보여준다.
+   * 간이과세 대상이 아니어도 "얼마나 차이 나는지"는 알아 둘 값이다. */
+  function compare(cfg) {
+    var c = normalize(cfg);
+    var g = generalVat(c);
+    var s = simplifiedVat(c);
+    var e = eligibility(c);
+    var diff = g.payableWon - s.payableWon;
+    return {
+      general: g,
+      simplified: s,
+      eligibility: e,
+      diffWon: diff,
+      cheaper: diff > 0 ? 'simplified' : (diff < 0 ? 'general' : 'same'),
+      cheaperByWon: Math.abs(diff),
+      diffPct: g.payableWon > 0 ? diff / g.payableWon * 100 : 0,
+      thresholdHeadroomWon: e.gapToThreshold
+    };
+  }
+
+  /* ------------------------------------------------------------- evidence gap */
+
+  /* 증빙을 못 받은 매입이 만드는 추가 부담과, 그것을 메우면 줄어드는 세액. */
+  function evidenceGap(cfg) {
+    var c = normalize(cfg);
+    var P = purchasesSummary(c);
+    var missing = 0, nondeduct = 0, i, line;
+    for (i = 0; i < c.purchases.length; i++) {
+      line = c.purchases[i];
+      if (line.evidence === 'none') { missing += line.gross; }
+      if (line.evidence === 'nondeduct') { nondeduct += line.gross; }
+    }
+    var rate = c.type === 'simplified'
+      ? RULES.simplifiedInputCreditPct / 100
+      : 1 / 11;
+    var lossMissing = missing * rate;
+    var lossNondeduct = c.type === 'simplified' ? 0 : nondeduct / 11;
+    var fixable = missing * rate;
+    return {
+      missingGross: missing,
+      nondeductGross: nondeduct,
+      lossMissing: lossMissing,
+      lossNondeduct: lossNondeduct,
+      lossMissingWon: floorWon(lossMissing),
+      totalLossWon: floorWon(lossMissing + lossNondeduct),
+      fixableWon: floorWon(fixable),
+      fixableSharePct: (lossMissing + lossNondeduct) > 0 ? fixable / (lossMissing + lossNondeduct) * 100 : 0
+    };
+  }
+
+  /* --------------------------------------------------------------- reserve */
+
+  /* 부가세는 매출의 10%가 아니다. 실제 납부액을 개월 수로 나눠 매달 따로 적립하고,
+   * "매출의 10% 적립"과 얼마나 차이 나는지 보여준다. */
+  function reserve(cfg) {
+    var c = normalize(cfg);
+    var R = calculate(c);
+    var tax = R.payableWon;
+    var months = c.months;
+    var perMonth = tax / months;
+    var naive = R.result.taxableBase * RULES.standardRatePct / 100;
+    return {
+      taxWon: tax,
+      months: months,
+      perMonthWon: floorWon(perMonth),
+      perMonthExact: perMonth,
+      naiveReserveWon: floorWon(naive),
+      naiveGapWon: floorWon(naive) - tax,
+      overReservePct: tax > 0 ? (floorWon(naive) - tax) / tax * 100 : 0,
+      alreadyPaid: c.alreadyPaid,
+      shortfallWon: Math.max(0, tax - c.alreadyPaid),
+      surplusWon: Math.max(0, c.alreadyPaid - tax),
+      ratioToSalesPct: R.result.taxableGross > 0 ? tax / R.result.taxableGross * 100 : 0
+    };
+  }
+
+  /* --------------------------------------------------------------- warnings */
+
+  function warnings(cfg) {
+    var c = normalize(cfg);
+    var R = calculate(c);
+    var e = eligibility(c);
+    var out = [];
+
+    if (c.type === 'general' && e.simplifiedEligible) {
+      out.push({ level: 'info', text: '직전연도 공급대가가 1억 400만원 미만이라 간이과세 대상입니다. 같은 숫자로 비교해 보세요.' });
+    }
+    if (c.type === 'simplified' && !e.simplifiedEligible) {
+      out.push({ level: 'warn', text: '직전연도 공급대가가 1억 400만원 이상이면 간이과세를 유지할 수 없습니다(7월 1일 일반과세 전환).' });
+    }
+    if (c.type === 'simplified' && R.result.exemptFromPayment) {
+      out.push({ level: 'info', text: '공급대가 4,800만원 미만이라 납부의무가 면제됩니다. 다만 재고품 매입세액은 따로 더해집니다.' });
+    }
+    if (e.einvoiceRequired && c.type === 'general') {
+      out.push({ level: 'info', text: '직전연도 공급가액 8천만원 이상 개인사업자는 전자세금계산서 발급 의무가 있습니다.' });
+    }
+    if (R.result.refund > 0) {
+      out.push({ level: 'info', text: '환급이 계산됩니다. 환급은 세금계산서 등 적격증빙을 갖춘 매입세액만 인정됩니다.' });
+    }
+    if (R.cardCredit.capReached && R.cardCredit.lostToCap > 0) {
+      out.push({ level: 'warn', text: '신용카드매출전표 등 발행세액공제가 연 1,000만원 한도에 걸려 ' + fmtWon(R.cardCredit.lostToCap) + '을 공제하지 못합니다.' });
+    }
+    if (!R.cardCredit.eligible) {
+      out.push({ level: 'warn', text: '직전연도 공급가액이 10억원을 넘어 카드·현금영수증 발행세액공제 대상이 아닙니다.' });
+    }
+    var gap = evidenceGap(c);
+    if (gap.missingGross > 0) {
+      out.push({ level: 'warn', text: '증빙 없는 매입 ' + fmtWon(gap.missingGross) + ' 때문에 ' + fmtWon(gap.lossMissingWon) + '을 더 냅니다.' });
+    }
+    if (gap.nondeductGross > 0) {
+      out.push({ level: 'info', text: '접대비·비영업용 승용차 등 불공제 매입 ' + fmtWon(gap.nondeductGross) + '은 매입세액 공제가 되지 않습니다.' });
+    }
+    var S = salesSummary(c);
+    if (S.rows[3].gross > 0) {
+      out.push({ level: 'warn', text: '증빙 없이 받은 매출 ' + fmtWon(S.rows[3].gross) + '은 매출세액은 그대로인데 매입증빙 가산세·소득세 위험이 따로 붙습니다.' });
+    }
+    if (c.type === 'general' && S.exemptGross > 0) {
+      out.push({ level: 'info', text: '면세매출이 있어 공통매입세액을 과세·면세 비율로 안분했습니다(' + fmtPct(S.exemptSharePct, 1) + ' 면세).' });
+    }
+    return out;
+  }
+
+  /* ---------------------------------------------------------------- scenario */
+
+  /* 지금 숫자에서 손댈 수 있는 것만 레버로 만든다. */
+  function scenarios(cfg) {
+    var c = normalize(cfg);
+    var base = calculate(c);
+    var rows = [];
+
+    function add(key, label, note, mutate) {
+      var copy = JSON.parse(JSON.stringify(c));
+      mutate(copy);
+      var r = calculate(copy);
+      rows.push({
+        key: key,
+        label: label,
+        note: note,
+        taxWon: r.payableWon,
+        deltaWon: r.payableWon - base.payableWon,
+        deltaPct: base.payableWon > 0 ? (r.payableWon - base.payableWon) / base.payableWon * 100 : 0
+      });
+    }
+
+    add('base', '지금 숫자', '입력한 그대로', function () {});
+
+    add('evidence', '증빙 없는 매입 50% 확보', '세금계산서를 받아 두면 1/11이 돌아온다', function (x) {
+      var i;
+      for (i = 0; i < x.purchases.length; i++) {
+        if (x.purchases[i].evidence === 'none') {
+          var moved = x.purchases[i].gross * 0.5;
+          x.purchases[i].gross = x.purchases[i].gross - moved;
+          x.purchases.push({ label: '추가 확보한 매입', gross: moved, evidence: 'invoice' });
+          break;
+        }
+      }
+    });
+
+    add('card-mix', '카드·현금영수증 매출 +10%p', '증빙 없는 매출을 카드로 돌린다', function (x) {
+      var move = (x.sales.invoice + x.sales.cash + x.sales.card + x.sales.none) * 0.1;
+      var take = Math.min(move, x.sales.none);
+      x.sales.none -= take;
+      x.sales.card += take;
+    });
+
+    add('commission', '수수료·광고 10% 절감', '판매수수료율·광고비를 10% 줄인다', function (x) {
+      var i;
+      for (i = 0; i < x.purchases.length; i++) {
+        if (x.purchases[i].evidence === 'invoice' && !x.purchases[i].common) {
+          x.purchases[i].gross = x.purchases[i].gross * 0.9;
+        }
+      }
+    });
+
+    add('simplified', '간이과세로 계산하면', '대상이 되는 경우에만 실제 선택지', function (x) {
+      x.type = 'simplified';
+    });
+
+    return { base: base, rows: rows };
+  }
+
+  /* -------------------------------------------------------------- calculate */
+
+  /* 유형에 맞는 계산을 고르고 결과를 한 모양으로 돌려준다. */
+  function calculate(cfg) {
+    var c = normalize(cfg);
+    var result = c.type === 'simplified' ? simplifiedVat(c) : generalVat(c);
+    var e = eligibility(c);
+    var S = result.sales;
+    var P = result.purchases;
+    return {
+      version: VERSION,
+      type: c.type,
+      industry: c.industry,
+      industryRatePct: c.industryRatePct,
+      result: {
+        outputVat: result.outputVat,
+        inputVat: result.inputVat !== undefined ? result.inputVat : result.inputCredit,
+        credit: result.cardCredit.applied,
+        beforeCredit: result.beforeCredit,
+        cardCredit: result.cardCredit,
+        payable: result.payable,
+        payableWon: result.payableWon,
+        refundWon: result.refundWon,
+        refund: result.refund,
+        taxableBase: result.taxableBase,
+        taxableGross: S.taxableGross,
+        exemptGross: S.exemptGross,
+        totalGross: S.totalGross,
+        salesRows: S.rows,
+        purchaseRows: P.rows,
+        purchaseTotals: P.totals,
+        exemptFromPayment: !!result.exemptFromPayment
+      },
+      cardCredit: result.cardCredit,
+      eligibility: e,
+      // convenience aliases
+      payableWon: result.payableWon,
+      refundWon: result.refundWon,
+      outputVat: result.outputVat,
+      inputVat: result.inputVat !== undefined ? result.inputVat : result.inputCredit,
+      taxableBase: result.taxableBase
+    };
+  }
+
+  /* ----------------------------------------------------------- formatting */
+
+  function fmtWon(x) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    var neg = x < 0;
+    var s = Math.abs(Math.round(x)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s + '원';
+  }
+
+  function fmtNum(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = d === undefined ? 0 : d;
+    var neg = x < 0;
+    var s = Math.abs(x).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  }
+
+  function fmtPct(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = d === undefined ? 1 : d;
+    return fmtNum(x, d) + '%';
+  }
+
+  return {
+    VERSION: VERSION,
+    RULES: RULES,
+    INDUSTRIES: INDUSTRIES,
+    SALES_KINDS: SALES_KINDS,
+    normalize: normalize,
+    sampleConfig: sampleConfig,
+    salesSummary: salesSummary,
+    purchasesSummary: purchasesSummary,
+    generalVat: generalVat,
+    simplifiedVat: simplifiedVat,
+    calculate: calculate,
+    compare: compare,
+    eligibility: eligibility,
+    evidenceGap: evidenceGap,
+    reserve: reserve,
+    penalty: penalty,
+    scenarios: scenarios,
+    warnings: warnings,
+    filingDeadline: filingDeadline,
+    addDays: addDays,
+    weekday: weekday,
+    floorWon: floorWon,
+    fmtWon: fmtWon,
+    fmtNum: fmtNum,
+    fmtPct: fmtPct
+  };
+})();
+
+if (typeof module !== 'undefined' && module.exports) { module.exports = VatKit; }
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = VatKit;
+  var SAMPLE = E.sampleConfig();
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (text !== undefined) { n.textContent = text; }
+    return n;
+  }
+  function won(x) { return E.fmtWon(x); }
+  function pct(x, d) { return E.fmtPct(x, d); }
+
+  /* ---------- 상태 ---------- */
+  var state = null;
+
+  function blank() {
+    return {
+      type: 'general', periodEnd: '2025-12-31', industry: 'retail',
+      priorYearGross: 0, priorYearSupplyValue: 0,
+      sales: { invoice: 0, cash: 0, card: 0, none: 0, exempt: 0 },
+      purchases: [{ label: '상품 매입', gross: 0, evidence: 'invoice', common: false }],
+      cardCreditEligible: true, cardSlipPurchaseCredit: true, exemptRatioAllocation: true
+    };
+  }
+
+  function fromSample() {
+    var s = JSON.parse(JSON.stringify(SAMPLE));
+    var out = blank();
+    out.type = 'general';
+    out.periodEnd = '2025-12-31';
+    out.industry = 'retail';
+    out.priorYearGross = 78000000;
+    out.priorYearSupplyValue = 70909091;
+    out.sales = { invoice: 24000000, cash: 6000000, card: 39600000, none: 3600000, exempt: 0 };
+    out.purchases = s.purchases.map(function (p) {
+      return { label: p.label, gross: p.gross, evidence: p.evidence, common: false };
+    });
+    return out;
+  }
+
+  function save() {
+    try { localStorage.setItem('vatkit2026.state', JSON.stringify(state)); } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem('vatkit2026.state');
+      if (raw) { return JSON.parse(raw); }
+    } catch (e) {}
+    return null;
+  }
+
+  /* ---------- 상단 ---------- */
+  function initSelects() {
+    var sel = $('industry');
+    E.INDUSTRIES.forEach(function (ind) {
+      var o = el('option', null, ind.label + ' — ' + ind.ratePct + '%');
+      o.value = ind.key;
+      sel.appendChild(o);
+    });
+  }
+
+  /* ---------- 입력 화면 ---------- */
+  function renderInputs() {
+    $('periodEnd').value = state.periodEnd;
+    $('industry').value = state.industry;
+    $('priorYearGross').value = state.priorYearGross;
+    $('priorYearSupplyValue').value = state.priorYearSupplyValue;
+    ['invoice', 'cash', 'card', 'none', 'exempt'].forEach(function (k) {
+      $('sales_' + k).value = state.sales[k] || 0;
+    });
+    Array.prototype.forEach.call($('typeRow').children, function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-type') === state.type));
+    });
+    renderPurchases();
+  }
+
+  function renderPurchases() {
+    var host = $('purchaseRows');
+    host.textContent = '';
+    state.purchases.forEach(function (line, i) {
+      var row = el('div', 'prow');
+      var l = el('label', 'pl');
+      l.appendChild(el('span', null, '항목'));
+      var label = el('input');
+      label.type = 'text';
+      label.value = line.label;
+      label.setAttribute('data-i', i);
+      label.setAttribute('data-f', 'label');
+      l.appendChild(label);
+      row.appendChild(l);
+
+      var g = el('label', 'pg');
+      g.appendChild(el('span', null, '금액(부가세 포함)'));
+      var gross = el('input');
+      gross.type = 'number';
+      gross.min = '0';
+      gross.step = '1000';
+      gross.value = line.gross;
+      gross.setAttribute('data-i', i);
+      gross.setAttribute('data-f', 'gross');
+      g.appendChild(gross);
+      row.appendChild(g);
+
+      var e = el('label', 'pe');
+      e.appendChild(el('span', null, '증빙'));
+      var sel = el('select');
+      sel.setAttribute('data-i', i);
+      sel.setAttribute('data-f', 'evidence');
+      [['invoice', '세금계산서'], ['card', '카드·현금영수증'], ['none', '증빙 없음'], ['nondeduct', '불공제(접대비 등)']]
+        .forEach(function (opt) {
+          var o = el('option', null, opt[1]);
+          o.value = opt[0];
+          sel.appendChild(o);
+        });
+      sel.value = line.evidence;
+      e.appendChild(sel);
+      row.appendChild(e);
+
+      var del = el('button', 'del', '×');
+      del.type = 'button';
+      del.setAttribute('aria-label', '줄 삭제');
+      del.setAttribute('data-del', i);
+      row.appendChild(del);
+      host.appendChild(row);
+    });
+  }
+
+  /* ---------- 계산 ---------- */
+  function calc() {
+    var cfg = JSON.parse(JSON.stringify(state));
+    return E.calculate(cfg);
+  }
+  function currentCfg() { return JSON.parse(JSON.stringify(state)); }
+
+  /* ---------- 결과 화면 ---------- */
+  function renderResult() {
+    var r = calc();
+    var res = r.result;
+    var kpi = $('kpiResult');
+    kpi.textContent = '';
+
+    function box(k, v, d, cls) {
+      var b = el('div', 'box');
+      b.appendChild(el('div', 'k', k));
+      b.appendChild(el('div', 'v ' + (cls || ''), v));
+      if (d) { b.appendChild(el('div', 'd', d)); }
+      kpi.appendChild(b);
+    }
+    box('납부할 세액', won(res.payableWon), '원 미만 절사', 'big');
+    box('매출세액 − 매입세액', won(res.beforeCredit), res.payableWon === 0 && res.refundWon > 0 ? '환급 ' + won(res.refundWon) : '공제 전 금액');
+    box('카드·현금영수증 공제', won(res.cardCredit.applied), '발행액의 1.3%, 연 1,000만원 한도', 'ok');
+    box('매출 대비 납부세액', pct(res.taxableGross > 0 ? res.payableWon / res.taxableGross * 100 : 0, 2), '통장에 들어온 매출 기준');
+
+    var tbody = $('calcTable').querySelector('tbody');
+    tbody.textContent = '';
+    function row(a, b, cls) {
+      var tr = el('tr', cls);
+      tr.appendChild(el('td', null, a));
+      var td = el('td', 'num', b);
+      td.colSpan = 3;
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    }
+    row('과세 매출 공급대가', won(res.taxableGross));
+    if (state.type === 'general') {
+      row('과세표준(공급가액)', won(res.taxableBase));
+      row('매출세액 (공급가액 × 10%)', won(res.outputVat));
+      row('매입세액 (세금계산서·카드분)', '− ' + won(res.inputVat));
+      row('카드·현금영수증 발행세액공제', '− ' + won(res.cardCredit.applied));
+    } else {
+      row('과세표준(공급대가 합계)', won(res.taxableBase));
+      row('매출세액 (공급대가 × ' + pct(r.industryRatePct, 0) + ' × 10%)', won(res.outputVat));
+      row('매입 공제 (증빙 갖춘 매입 × 0.5%)', '− ' + won(res.inputVat));
+      row('카드·현금영수증 발행세액공제', '− ' + won(res.cardCredit.applied));
+    }
+    row(res.refundWon > 0 ? '환급 예상액' : '납부할 세액', won(res.refundWon > 0 ? res.refundWon : res.payableWon), 'total');
+
+    var note = $('resultNote');
+    if (state.type === 'general') {
+      note.innerHTML = '매출세액은 <b>공급대가의 9.09%</b>입니다(1/11). 10%로 잡으면 ' + won(res.taxableGross * 0.1) +
+        '이 되어 ' + won(res.taxableGross * 0.1 - res.outputVat) + '을 더 내는 셈이 됩니다.';
+    } else {
+      note.innerHTML = '간이과세는 <b>과세표준이 공급대가</b>이고, 업종별 부가가치율(' + pct(r.industryRatePct, 0) +
+        ')을 곱합니다. 매입은 증빙을 갖춰도 <b>0.5%</b>만 공제됩니다.';
+    }
+
+    var st = $('salesTable').querySelector('tbody');
+    st.textContent = '';
+    res.salesRows.forEach(function (s) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, s.label));
+      tr.appendChild(el('td', 'num', won(s.gross)));
+      tr.appendChild(el('td', 'num', won(s.supply)));
+      tr.appendChild(el('td', 'num', won(s.vat)));
+      st.appendChild(tr);
+    });
+
+    var pt = $('purchaseTable').querySelector('tbody');
+    pt.textContent = '';
+    res.purchaseRows.forEach(function (p) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, p.label));
+      tr.appendChild(el('td', 'num', won(p.gross)));
+      tr.appendChild(el('td', 'num', won(state.type === 'general' ? p.generalVat : p.simplifiedCredit)));
+      tr.appendChild(el('td', 'num', won(state.type === 'general' ? p.lostVat : 0)));
+      pt.appendChild(tr);
+    });
+    var sum = el('tr', 'total');
+    sum.appendChild(el('td', null, '합계'));
+    sum.appendChild(el('td', 'num', won(res.purchaseTotals.gross)));
+    sum.appendChild(el('td', 'num', won(res.inputVat)));
+    sum.appendChild(el('td', 'num', won(state.type === 'general' ? res.purchaseTotals.lostGeneralVat : 0)));
+    pt.appendChild(sum);
+  }
+
+  /* ---------- 비교 ---------- */
+  function renderCompare() {
+    var c = E.compare(currentCfg());
+    var t = $('compareTable').querySelector('tbody');
+    t.textContent = '';
+    function row(label, a, b, d) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, label));
+      tr.appendChild(el('td', 'num', a));
+      tr.appendChild(el('td', 'num', b));
+      tr.appendChild(el('td', 'num', d));
+      t.appendChild(tr);
+    }
+    row('매출세액', won(c.general.outputVat), won(c.simplified.outputVat), won(c.simplified.outputVat - c.general.outputVat));
+    row('매입 공제', won(c.general.inputVat), won(c.simplified.inputCredit), won(c.simplified.inputCredit - c.general.inputVat));
+    row('카드·현금영수증 공제', won(c.general.cardCredit.applied), won(c.simplified.cardCredit.applied), won(c.simplified.cardCredit.applied - c.general.cardCredit.applied));
+    row('납부할 세액', won(c.general.payableWon), won(c.simplified.payableWon), won(c.simplified.payableWon - c.general.payableWon));
+    var tr = el('tr', 'total');
+    tr.appendChild(el('td', null, c.cheaper === 'same' ? '차이 없음' : (c.cheaper === 'simplified' ? '간이과세가 유리' : '일반과세가 유리')));
+    var td = el('td', 'num', won(c.cheaperByWon));
+    td.colSpan = 3;
+    tr.appendChild(td);
+    t.appendChild(tr);
+
+    var e = c.eligibility;
+    $('compareNote').innerHTML = e.simplifiedEligible
+      ? '직전연도 공급대가 ' + won(e.priorYearGross) + '으로 <b>간이과세 기준(' + won(e.thresholdGross) + ') 미만</b>입니다. 다만 일반과세자는 임의로 간이과세로 바꿀 수 없고, 다음 해 7월 1일에 자동 전환됩니다.'
+      : '직전연도 공급대가 ' + won(e.priorYearGross) + '으로 <b>간이과세 기준(' + won(e.thresholdGross) + ')을 넘었습니다</b>. 간이과세는 선택지가 아닙니다.';
+
+    var et = $('eligibleTable').querySelector('tbody');
+    et.textContent = '';
+    function erow(k, v, ok) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, k));
+      var td = el('td', 'num', v);
+      td.colSpan = 2;
+      if (ok === true) { td.style.color = 'var(--ok)'; }
+      if (ok === false) { td.style.color = 'var(--warn)'; }
+      tr.appendChild(td);
+      et.appendChild(tr);
+    }
+    erow('간이과세 기준 공급대가', won(e.thresholdGross) + (e.rentalOrEntertainment ? ' (부동산임대·유흥장소 4,800만원)' : ''));
+    erow('직전연도 공급대가', won(e.priorYearGross) + ' → ' + (e.simplifiedEligible ? '간이과세 대상' : '대상 아님'), e.simplifiedEligible);
+    erow('기준까지 남은 매출', won(e.gapToThreshold));
+    erow('전자세금계산서 발급 의무', e.einvoiceRequired ? '있음 (직전연도 공급가액 8천만원 이상)' : '없음', !e.einvoiceRequired ? null : true);
+    erow('카드·현금영수증 발행세액공제', e.cardCreditEligible ? '대상 (직전연도 공급가액 10억원 이하)' : '대상 아님 (10억원 초과)', e.cardCreditEligible);
+    erow('신고기간', e.filingPeriod);
+    erow('신고·납부 기한', e.filingDeadline ? e.filingDeadline.date + ' (' + e.filingDeadline.weekday + ')' : '—');
+  }
+
+  /* ---------- 적립 ---------- */
+  function renderReserve() {
+    var r = E.reserve(currentCfg());
+    var kpi = $('kpiReserve');
+    kpi.textContent = '';
+    function box(k, v, d, cls) {
+      var b = el('div', 'box');
+      b.appendChild(el('div', 'k', k));
+      b.appendChild(el('div', 'v ' + (cls || ''), v));
+      if (d) { b.appendChild(el('div', 'd', d)); }
+      kpi.appendChild(b);
+    }
+    box('매달 떼어 둘 돈', won(r.perMonthWon), r.months + '개월로 나눈 값', 'big');
+    box('매출 대비 비율', pct(r.ratioToSalesPct, 2), '이번 과세기간 납부세액 ÷ 매출');
+    box('매출 10% 적립하면', won(r.naiveReserveWon), r.naiveGapWon >= 0 ? '실제보다 ' + won(r.naiveGapWon) + ' 많음' : '실제보다 ' + won(-r.naiveGapWon) + ' 적음');
+    box('이미 낸 세금', won(r.alreadyPaid), r.shortfallWon > 0 ? '부족 ' + won(r.shortfallWon) : '남음 ' + won(r.surplusWon));
+
+    var t = $('reserveTable').querySelector('tbody');
+    t.textContent = '';
+    function row(k, v) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, k));
+      var td = el('td', 'num', v);
+      td.colSpan = 2;
+      tr.appendChild(td);
+      t.appendChild(tr);
+    }
+    row('납부할 세액', won(r.taxWon));
+    row('과세기간 개월 수', r.months + '개월');
+    row('월 적립액', won(r.perMonthWon) + ' (' + E.fmtNum(r.perMonthExact, 0) + '원)');
+    row('매출 공급가액의 10%', won(r.naiveReserveWon));
+    row('그 차이', won(r.naiveGapWon));
+
+    $('reserveNote').innerHTML = '부가세는 매출의 10%가 아니라 <b>매출세액에서 매입세액·공제를 뺀 금액</b>입니다. 매입이 많은 달과 적은 달이 섞이므로, 월 적립액은 과세기간 전체로 나눠 잡는 편이 안전합니다.';
+
+    var p = E.penalty(currentCfg(), Number($('daysLate').value) || 0, Number($('underPct').value) || 0);
+    var pt = $('penaltyTable').querySelector('tbody');
+    pt.textContent = '';
+    function prow(k, v) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, k));
+      var td = el('td', 'num', v);
+      td.colSpan = 2;
+      tr.appendChild(td);
+      pt.appendChild(tr);
+    }
+    prow('납부지연가산세 (0.022%/일 × ' + p.daysLate + '일)', won(p.lateInterest));
+    prow('무신고 가산세 (20%)', won(p.noReturnPenalty));
+    prow('과소신고 가산세 (' + p.underPct + '% × 10%)', won(p.underReportPenalty));
+    prow('가산세 합계', won(p.totalWon));
+    var tot = el('tr', 'total');
+    tot.appendChild(el('td', null, '본세 + 가산세'));
+    var td = el('td', 'num', won(p.grandTotalWon));
+    td.colSpan = 2;
+    tot.appendChild(td);
+    pt.appendChild(tot);
+  }
+
+  /* ---------- 점검 ---------- */
+  function renderCheck() {
+    var w = E.warnings(currentCfg());
+    var list = $('warnList');
+    list.textContent = '';
+    if (!w.length) {
+      var li = el('li');
+      li.appendChild(el('span', 'tag info', 'OK'));
+      li.appendChild(el('span', null, '지금 입력에서는 걸리는 항목이 없습니다. 다만 증빙 요건은 손으로 확인하세요.'));
+      list.appendChild(li);
+    }
+    w.forEach(function (item) {
+      var li = el('li');
+      li.appendChild(el('span', 'tag ' + item.level, item.level === 'warn' ? '주의' : '참고'));
+      li.appendChild(el('span', null, item.text));
+      list.appendChild(li);
+    });
+
+    var items = [
+      ['매입처별 세금계산서합계표', '홈택스에서 자동으로 만들 수 있지만, 거래처 사업자등록번호가 빠지면 매입세액 공제가 통째로 부인될 수 있습니다(시행령 제114조 제5항).'],
+      ['카드·현금영수증 수령명세서', '매입 카드분을 공제받으려면 신용카드매출전표등 수령명세서를 제출해야 합니다.'],
+      ['증빙 없는 매출', '매출세액은 발급 여부와 무관하게 발생합니다. 미발급에는 가산세(2% 또는 1%)와 소득세 문제가 따로 붙습니다.'],
+      ['면세·과세 겸업', '공통매입세액을 실제 귀속으로 나누고, 나눌 수 없을 때만 매출 비율로 안분합니다. 이 계산기는 비율 안분만 합니다.'],
+      ['재고품 매입세액', '간이과세자가 납부의무 면제 구간이던 시기의 재고가 있으면 그 매입세액을 더해 계산합니다.'],
+      ['신고기한', '법정 기한은 과세기간 종료 후 25일입니다. 토·일요일이면 다음 평일로 밀리고, 홈택스 공지로 그 해 기한을 한 번 더 확인하세요.']
+    ];
+    var host = $('checklist');
+    host.textContent = '';
+    items.forEach(function (it) {
+      var d = el('details');
+      d.appendChild(el('summary', null, it[0]));
+      d.appendChild(el('p', null, it[1]));
+      host.appendChild(d);
+    });
+  }
+
+  /* ---------- 전체 렌더 ---------- */
+  function renderAll() {
+    var r = calc();
+    var d = r.eligibility.filingDeadline;
+    $('deadlineLine').textContent = d ? '신고·납부 기한 ' + d.date + ' (' + d.weekday + ')' : '';
+    renderResult();
+    renderCompare();
+    renderReserve();
+    renderCheck();
+    save();
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bind() {
+    Array.prototype.forEach.call(document.querySelectorAll('nav.tabs button'), function (b) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(document.querySelectorAll('nav.tabs button'), function (x) {
+          x.setAttribute('aria-selected', String(x === b));
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('section.panel'), function (p) {
+          p.classList.toggle('on', p.id === 'panel-' + b.getAttribute('data-tab'));
+        });
+      });
+    });
+
+    Array.prototype.forEach.call($('typeRow').children, function (b) {
+      b.addEventListener('click', function () {
+        state.type = b.getAttribute('data-type');
+        renderInputs();
+        renderAll();
+      });
+    });
+
+    ['periodEnd', 'industry', 'priorYearGross', 'priorYearSupplyValue'].forEach(function (id) {
+      $(id).addEventListener('input', function () {
+        state[id] = id === 'periodEnd' || id === 'industry' ? $(id).value : Number($(id).value) || 0;
+        renderAll();
+      });
+      $(id).addEventListener('change', function () {
+        state[id] = id === 'periodEnd' || id === 'industry' ? $(id).value : Number($(id).value) || 0;
+        renderAll();
+      });
+    });
+
+    ['invoice', 'cash', 'card', 'none', 'exempt'].forEach(function (k) {
+      $('sales_' + k).addEventListener('input', function () {
+        state.sales[k] = Number(this.value) || 0;
+        renderAll();
+      });
+    });
+
+    $('purchaseRows').addEventListener('input', function (ev) {
+      var t = ev.target;
+      var i = t.getAttribute('data-i');
+      var f = t.getAttribute('data-f');
+      if (i === null || f === null) { return; }
+      i = Number(i);
+      if (f === 'gross') { state.purchases[i].gross = Number(t.value) || 0; }
+      else if (f === 'label') { state.purchases[i].label = t.value; }
+      else if (f === 'evidence') { state.purchases[i].evidence = t.value; }
+      renderAll();
+    });
+    $('purchaseRows').addEventListener('change', function (ev) {
+      var t = ev.target;
+      if (t.tagName === 'SELECT') {
+        var i = Number(t.getAttribute('data-i'));
+        state.purchases[i].evidence = t.value;
+        renderAll();
+      }
+    });
+    $('purchaseRows').addEventListener('click', function (ev) {
+      var i = ev.target.getAttribute('data-del');
+      if (i === null) { return; }
+      state.purchases.splice(Number(i), 1);
+      if (!state.purchases.length) {
+        state.purchases.push({ label: '상품 매입', gross: 0, evidence: 'invoice', common: false });
+      }
+      renderPurchases();
+      renderAll();
+    });
+
+    $('addPurchase').addEventListener('click', function () {
+      state.purchases.push({ label: '새 매입', gross: 0, evidence: 'invoice', common: false });
+      renderPurchases();
+      renderAll();
+    });
+    $('resetSample').addEventListener('click', function () {
+      state = fromSample();
+      renderInputs();
+      renderAll();
+    });
+
+    ['daysLate', 'underPct'].forEach(function (id) {
+      $(id).addEventListener('input', function () { renderReserve(); });
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+  initSelects();
+  state = load() || fromSample();
+  renderInputs();
+  bind();
+  renderAll();
+  window.VatKitApp = { get state() { return state; }, calc: calc, reset: function () { state = fromSample(); renderInputs(); renderAll(); } };
+})();
+</script>
+</body>
+</html>
