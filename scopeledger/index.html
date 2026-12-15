@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed-Price Reality Check — what your quote really pays per hour | ScopeLedger</title>
+<meta name="description" content="A free calculator for fixed-price projects: the true hourly rate behind your quote, the hours the fee can afford, the cost of waiting to be paid, and a change order you can print and send. Nothing is uploaded: it runs in your browser.">
+<link rel="canonical" href="https://gentien66.github.io/scopeledger/">
+<style>
+  :root{
+    --ink:#14181d; --ink-2:#3d4650; --ink-3:#6b7681;
+    --line:#e2e6ea; --bg:#fbfcfd; --card:#ffffff;
+    --accent:#0f5c4a; --accent-2:#0b8f70; --warn:#b4451f; --warn-bg:#fdf1ec; --good:#0f5c4a; --good-bg:#eef7f3;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  header.top{border-bottom:1px solid var(--line);background:#fff}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  .brand{font-weight:700;letter-spacing:-.01em;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:9px}
+  .brand .dot{width:10px;height:10px;border-radius:3px;background:var(--accent);display:inline-block}
+  nav a{color:var(--ink-2);text-decoration:none;font-size:14px;margin-left:18px}
+  nav a:hover{color:var(--ink)}
+
+  .hero{padding:56px 0 8px}
+  .kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2);font-weight:700;margin:0 0 12px}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.025em;margin:0 0 18px;max-width:19ch}
+  .lede{font-size:18px;color:var(--ink-2);max-width:62ch;margin:0 0 8px}
+  .hero small{color:var(--ink-3)}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:34px 0}
+  @media (max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h2{font-size:15px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);margin:0 0 16px;font-weight:700}
+  .card h3{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+  .field{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:center;margin-bottom:10px}
+  .field label{font-size:14px;color:var(--ink-2)}
+  .field label span{display:block;font-size:12px;color:var(--ink-3);line-height:1.35}
+  input[type=number],input[type=text],textarea,select{
+    width:100%;padding:9px 10px;border:1px solid #d5dbe0;border-radius:8px;font:15px/1.3 inherit;color:var(--ink);background:#fff
+  }
+  input:focus,textarea:focus,select:focus{outline:2px solid #bfe3d8;border-color:var(--accent-2)}
+  textarea{resize:vertical;min-height:64px}
+  .subhead{margin:18px 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+
+  .result{background:#0f1b17;color:#eaf3ef;border-radius:14px;padding:22px;border:1px solid #0f1b17}
+  .result .big{font:700 44px/1.05 "Iowan Old Style",Georgia,serif;letter-spacing:-.02em;margin:0}
+  .result .big .unit{font-size:18px;font-weight:600;opacity:.75}
+  .result .cap{font-size:13px;opacity:.72;margin:6px 0 18px}
+  .result .rows{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+  .result .rows div:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+  .result .rows .muted{opacity:.65}
+  .verdict{margin-top:16px;padding:12px 14px;border-radius:10px;font-size:14px;background:rgba(255,255,255,.08)}
+  .verdict.bad{background:#3a1510;color:#ffd9cd}
+  .verdict.mid{background:#3a2f12;color:#ffe9bd}
+  .verdict.ok{background:#0f3a2c;color:#d7f5e9}
+  .toast{font-size:12px;color:var(--ink-3);margin-top:10px}
+
+  table.break{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+  table.break th,table.break td{text-align:left;padding:7px 0;border-bottom:1px solid var(--line)}
+  table.break td:last-child,table.break th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  table.break tr:last-child td{border-bottom:none;font-weight:700}
+
+  .co-row{display:grid;grid-template-columns:1fr 90px 28px;gap:8px;margin-bottom:8px}
+  .co-row button{border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--ink-3);font-size:16px;line-height:1}
+  .co-row button:hover{color:var(--warn);border-color:#e6c6bb}
+
+  .btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:9px;padding:11px 18px;font:600 15px/1 inherit;cursor:pointer;text-decoration:none}
+  .btn:hover{background:#0b4a3b}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid #cfe0da}
+  .btn.small{padding:8px 13px;font-size:13px}
+
+  .cta{margin:44px 0;background:linear-gradient(180deg,#10362b,#0c241d);color:#e9f3ef;border-radius:18px;padding:34px}
+  .cta h2{font-size:26px;margin:0 0 10px;letter-spacing:-.02em;color:#fff}
+  .cta p{color:#c3d8d0;margin:0 0 18px;max-width:60ch}
+  .cta .btn{background:#fff;color:#0b3d30}
+  .cta .btn:hover{background:#e8f3ee}
+  .cta ul{margin:18px 0 0;padding-left:20px;color:#c3d8d0;font-size:14px;columns:2;column-gap:28px}
+  @media (max-width:700px){.cta ul{columns:1}}
+
+  .how{margin:46px 0}
+  .how h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+  .how > p{color:var(--ink-2);max-width:66ch}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+  @media (max-width:820px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+  .step b{display:block;font-size:13px;color:var(--accent-2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+  .step p{margin:0;font-size:14px;color:var(--ink-2)}
+
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 60px;color:var(--ink-3);font-size:13px}
+  footer p{margin:0 0 8px}
+
+  /* printed change order */
+  #co-print{display:none}
+  @media print{
+    body{background:#fff}
+    .wrap,header.top,.hero,.grid,.cta,.how,footer{display:none !important}
+    #co-print{display:block !important;padding:0}
+  }
+  #co-print .doc{font:12pt/1.5 Georgia,serif;color:#111;max-width:19cm;margin:0 auto;padding:1.5cm}
+  #co-print h1{font-size:20pt;margin:0 0 4px;letter-spacing:-.01em}
+  #co-print .meta{font-size:9.5pt;color:#444;margin:0 0 22px}
+  #co-print table{width:100%;border-collapse:collapse;margin:16px 0;font-size:10.5pt}
+  #co-print th,#co-print td{border:1px solid #999;padding:7px 9px;text-align:left}
+  #co-print th{background:#f1f1f1;width:34%}
+  #co-print .sign{display:flex;gap:40px;margin-top:36px;font-size:10.5pt}
+  #co-print .sign div{flex:1;border-top:1px solid #555;padding-top:6px}
+  #co-print .note{font-size:9pt;color:#555;margin-top:26px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="dot"></span>ScopeLedger</a>
+    <nav>
+      <a href="#check">Rate check</a>
+      <a href="#scope">Unpaid scope</a>
+      <a href="#change">Change order</a>
+      <a href="#kit">The kit</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="kicker">Free tool · no sign-up · runs offline</p>
+    <h1>What did your fixed price actually pay per hour?</h1>
+    <p class="lede">A quote is a promise of hours you cannot take back. This page turns your fee, your estimate and the work nobody invoices into the one number that decides whether a project was worth taking — then prices the next client request that arrives.</p>
+    <p><small>Nothing you type leaves this page. There is no account and no tracking pixel. Reload and it is gone.</small></p>
+  </section>
+
+  <section class="grid" id="check">
+    <div class="card">
+      <h2>1 · The quote</h2>
+      <div class="field">
+        <label for="fee">Fixed fee<span>before tax, the number on the quote</span></label>
+        <input id="fee" type="number" min="0" step="100" value="6000" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="estHours">Estimated production hours<span>the work itself, as you estimated it</span></label>
+        <input id="estHours" type="number" min="0" step="1" value="80" inputmode="decimal">
+      </div>
+      <div class="subhead">What the price did not show</div>
+      <div class="field">
+        <label for="adminPct">Admin, PM &amp; client comms<span>% of production hours</span></label>
+        <input id="adminPct" type="number" min="0" max="100" step="1" value="20" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="revRounds">Revision rounds included<span>each round is real hours</span></label>
+        <input id="revRounds" type="number" min="0" step="1" value="2" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="revHoursPerRound">Hours per revision round</label>
+        <input id="revHoursPerRound" type="number" min="0" step="0.5" value="5" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="contingencyPct">Contingency in the hours<span>% buffer you added</span></label>
+        <input id="contingencyPct" type="number" min="0" max="100" step="1" value="10" inputmode="decimal">
+      </div>
+      <div class="subhead">The rate you need</div>
+      <div class="field">
+        <label for="targetRate">Target hourly rate<span>what an hour must earn</span></label>
+        <input id="targetRate" type="number" min="0" step="5" value="75" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="paymentDays">Days until you get paid<span>terms plus the usual lateness</span></label>
+        <input id="paymentDays" type="number" min="0" step="1" value="45" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="annualRatePct">Your cost of money<span>% a year on a credit line, card or overdraft</span></label>
+        <input id="annualRatePct" type="number" min="0" step="1" value="12" inputmode="decimal">
+      </div>
+    </div>
+
+    <div>
+      <div class="result" aria-live="polite">
+        <p class="cap">This price pays, per hour actually worked</p>
+        <p class="big"><span id="out-rate">—</span> <span class="unit">/ h</span></p>
+        <div class="rows">
+          <div class="muted">Production hours</div><div id="out-prod">—</div>
+          <div class="muted">Admin &amp; comms</div><div id="out-admin">—</div>
+          <div class="muted">Revisions</div><div id="out-rev">—</div>
+          <div class="muted">Contingency</div><div id="out-cont">—</div>
+          <div><b>Total hours the fee buys</b></div><div><b id="out-total">—</b></div>
+          <div class="muted">Highest production hours this fee can afford at target</div><div id="out-afford">—</div>
+          <div class="muted">Cost of waiting to be paid</div><div id="out-carry">—</div>
+        </div>
+        <div class="verdict" id="out-verdict">Enter a fee and hours.</div>
+      </div>
+      <p class="toast">Every figure is computed from the numbers you typed. The method is explained <a href="#method">below</a>.</p>
+    </div>
+  </section>
+
+  <section class="grid" id="scope">
+    <div class="card">
+      <h2>2 · The scope you absorbed</h2>
+      <p style="margin:0 0 14px;font-size:14px;color:var(--ink-2)">List the requests you said yes to without a change order. Estimate the hours honestly — that is the whole point.</p>
+      <div id="scope-rows"></div>
+      <button class="btn ghost small" id="scope-add" type="button">+ Add a request</button>
+      <div class="field" style="margin-top:16px">
+        <label for="scope-rate">Rate those hours should earn</label>
+        <input id="scope-rate" type="number" min="0" step="5" value="75" inputmode="decimal">
+      </div>
+    </div>
+    <div>
+      <div class="result">
+        <p class="cap">Unpaid work already inside this project</p>
+        <p class="big"><span id="scope-value">—</span></p>
+        <p class="cap" id="scope-share">—</p>
+        <div class="rows">
+          <div class="muted">Requests absorbed</div><div id="scope-count">0</div>
+          <div class="muted">Hours absorbed</div><div id="scope-hours">0</div>
+          <div class="muted">Rate after absorbing them</div><div id="scope-newrate">—</div>
+        </div>
+        <div class="verdict" id="scope-verdict">Add a request to see the leak.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="change">
+    <div class="card">
+      <h2>3 · The next request — priced</h2>
+      <div class="grid" style="margin:0;gap:26px">
+        <div>
+          <h3>Price the change</h3>
+          <p style="font-size:14px;color:var(--ink-2);margin:0 0 14px">A change order is not a favour and not an apology. It is the price of the work, in writing, before the work starts.</p>
+          <div class="field"><label for="co-hours">Hours the change really takes</label><input id="co-hours" type="number" min="0" step="0.5" value="6" inputmode="decimal"></div>
+          <div class="field"><label for="co-rate">Rate for changes<span>usually at or above target</span></label><input id="co-rate" type="number" min="0" step="5" value="85" inputmode="decimal"></div>
+          <div class="field"><label for="co-admin">Admin &amp; comms uplift %</label><input id="co-admin" type="number" min="0" max="100" step="1" value="15" inputmode="decimal"></div>
+          <div class="field"><label for="co-risk">Unknowns uplift %</label><input id="co-risk" type="number" min="0" max="100" step="1" value="20" inputmode="decimal"></div>
+          <div class="field"><label for="co-rush">Rush / out-of-sequence %</label><input id="co-rush" type="number" min="0" max="100" step="5" value="0" inputmode="decimal"></div>
+          <div class="field"><label for="co-stake">Extra approvers %</label><input id="co-stake" type="number" min="0" max="100" step="5" value="0" inputmode="decimal"></div>
+          <div class="field"><label for="co-min">Minimum billable block (h)</label><input id="co-min" type="number" min="0" step="0.25" value="0.5" inputmode="decimal"></div>
+          <div class="field"><label for="co-inc">Round price up to</label><input id="co-inc" type="number" min="0" step="5" value="25" inputmode="decimal"></div>
+        </div>
+        <div>
+          <div class="result" style="margin-bottom:16px">
+            <p class="cap">Charge for this change</p>
+            <p class="big"><span id="co-price">—</span></p>
+            <div class="rows">
+              <div class="muted">Hours billed</div><div id="co-billed">—</div>
+              <div class="muted">Uplift applied</div><div id="co-mult">—</div>
+              <div class="muted">Per hour the client asked for</div><div id="co-perhour">—</div>
+            </div>
+          </div>
+          <h3 style="font-size:16px">Turn it into a document</h3>
+          <div class="field"><label for="co-client">Client</label><input id="co-client" type="text" placeholder="Northwind Studio"></div>
+          <div class="field"><label for="co-project">Project</label><input id="co-project" type="text" placeholder="Website rebuild — phase 1"></div>
+          <div style="margin:10px 0 6px"><label for="co-desc" style="font-size:14px;color:var(--ink-2)">What changed</label></div>
+          <textarea id="co-desc" placeholder="Add a second checkout step with Stripe Tax and the related confirmation email."></textarea>
+          <div style="margin:10px 0 6px"><label for="co-days" style="font-size:14px;color:var(--ink-2)">Days added to the delivery date</label><input id="co-days" type="number" min="0" step="1" value="3" style="max-width:120px"></div>
+          <button class="btn" id="co-print-btn" type="button" style="margin-top:16px">Print the change order</button>
+          <p class="toast">Opens your browser's print dialog. Print to PDF or on paper, sign it, send it with the invoice reference.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="kit">
+    <h2>The kit that keeps the number above your target</h2>
+    <p>This page prices one project at a time. <b>ScopeLedger Studio Kit</b> is the working system behind it: an offline app that holds every project and every change, a 30-page guide with the arithmetic written out, client-ready documents, and the email scripts for the conversations nobody enjoys.</p>
+    <a class="btn" id="buy" href="https://gentien.gumroad.com/l/scopeledger-studio-kit">See the kit — $39</a>
+    <ul>
+      <li>ScopeLedger app (offline, one HTML file, no install)</li>
+      <li>Change log with approved / pending / declined</li>
+      <li>Quote audit: what must change before you send it</li>
+      <li>Printable change order, scope brief, revision policy</li>
+      <li>16 client scripts, word for word</li>
+      <li>Pricing model in a spreadsheet, formulas visible</li>
+    </ul>
+  </section>
+
+  <section class="how" id="method">
+    <h2>How the numbers are built</h2>
+    <p>No hidden constants and no benchmark pulled from a survey. Six lines of arithmetic, all shown, so you can disagree with the model and change it.</p>
+    <div class="steps">
+      <div class="step"><b>Hours</b><p>Production hours + admin share + revision rounds + contingency = the hours the fee actually buys. Dividing the fee by that total gives the real rate.</p></div>
+      <div class="step"><b>Affordability</b><p>Invert it: at your target rate, how many production hours can this fee cover once admin, revisions and contingency are inside it? That is the number to compare with your estimate.</p></div>
+      <div class="step"><b>Changes</b><p>A change carries its own admin, its own unknowns and often someone new to please. Each is a multiplier on the hours, never a discount on your rate.</p></div>
+    </div>
+    <p style="font-size:14px;color:var(--ink-3);margin-top:18px">This is a pricing and record-keeping tool, not legal, tax or accounting advice. Contracts, taxes and statutory payment rules differ by country and client — check them where you are.</p>
+  </section>
+
+  <section class="card" style="margin-bottom:30px">
+    <h2>Method, in one table</h2>
+    <table class="break">
+      <tr><th>Figure</th><th>Formula</th></tr>
+      <tr><td>Admin hours</td><td>production hours × admin %</td></tr>
+      <tr><td>Revision hours</td><td>rounds included × hours per round</td></tr>
+      <tr><td>Total hours</td><td>(production + admin + revisions) × (1 + contingency %)</td></tr>
+      <tr><td>Effective rate</td><td>fee ÷ total hours</td></tr>
+      <tr><td>Affordable production hours</td><td>((fee ÷ target rate) ÷ (1 + contingency %)) − revisions, then ÷ (1 + admin %)</td></tr>
+      <tr><td>Change price</td><td>hours × rate × (1 + admin) × (1 + unknowns) × (1 + rush) × (1 + approvers)</td></tr>
+      <tr><td>Cost of waiting</td><td>fee × annual rate % × days ÷ 365</td></tr>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>ScopeLedger</b> — fixed-price economics for small studios. Calculator, app and kit by an independent studio.</p>
+    <p>Everything on this page is computed in your browser. No data is sent, stored or logged. No cookies.</p>
+    <p>Not legal, tax or accounting advice. © 2026</p>
+  </div>
+</footer>
+
+<div id="co-print">
+  <div class="doc">
+    <h1>Change Order</h1>
+    <p class="meta" id="p-meta">—</p>
+    <table>
+      <tr><th>Client</th><td id="p-client">—</td></tr>
+      <tr><th>Project</th><td id="p-project">—</td></tr>
+      <tr><th>Change requested</th><td id="p-desc">—</td></tr>
+      <tr><th>Additional hours</th><td id="p-hours">—</td></tr>
+      <tr><th>Additional fee</th><td id="p-price">—</td></tr>
+      <tr><th>Effect on delivery date</th><td id="p-days">—</td></tr>
+      <tr><th>Payment terms</th><td>Invoiced with the next milestone, due on the terms in the agreement.</td></tr>
+    </table>
+    <p><b>Approval.</b> Reply “approved” to this change order, or sign below, and the work will be scheduled. Work on this change begins only after approval; the delivery date moves only as stated above.</p>
+    <div class="sign">
+      <div>Client name and signature</div>
+      <div>Date</div>
+    </div>
+    <p class="note">This change order amends the agreed scope for the project named above. All other terms of the agreement are unchanged. Prepared with ScopeLedger.</p>
+  </div>
+</div>
+
+<script src="engine.js"></script>
+<script>
+(function () {
+  var E = window.ScopeLedgerEngine;
+  function $(id) { return document.getElementById(id); }
+  function val(id) { return parseFloat($(id).value); }
+  var CUR = ''; // currency-agnostic: the visitor's own
+
+  function money(n) { return E.money(n, CUR); }
+  function h(n) { return (Math.round(n * 10) / 10) + ' h'; }
+
+  /* ---- 1. quote reality check ---- */
+  function renderCheck() {
+    var input = {
+      fee: val('fee'), estHours: val('estHours'), adminPct: val('adminPct'),
+      revRounds: val('revRounds'), revHoursPerRound: val('revHoursPerRound'),
+      contingencyPct: val('contingencyPct'), targetRate: val('targetRate'),
+      paymentDays: val('paymentDays'), annualRatePct: val('annualRatePct')
+    };
+    var q = E.quoteEconomics(input);
+    var m = E.maxProductionHours(input);
+    var p = E.paymentTermsCost(input);
+
+    $('out-rate').textContent = money(q.effectiveRate);
+    $('out-prod').textContent = h(q.productionHours);
+    $('out-admin').textContent = h(q.adminHours);
+    $('out-rev').textContent = h(q.revisionHours);
+    $('out-cont').textContent = h(q.contingencyHours);
+    $('out-total').textContent = h(q.totalHours);
+    $('out-afford').textContent = h(m.affordableHours);
+    $('out-carry').textContent = money(p.carryingCost);
+
+    var v = $('out-verdict');
+    if (!(q.fee > 0) || !(q.totalHours > 0)) {
+      v.className = 'verdict';
+      v.textContent = 'Enter a fee and estimated hours to see the real rate.';
+    } else if (q.targetRate <= 0) {
+      v.className = 'verdict mid';
+      v.textContent = 'Set a target rate to see whether this price holds it.';
+    } else if (q.effectiveRate < q.targetRate) {
+      v.className = 'verdict bad';
+      v.textContent = 'This price is ' + Math.abs(q.rateGapPct) + '% under your target: every hour after hour ' + m.affordableHours + ' of production is unpaid.';
+    } else {
+      v.className = 'verdict ok';
+      v.textContent = 'This price holds the target with ' + Math.max(0, Math.round((m.affordableHours - q.productionHours) * 10) / 10) + ' spare production hours.';
+    }
+    renderScope(q);
+  }
+
+  /* ---- 2. absorbed scope ---- */
+  var requests = [{ hours: 3 }, { hours: 2.5 }, { hours: 4 }];
+
+  function renderScope(q) {
+    var box = $('scope-rows');
+    box.innerHTML = '';
+    requests.forEach(function (r, i) {
+      var row = document.createElement('div');
+      row.className = 'co-row';
+      var input = document.createElement('input');
+      input.type = 'number'; input.min = '0'; input.step = '0.5'; input.value = r.hours; input.setAttribute('aria-label', 'Hours for request ' + (i + 1));
+      input.addEventListener('input', function () { requests[i].hours = parseFloat(input.value) || 0; renderScope(lastQuote); });
+      var wrap = document.createElement('div');
+      var lbl = document.createElement('span');
+      lbl.textContent = 'Request ' + (i + 1) + ' — hours';
+      lbl.style.cssText = 'font-size:12px;color:#6b7681;display:block;line-height:1.2';
+      wrap.appendChild(lbl); wrap.appendChild(input);
+      var del = document.createElement('button');
+      del.type = 'button'; del.textContent = '×'; del.title = 'Remove';
+      del.addEventListener('click', function () { requests.splice(i, 1); renderScope(lastQuote); });
+      row.appendChild(wrap); row.appendChild(document.createElement('span')); row.appendChild(del);
+      box.appendChild(row);
+    });
+    if (!q) return;
+    var rate = val('scope-rate') || q.effectiveRate || 0;
+    var u = E.unpaidScope({ requests: requests, rate: rate, fee: q.fee });
+    $('scope-value').textContent = money(u.value);
+    $('scope-count').textContent = u.count;
+    $('scope-hours').textContent = h(u.hours);
+    $('scope-share').textContent = u.shareOfFeePct === null ? 'Add a fee above to see the share of the price.' : u.shareOfFeePct + '% of the fee, absorbed without a change order';
+    var newRate = q.fee / (q.totalHours + u.hours);
+    $('scope-newrate').textContent = money(newRate) + ' / h';
+    var v = $('scope-verdict');
+    if (u.hours <= 0) { v.className = 'verdict'; v.textContent = 'Add a request to see the leak.'; }
+    else {
+      v.className = 'verdict ' + (u.shareOfFeePct !== null && u.shareOfFeePct >= 10 ? 'bad' : 'mid');
+      v.textContent = 'Those ' + u.hours + ' hours moved the project rate from ' + money(q.effectiveRate) + ' to ' + money(newRate) + '.';
+    }
+  }
+
+  /* ---- 3. change order ---- */
+  function renderChange() {
+    var r = E.changeOrderPrice({
+      hours: val('co-hours'), rate: val('co-rate'), adminPct: val('co-admin'),
+      riskPct: val('co-risk'), rushPct: val('co-rush'), stakeholderPct: val('co-stake'),
+      minHours: val('co-min'), increment: val('co-inc')
+    });
+    $('co-price').textContent = money(r.price);
+    $('co-billed').textContent = h(r.billedHours);
+    $('co-mult').textContent = '×' + r.multiplier.toFixed(2);
+    $('co-perhour').textContent = r.pricePerRequestedHour === null ? '—' : money(r.pricePerRequestedHour);
+    return r;
+  }
+
+  var lastQuote = null;
+  function all() {
+    lastQuote = E.quoteEconomics({
+      fee: val('fee'), estHours: val('estHours'), adminPct: val('adminPct'),
+      revRounds: val('revRounds'), revHoursPerRound: val('revHoursPerRound'),
+      contingencyPct: val('contingencyPct'), targetRate: val('targetRate')
+    });
+    renderCheck();
+    renderChange();
+  }
+
+  ['fee','estHours','adminPct','revRounds','revHoursPerRound','contingencyPct','targetRate','paymentDays','annualRatePct','scope-rate']
+    .forEach(function (id) { $(id).addEventListener('input', all); });
+  ['co-hours','co-rate','co-admin','co-risk','co-rush','co-stake','co-min','co-inc','co-days']
+    .forEach(function (id) { $(id).addEventListener('input', renderChange); });
+
+  $('scope-add').addEventListener('click', function () { requests.push({ hours: 1 }); renderScope(lastQuote); });
+
+  $('co-print-btn').addEventListener('click', function () {
+    var r = renderChange();
+    $('p-client').textContent = $('co-client').value || '—';
+    $('p-project').textContent = $('co-project').value || '—';
+    $('p-desc').textContent = $('co-desc').value || '—';
+    $('p-hours').textContent = r.billedHours + ' hours';
+    $('p-price').textContent = money(r.price);
+    var days = Math.max(0, Math.round(val('co-days') || 0));
+    $('p-days').textContent = days === 0 ? 'No change to the delivery date.' : '+' + days + ' working day' + (days === 1 ? '' : 's');
+    $('p-meta').textContent = 'Change order no. CO-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + ' · Date of issue: ' + new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+    window.print();
+  });
+
+  all();
+})();
+</script>
+</body>
+</html>
