@@ -25,7 +25,7 @@ GitHub Pages 저장소입니다. 아래 앱들을 하위 폴더로 배포합니�
 LLM API 호출 원가와 구독 요금의 마진을 계산하는 무료 도구입니다. 요청 1건의 토큰 원가, 결제 수수료와 세금을 뺀 순매출, 손익분기 요청 수, 목표 마진을 지키는 사용량 한도를 바로 보여줍니다. 모든 계산은 브라우저 안에서만 이뤄집니다.
 
 - 실행: [https://gentien66.github.io/tokenmargin/](https://gentien66.github.io/tokenmargin/)
-- 유료 키트(TokenMargin Kit, $29): [https://gentien66.gumroad.com/l/tokenmargin-kit](https://gentien66.gumroad.com/l/tokenmargin-kit)
+- 유료 키트(TokenMargin Kit, $29): [https://gentien.gumroad.com/l/tokenmargin-kit](https://gentien.gumroad.com/l/tokenmargin-kit)
 
 ## 🧾 연말정산 2026 환급 시뮬레이터
 
