@@ -72,3 +72,13 @@ ringbeat/               (별도 앱)
 ```
 
 > 루트(`/`)에는 별도 페이지가 없습니다. 위 주소나 [`/tools/`](https://gentien66.github.io/tools/)로 들어가 주세요.
+
+## 🏠 StayLedger — 단기임대 1박당 순수익
+
+숙박 공유 호스트용 무료 계산기입니다. 채널 수수료(에어비앤비 분리·호스트 전액, 부킹닷컴, Vrbo, 직접예약),
+예약 1박당 순현금, 손익분기 가동률, 게스트가 내는 총액을 브라우저 안에서만 계산합니다.
+
+- 실행: [https://gentien66.github.io/stayledger/](https://gentien66.github.io/stayledger/)
+- 전체 계산기: [https://gentien66.github.io/tools/](https://gentien66.github.io/tools/)
+- 유료 키트: [StayLedger Kit ($34)](https://gentien.gumroad.com/l/stayledger-kit)
+- 문서: [`stayledger/README.md`](stayledger/README.md)

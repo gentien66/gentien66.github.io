@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short-term rental check — what a booked night actually pays</title>
+<meta name="description" content="Free simulator for an Airbnb, Booking.com or Vrbo host: channel fees on the same nights, the cash left per booked night, break-even occupancy, and the buffer the off-season needs. Nothing leaves your browser.">
+<style>
+  :root{--ink:#111a1c;--ink2:#37474b;--ink3:#6b7f84;--line:#d7e2e4;--paper:#f5f9f9;
+        --card:#fff;--accent:#0d6b6b;--accent-d:#0a4f4f;--accent-bg:#e6f4f3;
+        --warn:#9c3412;--warn-bg:#fbeae3;--teal:#16634f;--teal-bg:#e6f3ee;
+        --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:28px 20px 70px}
+  h1{font:700 30px/1.2 Georgia,serif;letter-spacing:-.02em;margin:0 0 8px}
+  h1 span{color:var(--accent)}
+  .lede{color:var(--ink2);font-size:17px;margin:0 0 22px;max-width:66ch}
+  .kick{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 16px}
+  .card h2{font:700 17px/1.3 Georgia,serif;margin:0 0 4px}
+  .card p.sub{color:var(--ink3);font-size:13.5px;margin:0 0 14px}
+  .row{display:grid;grid-template-columns:1fr 128px;gap:10px;align-items:center;margin:0 0 7px}
+  .row label{font-size:14px;color:var(--ink2)}
+  .row small{display:block;font-size:11.5px;color:var(--ink3)}
+  input[type=number],select{width:100%;padding:7px 8px;border:1px solid #c6d4d6;border-radius:5px;background:#fcfefe;
+    font:14px/1.3 var(--mono);color:var(--ink);text-align:right}
+  select{text-align:left}
+  input:focus,select:focus{outline:2px solid rgba(13,107,107,.25);border-color:var(--accent)}
+  .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:14px 0 0}
+  .out div{background:#fff;padding:11px 13px}
+  .out .k{font:600 10.5px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+  .out .v{font:700 22px/1.25 var(--mono);margin-top:4px;letter-spacing:-.02em}
+  .out .v.bad{color:var(--warn)}
+  .out .v.good{color:var(--teal)}
+  .verdict{margin:14px 0 0;padding:11px 13px;border-left:3px solid var(--accent);background:var(--accent-bg);
+    border-radius:0 6px 6px 0;font-size:14.5px;color:var(--ink2)}
+  .verdict.bad{border-left-color:var(--warn);background:var(--warn-bg)}
+  .verdict.good{border-left-color:var(--teal);background:var(--teal-bg)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+  th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font:700 10.5px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink3)}
+  tr.hi td{background:var(--accent-bg)}
+  .cta{background:var(--accent-d);color:#fff;border-radius:10px;padding:20px 22px;margin:22px 0 0}
+  .cta h2{font:700 18px/1.3 Georgia,serif;margin:0 0 6px;color:#fff}
+  .cta p{margin:0 0 12px;color:#d3e8e6;font-size:14px}
+  .cta a{display:inline-block;background:#fff;color:var(--accent-d);text-decoration:none;font-weight:700;
+    font-size:14px;padding:9px 14px;border-radius:6px}
+  .cta a.ghost{background:transparent;color:#fff;border:1px solid #7eaaa8;margin-left:8px}
+  ul.plain{margin:8px 0 0;padding-left:18px;color:var(--ink2);font-size:14px}
+  ul.plain li{margin:0 0 4px}
+  footer{color:var(--ink3);font-size:12px;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+  a{color:var(--accent)}
+  @media (max-width:560px){.row{grid-template-columns:1fr 108px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kick">Free check · no sign-up · nothing leaves your browser</p>
+  <h1>A booked night is not <span>the rate</span>.</h1>
+  <p class="lede">Four numbers decide whether a short-term rental was worth doing: what the channel takes, what the
+  changeover costs, the occupancy at which the property stops eating money, and the cash the quiet months need.
+  All four are arithmetic, not opinion.</p>
+
+  <div class="card">
+    <h2>1 · What does a booked night pay you?</h2>
+    <p class="sub">Same property, same calendar, different door. The guest pays the rate plus fees and tax; you keep the subtotal minus the channel.</p>
+    <div class="row"><label for="adr">Nightly rate<small>USD</small></label><input id="adr" type="number" step="any" value="185"></div>
+    <div class="row"><label for="occ">Occupancy<small>% of available nights</small></label><input id="occ" type="number" step="any" value="68"></div>
+    <div class="row"><label for="alos">Average stay<small>nights</small></label><input id="alos" type="number" step="any" value="3.2"></div>
+    <div class="row"><label for="cleanFee">Cleaning fee<small>USD per stay</small></label><input id="cleanFee" type="number" step="any" value="75"></div>
+    <div class="row"><label for="cleanCost">Cleaning cost<small>USD per stay</small></label><input id="cleanCost" type="number" step="any" value="55"></div>
+    <div class="row"><label for="supplies">Supplies<small>USD per stay</small></label><input id="supplies" type="number" step="any" value="14"></div>
+    <div class="row"><label for="running">Utilities and internet<small>USD a month</small></label><input id="running" type="number" step="any" value="305"></div>
+    <div class="row"><label for="maint">Maintenance reserve<small>% of rent</small></label><input id="maint" type="number" step="any" value="4"></div>
+    <div class="row"><label for="fixed">Fixed costs<small>USD a month (mortgage, insurance, tax, HOA)</small></label><input id="fixed" type="number" step="any" value="2407"></div>
+    <div class="row"><label for="channel">Channel<small>fee structure</small></label>
+      <select id="channel">
+        <option value="airbnb-split">Airbnb 3% + guest fee</option>
+        <option value="airbnb-host">Airbnb 15% host-only</option>
+        <option value="booking">Booking.com 15%</option>
+        <option value="vrbo">Vrbo 8%</option>
+        <option value="direct">Direct booking</option>
+      </select></div>
+
+    <div class="out">
+      <div><div class="k">Net cash / month</div><div class="v" id="o-net">—</div></div>
+      <div><div class="k">Net / booked night</div><div class="v" id="o-night">—</div></div>
+      <div><div class="k">Break-even occupancy</div><div class="v" id="o-be">—</div></div>
+      <div><div class="k">Guest pays</div><div class="v" id="o-guest">—</div></div>
+    </div>
+    <p class="verdict" id="o-verdict">—</p>
+  </div>
+
+  <div class="card">
+    <h2>2 · Which channel pays best for these nights?</h2>
+    <p class="sub">A percentage is not a payout. Airbnb's split fee charges you 3% and the guest 14.2%; host-only charges you 15% and the guest nothing. Same subtotal, different money.</p>
+    <table id="tbl-ch">
+      <thead><tr><th>Channel</th><th>Fee</th><th>Guest pays</th><th>You receive</th><th>Annual net</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="verdict" id="o-chverdict">—</p>
+  </div>
+
+  <div class="cta">
+    <h2>The kit is the whole year, not one month</h2>
+    <p>StayLedger Kit ($34) is the offline version: the same engine with per-night and per-hour economics, five channels
+    side by side, a changeover/minimum-stay solver, a 12-month seasonality model with the cash buffer the off-season
+    needs, nine scenarios, a formula-visible workbook and a 16-page guide. One HTML file, no account, no subscription,
+    works with the Wi-Fi off. This page is a two-box sample of it.</p>
+    <a href="https://gentien.gumroad.com/l/stayledger-kit">Get the kit — $34</a>
+    <a class="ghost" href="#what">What is inside</a>
+  </div>
+
+  <div class="card" id="what" style="margin-top:16px">
+    <h2>What is inside the kit</h2>
+    <ul class="plain">
+      <li>The same engine as this page, with a test suite and a Python cross-check you can run yourself.</li>
+      <li>Per-night economics: rate, cleaning fee, channel fee, changeover, supplies, maintenance, utilities, fixed costs.</li>
+      <li>Channels: Airbnb split and host-only, Booking.com, Vrbo, direct card processing — guest price and host payout both shown.</li>
+      <li>Changeovers: what a short average stay costs, and the minimum stay that pays for itself.</li>
+      <li>Season: twelve months, the cumulative cash line, and the buffer the off-season needs before it starts.</li>
+      <li>A workbook whose formulas are visible, and a 16-page guide with the arithmetic written out.</li>
+    </ul>
+  </div>
+
+  <footer>
+    StayLedger · free check · all arithmetic runs in this page, nothing is sent anywhere.
+    Free tools: <a href="https://gentien66.github.io/tools/">gentien66.github.io/tools</a>
+  </footer>
+</div>
+<script>
+/* StayLedger engine v1.0.0
+ *
+ * The economics of one short-term rental: what a booking actually pays after
+ * the channel takes its cut, what a turnover costs in cash and in hours, the
+ * occupancy at which the property stops eating money, and the cash a host has
+ * to keep for the months the season turns against them.
+ *
+ * Dependency-free ES5. Used by the offline app (inlined), the free web tool
+ * (inlined), the guide and workbook builds (quickjs), and the test suites.
+ *
+ * Conventions
+ *  - Every rate is a percent number (15 means 15%), every amount is USD.
+ *  - "Occupancy" is booked nights / available nights, over a month.
+ *  - The occupancy you type is the ANNUAL AVERAGE. The 12 monthly indices are
+ *    normalised to mean 1.0 before they are applied, so a seasonality curve
+ *    never silently changes the annual occupancy you entered.
+ *  - Channel fees are charged on accommodation + cleaning fee (the base every
+ *    major channel uses); occupancy tax is never part of the commission base.
+ *  - Occupancy tax is a liability the host collects and remits. When it is not
+ *    passed through, the host pays it out of their own revenue.
+ *  - Nothing here reads the clock: the season is Jan..Dec by index.
+ *
+ * Channel terms (checked 2026-12; they change, and every one of them is an
+ * input the host can override)
+ *  - Airbnb split-fee: host pays 3% of the booking subtotal, guest pays ~14.2%
+ *    on top of it. The host's nightly rate is what the host receives before
+ *    the 3%.
+ *  - Airbnb host-only: 15% (14-16% by region) and the guest pays no service
+ *    fee; the host's payout is 85% of the subtotal.
+ *  - Booking.com: 15% commission on the room rate, cleaning fee included in
+ *    most markets.
+ *  - Vrbo: 8% host fee on the booking subtotal.
+ *  - Direct: a card processor's 2.9% + $0.30 per charge.
+ */
+var StayLedger = (function () {
+  'use strict';
+
+  var VERSION = '1.0.0';
+
+  var CHANNELS = [
+    { key: 'airbnb-split', label: 'Airbnb (split fee)', short: 'Airbnb 3%',
+      hostPct: 3, guestPct: 14.2, fixed: 0,
+      note: 'Host pays 3% of the subtotal; the guest pays ~14.2% on top.' },
+    { key: 'airbnb-host', label: 'Airbnb (host-only 15%)', short: 'Airbnb 15%',
+      hostPct: 15, guestPct: 0, fixed: 0,
+      note: 'One fee, paid by the host; the guest sees only your rate.' },
+    { key: 'booking', label: 'Booking.com', short: 'Booking 15%',
+      hostPct: 15, guestPct: 0, fixed: 0,
+      note: 'Commission on the room rate, cleaning fee included.' },
+    { key: 'vrbo', label: 'Vrbo', short: 'Vrbo 8%',
+      hostPct: 8, guestPct: 0, fixed: 0,
+      note: 'Host fee on the booking subtotal.' },
+    { key: 'direct', label: 'Direct booking', short: 'Direct',
+      hostPct: 2.9, guestPct: 0, fixed: 0.30,
+      note: 'Card processor: 2.9% plus $0.30 per charge. No marketplace traffic.' }
+  ];
+
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  /* ------------------------------------------------------------ helpers */
+
+  function pick(o, k, d) {
+    var v = o ? o[k] : undefined;
+    if (v === undefined || v === null || v === '') { return d; }
+    if (typeof v === 'number' && isNaN(v)) { return d; }
+    return v;
+  }
+
+  function nn(o, k, d) {
+    var v = Number(pick(o, k, d));
+    return isFinite(v) ? v : d;
+  }
+
+  function clamp(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
+
+  function round(x, d) {
+    var m = Math.pow(10, d || 0);
+    return Math.round((x + (x >= 0 ? 1 : -1) * 1e-12) * m) / m;
+  }
+
+  function sum(arr) {
+    var t = 0, i;
+    for (i = 0; i < arr.length; i++) { t += arr[i]; }
+    return t;
+  }
+
+  /* ------------------------------------------------------- the config */
+
+  function defaultSeasonality() {
+    /* A northern-hemisphere short-let curve: quiet Jan-Feb, peak Jul-Aug,
+       shoulder Sep-Oct. Mean is exactly 1.0 by construction. */
+    return [0.66, 0.70, 0.86, 0.94, 1.04, 1.22, 1.38, 1.36, 1.06, 0.96, 0.78, 1.04];
+  }
+
+  function normalize(cfg) {
+    cfg = cfg || {};
+    var channel = String(pick(cfg, 'channel', 'airbnb-split')).toLowerCase();
+    var known = false, i;
+    for (i = 0; i < CHANNELS.length; i++) { if (CHANNELS[i].key === channel) { known = true; } }
+    if (!known) { channel = 'airbnb-split'; }
+
+    var raw = cfg.seasonality;
+    var season = [], j;
+    if (raw && raw.length === 12) {
+      for (j = 0; j < 12; j++) { season.push(Math.max(0, nn(raw, j, 1))); }
+    } else {
+      season = defaultSeasonality();
+    }
+    var mean = sum(season) / 12;
+    if (mean > 0) { for (j = 0; j < 12; j++) { season[j] = season[j] / mean; } }
+
+    return {
+      name: String(pick(cfg, 'name', 'City flat, 1 bedroom')),
+      adr: Math.max(0, nn(cfg, 'adr', 185)),
+      availableNightsPerMonth: clamp(nn(cfg, 'availableNightsPerMonth', 30), 1, 31),
+      occupancyPct: clamp(nn(cfg, 'occupancyPct', 68), 0, 100),
+      alos: Math.max(0.5, nn(cfg, 'alos', 3.2)),
+      cleaningFee: Math.max(0, nn(cfg, 'cleaningFee', 75)),
+      cleaningCostPerTurnover: Math.max(0, nn(cfg, 'cleaningCostPerTurnover', 55)),
+      suppliesPerStay: Math.max(0, nn(cfg, 'suppliesPerStay', 14)),
+      utilitiesPerMonth: Math.max(0, nn(cfg, 'utilitiesPerMonth', 240)),
+      internetPerMonth: Math.max(0, nn(cfg, 'internetPerMonth', 65)),
+      maintenancePct: clamp(nn(cfg, 'maintenancePct', 4), 0, 100),
+      managementPct: clamp(nn(cfg, 'managementPct', 0), 0, 100),
+      occupancyTaxPct: clamp(nn(cfg, 'occupancyTaxPct', 12), 0, 100),
+      occupancyTaxPassThrough: pick(cfg, 'occupancyTaxPassThrough', true) !== false,
+
+      rentOrMortgage: Math.max(0, nn(cfg, 'rentOrMortgage', 1900)),
+      insurance: Math.max(0, nn(cfg, 'insurance', 120)),
+      propertyTaxPerMonth: Math.max(0, nn(cfg, 'propertyTaxPerMonth', 180)),
+      hoa: Math.max(0, nn(cfg, 'hoa', 0)),
+      licensing: Math.max(0, nn(cfg, 'licensing', 12)),
+      accounting: Math.max(0, nn(cfg, 'accounting', 45)),
+      software: Math.max(0, nn(cfg, 'software', 30)),
+      capexReserve: Math.max(0, nn(cfg, 'capexReserve', 120)),
+
+      turnoverHours: Math.max(0, nn(cfg, 'turnoverHours', 1.5)),
+      messagingHoursPerBooking: Math.max(0, nn(cfg, 'messagingHoursPerBooking', 1.2)),
+      adminHoursPerMonth: Math.max(0, nn(cfg, 'adminHoursPerMonth', 8)),
+      ownerHourlyValue: Math.max(0, nn(cfg, 'ownerHourlyValue', 25)),
+      targetMonthlyNet: nn(cfg, 'targetMonthlyNet', 0),
+
+      channel: channel,
+      seasonality: season,
+      seasonalityWasGiven: !!(raw && raw.length === 12)
+    };
+  }
+
+  function sampleConfig() { return normalize({}); }
+
+  /* --------------------------------------------------------- channels */
+
+  function channelOf(cfgOrKey) {
+    var key = typeof cfgOrKey === 'string' ? cfgOrKey : normalize(cfgOrKey).channel;
+    var i;
+    for (i = 0; i < CHANNELS.length; i++) {
+      if (CHANNELS[i].key === key) { return CHANNELS[i]; }
+    }
+    return CHANNELS[0];
+  }
+
+  /* One month at a given occupancy and channel. Everything cash-related for a
+     single booking month is derived here, so the app, the workbook, the guide
+     and the scenarios cannot disagree about what a booked night is worth. */
+  function monthAt(cfg, occupancyPct, channelKey) {
+    var c = normalize(cfg);
+    var ch = channelOf(channelKey || c.channel);
+    var occ = clamp(occupancyPct === undefined ? c.occupancyPct : occupancyPct, 0, 100);
+
+    var available = c.availableNightsPerMonth;
+    var nights = available * occ / 100;
+    var bookings = nights / c.alos;
+    var turnovers = nights / c.alos;
+
+    var rent = c.adr * nights;
+    var cleaning = c.cleaningFee * turnovers;
+    var subtotal = rent + cleaning;
+    var tax = rent * c.occupancyTaxPct / 100;
+
+    var hostPctFee = subtotal * ch.hostPct / 100;
+    var fixedFee = ch.fixed * bookings;
+    var channelFee = hostPctFee + fixedFee;
+    var guestFee = subtotal * ch.guestPct / 100;
+    var guestPays = subtotal + guestFee + (c.occupancyTaxPassThrough ? tax : 0);
+
+    var netPayout = subtotal - channelFee;
+    var cleaningCost = c.cleaningCostPerTurnover * turnovers;
+    var supplies = c.suppliesPerStay * bookings;
+    var taxCost = c.occupancyTaxPassThrough ? 0 : tax;
+    var contribution = netPayout - cleaningCost - supplies - taxCost;
+
+    var maintenance = rent * c.maintenancePct / 100;
+    var management = subtotal * c.managementPct / 100;
+    var utilities = c.utilitiesPerMonth;
+    var internet = c.internetPerMonth;
+    var fixed =
+      c.rentOrMortgage + c.insurance + c.propertyTaxPerMonth + c.hoa +
+      c.licensing + c.accounting + c.software + c.capexReserve;
+
+    var operating = utilities + internet + maintenance + management;
+    var netCash = contribution - operating - fixed;
+
+    var hours = turnovers * c.turnoverHours + bookings * c.messagingHoursPerBooking
+      + c.adminHoursPerMonth;
+
+    return {
+      channel: ch.key,
+      channelLabel: ch.label,
+      occupancyPct: occ,
+      available: available,
+      nights: nights,
+      bookings: bookings,
+      turnovers: turnovers,
+      rent: rent,
+      cleaningRevenue: cleaning,
+      subtotal: subtotal,
+      taxCollected: c.occupancyTaxPassThrough ? tax : 0,
+      taxAbsorbed: c.occupancyTaxPassThrough ? 0 : tax,
+      guestPays: guestPays,
+      guestFee: guestFee,
+      hostFee: hostPctFee,
+      fixedFee: fixedFee,
+      channelFee: channelFee,
+      channelFeePctOfSubtotal: subtotal > 0 ? channelFee / subtotal * 100 : 0,
+      netPayout: netPayout,
+      cleaningCost: cleaningCost,
+      suppliesCost: supplies,
+      contribution: contribution,
+      utilities: utilities,
+      internet: internet,
+      maintenance: maintenance,
+      management: management,
+      fixedTotal: fixed,
+      operatingCost: operating,
+      netCash: netCash,
+      netCashPerNight: nights > 0 ? netCash / nights : null,
+      contributionPerNight: nights > 0 ? contribution / nights : null,
+      netPayoutPerNight: nights > 0 ? netPayout / nights : null,
+      costPerNight: nights > 0 ? (channelFee + cleaningCost + supplies + taxCost + operating + fixed) / nights : null,
+      turnoverCostPerNight: nights > 0 ? (cleaningCost + supplies) / nights : null,
+      netMarginPct: subtotal > 0 ? netCash / subtotal * 100 : 0,
+      feeSharePct: subtotal > 0 ? channelFee / subtotal * 100 : 0,
+      hours: hours,
+      hoursPerNight: nights > 0 ? hours / nights : null,
+      hourlyRate: hours > 0 ? netCash / hours : null,
+      breakEvenNights: breakEvenNights(c, ch),
+      breakEvenOccupancyPct: breakEvenOccupancyPct(c, ch),
+      occupancyGapPct: occ - breakEvenOccupancyPct(c, ch)
+    };
+  }
+
+  /* Contribution per booked night after all per-night and per-stay costs,
+     including the percentage costs that scale with the booking. */
+  function contributionPerNight(c, ch, nights) {
+    var perNightRent = c.adr;
+    var perNightCleaning = c.cleaningFee / c.alos;
+    var subtotalPerNight = perNightRent + perNightCleaning;
+    var fee = subtotalPerNight * ch.hostPct / 100;
+    var cleaningCost = c.cleaningCostPerTurnover / c.alos;
+    var supplies = c.suppliesPerStay / c.alos;
+    var maintenance = perNightRent * c.maintenancePct / 100;
+    var management = subtotalPerNight * c.managementPct / 100;
+    var tax = c.occupancyTaxPassThrough ? 0 : perNightRent * c.occupancyTaxPct / 100;
+    var fixedFeePerNight = (ch.fixed * (1 / c.alos));
+    return subtotalPerNight - fee - cleaningCost - supplies - maintenance - management - tax - fixedFeePerNight;
+  }
+
+  /* The monthly cost that exists whether or not a guest arrives. */
+  function fixedMonthly(c) {
+    return c.utilitiesPerMonth + c.internetPerMonth + c.rentOrMortgage + c.insurance +
+      c.propertyTaxPerMonth + c.hoa + c.licensing + c.accounting + c.software + c.capexReserve;
+  }
+
+  function breakEvenNights(c, ch) {
+    var perNight = contributionPerNight(c, ch);
+    var fixed = fixedMonthly(c);
+    if (!(perNight > 0)) { return null; }
+    return fixed / perNight;
+  }
+
+  function breakEvenOccupancyPct(c, ch) {
+    var n = breakEvenNights(c, ch);
+    if (n === null) { return null; }
+    return n / c.availableNightsPerMonth * 100;
+  }
+
+  /* ------------------------------------------------------------ one month */
+
+  function pnl(cfg) {
+    var c = normalize(cfg);
+    var m = monthAt(c, c.occupancyPct, c.channel);
+    m.annualNet = m.netCash * 12;
+    m.annualNights = m.nights * 12;
+    m.annualTurnovers = m.turnovers * 12;
+    m.annualRevenue = m.subtotal * 12;
+    m.annualHours = m.hours * 12;
+    m.property = c.name;
+    m.hourlyDependsOn = 'net cash after every cash cost, divided by turnover, messaging and admin hours';
+    m.timeValueGap = (m.hourlyRate === null) ? null : m.hourlyRate - c.ownerHourlyValue;
+    m.labourCostAtOwnerValue = m.hours * c.ownerHourlyValue;
+    m.netAfterOwnTime = m.netCash - m.labourCostAtOwnerValue;
+    m.breakEvenOccupancyPct = breakEvenOccupancyPct(c, channelOf(c));
+    m.occupancyGapPct = m.occupancyPct - m.breakEvenOccupancyPct;
+    return m;
+  }
+
+  /* --------------------------------------------------------- channel grid */
+
+  /* The same property, the same nights, five different doors. The guest price
+     and the host payout are both shown because a split fee moves money from
+     the guest's side of the table, not the host's. */
+  function channels(cfg) {
+    var c = normalize(cfg);
+    var rows = [], i, ch, m;
+    var selected = null;
+    for (i = 0; i < CHANNELS.length; i++) {
+      ch = CHANNELS[i];
+      m = monthAt(c, c.occupancyPct, ch.key);
+      rows.push({
+        key: ch.key,
+        label: ch.label,
+        short: ch.short,
+        note: ch.note,
+        hostPct: ch.hostPct,
+        guestPct: ch.guestPct,
+        fixed: ch.fixed,
+        guestPays: m.guestPays,
+        guestFee: m.guestFee,
+        netPayout: m.netPayout,
+        channelFee: m.channelFee,
+        effectiveFeePct: m.subtotal > 0 ? m.channelFee / m.subtotal * 100 : 0,
+        perNight: m.netPayoutPerNight,
+        netCash: m.netCash,
+        annualNet: m.netCash * 12,
+        netMarginPct: m.netMarginPct
+      });
+      if (ch.key === c.channel) { selected = rows[rows.length - 1]; }
+    }
+    var best = rows[0], j;
+    for (j = 1; j < rows.length; j++) {
+      if (rows[j].annualNet > best.annualNet) { best = rows[j]; }
+    }
+    for (i = 0; i < rows.length; i++) {
+      rows[i].deltaAnnual = selected ? rows[i].annualNet - selected.annualNet : 0;
+      rows[i].isSelected = rows[i].key === c.channel;
+      rows[i].isBest = rows[i].key === best.key;
+    }
+    return { rows: rows, selected: selected, best: best,
+             spreadAnnual: best.annualNet - selected.annualNet };
+  }
+
+  /* ------------------------------------------------------- the calendar */
+
+  /* Twelve months, each one the same property at the season's occupancy.
+     The cumulative line is the number that matters: it says how much cash has
+     to sit idle in a savings account for the property to survive its own
+     winter. */
+  function seasonality(cfg) {
+    var c = normalize(cfg);
+    var months = [], i, occ, m, cumulative = 0;
+    var best = null, worst = null;
+    var totalNet = 0, totalNights = 0, totalRevenue = 0;
+    var negativeMonths = 0;
+
+    for (i = 0; i < 12; i++) {
+      occ = clamp(c.occupancyPct * c.seasonality[i], 0, 100);
+      m = monthAt(c, occ, c.channel);
+      cumulative += m.netCash;
+      totalNet += m.netCash;
+      totalNights += m.nights;
+      totalRevenue += m.subtotal;
+      if (m.netCash < 0) { negativeMonths++; }
+      months.push({
+        month: i + 1,
+        name: MONTHS[i],
+        index: c.seasonality[i],
+        occupancyPct: occ,
+        nights: m.nights,
+        bookings: m.bookings,
+        revenue: m.subtotal,
+        costs: m.subtotal - m.netCash,
+        netCash: m.netCash,
+        cumulative: cumulative,
+        perNight: m.netCashPerNight,
+        hours: m.hours
+      });
+      if (best === null || m.netCash > best.netCash) { best = months[i]; }
+      if (worst === null || m.netCash < worst.netCash) { worst = months[i]; }
+    }
+
+    var minCum = 0, maxCum = 0, troughMonth = 1, peakMonth = 1;
+    for (i = 0; i < months.length; i++) {
+      if (months[i].cumulative < minCum) { minCum = months[i].cumulative; troughMonth = i + 1; }
+      if (months[i].cumulative > maxCum) { maxCum = months[i].cumulative; peakMonth = i + 1; }
+    }
+
+    return {
+      months: months,
+      annualNet: totalNet,
+      monthlyAverageNet: totalNet / 12,
+      annualNights: totalNights,
+      annualRevenue: totalRevenue,
+      averageOccupancyPct: c.availableNightsPerMonth > 0
+        ? totalNights / (c.availableNightsPerMonth * 12) * 100 : 0,
+      averageNightlyNet: totalNights > 0 ? totalNet / totalNights : null,
+      negativeMonths: negativeMonths,
+      bestMonth: best,
+      worstMonth: worst,
+      lowestCumulative: minCum,
+      highestCumulative: maxCum,
+      troughMonth: troughMonth,
+      peakMonth: peakMonth,
+      bufferNeeded: Math.max(0, -minCum),
+      bufferPerNegativeMonth: negativeMonths > 0 ? Math.max(0, -minCum) / negativeMonths : 0,
+      worstMonthDeficit: worst.netCash < 0 ? -worst.netCash : 0,
+      seasonalSwing: best.netCash - worst.netCash,
+      peakToTroughPct: worst.netCash !== 0 ? (best.netCash - worst.netCash) / Math.abs(worst.netCash) * 100 : null
+    };
+  }
+
+  /* ------------------------------------------------------------ scenarios */
+
+  var SCENARIO_DEFS = [
+    { key: 'base', label: 'As entered', note: 'The numbers you typed.' },
+    { key: 'adr-up', label: 'Nightly rate +10%', note: 'Same nights, higher rate.',
+      patch: function (c) { return { adr: c.adr * 1.1 }; } },
+    { key: 'adr-down', label: 'Nightly rate -10%', note: 'A discount to fill the calendar.',
+      patch: function (c) { return { adr: c.adr * 0.9 }; } },
+    { key: 'occ-up', label: 'Occupancy +5 points', note: 'More nights, more turnovers.',
+      patch: function (c) { return { occupancyPct: Math.min(100, c.occupancyPct + 5) }; } },
+    { key: 'occ-down', label: 'Occupancy -10 points', note: 'A soft season or a new listing nearby.',
+      patch: function (c) { return { occupancyPct: Math.max(0, c.occupancyPct - 10) }; } },
+    { key: 'alos-short', label: 'Average stay 2 nights', note: 'Weekend guests: same nights, more changeovers.',
+      patch: function (c) { return { alos: 2 }; } },
+    { key: 'clean-up', label: 'Cleaning fee +$20', note: 'Push the changeover cost to the guest.',
+      patch: function (c) { return { cleaningFee: c.cleaningFee + 20 }; } },
+    { key: 'cohost', label: 'Professional co-host 20%', note: 'Buys back the hours, takes a fifth of the rent.',
+      patch: function (c) { return { managementPct: 20, turnoverHours: 0.25, messagingHoursPerBooking: 0.1, adminHoursPerMonth: 1 }; } },
+    { key: 'direct', label: 'Direct booking instead', note: 'No marketplace fee, no marketplace traffic.',
+      patch: function (c) { return { channel: 'direct' }; } }
+  ];
+
+  function scenarioMetrics(cfg) {
+    var c = normalize(cfg);
+    var m = pnl(c);
+    var s = seasonality(c);
+    return {
+      annualNet: m.annualNet,
+      netCash: m.netCash,
+      perNight: m.netCashPerNight,
+      hourly: m.hourlyRate,
+      breakEven: m.breakEvenOccupancyPct,
+      buffer: s.bufferNeeded,
+      nights: m.nights,
+      hours: m.hours
+    };
+  }
+
+  function scenarios(cfg) {
+    var c = normalize(cfg);
+    var base = scenarioMetrics(c);
+    var rows = [], i, def, patch, merged, k, m;
+    for (i = 0; i < SCENARIO_DEFS.length; i++) {
+      def = SCENARIO_DEFS[i];
+      patch = def.patch ? def.patch(c) : {};
+      merged = {};
+      for (k in c) { if (Object.prototype.hasOwnProperty.call(c, k)) { merged[k] = c[k]; } }
+      for (k in patch) { if (Object.prototype.hasOwnProperty.call(patch, k)) { merged[k] = patch[k]; } }
+      m = scenarioMetrics(merged);
+      rows.push({
+        key: def.key,
+        label: def.label,
+        note: def.note,
+        metrics: m,
+        deltaAnnual: m.annualNet - base.annualNet,
+        deltaPerNight: (m.perNight === null || base.perNight === null) ? null : m.perNight - base.perNight,
+        deltaBreakEven: (m.breakEven === null || base.breakEven === null) ? null : m.breakEven - base.breakEven
+      });
+    }
+    return { base: base, rows: rows };
+  }
+
+  /* --------------------------------------------------------------- lever */
+
+  /* What it would take to hit the target monthly cash: more nights, a higher
+     rate, or fewer hours. These are the only three levers a host controls. */
+  function lever(cfg) {
+    var c = normalize(cfg);
+    var m = pnl(c);
+    var target = c.targetMonthlyNet;
+    var gap = target - m.netCash;
+    var perNight = contributionPerNight(c, channelOf(c));
+    var fixed = fixedMonthly(c);
+    var out = {
+      target: target,
+      current: m.netCash,
+      gap: gap,
+      already: gap <= 0,
+      perNightContribution: perNight,
+      fixedMonthly: fixed,
+      occupancyNeededPct: null,
+      adrNeeded: null,
+      adrRisePct: null,
+      hoursToCut: null,
+      nightsNeeded: null
+    };
+    if (gap <= 0 || !(perNight > 0)) { return out; }
+
+    var nightsNeeded = (fixed + target) / perNight;
+    out.nightsNeeded = nightsNeeded;
+    out.occupancyNeededPct = nightsNeeded / c.availableNightsPerMonth * 100;
+
+    /* Rate needed at the same occupancy, solved on the contribution line.
+       Contribution per night is linear in ADR: fee, maintenance and management
+       all scale with the rate, so solve for the rate that closes the gap. */
+    var nights = m.nights;
+    var fixedFeePerBooking = channelOf(c).fixed;
+    var keepPct = 1 - channelOf(c).hostPct / 100 - c.managementPct / 100 - c.maintenancePct / 100;
+    var perNightNonAdr = (c.cleaningFee / c.alos) * (1 - channelOf(c).hostPct / 100 - c.managementPct / 100)
+      - c.cleaningCostPerTurnover / c.alos - c.suppliesPerStay / c.alos
+      - fixedFeePerBooking / c.alos;
+    if (nights > 0 && keepPct > 0) {
+      var needPerNight = (fixed + target) / nights;
+      var adrNeeded = (needPerNight - perNightNonAdr) / keepPct;
+      out.adrNeeded = adrNeeded;
+      out.adrRisePct = c.adr > 0 ? (adrNeeded - c.adr) / c.adr * 100 : null;
+    }
+
+    /* Hours: the net cash does not change, the divisor does. */
+    if (m.netCash > 0) {
+      var hoursForTarget = m.netCash / (c.ownerHourlyValue > 0 ? c.ownerHourlyValue : 1);
+      out.hoursToCut = Math.max(0, m.hours - hoursForTarget);
+      out.hoursNow = m.hours;
+      out.hoursForOwnerValue = hoursForTarget;
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------ warnings */
+
+  function warnings(cfg) {
+    var c = normalize(cfg);
+    var m = pnl(c);
+    var s = seasonality(c);
+    var out = [];
+
+    if (m.breakEvenOccupancyPct !== null && m.occupancyPct < m.breakEvenOccupancyPct) {
+      out.push({ level: 'warn', text: 'At ' + fmtPct(m.occupancyPct, 0) + ' occupancy this property loses money: it needs ' +
+        fmtPct(m.breakEvenOccupancyPct, 1) + ' to cover its fixed costs.' });
+    } else if (m.breakEvenOccupancyPct !== null) {
+      out.push({ level: 'info', text: 'Break-even occupancy is ' + fmtPct(m.breakEvenOccupancyPct, 1) +
+        '; you are ' + fmtPct(m.occupancyGapPct, 1) + ' above it.' });
+    }
+
+    if (c.cleaningFee < c.cleaningCostPerTurnover) {
+      out.push({ level: 'warn', text: 'The cleaning fee (' + fmtUSD(c.cleaningFee, 0) + ') is below what a changeover costs (' +
+        fmtUSD(c.cleaningCostPerTurnover, 0) + '). Every stay is a small loss before the rent arrives.' });
+    }
+
+    var turnoverShare = m.subtotal > 0 ? (m.cleaningCost + m.suppliesCost) / m.subtotal * 100 : 0;
+    if (turnoverShare > 18) {
+      out.push({ level: 'warn', text: 'Changeovers eat ' + fmtPct(turnoverShare, 1) + ' of booking revenue at a ' +
+        fmtNum(c.alos, 1) + '-night average stay. A minimum stay of ' + Math.ceil(c.alos) +
+        ' nights cuts the number of changeovers without cutting a single night.' });
+    }
+
+    if (m.hourlyRate !== null && m.hourlyRate < c.ownerHourlyValue) {
+      out.push({ level: 'warn', text: 'Net cash per hour worked is ' + fmtUSD(m.hourlyRate, 2) +
+        ', below the ' + fmtUSD(c.ownerHourlyValue, 0) + ' an hour you said your time is worth. ' +
+        'The property is buying you a job, not paying you for one.' });
+    }
+
+    if (s.negativeMonths >= 3) {
+      out.push({ level: 'warn', text: s.negativeMonths + ' months of the year run negative cash. You need ' +
+        fmtUSD(s.bufferNeeded, 0) + ' set aside before the first quiet month, or the mortgage is paid from savings.' });
+    }
+    if (s.worstMonth) {
+      out.push({ level: 'info', text: 'The worst month is ' + s.worstMonth.name + ' (' + fmtUSD(s.worstMonth.netCash, 0) +
+        '), the best is ' + s.bestMonth.name + ' (' + fmtUSD(s.bestMonth.netCash, 0) + ').' });
+    }
+    if (!c.occupancyTaxPassThrough && c.occupancyTaxPct > 0) {
+      out.push({ level: 'warn', text: 'Occupancy tax (' + fmtPct(c.occupancyTaxPct, 1) +
+        ') is absorbed by you. On ' + fmtUSD(m.rent, 0) + ' of rent that is ' + fmtUSD(m.rent * c.occupancyTaxPct / 100, 0) +
+        ' a month — check whether your listing can add it as a separate line.' });
+    }
+    if (c.managementPct === 0 && m.hours > 40) {
+      out.push({ level: 'info', text: 'You are doing ' + fmtNum(m.hours, 0) + ' hours a month yourself. At ' +
+        fmtUSD(c.ownerHourlyValue, 0) + ' an hour that is ' + fmtUSD(m.labourCostAtOwnerValue, 0) +
+        ' of unpaid work — the number a co-host quote should be compared against.' });
+    }
+    if (m.occupancyPct > 85) {
+      out.push({ level: 'info', text: 'Above 85% occupancy, the next booking is not extra revenue: it is a night you cannot ' +
+        'raise the rate on. Test a higher rate before chasing the last few nights.' });
+    }
+    var ch = channelOf(c);
+    if (ch.key === 'airbnb-split') {
+      out.push({ level: 'info', text: 'On a split fee the guest pays ' + fmtUSD(m.guestFee, 0) +
+        ' on top of your ' + fmtUSD(m.subtotal, 0) + ' subtotal. The same money as a host-only 15% fee looks ' +
+        'cheaper to the guest and costs you ' + fmtUSD(m.subtotal * 0.12, 0) + ' more a month.' });
+    }
+    if (s.annualNet < 0) {
+      out.push({ level: 'warn', text: 'Across the year the property loses ' + fmtUSD(-s.annualNet, 0) +
+        '. More occupancy will not fix a rate that is below the cost of a night.' });
+    }
+    return out;
+  }
+
+  /* --------------------------------------------------------- formatting */
+
+  function fmtUSD(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 0 : d;
+    var neg = x < 0;
+    var s = Math.abs(x).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-$' : '$') + s;
+  }
+
+  function fmtNum(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 0 : d;
+    var neg = x < 0;
+    var s = Math.abs(x).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  }
+
+  function fmtPct(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 1 : d;
+    return fmtNum(x, d) + '%';
+  }
+
+  return {
+    VERSION: VERSION,
+    CHANNELS: CHANNELS,
+    MONTHS: MONTHS,
+    normalize: normalize,
+    sampleConfig: sampleConfig,
+    channelOf: channelOf,
+    monthAt: monthAt,
+    contributionPerNight: contributionPerNight,
+    fixedMonthly: fixedMonthly,
+    breakEvenNights: breakEvenNights,
+    breakEvenOccupancyPct: breakEvenOccupancyPct,
+    pnl: pnl,
+    channels: channels,
+    seasonality: seasonality,
+    scenarios: scenarios,
+    scenarioMetrics: scenarioMetrics,
+    SCENARIO_DEFS: SCENARIO_DEFS,
+    lever: lever,
+    warnings: warnings,
+    round: round,
+    fmtUSD: fmtUSD,
+    fmtNum: fmtNum,
+    fmtPct: fmtPct
+  };
+})();
+
+if (typeof module !== 'undefined' && module.exports) { module.exports = StayLedger; }
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = StayLedger;
+  function el(id) { return document.getElementById(id); }
+  function val(id) { var v = Number(el(id).value); return isFinite(v) ? v : 0; }
+
+  function config() {
+    return E.normalize({
+      adr: val('adr'), occupancyPct: val('occ'), alos: val('alos'),
+      cleaningFee: val('cleanFee'), cleaningCostPerTurnover: val('cleanCost'),
+      suppliesPerStay: val('supplies'), channel: el('channel').value,
+      rentOrMortgage: val('fixed'), insurance: 0, propertyTaxPerMonth: 0, hoa: 0,
+      licensing: 0, accounting: 0, software: 0, capexReserve: 0,
+      utilitiesPerMonth: val('running'), internetPerMonth: 0,
+      maintenancePct: val('maint'), managementPct: 0,
+      occupancyTaxPct: 12
+    });
+  }
+
+  function draw() {
+    var c = config();
+    var M = E.pnl(c);
+    var C = E.channels(c);
+    var S = E.seasonality(c);
+
+    el('o-net').textContent = E.fmtUSD(M.netCash);
+    el('o-net').className = 'v ' + (M.netCash >= 0 ? 'good' : 'bad');
+    el('o-night').textContent = E.fmtUSD(M.netCashPerNight, 2);
+    el('o-night').className = 'v ' + (M.netCashPerNight >= 0 ? 'good' : 'bad');
+    el('o-be').textContent = E.fmtPct(M.breakEvenOccupancyPct, 1);
+    el('o-be').className = 'v ' + (M.occupancyGapPct >= 0 ? 'good' : 'bad');
+    el('o-guest').textContent = E.fmtUSD(M.guestPays, 0);
+
+    var v = el('o-verdict');
+    if (M.netCash >= 0) {
+      v.className = 'verdict good';
+      v.innerHTML = 'At <b>' + E.fmtPct(c.occupancyPct, 0) + '</b> occupancy the property pays <b>' +
+        E.fmtUSD(M.netCash) + '</b> a month, <b>' + E.fmtUSD(M.netCashPerNight, 2) + '</b> per booked night. ' +
+        'Break-even is <b>' + E.fmtPct(M.breakEvenOccupancyPct, 1) + '</b>; the off-season needs ' +
+        E.fmtUSD(S.bufferNeeded) + ' set aside.';
+    } else {
+      v.className = 'verdict bad';
+      v.innerHTML = 'At <b>' + E.fmtPct(c.occupancyPct, 0) + '</b> occupancy the property loses <b>' +
+        E.fmtUSD(-M.netCash) + '</b> a month. It needs <b>' + E.fmtPct(M.breakEvenOccupancyPct, 1) +
+        '</b> occupancy, or a higher rate, to pay for itself.';
+    }
+
+    var body = '', i;
+    for (i = 0; i < C.rows.length; i++) {
+      var r = C.rows[i];
+      body += '<tr' + (r.isSelected ? ' class="hi"' : '') + '><td>' + r.label + '</td><td>' +
+        E.fmtPct(r.effectiveFeePct, 2) + '</td><td>' + E.fmtUSD(r.guestPays, 0) + '</td><td>' +
+        E.fmtUSD(r.netPayout, 0) + '</td><td>' + E.fmtUSD(r.annualNet, 0) + '</td></tr>';
+    }
+    document.querySelector('#tbl-ch tbody').innerHTML = body;
+
+    var cv = el('o-chverdict');
+    if (C.best.key === C.selected.key) {
+      cv.className = 'verdict good';
+      cv.innerHTML = 'Your channel is already the best-paying one at this rate: ' + E.fmtUSD(C.selected.annualNet) +
+        ' a year. The other doors pay less but bring guests you do not have to find.';
+    } else {
+      cv.className = 'verdict';
+      cv.innerHTML = '<b>' + C.best.label + '</b> would pay ' + E.fmtUSD(C.spreadAnnual) +
+        ' more a year for the same nights. Whether it brings the same guests is the part the arithmetic cannot tell you.';
+    }
+  }
+
+  var fields = document.querySelectorAll('input[type=number],select');
+  for (var i = 0; i < fields.length; i++) {
+    fields[i].addEventListener('input', draw);
+    fields[i].addEventListener('change', draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
