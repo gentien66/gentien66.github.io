@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311150f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c8f04b'/%3E%3C/svg%3E">
+<title>Deolil — Monthly marketplace closing: payout reconciliation and SKU-level profit</title>
+<meta name="description" content="Send your marketplace payout report and a cost sheet. Within 48 hours you get a SKU-level profit report, a fee audit against the platform rate card, and next month's price corrections. Amazon, Shopify, Etsy, eBay, Walmart. From $80.">
+<meta property="og:title" content="Deolil — Monthly marketplace closing">
+<meta property="og:description" content="Your payout report, recomputed line by line. SKU-level profit, fee audit, and next month's correction list in 48 hours.">
+<meta property="og:type" content="website">
+<style>
+:root{--ink:#11150f;--paper:#f7f4ec;--card:#fff;--lime:#c8f04b;--line:#dcd6c6;--muted:#6b6a5f;--neg:#c0392b;--ok:#2e7d32}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.62;font-size:17px;letter-spacing:-.005em}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;background:rgba(247,244,236,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:23px;font-weight:800;letter-spacing:-.03em}
+.logo i{display:inline-block;width:8px;height:8px;background:var(--lime);border-radius:50%;margin-left:3px;vertical-align:super;font-style:normal}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;margin-left:18px}
+nav .cta-sm{background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:9px;font-weight:700}
+header.hero{padding:66px 0 44px}
+.eyebrow{display:inline-block;background:var(--lime);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.12;letter-spacing:-.04em;margin:18px 0 16px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 62%)}
+.lede{font-size:19px;color:#3c4038;max-width:660px;margin:0 0 26px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;padding:14px 22px;border-radius:11px;font-weight:700;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn-note{font-size:13px;color:var(--muted)}
+section{padding:52px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.035em;margin:0 0 8px;font-weight:800}
+.section-sub{color:var(--muted);margin:0 0 28px;font-size:16px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.02em}
+.card p{margin:0;color:#40443c;font-size:15px}
+.card .num{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted);display:block;margin-bottom:10px}
+ul.checks{list-style:none;padding:0;margin:14px 0 0}
+ul.checks li{padding-left:26px;position:relative;margin:9px 0;font-size:15px}
+ul.checks li:before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:5px;background:var(--lime)}
+ul.checks li:after{content:"";position:absolute;left:5px;top:9px;width:5px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(40deg)}
+table.price{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+table.price th,table.price td{padding:16px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.price thead th{background:#efeade;font-size:13px;letter-spacing:.04em}
+table.price td.p{font-size:22px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+table.price tr:last-child td{border-bottom:0}
+.pick{background:#fbfff0}
+.tag{display:inline-block;background:var(--ink);color:var(--paper);font-size:11px;padding:3px 8px;border-radius:999px;font-weight:700;margin-left:6px;vertical-align:middle}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mock .bar{display:flex;gap:6px;padding:11px 14px;background:#efeade;border-bottom:1px solid var(--line)}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:#cfc9b8;display:block}
+.mock .body{padding:20px}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:12px}
+.kpi small{display:block;font-size:11px;color:var(--muted)}
+.kpi b{font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.kpi.dark small{color:#b9bdae}
+.mini-table{width:100%;border-collapse:collapse;font-size:13px}
+.mini-table th,.mini-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.mini-table td.n,.mini-table th.n{text-align:right;font-variant-numeric:tabular-nums}
+.mini-table tr.bad td{background:#fff1ee;color:var(--neg)}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+details summary{font-weight:700;cursor:pointer;font-size:16px}
+details p{margin:10px 0 0;color:#40443c;font-size:15px}
+.apply{background:var(--ink);color:var(--paper);border-radius:20px;padding:38px 28px;text-align:center}
+.apply h2{color:var(--paper)}
+.apply p{color:#c3c7ba;max-width:580px;margin:0 auto 22px}
+.apply .btn.lime{font-size:17px;padding:16px 26px}
+.apply .small{font-size:13px;color:#8d9184;margin-top:14px}
+footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
+footer b{color:var(--ink)}
+@media(max-width:640px){body{font-size:16px}header.hero{padding:44px 0 34px}section{padding:40px 0}table.price th,table.price td{padding:13px 12px}nav a{margin-left:10px;font-size:13px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo">deolil<i></i></div>
+  <div>
+    <a href="#how">How it works</a>
+    <a href="#price">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a class="cta-sm" href="#order">Order a close</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Monthly closing for marketplace sellers</span>
+  <h1>Your payout report,<br><em>recomputed line by line.</em></h1>
+  <p class="lede">Send two files — last month's payout report and your cost sheet. Within 48 hours you get a <b>SKU-level profit report</b>, a <b>fee audit against the platform's own rate card</b>, and <b>next month's correction list</b>. No account login, no API access, no monthly software bill.</p>
+  <div class="hero-actions">
+    <a class="btn lime" href="#order">Order a close — from $80</a>
+    <a class="btn ghost" href="calculator/">Try the free calculator</a>
+    <span class="btn-note">48-hour turnaround · refund if it's wrong</span>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Payout ≠ profit. That's the whole problem.</h2>
+  <p class="section-sub">Three things every marketplace seller runs into, in every channel.</p>
+  <div class="grid g3">
+    <div class="card"><span class="num">01</span><h3>The deposit is a black box</h3><p>Referral fees, FBA or fulfilment fees, payment processing, refunds, ad spend, storage, removal orders — the payout report has a number at the bottom, not an answer. Nobody tells you which SKU actually paid for itself.</p></div>
+    <div class="card"><span class="num">02</span><h3>You can't check the fees</h3><p>Every fee line is a calculation someone else did. A referral fee taken at the wrong category rate, a size-tier fee charged one tier up, a refunded order that kept its commission — these are small, repeating, and invisible unless someone recomputes them.</p></div>
+    <div class="card"><span class="num">03</span><h3>It resets every month</h3><p>Templates and spreadsheet packs don't close a month. The files change format, the categories change, the ads get exported somewhere else, and in week two you're pasting columns by hand again.</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>What you do is three things</h2>
+  <p class="section-sub">Everything else is ours.</p>
+  <div class="grid g3">
+    <div class="card"><span class="num">STEP 1</span><h3>Download your reports</h3><p>Seller Central settlement report, Shopify payouts export, Etsy payment account CSV, eBay payout report — whichever channel you sell on. Exactly what you already download.</p></div>
+    <div class="card"><span class="num">STEP 2</span><h3>Drop them in a folder</h3><p>Plus a cost sheet: SKU, unit cost, packaging, shipping, and your ad spend for the month if it isn't in the report. One shared folder, set up once.</p></div>
+    <div class="card"><span class="num">STEP 3</span><h3>Get the report</h3><p>In 48 hours: profit by SKU and channel, fee lines that don't match the rate card, break-even price per SKU, and what to change next month. The ledger sheet carries forward every month.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What the report looks like</h2>
+  <p class="section-sub">A real output format, filled with invented numbers so you can check the arithmetic yourself.</p>
+  <div class="grid g2">
+    <div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+      <div class="kpi-row">
+        <div class="kpi dark"><small>Net profit</small><b>$3,762</b></div>
+        <div class="kpi"><small>Net payout</small><b>$9,928</b></div>
+        <div class="kpi"><small>Net margin</small><b>29.2%</b></div>
+      </div>
+      <table class="mini-table">
+        <thead><tr><th>SKU</th><th class="n">Units</th><th class="n">Profit</th><th class="n">Margin</th></tr></thead>
+        <tbody>
+          <tr><td>Ceramic pour-over set</td><td class="n">86</td><td class="n">1,142</td><td class="n">37.9%</td></tr>
+          <tr><td>Linen apron</td><td class="n">142</td><td class="n">1,196</td><td class="n">28.1%</td></tr>
+          <tr><td>Glass carafe 1L</td><td class="n">210</td><td class="n">1,424</td><td class="n">25.3%</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Revenue $12,900 · fees $2,431.60 · refunds $540 · COGS $4,120 · shipping &amp; pick-pack $796 · ads $1,250.<br>Fee audit: 2 lines flagged, <b>$80.10</b> to dispute.</p>
+    </div></div>
+    <div>
+      <ul class="checks">
+        <li><b>Fee audit</b> — every fee line is recomputed against the platform's published rate card and your category. Lines that don't match are listed with the amount and the rule they break, ready to paste into a seller support case.</li>
+        <li><b>SKU-level profit</b> — revenue, fees, refunds, COGS, shipping and ad spend allocated per SKU. Not per order, not per channel: per SKU.</li>
+        <li><b>Break-even price</b> — the price each SKU needs to hit your target margin after real fees, not guesses.</li>
+        <li><b>Refund leakage</b> — returned orders where the commission wasn't credited back, and units refunded without a matching return.</li>
+        <li><b>A ledger you keep</b> — 12 months on one sheet, so trends show up without you rebuilding anything.</li>
+      </ul>
+      <p class="btn-note" style="margin-top:16px">We don't file disputes for you and we don't do tax filing. We hand you the numbers and the evidence.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <h2>Pricing</h2>
+  <p class="section-sub">Priced per close, not per seat. One month of books, one price.</p>
+  <table class="price">
+    <thead><tr><th>Close</th><th>Price</th><th>For</th><th>What you get</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Basic</b></td><td class="p">$80</td>
+        <td>One channel, one month</td>
+        <td>Profit report · fee audit · break-even prices · 5 business days</td>
+      </tr>
+      <tr class="pick">
+        <td><b>Standard</b><span class="tag">Most chosen</span></td><td class="p">$150</td>
+        <td>Up to 2 channels, one month</td>
+        <td>Everything in Basic · per-channel split · refund leakage check · 7 business days</td>
+      </tr>
+      <tr>
+        <td><b>Premium</b></td><td class="p">$250</td>
+        <td>Up to 4 channels, one month</td>
+        <td>Everything in Standard · ad-spend allocation · next month's price &amp; fee correction list · 10 business days</td>
+      </tr>
+      <tr>
+        <td><b>Retainer</b></td><td class="p">$199<span style="font-size:14px;font-weight:600">/mo</span></td>
+        <td>Sellers who close every month</td>
+        <td>Monthly close on 2 channels · ledger carries forward · 48-hour turnaround · email support</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="btn-note" style="margin-top:12px">· If a number in the report is wrong, we fix it or refund the close. · Cancel the retainer any month. · We never ask for your seller account password. Personal buyer data isn't needed and isn't accepted.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Why it isn't another spreadsheet pack</h2>
+  <div class="grid g2">
+    <div class="card"><h3>We take the work, not sell a file</h3><p>A template still needs someone to feed it next month. We take the recurring part: the download, the mapping, the recomputation, the reconciliation. You drop files in a folder.</p></div>
+    <div class="card"><h3>Fees come from your report, not a guess</h3><p>Most calculators assume "15% referral fee". We use the amount actually charged on each line, then check it against the published rate. That's how the two flagged lines above were found.</p></div>
+    <div class="card"><h3>Unknown stays unknown</h3><p>If a SKU has no cost on file, it's marked <i>cost missing</i> and left out of profit — never estimated to make the total look complete. A number you can't defend is worse than a gap.</p></div>
+    <div class="card"><h3>No access to your account</h3><p>You download the reports; we never log in to your seller account, and we don't need buyer names or addresses. Files are deleted 30 days after delivery, or on request.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Which channels do you cover?</summary><p>Amazon (Seller Central settlement reports), Shopify (payouts and orders export), Etsy (payment account CSV), eBay (payout report), Walmart and TikTok Shop on request. If your channel exports a CSV with order-level fees, we can close it — send a sample row and we'll confirm before you order.</p></details>
+  <details><summary>How many SKUs can I have?</summary><p>No limit. SKU count is computation, not scope. What matters is that every SKU has a unit cost — SKUs without one are flagged and excluded from profit rather than guessed.</p></details>
+  <details><summary>Do you need my ad account?</summary><p>No. Export the month's ad spend by campaign or by ASIN/SKU and include it; if you can only give a monthly total, we allocate it by revenue and say so in the report.</p></details>
+  <details><summary>What if the platform's rates change?</summary><p>The report uses the amounts on your statement, so a rate change shows up automatically. The rate card is only used to spot lines that look wrong.</p></details>
+  <details><summary>Can you file the fee disputes for me?</summary><p>No. We give you the flagged lines, the amount, the rule and the order IDs — enough to open a case in a few minutes. Filing on your behalf means acting under your seller account, which we don't do.</p></details>
+  <details><summary>Do you handle VAT, GST or sales tax?</summary><p>No. Tax registration, filing and advice are for your accountant. We produce clean revenue, cost and fee numbers that your accountant can work from.</p></details>
+  <details><summary>What do I actually receive?</summary><p>A PDF report, an XLSX workbook (summary, SKU detail, fee audit, monthly ledger), and the flagged-lines list. Delivered to the shared folder and by email.</p></details>
+</div></section>
+
+<section id="order"><div class="wrap" style="padding:0">
+  <div class="apply">
+    <h2>Order a close</h2>
+    <p>Pick a package on Fiverr and attach last month's payout report plus your cost sheet. You'll get a message within a few hours confirming the files are readable and the scope before the clock starts.</p>
+    <a class="btn lime" href="https://www.fiverr.com/s/xrE684l" rel="noopener">Order on Fiverr</a>
+    <div class="small">Prefer email? <a href="mailto:gentien66@gmail.com?subject=Monthly%20closing%20enquiry" style="color:#c8f04b">gentien66@gmail.com</a> — or run the numbers yourself first with the <a href="calculator/" style="color:#c8f04b">free calculator</a>.</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>Deolil</b> — a one-person closing studio. Invoiced as Jjang Company, Gwangju, South Korea.<br>
+  Contact: <a href="mailto:gentien66@gmail.com" style="color:inherit">gentien66@gmail.com</a><br>
+  We close marketplace books and audit fees. We do not file tax returns, give tax advice, or file seller-support disputes.<br>
+  © 2026 Deolil. Every figure on this page is illustrative sample data.
+</div></footer>
+
+</body>
+</html>

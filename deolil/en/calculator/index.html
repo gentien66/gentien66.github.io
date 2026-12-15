@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311150f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c8f04b'/%3E%3C/svg%3E">
+<title>Marketplace Profit &amp; Fee Calculator — Deolil</title>
+<meta name="description" content="Free profit calculator for Amazon, Shopify, Etsy, eBay and Walmart sellers. Per-order profit, real margin, break-even price, break-even ACoS and max CPC — with fees, fulfilment, COGS, shipping and ad spend in one place.">
+<style>
+:root{--ink:#11150f;--paper:#f7f4ec;--card:#fff;--lime:#c8f04b;--line:#dcd6c6;--muted:#6b6a5f;--neg:#c0392b;--ok:#2e7d32}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;font-size:16px}
+.wrap{max-width:700px;margin:0 auto;padding:28px 18px 96px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.logo i{display:inline-block;width:8px;height:8px;background:var(--lime);border-radius:50%;margin-left:3px;vertical-align:super;font-style:normal}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.08em;margin-top:-2px}
+.badge{font-size:12px;background:var(--ink);color:var(--paper);padding:5px 10px;border-radius:999px}
+h1{font-size:23px;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px;margin:0 0 14px}
+legend{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--muted);padding:0 6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.input{position:relative}
+.input span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--muted);pointer-events:none}
+input,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fdfcf8;font-size:16px;font-variant-numeric:tabular-nums;color:var(--ink);font-family:inherit}
+input{padding-right:36px}
+input:focus,select:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+.result{background:var(--ink);color:var(--paper);border-radius:16px;padding:20px;margin:18px 0 14px}
+.result .big{font-size:34px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.result .big small{font-size:15px;font-weight:600;color:#b9bdae;margin-left:4px}
+.result .cap{font-size:12px;letter-spacing:.1em;color:#b9bdae;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;border-top:1px solid #2b2f27;padding-top:14px}
+.grid2 div small{display:block;font-size:11px;color:#8d9184;margin-bottom:2px}
+.grid2 div b{font-size:18px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+td,th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#efeade;font-size:12px;color:#4a4a3f;font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.neg{color:var(--neg);font-weight:700}
+.cta{background:var(--lime);border-radius:14px;padding:18px;margin-top:16px}
+.cta b{display:block;font-size:16px;margin-bottom:4px}
+.cta p{margin:0 0 12px;font-size:14px;color:#2a2f20}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+footer{margin-top:34px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+footer a{color:inherit}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">deolil<i></i><small>CLOSING STUDIO</small></div>
+    <div class="badge">Free tool</div>
+  </div>
+
+  <h1>Marketplace profit &amp; fee calculator</h1>
+  <p class="sub">Enter what one order really costs. You get <b>profit per order</b>, <b>real margin</b>, the <b>price you need</b>, and the ad spend the order can carry before it stops making money.</p>
+
+  <form id="f" autocomplete="off">
+    <fieldset>
+      <legend>CHANNEL</legend>
+      <select id="channel" aria-label="Marketplace">
+        <option value="amazon">Amazon (FBA, 15% referral)</option>
+        <option value="shopify">Shopify (2.9% + $0.30)</option>
+        <option value="etsy">Etsy (6.5% + 3% + $0.25)</option>
+        <option value="ebay">eBay (13.6% + $0.30)</option>
+        <option value="walmart">Walmart (15%)</option>
+        <option value="tiktok">TikTok Shop (6%)</option>
+        <option value="own">Own store (Stripe 2.9% + $0.30)</option>
+        <option value="custom">Custom</option>
+      </select>
+      <div class="row" style="margin-top:10px">
+        <div><label for="fee">Commission (%)</label>
+          <div class="input"><input id="fee" type="number" step="0.01" min="0" max="60" value="15"><span>%</span></div>
+        </div>
+        <div><label for="fixed">Fixed fee per order</label>
+          <div class="input"><input id="fixed" type="number" step="0.01" min="0" value="0"><span>$</span></div>
+        </div>
+      </div>
+      <p class="hint" id="feeHint">Defaults are rough. Set them from the fee lines on your own payout report.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>ONE ORDER</legend>
+      <div class="row">
+        <div><label for="price">Sale price</label>
+          <div class="input"><input id="price" type="number" min="0" step="0.01" value="34.00"><span>$</span></div></div>
+        <div><label for="shipIn">Shipping charged to buyer</label>
+          <div class="input"><input id="shipIn" type="number" min="0" step="0.01" value="0"><span>$</span></div></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label for="cost">Unit cost (COGS)</label>
+          <div class="input"><input id="cost" type="number" min="0" step="0.01" value="9.20"><span>$</span></div></div>
+        <div><label for="pack">Packaging</label>
+          <div class="input"><input id="pack" type="number" min="0" step="0.01" value="0.60"><span>$</span></div></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label for="fulfil">Fulfilment fee (FBA / pick &amp; pack)</label>
+          <div class="input"><input id="fulfil" type="number" min="0" step="0.01" value="4.25"><span>$</span></div></div>
+        <div><label for="shipOut">Outbound shipping you pay</label>
+          <div class="input"><input id="shipOut" type="number" min="0" step="0.01" value="0"><span>$</span></div></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label for="ad">Ad cost per order</label>
+          <div class="input"><input id="ad" type="number" min="0" step="0.01" value="3.40"><span>$</span></div></div>
+        <div><label for="target">Target margin (%)</label>
+          <div class="input"><input id="target" type="number" step="1" min="0" max="60" value="20"><span>%</span></div></div>
+      </div>
+      <p class="hint">Ad cost per order = this month's ad spend ÷ orders. If you'd rather work in ACoS, leave it and read the break-even ACoS below.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>AT SCALE</legend>
+      <div class="row">
+        <div><label for="units">Orders per month</label>
+          <div class="input"><input id="units" type="number" min="0" step="1" value="120"><span>#</span></div></div>
+        <div><label for="cvr">Conversion rate (%)</label>
+          <div class="input"><input id="cvr" type="number" min="0" step="0.1" value="8"><span>%</span></div></div>
+      </div>
+      <p class="hint">Conversion rate turns the break-even ad budget into a maximum cost per click.</p>
+    </fieldset>
+  </form>
+
+  <div class="result" id="result" aria-live="polite">
+    <div class="cap">PROFIT PER ORDER</div>
+    <div class="big" id="profit">—</div>
+    <div class="grid2">
+      <div><small>Net margin</small><b id="margin">—</b></div>
+      <div><small>Break-even price</small><b id="be">—</b></div>
+      <div><small>Break-even ACoS</small><b id="acos">—</b></div>
+      <div><small>Max cost per click</small><b id="cpc">—</b></div>
+      <div><small>Monthly profit</small><b id="month">—</b></div>
+      <div><small>Price for target margin</small><b id="tp">—</b></div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>Line</th><th class="n">Amount</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="actions">
+    <button class="btn" type="button" id="copy">Copy result</button>
+    <button class="btn ghost" type="button" id="reset">Reset</button>
+  </div>
+
+  <div class="cta">
+    <b>Twelve SKUs a month, not one?</b>
+    <p>Send your payout report and cost sheet. In 48 hours: profit by SKU, the fee lines that don't match the rate card, and next month's prices. From $80.</p>
+    <a class="btn" href="../index.html#order">See the closing service</a>
+  </div>
+
+  <footer>
+    Deolil — marketplace closing studio. Results are estimates from the values you enter; the rates on your own statement win. Tax is not calculated.<br>
+    Your inputs stay in this browser and are never sent anywhere. <a href="../index.html">Back to deolil</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var PRESETS = {
+    amazon:{fee:15, fixed:0, hint:"Amazon referral fees run about 8–15% by category, and FBA fees are set by size tier, not by price. Put your real FBA fee in the fulfilment field."},
+    shopify:{fee:2.9, fixed:0.30, hint:"Shopify Basic card rate is 2.9% + $0.30 for domestic cards; international cards and Shopify Payments alternatives cost more. Add any app fees you pay per order."},
+    etsy:{fee:9.5, fixed:0.25, hint:"Etsy charges a 6.5% transaction fee plus payment processing (about 3% + $0.25) and a $0.20 listing fee. Offsite Ads add 12–15% when they apply."},
+    ebay:{fee:13.6, fixed:0.30, hint:"eBay's final value fee is around 13.6% for most categories, plus $0.30 per order. Store subscription discounts aren't included."},
+    walmart:{fee:15, fixed:0, hint:"Walmart's referral fee is typically 15% by category; WFS fulfilment is separate."},
+    tiktok:{fee:6, fixed:0, hint:"TikTok Shop commission is around 6% in most markets; affiliate commissions are an extra cost you pay per order."},
+    own:{fee:2.9, fixed:0.30, hint:"A card processor takes roughly 2.9% + $0.30. Add platform or app fees if your store charges them."},
+    custom:{fee:0, fixed:0, hint:"Using your own numbers."}
+  };
+  var KEYS = ["channel","fee","fixed","price","shipIn","cost","pack","fulfil","shipOut","ad","target","units","cvr"];
+  var el = {};
+  KEYS.forEach(function(k){ el[k] = document.getElementById(k); });
+  function n(id){ var v = parseFloat(el[id].value); return isNaN(v) ? 0 : v; }
+  function usd(x){ return (x < 0 ? "-" : "") + "$" + Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function pct(x){ return x.toFixed(1) + "%"; }
+
+  function calc(){
+    var feeRate = n("fee")/100;
+    var revenue = n("price") + n("shipIn");
+    var fees = revenue * feeRate + n("fixed");
+    var costs = n("cost") + n("pack") + n("fulfil") + n("shipOut");
+    var ad = n("ad");
+    var profit = revenue - fees - costs - ad;
+    var margin = revenue > 0 ? profit/revenue*100 : 0;
+    var varCost = costs + ad;
+
+    // price where profit = 0 (buyer-paid shipping held constant)
+    var bePrice = feeRate < 1 ? (varCost + n("fixed"))/(1-feeRate) - n("shipIn") : NaN;
+    // price that leaves the target margin
+    var t = n("target")/100;
+    var targetPrice = (1 - feeRate - t) > 0 ? (varCost + n("fixed"))/(1-feeRate-t) - n("shipIn") : NaN;
+    // break-even ACoS: ad spend as % of revenue at which profit = 0
+    var preAd = revenue - fees - costs;
+    var beAcos = revenue > 0 ? preAd/revenue*100 : 0;
+    var cvr = n("cvr")/100;
+    var maxCpc = cvr > 0 ? preAd * cvr : NaN;  // spend per click that zeroes profit on one order
+
+    document.getElementById("profit").textContent = usd(profit);
+    document.getElementById("profit").style.color = profit < 0 ? "#ff9b8a" : "";
+    document.getElementById("margin").textContent = pct(margin);
+    document.getElementById("margin").style.color = margin < 0 ? "#ff9b8a" : "";
+    document.getElementById("be").textContent = isFinite(bePrice) && bePrice > 0 ? usd(bePrice) : "—";
+    document.getElementById("acos").textContent = isFinite(beAcos) ? pct(beAcos) : "—";
+    document.getElementById("cpc").textContent = isFinite(maxCpc) && maxCpc > 0 ? usd(maxCpc) : "—";
+    document.getElementById("month").textContent = usd(profit * n("units"));
+    document.getElementById("month").style.color = profit < 0 ? "#ff9b8a" : "";
+    document.getElementById("tp").textContent = isFinite(targetPrice) && targetPrice > 0 ? usd(targetPrice) : "—";
+
+    var rows = [
+      ["Sale price", n("price")],
+      ["Shipping charged to buyer", n("shipIn")],
+      ["− Commission (" + n("fee").toFixed(2) + "%)", -(revenue*feeRate)],
+      ["− Fixed fee", -n("fixed")],
+      ["− Unit cost", -n("cost")],
+      ["− Packaging", -n("pack")],
+      ["− Fulfilment fee", -n("fulfil")],
+      ["− Outbound shipping", -n("shipOut")],
+      ["− Ad cost", -ad]
+    ];
+    var html = rows.map(function(r){
+      return "<tr><td>" + r[0] + "</td><td class='n" + (r[1] < 0 ? " neg" : "") + "'>" + usd(r[1]) + "</td></tr>";
+    }).join("");
+    html += "<tr><td><b>Profit per order</b></td><td class='n" + (profit < 0 ? " neg" : "") + "'><b>" + usd(profit) + "</b></td></tr>";
+    html += "<tr><td>Total fees taken</td><td class='n'>" + usd(fees) + " (" + (revenue>0 ? pct(fees/revenue*100) : "—") + " of revenue)</td></tr>";
+    document.getElementById("tbody").innerHTML = html;
+
+    try { localStorage.setItem("deolil_calc_en", JSON.stringify(KEYS.reduce(function(o,k){ o[k]=el[k].value; return o; }, {}))); } catch(e){}
+  }
+
+  el.channel.addEventListener("change", function(){
+    var v = el.channel.value, p = PRESETS[v];
+    if (v !== "custom") { el.fee.value = p.fee; el.fixed.value = p.fixed; }
+    document.getElementById("feeHint").textContent = p.hint;
+    calc();
+  });
+  KEYS.forEach(function(k){ el[k].addEventListener("input", calc); });
+
+  document.getElementById("copy").addEventListener("click", function(){
+    var revenue = n("price") + n("shipIn");
+    var profit = revenue*(1-n("fee")/100) - n("fixed") - n("cost") - n("pack") - n("fulfil") - n("shipOut") - n("ad");
+    var txt = "Price " + usd(n("price")) + " | fees " + n("fee").toFixed(2) + "% + " + usd(n("fixed")) +
+      " | profit per order " + usd(profit) + " | margin " + (revenue>0 ? pct(profit/revenue*100) : "—") +
+      " — Deolil marketplace calculator";
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){
+      var b = document.getElementById("copy"); b.textContent = "Copied"; setTimeout(function(){ b.textContent="Copy result"; }, 1500);
+    });
+  });
+
+  document.getElementById("reset").addEventListener("click", function(){
+    try { localStorage.removeItem("deolil_calc_en"); } catch(e){}
+    location.reload();
+  });
+
+  try {
+    var saved = JSON.parse(localStorage.getItem("deolil_calc_en") || "null");
+    if (saved) { KEYS.forEach(function(k){ if (saved[k] !== undefined) el[k].value = saved[k]; }); }
+  } catch(e){}
+  calc();
+})();
+</script>
+</body>
+</html>
