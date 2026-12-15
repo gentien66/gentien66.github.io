@@ -1,12 +1,28 @@
 # gentien66.github.io
 
-GitHub Pages 저장소입니다. 아래 앱들을 하위 폴더로 배포합니다.
+GitHub Pages 저장소입니다. 아래 무료 도구·서비스 페이지를 하위 폴더로 배포합니다.
+
+> **무료 계산기 5종 한눈에 보기 → [https://gentien66.github.io/tools/](https://gentien66.github.io/tools/)**
+> 정산·마진(한/영), 프리랜서 고정가 실질 시급, AI 앱 토큰 원가, 2026년 연말정산 환급. 전부 가입 없이 브라우저에서만 동작합니다.
+
+## 🧰 무료 도구 (free tools)
+
+| 도구 | 무엇을 계산하나 | 바로 열기 | 소스 |
+|---|---|---|---|
+| 마감 계산기 (한국) | 스마트스토어·쿠팡 건당 순이익, 실제 마진, 본전 판매가, 손익분기 ROAS | https://gentien66.github.io/deolil/calculator/ | [`deolil/calculator/index.html`](deolil/calculator/index.html) |
+| Marketplace Profit &amp; Fee Calculator (EN) | Amazon·Shopify·Etsy·eBay·Walmart 프리셋 7종, per-order profit, break-even price, ACoS, max CPC | https://gentien66.github.io/deolil/en/calculator/ | [`deolil/en/calculator/index.html`](deolil/en/calculator/index.html) |
+| ScopeLedger — Fixed-Price Reality Check | 고정가 견적의 실질 시급, 감당 가능 생산시간, 입금 지연 비용, 인쇄용 변경오더 | https://gentien66.github.io/scopeledger/ | [`scopeledger/`](scopeledger/) |
+| TokenMargin | LLM 요청 1건 원가, 순매출, 손익분기 요청 수, 마진 지키는 사용량 한도 | https://gentien66.github.io/tokenmargin/ | [`tokenmargin/`](tokenmargin/) |
+| 2026년 귀속 연말정산 환급 시뮬레이터 | 예상 환급액, 12월 31일 전 추가 공제 효과 | https://gentien66.github.io/tax2026/ | [`tax2026/`](tax2026/) |
+
+모든 도구는 **의존성 0의 단일 HTML**(ScopeLedger는 `engine.js` 동봉)이고, 입력값은 서버로 전송되지 않습니다. 계정·쿠키·분석 스크립트를 쓰지 않으며 `file://`로 열어도 동작합니다.
 
 ## 🌐 덜일 (deolil) — 월 정산·마감 대행 서비스 페이지
 
 온라인 셀러의 월 정산·마감 운영 대행 '덜일' 공개 페이지와 무료 마감 계산기입니다.
 
 - 랜딩: [https://gentien66.github.io/deolil/](https://gentien66.github.io/deolil/)
+- 영문 랜딩: [https://gentien66.github.io/deolil/en/](https://gentien66.github.io/deolil/en/)
 - 마감 계산기: [https://gentien66.github.io/deolil/calculator/](https://gentien66.github.io/deolil/calculator/)
 - 문서: [`deolil/README.md`](deolil/README.md)
 
@@ -18,17 +34,32 @@ GitHub Pages 저장소입니다. 아래 앱들을 하위 폴더로 배포합니�
 - 실행: [https://gentien66.github.io/expense-tracker/](https://gentien66.github.io/expense-tracker/)
 - 사용법·지원 파일·처리 규칙: [`expense-tracker/README.md`](expense-tracker/README.md)
 
-> 루트(`/`)에는 별도 페이지가 없습니다. 위 주소로 바로 들어가 주세요.
-
-## 🧮 TokenMargin — AI 앱 원가·마진 계산기
-
-LLM API 호출 원가와 구독 요금의 마진을 계산하는 무료 도구입니다. 요청 1건의 토큰 원가, 결제 수수료와 세금을 뺀 순매출, 손익분기 요청 수, 목표 마진을 지키는 사용량 한도를 바로 보여줍니다. 모든 계산은 브라우저 안에서만 이뤄집니다.
-
-- 실행: [https://gentien66.github.io/tokenmargin/](https://gentien66.github.io/tokenmargin/)
-- 유료 키트(TokenMargin Kit, $29): [https://gentien.gumroad.com/l/tokenmargin-kit](https://gentien.gumroad.com/l/tokenmargin-kit)
-
 ## 🧾 연말정산 2026 환급 시뮬레이터
 
 총급여와 공제 항목을 넣으면 2026년 귀속 연말정산 예상 환급액과 12월에 더 넣었을 때의 효과를 계산합니다. 하단에서 전자책(탈잉 클래스 64872)으로 이어집니다.
 
 - 실행: [https://gentien66.github.io/tax2026/](https://gentien66.github.io/tax2026/)
+
+## 유료 키트 (Gumroad)
+
+계산기가 한 건을 본다면, 키트는 한 달치 파일을 넣고 리포트를 뽑는 쪽입니다.
+
+- 월간 정산 마감 스타터 키트 (한국, $19) — [gentien.gumroad.com/l/magam-kit](https://gentien.gumroad.com/l/magam-kit)
+- Marketplace Closing Kit (영문, $24) — [gentien.gumroad.com/l/marketplace-closing-kit](https://gentien.gumroad.com/l/marketplace-closing-kit)
+- ScopeLedger Studio Kit ($39) — [gentien.gumroad.com/l/scopeledger-studio-kit](https://gentien.gumroad.com/l/scopeledger-studio-kit)
+- TokenMargin Kit ($29) — [gentien.gumroad.com/l/tokenmargin-kit](https://gentien.gumroad.com/l/tokenmargin-kit)
+
+## 구조
+
+```
+tools/index.html        무료 도구 인덱스(허브)
+deolil/                 서비스 랜딩·계산기 (한국어)
+deolil/en/              서비스 랜딩·계산기 (영문)
+scopeledger/            고정가 실질 시급 계산기 + engine.js
+tokenmargin/            AI 앱 요금제 마진 계산기
+tax2026/                연말정산 환급 시뮬레이터
+expense-tracker/        지출정리 앱
+ringbeat/               (별도 앱)
+```
+
+> 루트(`/`)에는 별도 페이지가 없습니다. 위 주소나 [`/tools/`](https://gentien66.github.io/tools/)로 들어가 주세요.

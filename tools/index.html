@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311150f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c8f04b'/%3E%3C/svg%3E">
+<title>무료 계산기 5종 — 정산·마진·고정가·AI 원가·연말정산 | Deolil Tools</title>
+<meta name="description" content="가입 없이 브라우저에서 바로 쓰는 무료 계산기 모음. 온라인 셀러 정산 마감(한/영), 프리랜서 고정가 실질 시급, AI 앱 토큰 원가·요금제 마진, 2026년 연말정산 환급. 모든 계산은 브라우저 안에서만.">
+<meta property="og:title" content="무료 계산기 5종 — 정산·마진·고정가·AI 원가·연말정산">
+<meta property="og:description" content="셀러 정산 마감, 프리랜서 고정가, AI 앱 토큰 원가, 연말정산 환급을 가입 없이 바로 계산합니다.">
+<meta property="og:type" content="website">
+<style>
+:root{--ink:#11150f;--paper:#f7f4ec;--card:#fff;--lime:#c8f04b;--line:#dcd6c6;--muted:#6b6a5f;--neg:#c0392b;--ok:#2e7d32}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Malgun Gothic",sans-serif;line-height:1.62;font-size:17px;letter-spacing:-.005em}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;background:rgba(247,244,236,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:23px;font-weight:800;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo i{display:inline-block;width:8px;height:8px;background:var(--lime);border-radius:50%;margin-left:3px;vertical-align:super;font-style:normal}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;margin-left:18px}
+header.hero{padding:64px 0 40px}
+.eyebrow{display:inline-block;background:var(--lime);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.12;letter-spacing:-.04em;margin:18px 0 16px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 62%)}
+.lede{font-size:19px;color:#3c4038;max-width:680px;margin:0 0 22px}
+.note{font-size:14px;color:var(--muted);margin:0}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.035em;margin:0 0 6px;font-weight:800}
+.section-sub{color:var(--muted);margin:0 0 26px;font-size:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.card h3{margin:0 0 6px;font-size:19px;letter-spacing:-.02em}
+.card .num{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted);display:block;margin-bottom:10px}
+.card p{margin:0 0 12px;color:#40443c;font-size:15px}
+.card .ex{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;color:#3c4038;margin:0 0 14px}
+.card .ex b{font-weight:800}
+.card .links{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;padding:11px 18px;border-radius:10px;font-weight:700;font-size:15px}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);padding:9px 14px;font-size:14px}
+.tag{display:inline-block;background:#efeade;border:1px solid var(--line);font-size:12px;padding:2px 9px;border-radius:999px;font-weight:700;color:#4b4f45}
+table.p{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+table.p th,table.p td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.p thead th{background:#efeade;font-size:13px;letter-spacing:.04em}
+table.p tr:last-child td{border-bottom:0}
+table.p a{color:var(--ink)}
+ul.checks{list-style:none;padding:0;margin:14px 0 0}
+ul.checks li{padding-left:26px;position:relative;margin:9px 0;font-size:15px}
+ul.checks li:before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:5px;background:var(--lime)}
+ul.checks li:after{content:"";position:absolute;left:5px;top:9px;width:5px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(40deg)}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+footer a{color:var(--ink)}
+.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#">Deolil<i></i></a>
+  <div>
+    <a href="#tools">도구</a>
+    <a href="#how">원칙</a>
+    <a href="#kits">유료 키트</a>
+    <a href="/deolil/en/">English</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Free tools · 가입 없음 · 설치 없음</span>
+  <h1>숫자를 <em>한 번 더 세어보는</em> 무료 계산기 다섯 개</h1>
+  <p class="lede">정산서·견적서·API 청구서·연말정산 — 돈이 새는 자리는 대개 계산이 아니라 <b>계산에 들어간 가정</b>입니다. 다섯 개 모두 브라우저에서만 돌아가고, 입력한 값은 어디로도 전송되지 않습니다.</p>
+  <p class="note">계정·쿠키·분석 스크립트를 쓰지 않습니다. 파일은 단일 HTML이고 오프라인에서도 열립니다.</p>
+</div></header>
+
+<section id="tools"><div class="wrap">
+  <h2>도구 다섯 개</h2>
+  <p class="section-sub">왼쪽 숫자는 각 도구의 기본 예시를 그대로 넣었을 때 나오는 값입니다.</p>
+  <div class="grid">
+
+    <div class="card">
+      <span class="num">01 · 국내 셀러</span>
+      <h3>마감 계산기 (한국)</h3>
+      <p>스마트스토어·쿠팡 셀러용. 판매가·수수료·원가·택배·포장·광고비를 넣으면 <b>건당 순이익</b>, <b>실제 마진</b>, <b>본전 판매가</b>, <b>손익분기 ROAS</b>를 한 화면에 보여줍니다.</p>
+      <p class="ex">예: 판매가 19,900 · 수수료 5.63% · 원가 7,800 · 포장 600 · 배송 3,500 · 광고 1,200 → 순이익 <b>5,680원</b> · 마진 <b>28.5%</b> · 본전가 <b>13,882원</b> · 본전 ROAS <b>2.89배</b></p>
+      <div class="links">
+        <a class="btn" href="/deolil/calculator/">계산기 열기</a>
+        <a class="btn ghost" href="/deolil/">서비스 소개</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="num">02 · Global sellers</span>
+      <h3>Marketplace Profit &amp; Fee Calculator</h3>
+      <p>Amazon·Shopify·Etsy·eBay·Walmart 프리셋 7종. 수수료·풀필먼트·원가·배송·광고를 넣고 <b>ACoS·최대 CPC·목표 마진가</b>까지 계산합니다.</p>
+      <p class="ex">예: $34 · 15% fee · COGS $9.20 · ship $4.25 · ad $0.60 → profit <b>$11.45</b> · margin <b>33.7%</b> · break-even price <b>$20.53</b> · ACoS <b>43.7%</b></p>
+      <div class="links">
+        <a class="btn" href="/deolil/en/calculator/">Open calculator</a>
+        <a class="btn ghost" href="/deolil/en/">Closing service</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="num">03 · 프리랜서</span>
+      <h3>Fixed-Price Reality Check (ScopeLedger)</h3>
+      <p>고정가 견적의 함정을 숫자로 봅니다. <b>실질 시급</b>, 그 견적이 감당 가능한 <b>생산시간</b>, 입금이 늦을 때의 <b>대기 비용</b>, 그리고 그 자리에서 인쇄해 보낼 수 있는 <b>변경오더</b>.</p>
+      <p class="ex">예: 6,000 · 80h · 관리 20% · 수정 2×5h → 실질 시급 <b>51.46/h</b> · 감당 시간 <b>52.27h</b> · 6h 변경 <b>725</b></p>
+      <div class="links">
+        <a class="btn" href="/scopeledger/">계산기 열기</a>
+        <a class="btn ghost" href="https://gentien.gumroad.com/l/scopeledger-studio-kit">Kit $39</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="num">04 · AI 앱·SaaS</span>
+      <h3>TokenMargin — 요금제가 남는가</h3>
+      <p>LLM API <b>요청 1건 원가</b>, 결제 수수료·세금을 뺀 <b>순매출</b>, <b>손익분기 요청 수</b>, 목표 마진을 지키는 <b>사용량 한도</b>. 평균 사용자가 아니라 요금제가 버티는지를 계산합니다.</p>
+      <p class="ex">예: 요청 1건 $0.0114 · 수수료 4.4% · 세금 10% → 마진 <b>77.5%</b> · 손익분기 <b>1,617요청</b></p>
+      <div class="links">
+        <a class="btn" href="/tokenmargin/">계산기 열기</a>
+        <a class="btn ghost" href="https://gentien.gumroad.com/l/tokenmargin-kit">Kit $29</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="num">05 · 직장인</span>
+      <h3>2026년 귀속 연말정산 환급 시뮬레이터</h3>
+      <p>총급여·부양가족·연금·의료·교육·월세·기부·카드를 넣으면 <b>예상 환급액</b>과 <b>12월 31일 전에 더 넣으면 늘어나는 금액</b>을 계산합니다. 2026년 귀속 기준.</p>
+      <p class="ex">예: 총급여 5,200만 · 4인 가구 → 예상 환급 <b>+1,350,752원</b> (연금 100만 추가 시 +165,000원)</p>
+      <div class="links">
+        <a class="btn" href="/tax2026/">계산기 열기</a>
+        <a class="btn ghost" href="https://www.taling.me/talent/64872">12월 실행 키트</a>
+      </div>
+    </div>
+
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>이 도구들이 지키는 것</h2>
+  <p class="section-sub">계산기마다 실제로 검증한 규칙입니다.</p>
+  <ul class="checks">
+    <li><b>가정을 숨기지 않습니다.</b> 수수료율을 모르면 기본값으로 밀어붙이지 않고, 어느 값을 넣었는지 화면에 남깁니다.</li>
+    <li><b>모르는 원가는 0원으로 치지 않습니다.</b> 마감 도구는 원가 미등록 상품을 별도 표시하고, 원가 커버리지가 90% 미만이면 마진율을 아예 말하지 않습니다(부분 마진을 정밀한 숫자처럼 보여주지 않기 위해).</li>
+    <li><b>반품을 세 갈래로 나눕니다.</b> 취소(원가 없음) · 재입고(원가 되돌림) · 폐기(원가만 손실).</li>
+    <li><b>입력값은 브라우저 밖으로 나가지 않습니다.</b> 서버·계정·쿠키·외부 스크립트 0개, 인쇄용 화면은 브라우저 인쇄로 저장합니다.</li>
+    <li><b>틀린 숫자를 고친 기록을 남깁니다.</b> 도구를 만들면서 잡은 자체 산수 오류를 문서화해 두었습니다(예: 반품 행에 원가를 두 번 부과, 취소 건에 원가 부과).</li>
+  </ul>
+</div></section>
+
+<section id="kits"><div class="wrap">
+  <h2>계산기를 넘어 한 달치를 끝내야 할 때</h2>
+  <p class="section-sub">무료 계산기는 한 건을 봅니다. 키트는 한 달치 파일을 넣고 리포트를 뽑는 쪽입니다. (유료 · Gumroad)</p>
+  <table class="p">
+    <thead><tr><th>키트</th><th>무엇을 하는가</th><th>가격</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="/deolil/">정산 마감 운영 대행</a></td>
+        <td>정산서·원가표를 보내면 상품별 순이익 리포트·수수료 대조·다음 달 조정안까지 (사람이 진행)</td>
+        <td>체험 49,000원~</td>
+      </tr>
+      <tr>
+        <td><a href="https://gentien.gumroad.com/l/magam-kit">월간 정산 마감 스타터 키트</a></td>
+        <td>파이썬 엔진 + 오프라인 계산기 + 32쪽 가이드 (반품 3분류·원가 커버리지 규칙 포함)</td>
+        <td>$19</td>
+      </tr>
+      <tr>
+        <td><a href="https://gentien.gumroad.com/l/marketplace-closing-kit">Marketplace Closing Kit (EN)</a></td>
+        <td>closing.py(테스트 15건) + 계산기 + CSV 템플릿·채널 매핑표 + 17쪽 가이드</td>
+        <td>$24</td>
+      </tr>
+      <tr>
+        <td><a href="https://gentien.gumroad.com/l/scopeledger-studio-kit">ScopeLedger Studio Kit</a></td>
+        <td>오프라인 앱 + 20쪽 가이드 + 고객문서 4종(DOCX/PDF) + 메일 스크립트 16개</td>
+        <td>$39</td>
+      </tr>
+      <tr>
+        <td><a href="https://gentien.gumroad.com/l/tokenmargin-kit">TokenMargin Kit</a></td>
+        <td>오프라인 앱(5탭) + 18쪽 가이드 + 요금제 모델 엑셀 6시트 + 엔진</td>
+        <td>$29</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:14px">모든 상품은 30일 환불 정책을 따릅니다. 가격은 USD 표시이며 Gumroad 결제 화면에서 현지 통화로 보입니다.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Deolil · 짱컴퍼니1 · 만든 사람 Keunseo Jang · 문의 <a href="mailto:gentien66@gmail.com">gentien66@gmail.com</a></p>
+  <p>이 페이지의 문서·설명은 AI 보조(AI-assisted)로 작성했고, 숫자는 전부 각 도구의 엔진이 실제로 출력한 값입니다. 틀린 값이 보이면 메일로 알려주시면 고칩니다.</p>
+  <p class="small">무료 도구 모음 · <a href="/">사이트 홈</a> · <a href="/deolil/en/">English</a></p>
+</div></footer>
+</body>
+</html>
