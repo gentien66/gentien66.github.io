@@ -74,9 +74,12 @@
       <div class="f"><label for="paymentFeePct">Payment fee %</label><input id="paymentFeePct" type="number" step="0.01" value="2.9"></div>
       <div class="f"><label for="adSpendPct">Ad spend % of revenue</label><input id="adSpendPct" type="number" step="0.1" value="12"></div>
       <div class="f"><label for="ship">Outbound shipping per unit</label><input id="ship" type="number" step="0.01" value="3.90"></div>
+      <div class="f"><label for="packaging">Packaging per unit</label><input id="packaging" type="number" step="0.01" value="0.55"></div>
+      <div class="f"><label for="discount">Average discount %</label><input id="discount" type="number" step="0.1" value="5"></div>
       <div class="f"><label for="returnsPct">Return rate %</label><input id="returnsPct" type="number" step="0.1" value="4"></div>
       <div class="f"><label for="dailyDemand">Units sold per day</label><input id="dailyDemand" type="number" step="0.1" value="12"></div>
       <div class="f"><label for="leadTimeDays">Supplier lead time, days</label><input id="leadTimeDays" type="number" step="1" value="32"></div>
+      <div class="f"><label for="leadSigma">Lead time swing, ±days<small>how late the supplier runs</small></label><input id="leadSigma" type="number" step="0.5" value="6"></div>
       <div class="f"><label for="demandCV">Demand variability %<small>how much a week varies</small></label><input id="demandCV" type="number" step="1" value="40"></div>
       <div class="f"><label for="moq">Supplier MOQ, units</label><input id="moq" type="number" step="1" value="1000"></div>
       <div class="f"><label for="orderCostPerPO">Cost per purchase order</label><input id="orderCostPerPO" type="number" step="1" value="180"></div>
@@ -707,22 +710,22 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = CashShel
 (function () {
   'use strict';
   var E = CashShelfEngine;
-  var ids = ['unitCost', 'price', 'marketplaceFeePct', 'paymentFeePct', 'adSpendPct', 'ship', 'returnsPct', 'dailyDemand',
-    'leadTimeDays', 'demandCV', 'moq', 'orderCostPerPO', 'holdingRatePct', 'payoutDays',
-    'supplierTermsDays', 'serviceLevelPct'];
+  var ids = ['unitCost', 'price', 'discount', 'marketplaceFeePct', 'paymentFeePct', 'adSpendPct', 'ship', 'packaging',
+    'returnsPct', 'dailyDemand', 'leadTimeDays', 'leadSigma', 'demandCV', 'moq', 'orderCostPerPO',
+    'holdingRatePct', 'payoutDays', 'supplierTermsDays', 'serviceLevelPct'];
 
   function cfg() {
     var v = {};
     ids.forEach(function (id) { v[id] = Number(document.getElementById(id).value || 0); });
     return {
-      price: v.price, discountPct: 0,
+      price: v.price, discountPct: v.discount,
       fob: v.unitCost, dutyPct: 0, freightPerUnit: 0, prepPerUnit: 0,
-      lastMilePerUnit: v.ship, packagingPerUnit: 0,
-      marketplaceFeePct: v.marketplaceFeePct, paymentFeePct: v.paymentFeePct, paymentFixed: 0,
+      lastMilePerUnit: v.ship, packagingPerUnit: v.packaging,
+      marketplaceFeePct: v.marketplaceFeePct, paymentFeePct: v.paymentFeePct, paymentFixed: 0.3,
       adSpendPct: v.adSpendPct, returnsPct: v.returnsPct, restockPct: 60, returnHandlingPerReturn: 4.5,
       dailyDemand: v.dailyDemand, demandCV: v.demandCV,
-      leadTimeDays: v.leadTimeDays, leadTimeSigmaDays: 0, serviceLevelPct: v.serviceLevelPct,
-      moq: v.moq, orderMultiple: 1, orderCostPerPO: v.orderCostPerPO,
+      leadTimeDays: v.leadTimeDays, leadTimeSigmaDays: v.leadSigma, serviceLevelPct: v.serviceLevelPct,
+      moq: v.moq, orderMultiple: 100, orderCostPerPO: v.orderCostPerPO,
       holdingRatePct: v.holdingRatePct, supplierTermsDays: v.supplierTermsDays,
       payoutDays: v.payoutDays
     };
