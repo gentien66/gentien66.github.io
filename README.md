@@ -2,8 +2,8 @@
 
 GitHub Pages 저장소입니다. 아래 무료 도구·서비스 페이지를 하위 폴더로 배포합니다.
 
-> **무료 계산기 5종 한눈에 보기 → [https://gentien66.github.io/tools/](https://gentien66.github.io/tools/)**
-> 정산·마진(한/영), 프리랜서 고정가 실질 시급, AI 앱 토큰 원가, 2026년 연말정산 환급. 전부 가입 없이 브라우저에서만 동작합니다.
+> **무료 계산기 6종 한눈에 보기 → [https://gentien66.github.io/tools/](https://gentien66.github.io/tools/)**
+> 정산·마진(한/영), 프리랜서 고정가 실질 시급, AI 앱 토큰 원가, 재고가 잡아먹는 현금, 2026년 연말정산 환급. 전부 가입 없이 브라우저에서만 동작합니다.
 
 ## 🧰 무료 도구 (free tools)
 
@@ -13,6 +13,7 @@ GitHub Pages 저장소입니다. 아래 무료 도구·서비스 페이지를 �
 | Marketplace Profit &amp; Fee Calculator (EN) | Amazon·Shopify·Etsy·eBay·Walmart 프리셋 7종, per-order profit, break-even price, ACoS, max CPC | https://gentien66.github.io/deolil/en/calculator/ | [`deolil/en/calculator/index.html`](deolil/en/calculator/index.html) |
 | ScopeLedger — Fixed-Price Reality Check | 고정가 견적의 실질 시급, 감당 가능 생산시간, 입금 지연 비용, 인쇄용 변경오더 | https://gentien66.github.io/scopeledger/ | [`scopeledger/`](scopeledger/) |
 | TokenMargin | LLM 요청 1건 원가, 순매출, 손익분기 요청 수, 마진 지키는 사용량 한도 | https://gentien66.github.io/tokenmargin/ | [`tokenmargin/`](tokenmargin/) |
+| CashShelf — 재고 현금 | 착지원가, 안전재고와 발주점, MOQ가 강제하는 주문량, 재고회전, 현금전환주기 | https://gentien66.github.io/cashshelf/ | [`cashshelf/`](cashshelf/) |
 | 2026년 귀속 연말정산 환급 시뮬레이터 | 예상 환급액, 12월 31일 전 추가 공제 효과 | https://gentien66.github.io/tax2026/ | [`tax2026/`](tax2026/) |
 
 모든 도구는 **의존성 0의 단일 HTML**(ScopeLedger는 `engine.js` 동봉)이고, 입력값은 서버로 전송되지 않습니다. 계정·쿠키·분석 스크립트를 쓰지 않으며 `file://`로 열어도 동작합니다.
@@ -48,6 +49,7 @@ GitHub Pages 저장소입니다. 아래 무료 도구·서비스 페이지를 �
 - Marketplace Closing Kit (영문, $24) — [gentien.gumroad.com/l/marketplace-closing-kit](https://gentien.gumroad.com/l/marketplace-closing-kit)
 - ScopeLedger Studio Kit ($39) — [gentien.gumroad.com/l/scopeledger-studio-kit](https://gentien.gumroad.com/l/scopeledger-studio-kit)
 - TokenMargin Kit ($29) — [gentien.gumroad.com/l/tokenmargin-kit](https://gentien.gumroad.com/l/tokenmargin-kit)
+- CashShelf Kit (영문, $39) — [gentien.gumroad.com/l/cashshelf-kit](https://gentien.gumroad.com/l/cashshelf-kit)
 
 ## 구조
 
@@ -57,6 +59,7 @@ deolil/                 서비스 랜딩·계산기 (한국어)
 deolil/en/              서비스 랜딩·계산기 (영문)
 scopeledger/            고정가 실질 시급 계산기 + engine.js
 tokenmargin/            AI 앱 요금제 마진 계산기
+cashshelf/              재고 현금(발주점·MOQ·현금주기) 계산기
 tax2026/                연말정산 환급 시뮬레이터
 expense-tracker/        지출정리 앱
 ringbeat/               (별도 앱)

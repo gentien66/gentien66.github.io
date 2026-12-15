@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory cash calculator — how much money is sitting on your shelf?</title>
+<meta name="description" content="Free calculator for online sellers: average stock at cost, inventory turns, days of stock, cash conversion cycle and contribution per unit — with an MOQ that forces three months of stock. No sign-up, runs in your browser.">
+<style>
+  :root{--ink:#12100e;--ink2:#3a3a36;--ink3:#6d6d66;--line:#dcd8cf;--paper:#faf8f3;--accent:#a2571a;--accent-d:#7d3f10;--accent-bg:#fbf1e4;--teal:#1c5a52;--teal-bg:#e9f2f0;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  a{color:var(--accent-d)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);background:#fff}
+  header .wrap{display:flex;align-items:baseline;gap:14px;padding:14px 20px}
+  .brand{font:700 19px/1 Georgia,serif}
+  .brand span{color:var(--accent)}
+  header nav{margin-left:auto;font-size:13.5px;color:var(--ink3)}
+  .hero{padding:44px 0 22px}
+  .kicker{font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{font:700 40px/1.1 Georgia,serif;letter-spacing:-.02em;margin:12px 0 14px;max-width:20ch}
+  .hero p{font-size:18px;color:var(--ink2);max-width:62ch;margin:0 0 10px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:22px 0}
+  .calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:26px}
+  .f{display:grid;grid-template-columns:1fr 96px;gap:10px;align-items:center;margin-bottom:8px}
+  .f label{font-size:14px;color:var(--ink2)}
+  .f label small{display:block;font-size:11.5px;color:var(--ink3)}
+  input[type=number]{width:100%;padding:7px 8px;border:1px solid #cfcabc;border-radius:6px;background:#fffdf8;font:14px/1.3 var(--mono);text-align:right}
+  input:focus{outline:2px solid rgba(162,87,26,.28);border-color:var(--accent)}
+  .out{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .k{background:#fff;padding:12px 14px}
+  .k .l{font:600 10.5px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+  .k .v{font:700 24px/1.2 var(--mono);margin-top:4px}
+  .k .n{font-size:11.5px;color:var(--ink3);margin-top:3px}
+  .k.bad .v{color:#8a2f1a}
+  .k.good .v{color:var(--teal)}
+  .bar{height:10px;border-radius:5px;background:#efeae0;overflow:hidden;margin:12px 0 6px}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  .verdict{margin:14px 0 0;padding:12px 14px;background:var(--accent-bg);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:14.5px;color:var(--ink2)}
+  h2{font:700 26px/1.2 Georgia,serif;margin:34px 0 12px}
+  h3{font:700 15px/1.3 inherit;margin:20px 0 6px}
+  p{color:var(--ink2)}
+  ul{color:var(--ink2);padding-left:20px}
+  li{margin-bottom:7px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 20px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{font:700 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+  .cta{background:#1a1713;color:#f6f1e8;border-radius:14px;padding:26px 26px 22px;margin:30px 0 10px}
+  .cta h2{color:#fff;margin:0 0 8px;font-size:25px}
+  .cta p{color:#cfc7ba;margin:0 0 14px;font-size:15.5px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font:600 15px/1 inherit;padding:13px 18px;border-radius:8px}
+  .btn:hover{background:#8f4b14}
+  .note{font-size:13px;color:var(--ink3)}
+  footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 40px;font-size:13px;color:var(--ink3)}
+  @media (max-width:820px){.calc{grid-template-columns:1fr}h1{font-size:31px}.out{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">Cash<span>Shelf</span></div><nav>free calculator · no sign-up · nothing leaves your browser</nav></div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">For one-person stores on Shopify, Amazon FBA and Coupang</div>
+    <h1>You are profitable. So why is the bank account empty?</h1>
+    <p>Because profit and cash are two different numbers. A sale pays you in 14 days, your supplier wants 30 days, and the minimum order quantity put three months of stock on a pallet before the first sale. This calculator shows how much money that pattern is holding.</p>
+  </section>
+
+  <section class="card calc">
+    <div>
+      <div class="f"><label for="unitCost">Landed cost per unit<small>goods + duty + freight</small></label><input id="unitCost" type="number" step="0.01" value="11.74"></div>
+      <div class="f"><label for="price">Selling price</label><input id="price" type="number" step="0.01" value="34"></div>
+      <div class="f"><label for="marketplaceFeePct">Marketplace fee %</label><input id="marketplaceFeePct" type="number" step="0.1" value="15"></div>
+      <div class="f"><label for="paymentFeePct">Payment fee %</label><input id="paymentFeePct" type="number" step="0.01" value="2.9"></div>
+      <div class="f"><label for="adSpendPct">Ad spend % of revenue</label><input id="adSpendPct" type="number" step="0.1" value="12"></div>
+      <div class="f"><label for="ship">Outbound shipping per unit</label><input id="ship" type="number" step="0.01" value="3.90"></div>
+      <div class="f"><label for="returnsPct">Return rate %</label><input id="returnsPct" type="number" step="0.1" value="4"></div>
+      <div class="f"><label for="dailyDemand">Units sold per day</label><input id="dailyDemand" type="number" step="0.1" value="12"></div>
+      <div class="f"><label for="leadTimeDays">Supplier lead time, days</label><input id="leadTimeDays" type="number" step="1" value="32"></div>
+      <div class="f"><label for="demandCV">Demand variability %<small>how much a week varies</small></label><input id="demandCV" type="number" step="1" value="40"></div>
+      <div class="f"><label for="moq">Supplier MOQ, units</label><input id="moq" type="number" step="1" value="1000"></div>
+      <div class="f"><label for="orderCostPerPO">Cost per purchase order</label><input id="orderCostPerPO" type="number" step="1" value="180"></div>
+      <div class="f"><label for="holdingRatePct">Holding cost % / year</label><input id="holdingRatePct" type="number" step="0.5" value="22"></div>
+      <div class="f"><label for="payoutDays">Marketplace payout delay, days</label><input id="payoutDays" type="number" step="1" value="14"></div>
+      <div class="f"><label for="supplierTermsDays">Supplier payment terms, days</label><input id="supplierTermsDays" type="number" step="1" value="30"></div>
+      <div class="f"><label for="serviceLevelPct">Service level %<small>orders you want to fill from stock</small></label><input id="serviceLevelPct" type="number" step="0.1" value="95"></div>
+    </div>
+    <div>
+      <div class="out">
+        <div class="k bad"><div class="l">Average stock at cost</div><div class="v" id="o-avgValue">—</div><div class="n" id="o-avgUnits">—</div></div>
+        <div class="k"><div class="l">Contribution per unit</div><div class="v" id="o-contribution">—</div><div class="n" id="o-contributionPct">—</div></div>
+        <div class="k"><div class="l">Days of stock</div><div class="v" id="o-dio">—</div><div class="n" id="o-turns">—</div></div>
+        <div class="k"><div class="l">Cash conversion cycle</div><div class="v" id="o-ccc">—</div><div class="n" id="o-cccParts">—</div></div>
+        <div class="k"><div class="l">Working capital locked</div><div class="v" id="o-workingCapital">—</div><div class="n">stock + owed to you − owed by you</div></div>
+        <div class="k"><div class="l">Reorder point</div><div class="v" id="o-reorderPoint">—</div><div class="n" id="o-orderQty">—</div></div>
+      </div>
+      <div class="bar"><i id="o-bar" style="width:0%"></i></div>
+      <div class="note" id="o-barlabel">—</div>
+      <div class="verdict" id="o-verdict">—</div>
+    </div>
+  </section>
+
+  <h2>What the two numbers mean</h2>
+  <p><b>Contribution</b> is what one sale leaves after the platform fee, the processor, returns and ads — the money that has to cover your fixed costs. <b>Stock at cost</b> is money that has already left the bank account and will come back at the speed you sell. A store can be profitable on paper and short of cash every Friday because the second number is larger than the first.</p>
+
+  <h3>The part most calculators skip: the MOQ</h3>
+  <p>Economic order quantity says how much to buy if you could buy any amount. Your supplier does not care. When the MOQ is larger than that, the difference is not free: it is extra units you pay for now, hold for months, and pay insurance, storage and interest on. This calculator shows both the unconstrained order and the order the MOQ actually forces.</p>
+
+  <h2>How each figure is worked out</h2>
+  <table>
+    <thead><tr><th>Figure</th><th>Formula</th></tr></thead>
+    <tbody>
+      <tr><td>Average stock at cost</td><td>(order ÷ 2 + safety stock + stock in transit) × landed cost</td></tr>
+      <tr><td>Safety stock</td><td>z × √(lead time × σ²daily + daily demand² × σ²lead time)</td></tr>
+      <tr><td>Reorder point</td><td>daily demand × lead time + safety stock</td></tr>
+      <tr><td>Days of stock (DIO)</td><td>average stock at cost ÷ daily cost of goods</td></tr>
+      <tr><td>Cash conversion cycle</td><td>DIO + payout delay − supplier terms</td></tr>
+      <tr><td>Contribution per unit</td><td>revenue − fees − landed cost − fulfillment − expected returns − ads</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cta">
+    <h2>The CashShelf Kit — $39</h2>
+    <p>This page answers what your shelf costs today. The kit is the workbench behind it: landed-cost build-up, reorder point and order size, inventory turns and cash cycle, a twelve-month bank-account plan, nine scenarios (demand, lead time, FX, duty, MOQ, payout holds) and a guide that explains the order the decisions happen in. Offline app, Excel model, 130 engine tests.</p>
+    <a class="btn" href="https://gentien.gumroad.com/l/cashshelf-kit">Open the kit on Gumroad</a>
+    <p style="margin-top:12px;font-size:13px;color:#9d9488">One payment, no subscription. Refund if the arithmetic does not fit your store.</p>
+  </div>
+
+  <p class="note">Nothing you type is sent anywhere: the page has no network requests, no cookies and no analytics. Close the tab and it is gone.</p>
+</main>
+
+<footer><div class="wrap">CashShelf by JJANG COMPANY · <a href="https://gentien66.github.io/tools/">other free tools</a> · arithmetic, not advice</div></footer>
+
+<script>/* CashShelf engine v1.0.0
+ *
+ * Inventory cash arithmetic for a one-person online store: what a unit really
+ * costs once it lands, what a shelf of them takes out of the bank account,
+ * when to reorder, and what happens to the cash when demand, freight or a
+ * marketplace payout moves.
+ *
+ * Dependency-free ES5. Used by the offline app (inlined), the free web tool
+ * (inlined), the guide and workbook builds (quickjs), and the test suites.
+ */
+var CashShelfEngine = (function () {
+  'use strict';
+
+  var VERSION = '1.0.0';
+
+  /* ------------------------------------------------------------ helpers */
+
+  function pick(o, k, d) {
+    var v = o ? o[k] : undefined;
+    if (v === undefined || v === null || v === '') { return d; }
+    if (typeof v === 'number' && isNaN(v)) { return d; }
+    return v;
+  }
+
+  function nn(o, k, d) {
+    var v = Number(pick(o, k, d));
+    return isFinite(v) ? v : d;
+  }
+
+  function clamp(x, lo, hi) {
+    return Math.min(hi, Math.max(lo, x));
+  }
+
+  function round(x, d) {
+    var m = Math.pow(10, d || 0);
+    return Math.round((x + (x >= 0 ? 1 : -1) * 1e-12) * m) / m;
+  }
+
+  /* Round up to the next multiple of step (order multiples, pallet sizes). */
+  function ceilTo(x, step) {
+    if (!(step > 0)) { return Math.ceil(x); }
+    return Math.ceil(x / step - 1e-9) * step;
+  }
+
+  /* ------------------------------------------------------- normal curve */
+
+  /* Inverse of the standard normal CDF (Acklam's rational approximation,
+   * |error| < 1.2e-9 over the whole range). z for a cycle service level. */
+  function invNorm(p) {
+    if (!(p > 0) || !(p < 1)) { return null; }
+    var a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02,
+             1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+    var b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02,
+             6.680131188771972e+01, -1.328068155288572e+01];
+    var c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00,
+             -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+    var d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00,
+             3.754408661907416e+00];
+    var plow = 0.02425, phigh = 1 - plow, q, r, x;
+
+    if (p < plow) {
+      q = Math.sqrt(-2 * Math.log(p));
+      x = (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+          ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    } else if (p <= phigh) {
+      q = p - 0.5;
+      r = q * q;
+      x = (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q /
+          (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+    } else {
+      q = Math.sqrt(-2 * Math.log(1 - p));
+      x = -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+           ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    }
+    return x;
+  }
+
+  /* Standard normal pdf. */
+  function normPdf(z) {
+    return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+  }
+
+  /* Standard normal CDF (Abramowitz & Stegun 7.1.26 through erf, |err| < 1.5e-7). */
+  function normCdf(z) {
+    var t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2);
+    var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t
+              + 0.254829592) * t * Math.exp(-z * z / 2);
+    return z >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y);
+  }
+
+  /* Expected units short per replenishment cycle at safety factor z:
+   * sigma * L(z), with L(z) = pdf(z) - z * (1 - CDF(z)). */
+  function normalLoss(z) {
+    return normPdf(z) - z * (1 - normCdf(z));
+  }
+
+  /* -------------------------------------------------------- normalise config */
+
+  function normalize(cfg) {
+    cfg = cfg || {};
+    return {
+      /* price and cost */
+      price: Math.max(0, nn(cfg, 'price', 34)),
+      discountPct: clamp(nn(cfg, 'discountPct', 5), 0, 95),
+      fob: Math.max(0, nn(cfg, 'fob', 9.2)),
+      dutyPct: Math.max(0, nn(cfg, 'dutyPct', 8)),
+      freightPerUnit: Math.max(0, nn(cfg, 'freightPerUnit', 1.35)),
+      prepPerUnit: Math.max(0, nn(cfg, 'prepPerUnit', 0.45)),
+      lastMilePerUnit: Math.max(0, nn(cfg, 'lastMilePerUnit', 3.9)),
+      packagingPerUnit: Math.max(0, nn(cfg, 'packagingPerUnit', 0.55)),
+      /* fees */
+      marketplaceFeePct: clamp(nn(cfg, 'marketplaceFeePct', 15), 0, 60),
+      paymentFeePct: clamp(nn(cfg, 'paymentFeePct', 2.9), 0, 20),
+      paymentFixed: Math.max(0, nn(cfg, 'paymentFixed', 0.3)),
+      returnsPct: clamp(nn(cfg, 'returnsPct', 4), 0, 100),
+      restockPct: clamp(nn(cfg, 'restockPct', 60), 0, 100),
+      returnHandlingPerReturn: Math.max(0, nn(cfg, 'returnHandlingPerReturn', 4.5)),
+      adSpendPct: clamp(nn(cfg, 'adSpendPct', 12), 0, 80),
+      /* demand and lead time */
+      dailyDemand: Math.max(0, nn(cfg, 'dailyDemand', 12)),
+      demandCV: Math.max(0, nn(cfg, 'demandCV', 40)),
+      leadTimeDays: Math.max(0, nn(cfg, 'leadTimeDays', 32)),
+      leadTimeSigmaDays: Math.max(0, nn(cfg, 'leadTimeSigmaDays', 6)),
+      serviceLevelPct: clamp(nn(cfg, 'serviceLevelPct', 95), 50, 99.99),
+      /* ordering and holding */
+      moq: Math.max(1, nn(cfg, 'moq', 1000)),
+      orderMultiple: Math.max(1, nn(cfg, 'orderMultiple', 100)),
+      orderCostPerPO: Math.max(0, nn(cfg, 'orderCostPerPO', 180)),
+      holdingRatePct: Math.max(0, nn(cfg, 'holdingRatePct', 22)),
+      /* cash terms */
+      supplierTermsDays: nn(cfg, 'supplierTermsDays', 30),
+      payoutDays: Math.max(0, nn(cfg, 'payoutDays', 14)),
+      fixedMonthlyOpex: Math.max(0, nn(cfg, 'fixedMonthlyOpex', 480)),
+      startingCash: nn(cfg, 'startingCash', 20000),
+      initialStockUnits: Math.max(0, nn(cfg, 'initialStockUnits', 1000)),
+      months: Math.max(1, Math.round(nn(cfg, 'months', 12))),
+      monthlyGrowthPct: nn(cfg, 'monthlyGrowthPct', 3),
+      daysPerMonth: Math.max(1, nn(cfg, 'daysPerMonth', 30))
+    };
+  }
+
+  function sampleConfig() {
+    return normalize({});
+  }
+
+  /* ------------------------------------------------------------ landed cost */
+
+  /* What a unit costs once it is on your shelf, split from what it costs to
+   * ship it to a customer. Inventory value is the number the cash arithmetic
+   * uses; fulfillment is money that leaves on the day of the sale. */
+  function landedCost(cfg) {
+    var c = normalize(cfg);
+    var duty = c.fob * c.dutyPct / 100;
+    var inventoryValue = c.fob + duty + c.freightPerUnit + c.prepPerUnit;
+    var fulfillment = c.lastMilePerUnit + c.packagingPerUnit;
+    return {
+      fob: c.fob,
+      duty: duty,
+      freight: c.freightPerUnit,
+      prep: c.prepPerUnit,
+      inventoryValue: inventoryValue,
+      lastMile: c.lastMilePerUnit,
+      packaging: c.packagingPerUnit,
+      fulfillment: fulfillment,
+      cashCost: inventoryValue + fulfillment,
+      dutySharePct: inventoryValue > 0 ? duty / inventoryValue * 100 : 0,
+      freightSharePct: inventoryValue > 0 ? c.freightPerUnit / inventoryValue * 100 : 0
+    };
+  }
+
+  /* ------------------------------------------------------- unit economics */
+
+  /* Contribution per unit sold, with returns and ad spend priced in, and the
+   * price/ROAS at which it reaches zero. */
+  function unitEconomics(cfg) {
+    var c = normalize(cfg);
+    var L = landedCost(c);
+    var revenue = c.price * (1 - c.discountPct / 100);
+    var marketplaceFee = revenue * c.marketplaceFeePct / 100;
+    var paymentFee = revenue * c.paymentFeePct / 100 + c.paymentFixed;
+    var adSpend = revenue * c.adSpendPct / 100;
+    var rr = c.returnsPct / 100;
+    var returnRecovery = L.inventoryValue * c.restockPct / 100;
+    var returnLoss = rr * (revenue - returnRecovery + c.returnHandlingPerReturn);
+    var productCost = L.inventoryValue + L.fulfillment;
+    var variableCosts = productCost + marketplaceFee + paymentFee + returnLoss + adSpend;
+    var contribution = revenue - variableCosts;
+    var beforeAds = contribution + adSpend;
+
+    /* contribution = revenue*(1-F) - constant, so break-even is a division. */
+    var fFactor = (c.marketplaceFeePct + c.paymentFeePct + c.adSpendPct + c.returnsPct) / 100;
+    var constantCost = L.inventoryValue + L.fulfillment + c.paymentFixed
+      + rr * (c.returnHandlingPerReturn - returnRecovery);
+    var breakEvenRevenue = fFactor < 1 ? constantCost / (1 - fFactor) : null;
+    var breakEvenPrice = (breakEvenRevenue !== null && c.discountPct < 100)
+      ? breakEvenRevenue / (1 - c.discountPct / 100) : null;
+
+    return {
+      price: c.price,
+      revenue: revenue,
+      discount: c.price - revenue,
+      marketplaceFee: marketplaceFee,
+      paymentFee: paymentFee,
+      adSpend: adSpend,
+      returnRecovery: returnRecovery,
+      returnLoss: returnLoss,
+      productCost: productCost,
+      variableCosts: variableCosts,
+      contribution: contribution,
+      contributionPct: revenue > 0 ? contribution / revenue * 100 : 0,
+      productMarginPct: revenue > 0 ? (revenue - L.inventoryValue) / revenue * 100 : 0,
+      feeSharePct: revenue > 0 ? (marketplaceFee + paymentFee) / revenue * 100 : 0,
+      beforeAds: beforeAds,
+      maxAdPerUnit: beforeAds,
+      maxAdPct: revenue > 0 ? beforeAds / revenue * 100 : 0,
+      breakEvenRoas: beforeAds > 0 ? revenue / beforeAds : null,
+      breakEvenRevenue: breakEvenRevenue,
+      breakEvenPrice: breakEvenPrice,
+      priceHeadroomPct: breakEvenPrice && breakEvenPrice > 0
+        ? (c.price - breakEvenPrice) / breakEvenPrice * 100 : null
+    };
+  }
+
+  /* --------------------------------------------------------- safety stock */
+
+  /* Reorder point with demand and lead-time variability, both measured in
+   * units of daily demand (CV in %). */
+  function safetyStock(cfg) {
+    var c = normalize(cfg);
+    var sl = c.serviceLevelPct / 100;
+    var z = invNorm(sl);
+    var sigmaDaily = c.dailyDemand * c.demandCV / 100;
+    var lt = c.leadTimeDays;
+    var sigmaLt = c.leadTimeSigmaDays;
+    var varOverLt = lt * sigmaDaily * sigmaDaily + c.dailyDemand * c.dailyDemand * sigmaLt * sigmaLt;
+    var sigmaOverLt = Math.sqrt(varOverLt);
+    var safetyCombined = z * sigmaOverLt;
+    var safetyDemandOnly = z * sigmaDaily * Math.sqrt(lt);
+    var expectedShortage = sigmaOverLt * normalLoss(z);
+    var leadTimeDemand = c.dailyDemand * lt;
+    var ropExact = leadTimeDemand + safetyCombined;
+    return {
+      z: z,
+      sigmaDaily: sigmaDaily,
+      sigmaOverLeadTime: sigmaOverLt,
+      safetyStock: safetyCombined,
+      safetyDemandOnly: safetyDemandOnly,
+      leadTimeDemand: leadTimeDemand,
+      reorderPointExact: ropExact,
+      reorderPoint: Math.ceil(ropExact - 1e-9),
+      expectedShortagePerCycle: expectedShortage,
+      daysOfSafetyStock: c.dailyDemand > 0 ? safetyCombined / c.dailyDemand : null,
+      serviceLevelPct: c.serviceLevelPct
+    };
+  }
+
+  /* ------------------------------------------------------------- ordering */
+
+  /* EOQ, the order the MOQ actually forces, and what the shelf holds on
+   * average because of it. */
+  function inventoryPlan(cfg) {
+    var c = normalize(cfg);
+    var L = landedCost(c);
+    var U = unitEconomics(c);
+    var S = safetyStock(c);
+    var annualDemand = c.dailyDemand * 365;
+    var unitValue = L.inventoryValue;
+    var holdingPerUnitYear = unitValue * c.holdingRatePct / 100;
+    var eoq = holdingPerUnitYear > 0
+      ? Math.sqrt(2 * annualDemand * c.orderCostPerPO / holdingPerUnitYear) : null;
+    var eoqOrdered = eoq === null ? null
+      : Math.max(c.orderMultiple, ceilTo(eoq, c.orderMultiple));
+    var qtyWithoutMoq = eoq === null ? 1
+      : Math.max(c.orderMultiple, ceilTo(Math.max(eoq, 1), c.orderMultiple));
+    var qtyRaw = Math.max(c.moq, eoq === null ? 0 : eoq);
+    var orderQty = Math.max(1, ceilTo(qtyRaw, c.orderMultiple));
+    var ordersPerYear = orderQty > 0 ? annualDemand / orderQty : 0;
+    var cycleStock = orderQty / 2;
+    var pipeline = c.dailyDemand * c.leadTimeDays;
+    var avgUnits = cycleStock + S.safetyStock + pipeline;
+    var avgValue = avgUnits * unitValue;
+    var annualCogs = annualDemand * unitValue;
+    var turns = avgValue > 0 ? annualCogs / avgValue : 0;
+    var dio = turns > 0 ? 365 / turns : null;
+    var holdingCostPerYear = avgValue * c.holdingRatePct / 100;
+    var orderCostPerYear = ordersPerYear * c.orderCostPerPO;
+    var moqExtraUnits = Math.max(0, orderQty - qtyWithoutMoq);
+    var moqExtraValue = moqExtraUnits / 2 * unitValue;
+    var annualGrossProfit = annualDemand * (U.revenue - unitValue);
+    var cycleDemand = orderQty;
+    var fillRate = cycleDemand > 0
+      ? clamp((1 - S.expectedShortagePerCycle / cycleDemand) * 100, 0, 100) : 100;
+    return {
+      annualDemand: annualDemand,
+      unitValue: unitValue,
+      eoq: eoq,
+      eoqOrdered: eoqOrdered,
+      qtyWithoutMoq: qtyWithoutMoq,
+      orderQty: orderQty,
+      ordersPerYear: ordersPerYear,
+      cycleStock: cycleStock,
+      pipelineUnits: pipeline,
+      pipelineValue: pipeline * unitValue,
+      avgUnits: avgUnits,
+      avgValue: avgValue,
+      daysOfSupply: c.dailyDemand > 0 ? avgUnits / c.dailyDemand : null,
+      turns: turns,
+      dio: dio,
+      holdingCostPerYear: holdingCostPerYear,
+      orderCostPerYear: orderCostPerYear,
+      totalCarryingCostPerYear: holdingCostPerYear + orderCostPerYear,
+      moqExtraUnits: moqExtraUnits,
+      moqExtraValue: moqExtraValue,
+      moqExtraHoldingPerYear: moqExtraValue * c.holdingRatePct / 100,
+      moqDaysOfSupply: c.dailyDemand > 0 ? orderQty / c.dailyDemand : null,
+      fillRatePct: fillRate,
+      stockoutCyclesPerYear: (1 - c.serviceLevelPct / 100) * ordersPerYear,
+      annualGrossProfit: annualGrossProfit,
+      gmroi: avgValue > 0 ? annualGrossProfit / avgValue : 0
+    };
+  }
+
+  /* ------------------------------------------------------- the cash cycle */
+
+  /* How long one dollar of stock stays a dollar of stock, and how much of the
+   * bank account that costs at the current sales rate. */
+  function cashCycle(cfg) {
+    var c = normalize(cfg);
+    var P = inventoryPlan(c);
+    var U = unitEconomics(c);
+    var dailyCogs = P.unitValue * c.dailyDemand;
+    var dio = P.dio === null ? 0 : P.dio;
+    var dso = c.payoutDays;
+    var dpo = c.supplierTermsDays;
+    var ccc = dio + dso - dpo;
+    var receivables = U.revenue * c.dailyDemand * dso;
+    var payables = dailyCogs * dpo;
+    var inventory = P.avgValue;
+    return {
+      dio: dio,
+      dso: dso,
+      dpo: dpo,
+      ccc: ccc,
+      inventoryValue: inventory,
+      receivables: receivables,
+      payables: payables,
+      workingCapital: inventory + receivables - payables,
+      cashCycleValue: dailyCogs * ccc,
+      dailyCogs: dailyCogs,
+      cashLockedPerUnit: P.unitValue * ccc / 365,
+      cyclesPerYear: ccc > 0 ? 365 / ccc : null
+    };
+  }
+
+  /* ----------------------------------------------------------- cash plan */
+
+  /* Month-by-month bank account: stock bought before the first sale, money
+   * arriving after the marketplace pays out, money leaving when the supplier
+   * is paid. Returns the month the balance goes negative, if it does. */
+  function cashPlan(cfg) {
+    var c = normalize(cfg);
+    var L = landedCost(c);
+    var U = unitEconomics(c);
+    var rr = c.returnsPct / 100;
+    var openingPurchase = c.initialStockUnits * L.inventoryValue;
+    var payoutPerUnit = U.revenue * (1 - (c.marketplaceFeePct + c.paymentFeePct) / 100)
+      - c.paymentFixed;
+    var variableOutPerUnit = L.fulfillment + rr * (U.revenue - U.returnRecovery
+      + c.returnHandlingPerReturn) + U.adSpend;
+    var purchaseSeries = { '-1': openingPurchase };
+    var revenueSeries = {};
+    var months = [];
+    var cash = c.startingCash;
+    var minCash = cash;
+    var minMonth = 0;
+    var runway = cash < 0 ? 0 : null;
+    var cumulativeCashOut = 0;
+    var totalRevenue = 0;
+    var totalNet = 0;
+
+    var m, units, nextUnits, revenue, cashIn, cashOut, stockPaid, net;
+    var lagPay = c.supplierTermsDays / c.daysPerMonth;
+    var lagIn = c.payoutDays / c.daysPerMonth;
+
+    function lagged(series, index, lag) {
+      var whole = Math.floor(lag + 1e-12);
+      var frac = lag - whole;
+      var a = series[index - whole];
+      var b = series[index - whole - 1];
+      a = (a === undefined) ? 0 : a;
+      b = (b === undefined) ? 0 : b;
+      return a * (1 - frac) + b * frac;
+    }
+
+    for (m = 0; m < c.months; m++) {
+      units = c.dailyDemand * c.daysPerMonth * Math.pow(1 + c.monthlyGrowthPct / 100, m);
+      revenue = units * U.revenue;
+      /* the order placed in this month buys next month's sales */
+      nextUnits = c.dailyDemand * c.daysPerMonth * Math.pow(1 + c.monthlyGrowthPct / 100, m + 1);
+      purchaseSeries[m] = nextUnits * L.inventoryValue;
+      revenueSeries[m] = units * payoutPerUnit;
+      totalRevenue += revenue;
+      cashIn = lagged(revenueSeries, m, lagIn);
+      stockPaid = lagged(purchaseSeries, m, lagPay);
+      cashOut = stockPaid + units * variableOutPerUnit + c.fixedMonthlyOpex;
+      net = cashIn - cashOut;
+      cash += net;
+      totalNet += net;
+      cumulativeCashOut += cashOut;
+      if (cash < minCash) { minCash = cash; minMonth = m + 1; }
+      if (runway === null && cash < 0) {
+        /* interpolate the month the balance crossed zero */
+        var before = cash - net;
+        runway = before > 0 ? m + before / (before - cash) : m;
+      }
+      months.push({
+        month: m + 1,
+        units: units,
+        revenue: revenue,
+        purchaseUnits: nextUnits,
+        orderValue: purchaseSeries[m],
+        purchaseCash: stockPaid,
+        cashIn: cashIn,
+        cashOut: cashOut,
+        net: net,
+        endingCash: cash
+      });
+    }
+
+    return {
+      openingPurchase: openingPurchase,
+      payoutPerUnit: payoutPerUnit,
+      variableOutPerUnit: variableOutPerUnit,
+      months: months,
+      startingCash: c.startingCash,
+      endingCash: cash,
+      minCash: minCash,
+      minCashMonth: minMonth,
+      runwayMonths: runway,
+      peakCashNeed: Math.max(0, -minCash),
+      totalRevenue: totalRevenue,
+      totalNet: totalNet,
+      avgMonthlyNet: c.months > 0 ? totalNet / c.months : 0,
+      cashToFirstSale: openingPurchase + c.fixedMonthlyOpex
+    };
+  }
+
+  /* ------------------------------------------------------------ scenarios */
+
+  var SCENARIO_DEFS = [
+    { key: 'base', label: 'Today', note: 'The numbers as entered.' },
+    { key: 'demand-up', label: 'Demand +20%', note: 'A good month or a viral post.',
+      patch: function (c) { return { dailyDemand: c.dailyDemand * 1.2 }; } },
+    { key: 'demand-down', label: 'Demand -30%', note: 'A slow season at the same order size.',
+      patch: function (c) { return { dailyDemand: c.dailyDemand * 0.7 }; } },
+    { key: 'lead-time', label: 'Lead time +7 days', note: 'Port delay, factory queue.',
+      patch: function (c) { return { leadTimeDays: c.leadTimeDays + 7, leadTimeSigmaDays: c.leadTimeSigmaDays + 2 }; } },
+    { key: 'fob-up', label: 'Landed cost +10%', note: 'FX, freight rate, or a supplier increase.',
+      patch: function (c) { return { fob: c.fob * 1.1, freightPerUnit: c.freightPerUnit * 1.1 }; } },
+    { key: 'duty-up', label: 'Duty +5 points', note: 'A tariff line changes.',
+      patch: function (c) { return { dutyPct: c.dutyPct + 5 }; } },
+    { key: 'moq-up', label: 'MOQ doubled', note: 'Supplier raises the minimum.',
+      patch: function (c) { return { moq: c.moq * 2 }; } },
+    { key: 'payout-hold', label: 'Payout +14 days', note: 'Marketplace holds funds longer.',
+      patch: function (c) { return { payoutDays: c.payoutDays + 14 }; } },
+    { key: 'ads-up', label: 'Ad spend +50%', note: 'Bidding gets more expensive.',
+      patch: function (c) { return { adSpendPct: c.adSpendPct * 1.5 }; } }
+  ];
+
+  function metricsOf(cfg) {
+    var U = unitEconomics(cfg);
+    var S = safetyStock(cfg);
+    var P = inventoryPlan(cfg);
+    var C = cashCycle(cfg);
+    var K = cashPlan(cfg);
+    return {
+      contribution: U.contribution,
+      contributionPct: U.contributionPct,
+      breakEvenPrice: U.breakEvenPrice,
+      reorderPoint: S.reorderPoint,
+      safetyStock: S.safetyStock,
+      orderQty: P.orderQty,
+      avgValue: P.avgValue,
+      turns: P.turns,
+      dio: P.dio,
+      ccc: C.ccc,
+      workingCapital: C.workingCapital,
+      runwayMonths: K.runwayMonths,
+      minCash: K.minCash,
+      monthlyProfit: U.contribution * (P.annualDemand / 12) - normalize(cfg).fixedMonthlyOpex
+    };
+  }
+
+  function scenarios(cfg) {
+    var c = normalize(cfg);
+    var base = metricsOf(c);
+    var rows = [];
+    var i, def, patch, m;
+    for (i = 0; i < SCENARIO_DEFS.length; i++) {
+      def = SCENARIO_DEFS[i];
+      patch = def.patch ? def.patch(c) : {};
+      m = metricsOf(Object.assign({}, c, patch));
+      rows.push({
+        key: def.key,
+        label: def.label,
+        note: def.note,
+        metrics: m,
+        dContribution: m.contribution - base.contribution,
+        dAvgValue: m.avgValue - base.avgValue,
+        dCcc: m.ccc - base.ccc,
+        dRunway: (m.runwayMonths === null || base.runwayMonths === null)
+          ? null : m.runwayMonths - base.runwayMonths,
+        cashBreaks: m.runwayMonths !== null
+      });
+    }
+    return { base: base, rows: rows };
+  }
+
+  /* ------------------------------------------------------------ formatting */
+
+  function fmtUSD(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 2 : d;
+    var neg = x < 0;
+    var s = Math.abs(x).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-$' : '$') + s;
+  }
+
+  function fmtNum(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 0 : d;
+    var neg = x < 0;
+    var s = Math.abs(x).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  }
+
+  function fmtPct(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 1 : d;
+    return fmtNum(x, d) + '%';
+  }
+
+  function fmtInt(x) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    return fmtNum(Math.round(x), 0);
+  }
+
+  return {
+    VERSION: VERSION,
+    normalize: normalize,
+    sampleConfig: sampleConfig,
+    invNorm: invNorm,
+    normCdf: normCdf,
+    normPdf: normPdf,
+    normalLoss: normalLoss,
+    landedCost: landedCost,
+    unitEconomics: unitEconomics,
+    safetyStock: safetyStock,
+    inventoryPlan: inventoryPlan,
+    cashCycle: cashCycle,
+    cashPlan: cashPlan,
+    scenarios: scenarios,
+    metricsOf: metricsOf,
+    fmtUSD: fmtUSD,
+    fmtNum: fmtNum,
+    fmtPct: fmtPct,
+    fmtInt: fmtInt
+  };
+})();
+
+if (typeof module !== 'undefined' && module.exports) { module.exports = CashShelfEngine; }
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = CashShelfEngine;
+  var ids = ['unitCost', 'price', 'marketplaceFeePct', 'paymentFeePct', 'adSpendPct', 'ship', 'returnsPct', 'dailyDemand',
+    'leadTimeDays', 'demandCV', 'moq', 'orderCostPerPO', 'holdingRatePct', 'payoutDays',
+    'supplierTermsDays', 'serviceLevelPct'];
+
+  function cfg() {
+    var v = {};
+    ids.forEach(function (id) { v[id] = Number(document.getElementById(id).value || 0); });
+    return {
+      price: v.price, discountPct: 0,
+      fob: v.unitCost, dutyPct: 0, freightPerUnit: 0, prepPerUnit: 0,
+      lastMilePerUnit: v.ship, packagingPerUnit: 0,
+      marketplaceFeePct: v.marketplaceFeePct, paymentFeePct: v.paymentFeePct, paymentFixed: 0,
+      adSpendPct: v.adSpendPct, returnsPct: v.returnsPct, restockPct: 60, returnHandlingPerReturn: 4.5,
+      dailyDemand: v.dailyDemand, demandCV: v.demandCV,
+      leadTimeDays: v.leadTimeDays, leadTimeSigmaDays: 0, serviceLevelPct: v.serviceLevelPct,
+      moq: v.moq, orderMultiple: 1, orderCostPerPO: v.orderCostPerPO,
+      holdingRatePct: v.holdingRatePct, supplierTermsDays: v.supplierTermsDays,
+      payoutDays: v.payoutDays
+    };
+  }
+
+  function set(id, text) { var el = document.getElementById(id); if (el) { el.textContent = text; } }
+
+  function render() {
+    var c = cfg();
+    var U = E.unitEconomics(c);
+    var P = E.inventoryPlan(c);
+    var X = E.cashCycle(c);
+    var S = E.safetyStock(c);
+    var money = E.fmtUSD, num = E.fmtNum, pct = E.fmtPct;
+    set('o-avgValue', money(P.avgValue, 0));
+    set('o-avgUnits', E.fmtInt(P.avgUnits) + ' units at ' + money(P.unitValue, 2));
+    set('o-contribution', money(U.contribution));
+    set('o-contributionPct', pct(U.contributionPct) + ' of revenue');
+    set('o-dio', num(P.dio, 0) + ' days');
+    set('o-turns', num(P.turns, 2) + ' turns a year');
+    set('o-ccc', num(X.ccc, 0) + ' days');
+    set('o-cccParts', num(X.dio, 0) + ' stock + ' + num(X.dso, 0) + ' payout − ' + num(X.dpo, 0) + ' terms');
+    set('o-workingCapital', money(X.workingCapital, 0));
+    set('o-reorderPoint', E.fmtInt(S.reorderPoint) + ' units');
+    set('o-orderQty', 'order ' + E.fmtInt(P.orderQty) + ' at a time');
+
+    var monthly = U.contribution * c.dailyDemand * 30;
+    var months = monthly > 0 ? P.avgValue / monthly : 0;
+    var width = Math.max(2, Math.min(100, months / 12 * 100));
+    document.getElementById('o-bar').style.width = width + '%';
+    set('o-barlabel', months > 0
+      ? 'Your stock at cost equals ' + num(months, 1) + ' months of contribution (12 = the full bar).'
+      : 'Contribution is zero or negative at this price, so no amount of stock pays for itself.');
+
+    var breakEven = U.breakEvenPrice;
+    if (U.contribution <= 0) {
+      set('o-verdict', 'At this price each sale loses ' + money(-U.contribution) + '. You need at least ' + money(breakEven) + ' before fees and ads, or a lower landed cost than ' + money(P.unitValue) + '.');
+    } else if (P.moqExtraUnits > 0) {
+      set('o-verdict', 'The MOQ forces ' + E.fmtInt(P.moqExtraUnits) + ' units more than the maths asks for: ' + money(P.moqExtraValue, 0) + ' of extra stock and ' + num(P.moqDaysOfSupply, 0) + ' days of selling per order.');
+    } else {
+      set('o-verdict', 'Each sale leaves ' + money(U.contribution) + ', and the price can fall to ' + money(breakEven) + ' before a sale stops paying for itself.');
+    }
+  }
+
+  ids.forEach(function (id) {
+    document.getElementById(id).addEventListener('input', render);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
