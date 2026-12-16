@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MenuMargin — free delivery vs dine-in margin &amp; break-even calculator</title>
+<link rel="canonical" href="https://gentien66.github.io/menumargin/">
+<meta property="og:url" content="https://gentien66.github.io/menumargin/">
+<meta property="og:site_name" content="Deolil">
+<meta property="og:locale" content="en_US">
+<meta name="description" content="Free calculator for cafés, bakeries and restaurants: what a menu item keeps on a delivery app after commission, payment fees, packaging and delivery subsidy, what it keeps in the dining room, and how many items a day cover your fixed costs.">
+<style>
+  :root{--ink:#12141c;--ink2:#3a4050;--ink3:#6b7285;--line:#dcdde6;--paper:#f7f7fb;--card:#fff;--accent:#8a3b12;--accent-d:#6b2c0b;--accent-bg:#fbeede;--teal:#14614f;--teal-bg:#e5f3ee;--warn:#9c3412;--warn-bg:#fbeae3;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  header{padding:16px 22px 13px;border-bottom:1px solid var(--line);background:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:baseline}
+  .brand{font:700 21px/1.1 Georgia,serif}.brand span{color:var(--accent)}
+  .badge{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);background:var(--teal-bg);border:1px solid #cfe3dd;border-radius:999px;padding:6px 9px}
+  header .sp{flex:1}header .hint{font-size:12px;color:var(--ink3)}
+  main{max-width:1080px;margin:0 auto;padding:22px 18px 60px}
+  h1{font:700 28px/1.2 Georgia,serif;margin:6px 0 6px}
+  .lead{color:var(--ink3);font-size:14.5px;max-width:78ch;margin:0 0 20px}
+  .layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start}
+  .layout>div{min-width:0}
+  .card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:14px 16px;margin:0 0 16px}
+  .card h3{margin:0 0 10px;font:700 11.5px/1.2 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+  .field{display:grid;grid-template-columns:1fr 108px;gap:8px;align-items:center;margin:0 0 7px}
+  .field label{font-size:13px;color:var(--ink2)}.field small{display:block;font-size:11px;color:var(--ink3);line-height:1.3}
+  input[type=number]{min-width:0;width:100%;padding:6px 7px;border:1px solid #c9cddb;border-radius:5px;background:#fcfcfe;font:13px/1.3 var(--mono);color:var(--ink);text-align:right}
+  input:focus{outline:2px solid rgba(138,59,18,.22);border-color:var(--accent)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 16px}
+  .kpi{background:#fff;padding:11px 13px}.kpi .k{font:600 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+  .kpi .v{font:700 21px/1.2 var(--mono);margin-top:5px;letter-spacing:-.02em}.kpi .n{font-size:11px;color:var(--ink3);margin-top:2px}
+  .kpi.good .v{color:var(--teal)}.kpi.bad .v{color:var(--accent-d)}
+  .tablewrap{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:7px}
+  table{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:13px}
+  .tablewrap table{margin:0;min-width:560px}
+  th,td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font:700 10.5px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);background:#f5f6fb;border-bottom:1px solid #c9cddb}
+  td.num{font-family:var(--mono)}
+  .pill{display:inline-block;font:700 10px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 6px;border-radius:999px}
+  .pill.star{background:#e2f4ec;color:#0f5a45}.pill.plowhorse{background:#f6efd6;color:#77560b}.pill.puzzle{background:#e8ecfb;color:#2d3f8f}.pill.dog{background:#f6e4dd;color:#8a2f12}
+  .note{background:var(--accent-bg);border-left:3px solid var(--accent);padding:9px 12px;border-radius:0 6px 6px 0;font-size:13px;color:var(--ink2);margin:0 0 15px}
+  .note b{color:var(--ink)}
+  .cta{display:block;background:#12141c;color:#fff;border-radius:9px;padding:16px 18px;margin:18px 0 0;text-decoration:none}
+  .cta b{font:700 16px/1.3 Georgia,serif;display:block;margin-bottom:4px}
+  .cta span{font-size:13px;color:#c9cddb}
+  footer{padding:16px 22px 34px;color:var(--ink3);font-size:11.5px;border-top:1px solid var(--line);margin-top:24px}
+  @media(max-width:880px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Menu<span>Margin</span></div>
+  <div class="badge">free tool</div>
+  <div class="sp"></div>
+  <div class="hint">Runs entirely in this page · no account, no cookies, no network.</div>
+</header>
+<main>
+  <h1>What does one menu item actually keep?</h1>
+  <p class="lead">Type the menu price, the plate cost and the delivery-app terms. This calculator shows the contribution of the same dish in the dining room and on a delivery app — after commission, payment fees, packaging and the delivery fee the store subsidises — and how many items a day cover fixed costs.</p>
+
+  <div class="layout">
+    <div>
+      <div class="card">
+        <h3>The item</h3>
+        <div class="field"><label>Menu price<small>USD, dine-in</small></label><input type="number" step="any" id="in-price" value="4.80"></div>
+        <div class="field"><label>Recipe cost<small>ingredients per serving</small></label><input type="number" step="any" id="in-cost" value="0.702"></div>
+        <div class="field"><label>Cook loss<small>% trim, shrink, over-pour</small></label><input type="number" step="any" id="in-cook" value="4"></div>
+        <div class="field"><label>Waste<small>% unsold batches</small></label><input type="number" step="any" id="in-waste" value="2"></div>
+        <div class="field"><label>Items a day<small>whole menu</small></label><input type="number" step="any" id="in-units" value="102.3"></div>
+        <div class="field"><label>Delivery share<small>% of those units</small></label><input type="number" step="any" id="in-share" value="24.4"></div>
+      </div>
+      <div class="card">
+        <h3>Dining room</h3>
+        <div class="field"><label>Card fee<small>% of price</small></label><input type="number" step="any" id="in-dpay" value="2.4"></div>
+        <div class="field"><label>Items per order<small>average</small></label><input type="number" step="any" id="in-dipo" value="2.1"></div>
+      </div>
+      <div class="card">
+        <h3>Delivery app</h3>
+        <div class="field"><label>Commission<small>% of app price</small></label><input type="number" step="any" id="in-comm" value="22"></div>
+        <div class="field"><label>Fixed fees<small>USD / order</small></label><input type="number" step="any" id="in-fixed" value="0.60"></div>
+        <div class="field"><label>Payment fee<small>% of app price</small></label><input type="number" step="any" id="in-pay" value="2.9"></div>
+        <div class="field"><label>Packaging<small>USD / item</small></label><input type="number" step="any" id="in-pack" value="0.45"></div>
+        <div class="field"><label>Delivery fee support<small>USD / order</small></label><input type="number" step="any" id="in-sub" value="2.00"></div>
+        <div class="field"><label>App menu markup<small>% on list price</small></label><input type="number" step="any" id="in-adj" value="15"></div>
+        <div class="field"><label>Items per order<small>average</small></label><input type="number" step="any" id="in-dlipo" value="1.8"></div>
+      </div>
+      <div class="card">
+        <h3>Store</h3>
+        <div class="field"><label>Fixed cost a day<small>rent, wages, utilities</small></label><input type="number" step="any" id="in-fixedday" value="494.23"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="kpis" id="kpis"></div>
+      <div class="card">
+        <h3>The same item, two channels</h3>
+        <div class="tablewrap"><table id="tbl">
+          <thead><tr><th>Channel</th><th>Price paid</th><th>Fees</th><th>Net revenue</th><th>Plate cost</th><th>Contribution</th><th>Margin</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <div class="note" id="note"></div>
+      </div>
+      <div class="card">
+        <h3>Menu engineering on a sample café menu</h3>
+        <div class="tablewrap"><table id="mix">
+          <thead><tr><th>Item</th><th>Category</th><th>Class</th><th>Contribution / unit</th><th>What it means</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <div class="note">Popularity is the item's share of its category against 70% / (items in category); profitability is contribution per unit against the menu average. Stars protect the check, Plowhorses need a price or a recipe, Puzzles need a push, Dogs need a decision.</div>
+      </div>
+      <a class="cta" href="https://gentien.gumroad.com/l/menumargin-kit">
+        <b>MenuMargin Kit — $34</b>
+        <span>The full workbench: recipe costing with trim and waste, three channels, menu mix, break-even covers, 16-page guide, Excel model with check formulas, engine and tests. Works offline.</span>
+      </a>
+      <div class="card" id="faq">
+        <h3>Questions the calculator answers</h3>
+        <details open><summary><b>Why does the same dish leave so much less on a delivery app?</b></summary>
+          <p>On the sample café's Flat White ($4.80 menu price, $0.746 full plate cost after 4% cook loss and 2% waste), the dining room keeps $3.94 per item. On the delivery app — 15% menu markup, 22% commission, 2.9% payment fee, $0.45 packaging and $2.00 delivery support on 1.8 items per order — the same item keeps $1.50. The fees and subsidy come to about 59% of what the guest pays.</p></details>
+        <details><summary><b>What delivery price would match the dining-room contribution?</b></summary>
+          <p>For the same Flat White, the app menu price would need to be about $7.62 (a 59% rise on the $4.80 list price) before delivery leaves the $3.94 the dining room keeps. Most stores mark the app menu up 10–15%, which closes some of the gap, not all of it.</p></details>
+        <details><summary><b>How many items a day do I need to break even?</b></summary>
+          <p>Fixed costs divided by the average contribution per item. In the sample café, $12,850 a month of rent, wages and utilities against $4.94 average contribution per item gives 2,599 items a month — 99.9 items a day across 26 trading days, or about 53.2 covers. The café sells 102.3 items (54.4 covers) a day, a 2.3% margin of safety.</p></details>
+        <details><summary><b>What is the 70% rule in menu engineering?</b></summary>
+          <p>An item is “popular” when its share of its category's unit sales is at least 70% divided by the number of items in that category. Combined with profitability — contribution per unit above the menu average — each item lands in one of four boxes: Star, Plowhorse, Puzzle or Dog.</p></details>
+        <details><summary><b>Is this calculator the whole kit?</b></summary>
+          <p>No. This page is a one-item check. The MenuMargin Kit adds the full recipe editor with ingredients, the three-channel P&amp;L, the menu-mix grid for the whole menu, a volume grid, eight scenarios, a lever solve to a target profit, a 16-page guide, an Excel model whose cells are formulas, and the engine with its test suite. It is a one-time $34 purchase and runs offline.</p></details>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>
+  MenuMargin free calculator · the same engine as the kit (MenuMargin v1.0.0) · every number is computed from the definitions on this page.
+</footer>
+
+<script>
+/* MenuMargin engine v1.0.0
+ *
+ * The economics of a menu: what each dish costs to put on the plate once the
+ * recipe, the trim and the waste are counted; what each sales channel (dine-in,
+ * takeout, a delivery app) actually leaves after commission, payment fees,
+ * packaging and the delivery fee the store subsidises; which menu items are
+ * Stars, Plowhorses, Puzzles and Dogs; and how many covers a day the store
+ * has to sell before it stops losing money.
+ *
+ * Dependency-free ES5. Used by the offline app (inlined), the free web tool
+ * (inlined), the guide and workbook builds (quickjs), and the test suites.
+ *
+ * Conventions
+ *  - Every rate is a percent number (22 means 22%), every amount is USD.
+ *  - Ingredient: qtyPerServing in the unit's own measure (g, ml or ea), and
+ *    packSize in the same measure for packPrice. unitCost = packPrice / packSize.
+ *  - cookLossPct: trim, cooking shrink or over-pour. To serve one saleable
+ *    portion you buy 1 / (1 - cookLoss) portions: cookedCost = rawCost / (1 - loss).
+ *  - wastePct: baked/prepared batches that are discarded before sale. Cost per
+ *    SOLD item = cookedCost / (1 - waste).
+ *  - A channel is one way the item is sold. Order-level costs (fixed commission,
+ *    fixed payment fee, delivery subsidy) are divided by the channel's
+ *    itemsPerOrder before they are charged to an item. Channel price may differ:
+ *    priceAdjustPct is the delivery-app menu markup.
+ *  - channelMix: each item's unit share per channel key. Shares are normalised
+ *    to 100 before use.
+ *  - Menu engineering: popularity is the item's share of its category's units
+ *    against the 70% / (items in category) threshold; profitability is the
+ *    item's blended contribution per unit against the overall weighted average
+ *    contribution per unit.
+ *  - Nothing here reads the clock.
+ */
+
+var MenuMargin = (function () {
+  'use strict';
+
+  var VERSION = '1.0.0';
+
+  var CHANNEL_DEFAULTS = [
+    { key: 'dineIn', name: 'Dine-in', commissionPct: 0, commissionFixed: 0,
+      paymentFeePct: 2.4, paymentFixed: 0, packagingPerItem: 0,
+      deliverySubsidyPerOrder: 0, priceAdjustPct: 0, discountPct: 0, itemsPerOrder: 2.1 },
+    { key: 'takeout', name: 'Takeout', commissionPct: 0, commissionFixed: 0,
+      paymentFeePct: 2.6, paymentFixed: 0.10, packagingPerItem: 0.32,
+      deliverySubsidyPerOrder: 0, priceAdjustPct: 0, discountPct: 0, itemsPerOrder: 1.7 },
+    { key: 'delivery', name: 'Delivery app', commissionPct: 22, commissionFixed: 0.30,
+      paymentFeePct: 2.9, paymentFixed: 0.30, packagingPerItem: 0.45,
+      deliverySubsidyPerOrder: 2.00, priceAdjustPct: 15, discountPct: 0, itemsPerOrder: 1.8 }
+  ];
+
+  var ITEM_CLASSES = [
+    { key: 'star', label: 'Star', note: 'High popularity, high contribution: protect it and keep it visible.' },
+    { key: 'plowhorse', label: 'Plowhorse', note: 'Sells well but leaves little: reprice or re-engineer the recipe.' },
+    { key: 'puzzle', label: 'Puzzle', note: 'Good contribution but few buyers: promote it, rename it, move it up the menu.' },
+    { key: 'dog', label: 'Dog', note: 'Low popularity, low contribution: retire it unless it anchors a category.' }
+  ];
+
+  /* ------------------------------------------------------------ helpers */
+
+  function pick(o, k, d) {
+    var v = o ? o[k] : undefined;
+    if (v === undefined || v === null || v === '') { return d; }
+    if (typeof v === 'number' && isNaN(v)) { return d; }
+    return v;
+  }
+
+  function nn(o, k, d) {
+    var v = Number(pick(o, k, d));
+    return isFinite(v) ? v : d;
+  }
+
+  function clamp(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
+
+  function round(x, d) {
+    var m = Math.pow(10, d || 0);
+    return Math.round((x + (x >= 0 ? 1 : -1) * 1e-12) * m) / m;
+  }
+
+  function sum(arr) {
+    var t = 0, i;
+    for (i = 0; i < arr.length; i++) { t += arr[i]; }
+    return t;
+  }
+
+  function isArray(x) { return Object.prototype.toString.call(x) === '[object Array]'; }
+
+  function clone(o) {
+    var out = {}, k;
+    for (k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) { out[k] = o[k]; } }
+    return out;
+  }
+
+  /* ------------------------------------------------------------ defaults */
+
+  function defaultFixed() {
+    return {
+      rentPerMonth: 3200,
+      laborPerMonth: 8200,
+      utilitiesPerMonth: 620,
+      marketingPerMonth: 350,
+      otherPerMonth: 480
+    };
+  }
+
+  function defaultChannels() {
+    return CHANNEL_DEFAULTS.map(clone);
+  }
+
+  function defaultItems() {
+    return [
+      { name: 'Flat White', category: 'Drinks', price: 4.80, unitsPerMonth: 640,
+        cookLossPct: 4, wastePct: 2, channelMix: { dineIn: 45, takeout: 30, delivery: 25 },
+        ingredients: [
+          { name: 'Espresso beans', unit: 'g', qtyPerServing: 18, packSize: 1000, packPrice: 26.00 },
+          { name: 'Whole milk', unit: 'ml', qtyPerServing: 180, packSize: 1000, packPrice: 1.30 }
+        ] },
+      { name: 'Cold Brew', category: 'Drinks', price: 5.20, unitsPerMonth: 420,
+        cookLossPct: 3, wastePct: 3, channelMix: { dineIn: 40, takeout: 30, delivery: 30 },
+        ingredients: [
+          { name: 'Coarse coffee', unit: 'g', qtyPerServing: 40, packSize: 1000, packPrice: 26.00 },
+          { name: 'Filtered water', unit: 'ml', qtyPerServing: 300, packSize: 1000, packPrice: 0.50 }
+        ] },
+      { name: 'Matcha Latte', category: 'Drinks', price: 7.20, unitsPerMonth: 260,
+        cookLossPct: 4, wastePct: 2, channelMix: { dineIn: 45, takeout: 30, delivery: 25 },
+        ingredients: [
+          { name: 'Matcha powder', unit: 'g', qtyPerServing: 5, packSize: 100, packPrice: 15.00 },
+          { name: 'Whole milk', unit: 'ml', qtyPerServing: 180, packSize: 1000, packPrice: 1.30 }
+        ] },
+      { name: 'Butter Croissant', category: 'Bakery', price: 4.20, unitsPerMonth: 520,
+        cookLossPct: 2, wastePct: 6, channelMix: { dineIn: 35, takeout: 40, delivery: 25 },
+        ingredients: [
+          { name: 'Croissant dough', unit: 'g', qtyPerServing: 95, packSize: 1000, packPrice: 4.20 },
+          { name: 'Butter', unit: 'g', qtyPerServing: 8, packSize: 1000, packPrice: 8.00 },
+          { name: 'Egg wash', unit: 'g', qtyPerServing: 6, packSize: 1000, packPrice: 4.00 }
+        ] },
+      { name: 'Chocolate Cake Slice', category: 'Bakery', price: 5.50, unitsPerMonth: 180,
+        cookLossPct: 3, wastePct: 10, channelMix: { dineIn: 30, takeout: 30, delivery: 40 },
+        ingredients: [
+          { name: 'Chocolate cake, baked', unit: 'g', qtyPerServing: 120, packSize: 1000, packPrice: 6.50 },
+          { name: 'Ganache', unit: 'g', qtyPerServing: 25, packSize: 1000, packPrice: 9.00 }
+        ] },
+      { name: 'Avocado Toast', category: 'Food', price: 11.50, unitsPerMonth: 300,
+        cookLossPct: 5, wastePct: 3, channelMix: { dineIn: 55, takeout: 30, delivery: 15 },
+        ingredients: [
+          { name: 'Sourdough loaf', unit: 'g', qtyPerServing: 90, packSize: 1000, packPrice: 5.20 },
+          { name: 'Avocado', unit: 'g', qtyPerServing: 80, packSize: 1000, packPrice: 7.50 },
+          { name: 'Eggs', unit: 'ea', qtyPerServing: 1, packSize: 12, packPrice: 2.88 },
+          { name: 'Olive oil', unit: 'ml', qtyPerServing: 5, packSize: 1000, packPrice: 9.00 }
+        ] },
+      { name: 'Chicken Grain Bowl', category: 'Food', price: 14.00, unitsPerMonth: 340,
+        cookLossPct: 5, wastePct: 4, channelMix: { dineIn: 50, takeout: 35, delivery: 15 },
+        ingredients: [
+          { name: 'Chicken thigh', unit: 'g', qtyPerServing: 150, packSize: 1000, packPrice: 6.90 },
+          { name: 'Brown rice', unit: 'g', qtyPerServing: 120, packSize: 1000, packPrice: 2.40 },
+          { name: 'Roast vegetables', unit: 'g', qtyPerServing: 70, packSize: 1000, packPrice: 4.60 },
+          { name: 'Dressing', unit: 'ml', qtyPerServing: 25, packSize: 1000, packPrice: 5.50 },
+          { name: 'Olive oil', unit: 'ml', qtyPerServing: 6, packSize: 1000, packPrice: 9.00 }
+        ] }
+    ];
+  }
+
+  /* --------------------------------------------------------- normalising */
+
+  function normChannel(c, i) {
+    c = c || {};
+    var d = CHANNEL_DEFAULTS[i] || CHANNEL_DEFAULTS[0];
+    var key = String(pick(c, 'key', d.key)).replace(/[^A-Za-z0-9_]/g, '') || ('ch' + i);
+    key = key.charAt(0).toLowerCase() + key.slice(1);
+    return {
+      index: i,
+      key: key,
+      name: String(pick(c, 'name', d.name)),
+      commissionPct: clamp(nn(c, 'commissionPct', d.commissionPct), 0, 100),
+      commissionFixed: Math.max(0, nn(c, 'commissionFixed', d.commissionFixed)),
+      paymentFeePct: clamp(nn(c, 'paymentFeePct', d.paymentFeePct), 0, 100),
+      paymentFixed: Math.max(0, nn(c, 'paymentFixed', d.paymentFixed)),
+      packagingPerItem: Math.max(0, nn(c, 'packagingPerItem', d.packagingPerItem)),
+      deliverySubsidyPerOrder: Math.max(0, nn(c, 'deliverySubsidyPerOrder', d.deliverySubsidyPerOrder)),
+      priceAdjustPct: clamp(nn(c, 'priceAdjustPct', d.priceAdjustPct), -100, 300),
+      discountPct: clamp(nn(c, 'discountPct', d.discountPct), 0, 100),
+      itemsPerOrder: Math.max(0.1, nn(c, 'itemsPerOrder', d.itemsPerOrder))
+    };
+  }
+
+  function normIngredient(g, i) {
+    g = g || {};
+    var packSize = Math.max(0, nn(g, 'packSize', 0));
+    var packPrice = Math.max(0, nn(g, 'packPrice', 0));
+    var unit = String(pick(g, 'unit', 'g')).toLowerCase();
+    if (unit !== 'g' && unit !== 'ml' && unit !== 'ea') { unit = 'g'; }
+    var qty = Math.max(0, nn(g, 'qtyPerServing', 0));
+    var unitCost = packSize > 0 ? packPrice / packSize : 0;
+    return {
+      index: i,
+      name: String(pick(g, 'name', 'Ingredient ' + (i + 1))),
+      unit: unit,
+      qtyPerServing: qty,
+      packSize: packSize,
+      packPrice: packPrice,
+      unitCost: unitCost,
+      lineCost: qty * unitCost
+    };
+  }
+
+  function normItem(it, i, channels) {
+    it = it || {};
+    var price = Math.max(0, nn(it, 'price', 0));
+    var units = Math.max(0, nn(it, 'unitsPerMonth', 0));
+    var ings = isArray(it.ingredients) ? it.ingredients : [];
+    var rows = [], j;
+    for (j = 0; j < ings.length && j < 40; j++) { rows.push(normIngredient(ings[j], j)); }
+    var rawCost = sum(rows.map(function (r) { return r.lineCost; }));
+    var cookLossPct = clamp(nn(it, 'cookLossPct', 0), 0, 90);
+    var wastePct = clamp(nn(it, 'wastePct', 0), 0, 90);
+    var cookedCost = rawCost / (1 - cookLossPct / 100);
+    var fullCost = cookedCost / (1 - wastePct / 100);
+
+    var mixIn = (it.channelMix && typeof it.channelMix === 'object') ? it.channelMix : null;
+    var mix = {}, totalMix = 0;
+    for (j = 0; j < channels.length; j++) {
+      var ck = channels[j].key;
+      var v = mixIn ? Math.max(0, Number(mixIn[ck] !== undefined ? mixIn[ck] : mixIn[channels[j].name]) || 0) : 0;
+      mix[ck] = v; totalMix += v;
+    }
+    if (totalMix <= 0) {
+      for (j = 0; j < channels.length; j++) { mix[channels[j].key] = j === 0 ? 1 : 0; }
+      totalMix = 1;
+    }
+    for (j = 0; j < channels.length; j++) { mix[channels[j].key] = mix[channels[j].key] / totalMix * 100; }
+
+    return {
+      index: i,
+      name: String(pick(it, 'name', 'Item ' + (i + 1))),
+      category: String(pick(it, 'category', 'Menu')),
+      price: price,
+      unitsPerMonth: units,
+      cookLossPct: cookLossPct,
+      wastePct: wastePct,
+      ingredients: rows,
+      rawCost: rawCost,
+      cookedCost: cookedCost,
+      fullCost: fullCost,
+      cookLossCost: cookedCost - rawCost,
+      wasteCost: fullCost - cookedCost,
+      channelMixRaw: mixIn || {},
+      channelMix: mix
+    };
+  }
+
+  function normalize(cfg) {
+    cfg = cfg || {};
+    var chIn = isArray(cfg.channels) && cfg.channels.length ? cfg.channels : defaultChannels();
+    var itIn = isArray(cfg.items) && cfg.items.length ? cfg.items : defaultItems();
+    var channels = [], items = [], i;
+    for (i = 0; i < chIn.length && i < 6; i++) { channels.push(normChannel(chIn[i], i)); }
+    for (i = 0; i < itIn.length && i < 60; i++) { items.push(normItem(itIn[i], i, channels)); }
+    var f = cfg.fixed || {};
+    return {
+      name: String(pick(cfg, 'name', 'Corner café & bakery')),
+      operatingDaysPerMonth: Math.max(1, Math.min(31, nn(cfg, 'operatingDaysPerMonth', 26))),
+      targetMonthlyProfit: nn(cfg, 'targetMonthlyProfit', 2500),
+      fixed: {
+        rentPerMonth: Math.max(0, nn(f, 'rentPerMonth', 0)),
+        laborPerMonth: Math.max(0, nn(f, 'laborPerMonth', 0)),
+        utilitiesPerMonth: Math.max(0, nn(f, 'utilitiesPerMonth', 0)),
+        marketingPerMonth: Math.max(0, nn(f, 'marketingPerMonth', 0)),
+        otherPerMonth: Math.max(0, nn(f, 'otherPerMonth', 0))
+      },
+      channels: channels,
+      items: items
+    };
+  }
+
+  function sampleConfig() {
+    return normalize({ fixed: defaultFixed(), channels: defaultChannels(), items: defaultItems() });
+  }
+
+  /* ------------------------------------------------------------ recipes */
+
+  function recipes(cfg) {
+    var c = normalize(cfg);
+    var rows = [], i, it;
+    var totalRaw = 0, totalFull = 0, worst = null, best = null;
+    for (i = 0; i < c.items.length; i++) {
+      it = c.items[i];
+      var ingRows = [], shareSum = 0, j;
+      for (j = 0; j < it.ingredients.length; j++) {
+        var g = it.ingredients[j];
+        ingRows.push({
+          index: g.index, name: g.name, unit: g.unit, qtyPerServing: g.qtyPerServing,
+          packSize: g.packSize, packPrice: g.packPrice, unitCost: g.unitCost,
+          lineCost: g.lineCost,
+          sharePct: it.rawCost > 0 ? g.lineCost / it.rawCost * 100 : 0
+        });
+        shareSum += g.lineCost;
+      }
+      var ingCount = ingRows.length;
+      var topIng = null;
+      for (j = 0; j < ingRows.length; j++) {
+        if (!topIng || ingRows[j].lineCost > topIng.lineCost) { topIng = ingRows[j]; }
+      }
+      var row = {
+        index: it.index, name: it.name, category: it.category, price: it.price,
+        unitsPerMonth: it.unitsPerMonth, ingredients: ingRows, ingredientCount: ingCount,
+        rawCost: it.rawCost, cookLossPct: it.cookLossPct, wastePct: it.wastePct,
+        cookedCost: it.cookedCost, fullCost: it.fullCost,
+        cookLossCost: it.cookLossCost, wasteCost: it.wasteCost,
+        lossAndWastePct: it.rawCost > 0 ? (it.fullCost - it.rawCost) / it.rawCost * 100 : 0,
+        foodCostPct: it.price > 0 ? it.fullCost / it.price * 100 : null,
+        grossMarginPerUnitAtList: it.price - it.fullCost,
+        topIngredient: topIng ? topIng.name : null,
+        topIngredientSharePct: topIng && it.rawCost > 0 ? topIng.lineCost / it.rawCost * 100 : 0,
+        unitsTimesFullCost: it.unitsPerMonth * it.fullCost
+      };
+      rows.push(row);
+      totalRaw += it.rawCost * it.unitsPerMonth;
+      totalFull += it.fullCost * it.unitsPerMonth;
+      if (worst === null || row.foodCostPct === null || (worst.foodCostPct !== null && row.foodCostPct > worst.foodCostPct)) {
+        if (row.foodCostPct !== null) { worst = row; }
+      }
+      if (best === null || (row.foodCostPct !== null && (best.foodCostPct === null || row.foodCostPct < best.foodCostPct))) { best = row; }
+    }
+    return {
+      rows: rows,
+      totals: {
+        items: rows.length,
+        rawCostMonthly: totalRaw,
+        fullCostMonthly: totalFull,
+        lossAndWasteMonthly: totalFull - totalRaw,
+        lossAndWastePct: totalRaw > 0 ? (totalFull - totalRaw) / totalRaw * 100 : 0,
+        avgFullCost: rows.length ? totalFull / Math.max(1, sum(rows.map(function (r) { return r.unitsPerMonth; }))) : 0
+      },
+      highestFoodCost: worst,
+      lowestFoodCost: best
+    };
+  }
+
+  /* ----------------------------------------------------------- channels */
+
+  function channelItemPrice(item, ch) {
+    var listPrice = item.price * (1 + ch.priceAdjustPct / 100);
+    var discount = listPrice * ch.discountPct / 100;
+    var grossPrice = listPrice - discount;
+    var commission = grossPrice * ch.commissionPct / 100 + ch.commissionFixed / ch.itemsPerOrder;
+    var payment = grossPrice * ch.paymentFeePct / 100 + ch.paymentFixed / ch.itemsPerOrder;
+    var packaging = ch.packagingPerItem;
+    var subsidy = ch.deliverySubsidyPerOrder / ch.itemsPerOrder;
+    var fees = commission + payment + packaging + subsidy;
+    var netRevenue = grossPrice - fees;
+    var contribution = netRevenue - item.fullCost;
+    return {
+      listPrice: listPrice, discount: discount, grossPrice: grossPrice,
+      commission: commission, payment: payment, packaging: packaging, subsidy: subsidy,
+      fees: fees, netRevenue: netRevenue, itemCost: item.fullCost,
+      contribution: contribution,
+      marginPct: grossPrice > 0 ? contribution / grossPrice * 100 : 0,
+      netMarginPct: netRevenue > 0 ? contribution / netRevenue * 100 : 0,
+      feePct: grossPrice > 0 ? fees / grossPrice * 100 : 0
+    };
+  }
+
+  /* Blended economics of an item across the channels it is sold in. */
+  function itemChannels(item, channels) {
+    var out = {}, i, ch, p;
+    for (i = 0; i < channels.length; i++) {
+      ch = channels[i];
+      p = channelItemPrice(item, ch);
+      p.sharePct = item.channelMix[ch.key] || 0;
+      p.units = item.unitsPerMonth * p.sharePct / 100;
+      out[ch.key] = p;
+    }
+    return out;
+  }
+
+  function blended(item, channels) {
+    var per = itemChannels(item, channels);
+    var grossPrice = 0, netRevenue = 0, fees = 0, commission = 0, payment = 0,
+        packaging = 0, subsidy = 0, contribution = 0, discount = 0, i, ch, p;
+    for (i = 0; i < channels.length; i++) {
+      ch = channels[i];
+      p = per[ch.key];
+      var s = (p.sharePct || 0) / 100;
+      grossPrice += p.grossPrice * s;
+      discount += p.discount * s;
+      netRevenue += p.netRevenue * s;
+      fees += p.fees * s;
+      commission += p.commission * s;
+      payment += p.payment * s;
+      packaging += p.packaging * s;
+      subsidy += p.subsidy * s;
+      contribution += p.contribution * s;
+    }
+    return {
+      per: per,
+      grossPrice: grossPrice, discount: discount, netRevenue: netRevenue, fees: fees,
+      commission: commission, payment: payment, packaging: packaging, subsidy: subsidy,
+      contribution: contribution,
+      marginPct: grossPrice > 0 ? contribution / grossPrice * 100 : 0,
+      foodCostPct: grossPrice > 0 ? item.fullCost / grossPrice * 100 : null
+    };
+  }
+
+  function channels(cfg) {
+    var c = normalize(cfg);
+    var rows = [], i, j, ch;
+    var totalGross = 0, totalContribution = 0, totalUnits = 0, totalOrders = 0;
+
+    for (i = 0; i < c.channels.length; i++) {
+      ch = c.channels[i];
+      var units = 0, gross = 0, discount = 0, commission = 0, payment = 0,
+          packaging = 0, subsidy = 0, itemCost = 0, contribution = 0, orders = 0;
+      for (j = 0; j < c.items.length; j++) {
+        var it = c.items[j];
+        var share = (it.channelMix[ch.key] || 0) / 100;
+        var p = channelItemPrice(it, ch);
+        var u = it.unitsPerMonth * share;
+        units += u;
+        gross += u * p.grossPrice;
+        discount += u * p.discount;
+        commission += u * p.commission;
+        payment += u * p.payment;
+        packaging += u * p.packaging;
+        subsidy += u * p.subsidy;
+        itemCost += u * p.itemCost;
+        contribution += u * p.contribution;
+        orders += u / ch.itemsPerOrder;
+      }
+      var fees = commission + payment + packaging + subsidy;
+      var netRevenue = gross - fees;
+      rows.push({
+        index: ch.index, key: ch.key, name: ch.name,
+        commissionPct: ch.commissionPct, paymentFeePct: ch.paymentFeePct,
+        priceAdjustPct: ch.priceAdjustPct, discountPct: ch.discountPct,
+        itemsPerOrder: ch.itemsPerOrder,
+        units: units, itemsPerDay: units / c.operatingDaysPerMonth, orders: orders,
+        grossSales: gross, discounts: discount, commission: commission, paymentFees: payment,
+        packagingCost: packaging, deliverySubsidy: subsidy, fees: fees,
+        netRevenue: netRevenue, itemCost: itemCost, contribution: contribution,
+        contributionMarginPct: gross > 0 ? contribution / gross * 100 : 0,
+        netMarginPct: netRevenue > 0 ? contribution / netRevenue * 100 : 0,
+        feePct: gross > 0 ? fees / gross * 100 : 0,
+        avgItemPrice: units > 0 ? gross / units : null,
+        avgOrderValue: orders > 0 ? gross / orders : null,
+        contributionPerOrder: orders > 0 ? contribution / orders : null
+      });
+      totalGross += gross; totalContribution += contribution; totalUnits += units; totalOrders += orders;
+    }
+
+    for (i = 0; i < rows.length; i++) {
+      rows[i].unitSharePct = totalUnits > 0 ? rows[i].units / totalUnits * 100 : 0;
+      rows[i].salesSharePct = totalGross > 0 ? rows[i].grossSales / totalGross * 100 : 0;
+      rows[i].contributionSharePct = totalContribution > 0 ? rows[i].contribution / totalContribution * 100 : 0;
+    }
+
+    return {
+      rows: rows,
+      totals: {
+        units: totalUnits, orders: totalOrders, grossSales: totalGross,
+        contribution: totalContribution,
+        contributionMarginPct: totalGross > 0 ? totalContribution / totalGross * 100 : 0,
+        blendedItemsPerOrder: totalOrders > 0 ? totalUnits / totalOrders : 0
+      }
+    };
+  }
+
+  /* -------------------------------------------------------------- items */
+
+  function items(cfg) {
+    var c = normalize(cfg);
+    var C = channels(c);
+    var F = firm(c);
+    var rows = [], i, it, b;
+    for (i = 0; i < c.items.length; i++) {
+      it = c.items[i];
+      b = blended(it, c.channels);
+      var units = it.unitsPerMonth;
+      var chRows = [];
+      for (var j = 0; j < c.channels.length; j++) {
+        var ch = c.channels[j];
+        var p = b.per[ch.key];
+        chRows.push({
+          key: ch.key, name: ch.name, sharePct: p.sharePct, units: p.units,
+          grossPrice: p.grossPrice, fees: p.fees, feePct: p.feePct,
+          netRevenue: p.netRevenue, itemCost: p.itemCost, contribution: p.contribution,
+          marginPct: p.marginPct, netMarginPct: p.netMarginPct
+        });
+      }
+      rows.push({
+        index: it.index, name: it.name, category: it.category, price: it.price,
+        unitsPerMonth: units, unitsPerDay: units / c.operatingDaysPerMonth,
+        fullCost: it.fullCost, rawCost: it.rawCost, foodCostPct: b.foodCostPct,
+        blendedGrossPrice: b.grossPrice, blendedNetRevenue: b.netRevenue, blendedFees: b.fees,
+        blendedCommission: b.commission, blendedPayment: b.payment,
+        blendedPackaging: b.packaging, blendedSubsidy: b.subsidy,
+        contributionPerUnit: b.contribution, marginPct: b.marginPct,
+        grossSales: units * b.grossPrice, netRevenue: units * b.netRevenue,
+        variableFees: units * b.fees, itemCost: units * it.fullCost,
+        contribution: units * b.contribution,
+        revenueSharePct: F.grossSales > 0 ? units * b.grossPrice / F.grossSales * 100 : 0,
+        contributionSharePct: F.contribution > 0 ? units * b.contribution / F.contribution * 100 : 0,
+        channels: chRows,
+        worstChannel: (function () {
+          var w = null, k;
+          for (k = 0; k < chRows.length; k++) {
+            if (chRows[k].sharePct > 0 && (w === null || chRows[k].contribution < w.contribution)) { w = chRows[k]; }
+          }
+          return w;
+        })(),
+        negativeChannels: chRows.filter(function (x) { return x.sharePct > 0 && x.contribution < 0; })
+      });
+    }
+    var best = null, worst = null;
+    for (i = 0; i < rows.length; i++) {
+      if (best === null || rows[i].contributionPerUnit > best.contributionPerUnit) { best = rows[i]; }
+      if (worst === null || rows[i].contributionPerUnit < worst.contributionPerUnit) { worst = rows[i]; }
+    }
+    return {
+      rows: rows,
+      totals: {
+        units: C.totals.units, grossSales: F.grossSales, netRevenue: F.netRevenue,
+        variableFees: F.variableFees, itemCost: F.foodCost, contribution: F.contribution,
+        contributionMarginPct: F.contributionMarginPct,
+        avgContributionPerUnit: F.avgContributionPerUnit
+      },
+      best: best,
+      worst: worst
+    };
+  }
+
+  /* ------------------------------------------------------------ menu mix */
+
+  function menuMix(cfg) {
+    var c = normalize(cfg);
+    var I = items(c);
+    var avg = I.totals.avgContributionPerUnit;
+    var cats = {}, i;
+    for (i = 0; i < I.rows.length; i++) {
+      var r = I.rows[i];
+      if (!cats[r.category]) { cats[r.category] = { name: r.category, items: 0, units: 0, contribution: 0 }; }
+      cats[r.category].items += 1;
+      cats[r.category].units += r.unitsPerMonth;
+      cats[r.category].contribution += r.contribution;
+    }
+    var rows = [], classCounts = { star: 0, plowhorse: 0, puzzle: 0, dog: 0 };
+    for (i = 0; i < I.rows.length; i++) {
+      var it = I.rows[i];
+      var cat = cats[it.category];
+      var catMixPct = cat.units > 0 ? it.unitsPerMonth / cat.units * 100 : 0;
+      var thresholdPct = cat.items > 0 ? 70 / cat.items : 70;
+      var popular = catMixPct >= thresholdPct;
+      var profitable = it.contributionPerUnit > avg + 1e-9;
+      var cls = popular ? (profitable ? 'star' : 'plowhorse') : (profitable ? 'puzzle' : 'dog');
+      classCounts[cls] += 1;
+      rows.push({
+        index: it.index, name: it.name, category: it.category,
+        unitsPerMonth: it.unitsPerMonth, categoryMixPct: catMixPct,
+        thresholdPct: thresholdPct, popular: popular,
+        contributionPerUnit: it.contributionPerUnit, avgContributionPerUnit: avg,
+        profitable: profitable, cls: cls,
+        clsLabel: cls.charAt(0).toUpperCase() + cls.slice(1),
+        unitsSharePct: I.totals.units > 0 ? it.unitsPerMonth / I.totals.units * 100 : 0,
+        grossSales: it.grossSales, contribution: it.contribution,
+        marginPct: it.marginPct,
+        action: actionFor(cls, it)
+      });
+    }
+    var catsOut = [];
+    for (var k in cats) { if (Object.prototype.hasOwnProperty.call(cats, k)) { catsOut.push(cats[k]); } }
+    return { rows: rows, avgContributionPerUnit: avg, classCounts: classCounts, categories: catsOut };
+  }
+
+  function actionFor(cls, it) {
+    if (cls === 'star') { return 'Protect it: keep it visible, do not discount it, and train the counter to suggest it.'; }
+    if (cls === 'plowhorse') { return 'Reprice or re-engineer: raise the price a little or cut the costliest ingredient; it already sells itself.'; }
+    if (cls === 'puzzle') { return 'Promote it: put it up the menu, rename it or make it the special; the contribution is already good.'; }
+    return 'Retire it or rework it: only keep it if it anchors a category or a regular guest.'; 
+  }
+
+  /* --------------------------------------------------------------- firm */
+
+  function firm(cfg) {
+    var c = normalize(cfg);
+    var C = channels(c);
+    var f = c.fixed;
+    var fixedCosts = f.rentPerMonth + f.laborPerMonth + f.utilitiesPerMonth + f.marketingPerMonth + f.otherPerMonth;
+    var totalUnits = 0, i;
+    for (i = 0; i < c.items.length; i++) { totalUnits += c.items[i].unitsPerMonth; }
+    var grossSales = 0, discounts = 0, commission = 0, payment = 0, packaging = 0, subsidy = 0, foodCost = 0;
+    for (i = 0; i < C.rows.length; i++) {
+      var r = C.rows[i];
+      grossSales += r.grossSales; discounts += r.discounts; commission += r.commission;
+      payment += r.paymentFees; packaging += r.packagingCost; subsidy += r.deliverySubsidy;
+      foodCost += r.itemCost;
+    }
+    var fees = commission + payment + packaging + subsidy;
+    var netRevenue = grossSales - fees;
+    var contribution = netRevenue - foodCost;
+    var profit = contribution - fixedCosts;
+    var avgContribution = totalUnits > 0 ? contribution / totalUnits : 0;
+    var variableRatio = grossSales > 0 ? (fees + foodCost) / grossSales : 0;
+    var breakEvenRevenue = (1 - variableRatio) > 0 ? fixedCosts / (1 - variableRatio) : null;
+    var breakEvenUnits = avgContribution > 0 ? fixedCosts / avgContribution : null;
+    var itemsPerDay = totalUnits / c.operatingDaysPerMonth;
+    var orders = C.totals.orders;
+    var blendedItemsPerOrder = orders > 0 ? totalUnits / orders : 0;
+    var breakEvenItemsPerDay = breakEvenUnits === null ? null : breakEvenUnits / c.operatingDaysPerMonth;
+    var breakEvenOrdersPerDay = breakEvenItemsPerDay === null ? null : breakEvenItemsPerDay / blendedItemsPerOrder;
+    var delivery = null;
+    for (i = 0; i < C.rows.length; i++) { if (C.rows[i].key === 'delivery') { delivery = C.rows[i]; } }
+
+    return {
+      name: c.name,
+      operatingDaysPerMonth: c.operatingDaysPerMonth,
+      fixedCosts: fixedCosts,
+      fixed: f,
+      dailyFixed: fixedCosts / c.operatingDaysPerMonth,
+      laborCost: f.laborPerMonth,
+      grossSales: grossSales,
+      discounts: discounts,
+      commission: commission,
+      paymentFees: payment,
+      packagingCost: packaging,
+      deliverySubsidy: subsidy,
+      variableFees: fees,
+      netRevenue: netRevenue,
+      foodCost: foodCost,
+      contribution: contribution,
+      contributionMarginPct: grossSales > 0 ? contribution / grossSales * 100 : 0,
+      profit: profit,
+      profitPerDay: profit / c.operatingDaysPerMonth,
+      operatingMarginPct: grossSales > 0 ? profit / grossSales * 100 : 0,
+      foodCostPct: grossSales > 0 ? foodCost / grossSales * 100 : 0,
+      primeCostPct: grossSales > 0 ? (foodCost + f.laborPerMonth) / grossSales * 100 : 0,
+      feesPct: grossSales > 0 ? fees / grossSales * 100 : 0,
+      variableCostRatio: variableRatio,
+      totalUnits: totalUnits,
+      unitsPerDay: itemsPerDay,
+      totalOrders: orders,
+      ordersPerDay: orders / c.operatingDaysPerMonth,
+      blendedItemsPerOrder: blendedItemsPerOrder,
+      avgOrderValue: orders > 0 ? grossSales / orders : null,
+      avgContributionPerUnit: avgContribution,
+      avgContributionPerOrder: orders > 0 ? contribution / orders : null,
+      revenuePerDay: grossSales / c.operatingDaysPerMonth,
+      breakEvenRevenue: breakEvenRevenue,
+      breakEvenUnits: breakEvenUnits,
+      breakEvenItemsPerDay: breakEvenItemsPerDay,
+      breakEvenOrdersPerDay: breakEvenOrdersPerDay,
+      marginOfSafetyPct: totalUnits > 0 && breakEvenUnits !== null ? (totalUnits - breakEvenUnits) / totalUnits * 100 : null,
+      itemsGapToBreakEvenPerDay: breakEvenItemsPerDay === null ? null : breakEvenItemsPerDay - itemsPerDay,
+      deliverySharePct: delivery && totalUnits > 0 ? delivery.units / totalUnits * 100 : 0,
+      deliveryContributionSharePct: delivery && contribution > 0 ? delivery.contribution / contribution * 100 : 0
+    };
+  }
+
+  /* -------------------------------------------------------- volume grid */
+
+  function volumeGrid(cfg, levels) {
+    var c = normalize(cfg);
+    var F = firm(c);
+    var marks = levels || [60, 70, 80, 90, 100, 110, 120, 130, 140];
+    var out = [], i;
+    var varRatio = F.variableCostRatio;
+    for (i = 0; i < marks.length; i++) {
+      var lvl = marks[i];
+      var units = F.totalUnits * lvl / 100;
+      var revenue = F.grossSales * lvl / 100;
+      var variable = revenue * varRatio;
+      var profit = revenue - variable - F.fixedCosts;
+      out.push({
+        levelPct: lvl,
+        unitsPerDay: units / c.operatingDaysPerMonth,
+        ordersPerDay: (units / Math.max(1e-9, F.blendedItemsPerOrder)) / c.operatingDaysPerMonth,
+        revenue: revenue,
+        variableCosts: variable,
+        contribution: revenue - variable,
+        profit: profit,
+        profitPerDay: profit / c.operatingDaysPerMonth,
+        marginPct: revenue > 0 ? profit / revenue * 100 : 0,
+        deltaProfit: profit - F.profit
+      });
+    }
+    return { rows: out, current: F.unitsPerDay, breakEven: F.breakEvenItemsPerDay,
+      breakEvenOrders: F.breakEvenOrdersPerDay, fixedCosts: F.fixedCosts, variableCostRatio: varRatio };
+  }
+
+  /* ----------------------------------------------------------- scenarios */
+
+  function scenarioDefs() {
+    return [
+      { key: 'base', label: 'As entered', note: 'The menu and the channel mix you typed.' },
+      { key: 'commission-up-5', label: 'Delivery commission +5 pts',
+        note: 'The delivery app raises its commission from 22% to 27% on the same prices.',
+        patch: function (c) {
+          return { channels: c.channels.map(function (ch) {
+            var x = clone(ch); if (ch.key === 'delivery') { x.commissionPct = Math.min(100, ch.commissionPct + 5); } return x; }) };
+        } },
+      { key: 'delivery-price-up-10', label: 'Delivery menu price +10%',
+        note: 'The delivery-app menu is marked up another ten points, to absorb the fee.',
+        patch: function (c) {
+          return { channels: c.channels.map(function (ch) {
+            var x = clone(ch); if (ch.key === 'delivery') { x.priceAdjustPct = ch.priceAdjustPct + 10; } return x; }) };
+        } },
+      { key: 'menu-price-up-5', label: 'Every menu price +5%',
+        note: 'A uniform five percent rise across every channel; units unchanged.',
+        patch: function (c) {
+          return { items: c.items.map(function (it) {
+            return { name: it.name, category: it.category, price: it.price * 1.05,
+              unitsPerMonth: it.unitsPerMonth, cookLossPct: it.cookLossPct, wastePct: it.wastePct,
+              channelMix: clone(it.channelMix), ingredients: it.ingredients.map(function (g) {
+                return { name: g.name, unit: g.unit, qtyPerServing: g.qtyPerServing,
+                  packSize: g.packSize, packPrice: g.packPrice }; }) };
+          }) };
+        } },
+      { key: 'drop-dogs', label: 'Drop the Dogs',
+        note: '' },
+      { key: 'waste-cut-25', label: 'Cut loss and waste 25%',
+        note: 'Trim, over-pour and unsold batches cut by a quarter: same menu, same units.',
+        patch: function (c) {
+          return { items: c.items.map(function (it) {
+            var x = clone(it); x.cookLossPct = it.cookLossPct * 0.75; x.wastePct = it.wastePct * 0.75; return x; }) };
+        } },
+      { key: 'delivery-mix-up-10', label: 'Shift 10 pts of mix into delivery',
+        note: 'Ten points of every item\'s units move from dine-in to the delivery app.',
+        patch: function (c) {
+          return { items: c.items.map(function (it) {
+            var x = clone(it);
+            var mix = {}; var k;
+            for (k in it.channelMix) { if (Object.prototype.hasOwnProperty.call(it.channelMix, k)) { mix[k] = it.channelMix[k]; } }
+            var move = Math.min(10, mix.dineIn || 0);
+            mix.dineIn = (mix.dineIn || 0) - move; mix.delivery = (mix.delivery || 0) + move;
+            x.channelMix = mix; return x; }) };
+        } },
+      { key: 'fixed-up-10', label: 'Fixed costs +10%',
+        note: 'Rent, utilities, insurance or wages rise by ten percent.',
+        patch: function (c) {
+          var f = clone(c.fixed), k;
+          for (k in f) { if (Object.prototype.hasOwnProperty.call(f, k)) { f[k] = f[k] * 1.1; } }
+          return { fixed: f };
+        } }
+    ];
+  }
+
+  function rawConfig(cfg) {
+    /* Rebuild a plain config from a normalised one so a patched config can be passed back in. */
+    var c = normalize(cfg);
+    return {
+      name: c.name, operatingDaysPerMonth: c.operatingDaysPerMonth,
+      targetMonthlyProfit: c.targetMonthlyProfit, fixed: clone(c.fixed),
+      channels: c.channels.map(function (ch) { return clone(ch); }),
+      items: c.items.map(function (it) {
+        return { name: it.name, category: it.category, price: it.price, unitsPerMonth: it.unitsPerMonth,
+          cookLossPct: it.cookLossPct, wastePct: it.wastePct, channelMix: clone(it.channelMix),
+          ingredients: it.ingredients.map(function (g) {
+            return { name: g.name, unit: g.unit, qtyPerServing: g.qtyPerServing, packSize: g.packSize, packPrice: g.packPrice }; }) };
+      })
+    };
+  }
+
+  function scenarioMetrics(cfg) {
+    var F = firm(cfg);
+    return {
+      grossSales: F.grossSales, contribution: F.contribution, profit: F.profit,
+      profitPerDay: F.profitPerDay, marginPct: F.operatingMarginPct,
+      contributionMarginPct: F.contributionMarginPct,
+      itemsPerDay: F.unitsPerDay, breakEvenItemsPerDay: F.breakEvenItemsPerDay,
+      marginOfSafetyPct: F.marginOfSafetyPct
+    };
+  }
+
+  function scenarios(cfg) {
+    var c = normalize(cfg);
+    var raw = rawConfig(c);
+    var M = menuMix(c);
+    var defs = scenarioDefs();
+    var base = scenarioMetrics(raw);
+    var rows = [], i, def, patch, merged, m, k;
+    for (i = 0; i < defs.length; i++) {
+      def = defs[i];
+      var cfgFor = raw;
+      if (def.key === 'drop-dogs') {
+        var dogs = {};
+        for (var j = 0; j < M.rows.length; j++) { if (M.rows[j].cls === 'dog') { dogs[M.rows[j].index] = true; } }
+        var kept = raw.items.filter(function (it, idx) { return !dogs[idx]; });
+        if (!kept.length) { kept = raw.items; }
+        cfgFor = { name: raw.name, operatingDaysPerMonth: raw.operatingDaysPerMonth,
+          targetMonthlyProfit: raw.targetMonthlyProfit, fixed: raw.fixed,
+          channels: raw.channels, items: kept };
+        patch = {};
+      } else {
+        patch = def.patch ? def.patch(normalize(raw)) : {};
+      }
+      merged = {};
+      for (k in cfgFor) { if (Object.prototype.hasOwnProperty.call(cfgFor, k)) { merged[k] = cfgFor[k]; } }
+      for (k in patch) { if (Object.prototype.hasOwnProperty.call(patch, k)) { merged[k] = patch[k]; } }
+      m = scenarioMetrics(merged);
+      rows.push({
+        key: def.key, label: def.label, note: def.note,
+        metrics: m,
+        deltaProfit: m.profit - base.profit,
+        deltaProfitAnnual: (m.profit - base.profit) * 12,
+        deltaMargin: m.marginPct - base.marginPct,
+        deltaItemsPerDay: m.itemsPerDay - base.itemsPerDay
+      });
+    }
+    return { base: base, rows: rows };
+  }
+
+  /* --------------------------------------------------------------- lever */
+
+  function lever(cfg) {
+    var c = normalize(cfg);
+    var F = firm(c);
+    var target = c.targetMonthlyProfit;
+    var gap = target - F.profit;
+    var out = {
+      target: target, current: F.profit, gap: gap, already: gap <= 0,
+      avgContributionPerUnit: F.avgContributionPerUnit,
+      extraUnits: null, extraItemsPerDay: null, extraOrdersPerDay: null,
+      revenueNeeded: null, priceRisePct: null,
+      foodCostCutNeeded: null, foodCostCutPct: null,
+      fixedCutNeeded: null, fixedCutPct: null,
+      breakEvenItemsPerDay: F.breakEvenItemsPerDay
+    };
+    if (gap <= 0) { return out; }
+    if (F.avgContributionPerUnit > 0) {
+      out.extraUnits = gap / F.avgContributionPerUnit;
+      out.extraItemsPerDay = out.extraUnits / c.operatingDaysPerMonth;
+      out.extraOrdersPerDay = out.extraItemsPerDay / Math.max(1e-9, F.blendedItemsPerOrder);
+    }
+    out.revenueNeeded = gap;
+    out.priceRisePct = F.grossSales > 0 ? gap / F.grossSales * 100 : null;
+    if (F.foodCost > 0) {
+      out.foodCostCutNeeded = gap;
+      out.foodCostCutPct = gap / F.foodCost * 100;
+    }
+    if (F.fixedCosts > 0) {
+      out.fixedCutNeeded = gap;
+      out.fixedCutPct = gap / F.fixedCosts * 100;
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------ warnings */
+
+  function warnings(cfg) {
+    var c = normalize(cfg);
+    var F = firm(c);
+    var I = items(c);
+    var M = menuMix(c);
+    var out = [], i;
+
+    if (F.profit < 0) {
+      out.push({ level: 'warn', text: 'The store loses ' + fmtUSD(-F.profit) + ' a month (' + fmtUSD(-F.profitPerDay) +
+        ' a day). It sells ' + fmtNum(F.unitsPerDay, 1) + ' items a day and breaks even at ' +
+        (F.breakEvenItemsPerDay === null ? 'a positive contribution' : fmtNum(F.breakEvenItemsPerDay, 1) + ' items') +
+        ' — a gap of ' + fmtNum(Math.abs(F.itemsGapToBreakEvenPerDay || 0), 1) + ' items a day.' });
+    } else {
+      out.push({ level: 'info', text: 'Break-even is ' +
+        (F.breakEvenItemsPerDay === null ? '—' : fmtNum(F.breakEvenItemsPerDay, 1) + ' items a day (' +
+        fmtNum(F.breakEvenOrdersPerDay, 1) + ' covers)') + '; the store sells ' + fmtNum(F.unitsPerDay, 1) +
+        ' items (' + fmtNum(F.ordersPerDay, 1) + ' covers). Margin of safety ' + fmtPct(F.marginOfSafetyPct, 1) +
+        '; the average item leaves ' + fmtUSD(F.avgContributionPerUnit, 2) + '.' });
+    }
+
+    for (i = 0; i < I.rows.length; i++) {
+      var it = I.rows[i];
+      if (it.negativeChannels.length) {
+        for (var j = 0; j < it.negativeChannels.length; j++) {
+          var ch = it.negativeChannels[j];
+          out.push({ level: 'warn', text: it.name + ' loses ' + fmtUSD(-ch.contribution, 2) + ' on every ' + ch.name +
+            ' order (' + fmtPct(ch.sharePct, 0) + ' of its units). Reprice the delivery menu or take it off the app.' });
+        }
+      }
+    }
+
+    if (F.foodCostPct > 35) {
+      out.push({ level: 'warn', text: 'Food cost is ' + fmtPct(F.foodCostPct, 1) + ' of sales. Above 35% there is no room for a slow week; ' +
+        'check portion sizes and the three most expensive ingredients first.' });
+    } else if (F.foodCostPct > 30) {
+      out.push({ level: 'info', text: 'Food cost is ' + fmtPct(F.foodCostPct, 1) + ' of sales, prime cost ' + fmtPct(F.primeCostPct, 1) +
+        ' (food + labor). Under 65% prime cost is the usual target for a café.' });
+    }
+    if (F.primeCostPct > 65) {
+      out.push({ level: 'warn', text: 'Prime cost — food plus labor — is ' + fmtPct(F.primeCostPct, 1) + ' of sales. ' +
+        'Every point above 65% comes straight out of the month.' });
+    }
+
+    if (F.deliverySharePct > 30) {
+      var del = null, dine = null;
+      for (i = 0; i < channels(c).rows.length; i++) {
+        var r = channels(c).rows[i];
+        if (r.key === 'delivery') { del = r; }
+        if (r.key === 'dineIn') { dine = r; }
+      }
+      if (del && dine && dine.contributionMarginPct - del.contributionMarginPct > 10) {
+        out.push({ level: 'info', text: 'Delivery is ' + fmtPct(F.deliverySharePct, 0) + ' of units and ' +
+          fmtPct(F.deliveryContributionSharePct, 0) + ' of contribution: ' + fmtPct(del.contributionMarginPct, 1) +
+          ' margin against ' + fmtPct(dine.contributionMarginPct, 1) + ' dine-in. Commissions, packaging and the ' +
+          'delivery subsidy cost ' + fmtUSD(del.fees) + ' a month.' });
+      }
+    }
+
+    var top = null;
+    for (i = 0; i < I.rows.length; i++) { if (!top || I.rows[i].contribution > top.contribution) { top = I.rows[i]; } }
+    if (top && I.totals.contribution > 0 && top.contributionSharePct > 30) {
+      out.push({ level: 'info', text: top.name + ' is ' + fmtPct(top.contributionSharePct, 1) + ' of the menu contribution. ' +
+        'Losing that one item would cut ' + fmtUSD(top.contribution) + ' a month.' });
+    }
+
+    if (I.best && I.worst && I.rows.length >= 2 && I.best.index !== I.worst.index) {
+      out.push({ level: 'info', text: 'Contribution per unit ranges from ' + fmtUSD(I.worst.contributionPerUnit, 2) + ' (' +
+        I.worst.name + ') to ' + fmtUSD(I.best.contributionPerUnit, 2) + ' (' + I.best.name + '). The menu average of ' +
+        fmtUSD(F.avgContributionPerUnit, 2) + ' hides both.' });
+    }
+
+    var dogNames = [], starNames = [], i2;
+    for (i2 = 0; i2 < M.rows.length; i2++) {
+      if (M.rows[i2].cls === 'dog') { dogNames.push(M.rows[i2].name); }
+      if (M.rows[i2].cls === 'star') { starNames.push(M.rows[i2].name); }
+    }
+    if (dogNames.length) {
+      out.push({ level: 'info', text: dogNames.length + ' Dog' + (dogNames.length > 1 ? 's' : '') + ' on the menu: ' +
+        dogNames.join(', ') + '. Each one takes a line, a prep and a shelf; measure the ones you keep.' });
+    }
+
+    var R = recipes(c);
+    if (R.totals.rawCostMonthly > 0 && R.totals.lossAndWastePct > 12) {
+      out.push({ level: 'info', text: 'Trim, over-pour and unsold batches add ' + fmtPct(R.totals.lossAndWastePct, 1) +
+        ' to the raw recipe cost: ' + fmtUSD(R.totals.lossAndWasteMonthly) + ' a month.' });
+    }
+
+    if (F.marginOfSafetyPct !== null && F.marginOfSafetyPct >= 0 && F.marginOfSafetyPct < 10) {
+      out.push({ level: 'warn', text: 'Margin of safety is ' + fmtPct(F.marginOfSafetyPct, 1) + ': a quiet week or one ' +
+        'lost channel takes the month below break-even.' });
+    }
+
+    return out;
+  }
+
+  /* --------------------------------------------------------- formatting */
+
+  function commas(s) {
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
+  function fmtUSD(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 0 : d;
+    var neg = x < 0;
+    var s = commas(Math.abs(x).toFixed(d));
+    return (neg ? '-$' : '$') + s;
+  }
+
+  function fmtNum(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 0 : d;
+    var neg = x < 0;
+    var s = commas(Math.abs(x).toFixed(d));
+    return (neg ? '-' : '') + s;
+  }
+
+  function fmtPct(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 1 : d;
+    return fmtNum(x, d) + '%';
+  }
+
+  return {
+    VERSION: VERSION,
+    CHANNEL_DEFAULTS: CHANNEL_DEFAULTS,
+    ITEM_CLASSES: ITEM_CLASSES,
+    normalize: normalize,
+    sampleConfig: sampleConfig,
+    defaultFixed: defaultFixed,
+    defaultChannels: defaultChannels,
+    defaultItems: defaultItems,
+    recipes: recipes,
+    channels: channels,
+    items: items,
+    menuMix: menuMix,
+    firm: firm,
+    volumeGrid: volumeGrid,
+    scenarios: scenarios,
+    scenarioMetrics: scenarioMetrics,
+    lever: lever,
+    warnings: warnings,
+    round: round,
+    fmtUSD: fmtUSD,
+    fmtNum: fmtNum,
+    fmtPct: fmtPct
+  };
+})();
+
+if (typeof module !== 'undefined' && module.exports) { module.exports = MenuMargin; }
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = MenuMargin;
+  function el(id) { return document.getElementById(id); }
+  function num(id) { var v = el(id).value; return v === '' ? 0 : Number(v); }
+  function usd(x, d) { return E.fmtUSD(x, d === undefined ? 2 : d); }
+  function pct(x, d) { return E.fmtPct(x, d === undefined ? 1 : d); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  var STORE_DAYS = 26;
+  var SAMPLE = E.firm(E.sampleConfig());
+
+  function currentConfig() {
+    var price = num('in-price'), cost = num('in-cost'), cook = num('in-cook'), waste = num('in-waste');
+    var unitsDay = num('in-units'), share = Math.max(0, Math.min(100, num('in-share')));
+    var days = STORE_DAYS;
+    return {
+      name: 'Free check', operatingDaysPerMonth: days, targetMonthlyProfit: 0,
+      fixed: { rentPerMonth: num('in-fixedday') * days, laborPerMonth: 0, utilitiesPerMonth: 0, marketingPerMonth: 0, otherPerMonth: 0 },
+      channels: [
+        { key: 'dineIn', name: 'Dine-in', commissionPct: 0, commissionFixed: 0, paymentFeePct: num('in-dpay'), paymentFixed: 0,
+          packagingPerItem: 0, deliverySubsidyPerOrder: 0, priceAdjustPct: 0, discountPct: 0, itemsPerOrder: Math.max(0.1, num('in-dipo')) },
+        { key: 'delivery', name: 'Delivery app', commissionPct: num('in-comm'), commissionFixed: num('in-fixed') / 2,
+          paymentFeePct: num('in-pay'), paymentFixed: num('in-fixed') / 2, packagingPerItem: num('in-pack'),
+          deliverySubsidyPerOrder: num('in-sub'), priceAdjustPct: num('in-adj'), discountPct: 0, itemsPerOrder: Math.max(0.1, num('in-dlipo')) }
+      ],
+      items: [{ name: 'Menu item', category: 'Menu', price: price, unitsPerMonth: unitsDay * days,
+        cookLossPct: cook, wastePct: waste, channelMix: { dineIn: 100 - share, delivery: share },
+        ingredients: [{ name: 'Recipe', unit: 'ea', qtyPerServing: 1, packSize: 1, packPrice: cost }] }]
+    };
+  }
+
+  function render() {
+    var cfg = currentConfig();
+    var F = E.firm(cfg);
+    var I = E.items(cfg);
+    var it = I.rows[0];
+    var R = E.recipes(cfg);
+    var d = it.channels[0], dl = it.channels[1];
+
+    el('kpis').innerHTML =
+      kpi('Full plate cost', usd(R.rows[0].fullCost, 3), 'after ' + pct(R.rows[0].cookLossPct, 0) + ' loss and ' + pct(R.rows[0].wastePct, 0) + ' waste', '') +
+      kpi('Dine-in contribution', usd(d.contribution, 2), pct(d.marginPct, 1) + ' of price', 'good') +
+      kpi('Delivery contribution', usd(dl.contribution, 2), pct(dl.marginPct, 1) + ' of app price', dl.contribution < 0 ? 'bad' : '') +
+      kpi('Blended per item', usd(it.contributionPerUnit, 2), pct(it.marginPct, 1) + ' margin', '') +
+      kpi('Break-even items / day', F.breakEvenItemsPerDay === null ? '—' : E.fmtNum(F.breakEvenItemsPerDay, 1), 'if every item left this much; you sell ' + E.fmtNum(F.unitsPerDay, 1), F.profit >= 0 ? 'good' : 'bad') +
+      kpi('Profit / month', usd(F.profit, 0), 'if the whole menu were this item', F.profit >= 0 ? 'good' : 'bad');
+
+    var body = '';
+    var rows = [
+      ['Dine-in', d.grossPrice, d.fees, d.netRevenue, d.itemCost, d.contribution, d.marginPct],
+      ['Delivery app', dl.grossPrice, dl.fees, dl.netRevenue, dl.itemCost, dl.contribution, dl.marginPct]
+    ];
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      body += '<tr><td>' + r[0] + '</td><td class="num">' + usd(r[1], 2) + '</td><td class="num">' + usd(r[2], 2) +
+        '</td><td class="num">' + usd(r[3], 2) + '</td><td class="num">' + usd(r[4], 2) + '</td><td class="num">' + usd(r[5], 2) +
+        '</td><td class="num">' + pct(r[6], 1) + '</td></tr>';
+    }
+    el('tbl').querySelector('tbody').innerHTML = body;
+
+    var appPrice = dl.grossPrice;
+    el('note').innerHTML = 'On the delivery app the guest pays <b>' + usd(appPrice, 2) + '</b> for the same item that is ' + usd(it.price, 2) +
+      ' in the dining room. Commission, payment fees, packaging and delivery support add up to ' + usd(dl.fees, 2) + ', so the store keeps <b>' +
+      usd(dl.contribution, 2) + '</b> against ' + usd(d.contribution, 2) + ' in the room' +
+      (dl.contribution < 0 ? ' — this item loses money on every delivery order.' : '.') +
+      ' If the whole menu were this item, ' + E.fmtNum(F.unitsPerDay, 1) + ' items a day would leave ' + usd(F.avgContributionPerUnit, 2) +
+      ' each and fixed costs of ' + usd(F.fixedCosts, 0) + ' a month would need ' + (F.breakEvenItemsPerDay === null ? '—' : E.fmtNum(F.breakEvenItemsPerDay, 1)) +
+      ' items a day. In the sample café\'s real seven-item menu the average item leaves ' + usd(SAMPLE.avgContributionPerUnit, 2) +
+      ' and break-even is ' + E.fmtNum(SAMPLE.breakEvenItemsPerDay, 1) + ' items a day (' + E.fmtNum(SAMPLE.breakEvenOrdersPerDay, 1) + ' covers) against ' +
+      E.fmtNum(SAMPLE.unitsPerDay, 1) + ' sold.';
+
+    var M = E.menuMix(E.sampleConfig());
+    var mixBody = '';
+    var order = { star: 0, plowhorse: 1, puzzle: 2, dog: 3 };
+    var sorted = M.rows.slice().sort(function (a, b) { return order[a.cls] - order[b.cls] || b.contributionPerUnit - a.contributionPerUnit; });
+    for (var k = 0; k < sorted.length; k++) {
+      var m = sorted[k];
+      mixBody += '<tr><td>' + esc(m.name) + '</td><td>' + esc(m.category) + '</td><td><span class="pill ' + m.cls + '">' + m.clsLabel +
+        '</span></td><td class="num">' + usd(m.contributionPerUnit, 2) + '</td><td style="text-align:left">' + esc(m.action) + '</td></tr>';
+    }
+    el('mix').querySelector('tbody').innerHTML = mixBody;
+  }
+
+  function kpi(label, value, note, cls) {
+    return '<div class="kpi ' + (cls || '') + '"><div class="k">' + label + '</div><div class="v">' + value +
+      '</div><div class="n">' + (note || '') + '</div></div>';
+  }
+
+  var inputs = document.querySelectorAll('input[type=number]');
+  for (var i = 0; i < inputs.length; i++) { inputs[i].addEventListener('input', render); }
+  window.__mmFree = { render: render, config: currentConfig };
+  render();
+  window.__ready = true;
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MenuMargin — delivery vs dine-in margin & break-even calculator",
+  "url": "https://gentien66.github.io/menumargin/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free calculator for cafés, bakeries and restaurants: full plate cost with cook loss and waste, contribution on a delivery app after commission, payment fees, packaging and delivery subsidy, blended contribution and break-even items per day.",
+  "isPartOf": { "@type": "SoftwareApplication", "name": "MenuMargin Kit", "url": "https://gentien.gumroad.com/l/menumargin-kit" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Why does the same dish leave so much less on a delivery app?", "acceptedAnswer": { "@type": "Answer", "text": "On a $4.80 Flat White with $0.746 full plate cost, the dining room keeps $3.94 per item. On a delivery app with a 15% menu markup, 22% commission, 2.9% payment fee, $0.45 packaging and $2.00 delivery support on 1.8 items per order, the same item keeps $1.50. Fees and subsidy come to about 59% of what the guest pays." } },
+    { "@type": "Question", "name": "What delivery price would match the dining-room contribution?", "acceptedAnswer": { "@type": "Answer", "text": "About $7.62 for the same Flat White — a 59% rise on the $4.80 list price — before the delivery app leaves the $3.94 the dining room keeps." } },
+    { "@type": "Question", "name": "How many items a day do I need to break even?", "acceptedAnswer": { "@type": "Answer", "text": "Fixed costs divided by the average contribution per item. In the sample café, $12,850 a month of fixed costs against $4.94 average contribution per item gives 2,599 items a month — 99.9 items a day across 26 trading days, about 53.2 covers." } },
+    { "@type": "Question", "name": "What is the 70% rule in menu engineering?", "acceptedAnswer": { "@type": "Answer", "text": "An item is popular when its share of its category's unit sales is at least 70% divided by the number of items in the category. Combined with contribution per unit above the menu average it gives four classes: Star, Plowhorse, Puzzle and Dog." } },
+    { "@type": "Question", "name": "Is this calculator the whole kit?", "acceptedAnswer": { "@type": "Answer", "text": "No. This page is a one-item check. The MenuMargin Kit ($34, one-time) adds the full recipe editor, three-channel P&L, menu-mix grid, volume grid, eight scenarios, a lever solve, a 16-page guide, an Excel model and the engine with tests. It runs offline." } }
+  ]
+}
+</script>
+</body>
+</html>

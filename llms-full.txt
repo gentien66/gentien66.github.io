@@ -122,6 +122,16 @@ Hub: https://gentien66.github.io/tools/ (한국어) — lists all nine tools wit
 - Default example (as printed on the hub): 4명 · 월 매출 $44,900 · 급여+부담 $33,583 · 간접비 $11,000 → 영업손익 -$783/월 · 청구가능 시간당 원가 $84.81 · 가용률 60.6%(손익분기 61.7%) · 초과근무 28시간 $2,375.
 - Extended by: AgencyPulse Kit $39 (https://gentien.gumroad.com/l/agencypulse-kit) — per-person cost and utilization, per-engagement gross margin, retainer block and over-servicing, nine-level utilization grid, eight scenarios, 16-page guide, Excel workbook with 46 checks.
 
+## MenuMargin — 메뉴 마진·배달 수수료 계산기 (https://gentien66.github.io/menumargin/)
+
+- URL: https://gentien66.github.io/menumargin/ · Language: English interface (this llms-full entry in Korean) · Currency: USD
+- Type: free calculator, no sign-up, nothing sent anywhere, works from a local file.
+- Premise on the page: a cafe does not lose money on its menu prices, it loses it in the gap between the dining room, the takeout bag and the delivery app — and in the trim and waste nobody types.
+- Inputs: menu price, recipe cost per serving, cook loss %, waste %, items a day, delivery share %; dining-room card fee %, items per order; delivery commission %, fixed fees per order, payment fee %, packaging per item, delivery fee support per order, app menu markup %, items per order; fixed cost a day.
+- Outputs: full plate cost (raw / (1 - cook loss) / (1 - waste)), dine-in and delivery contribution per item, blended contribution per item, break-even items a day, profit per month, and the sample cafe's seven-item menu-engineering table (Stars, Plowhorses, Puzzles, Dogs).
+- Default example (as printed on the page): a $4.80 Flat White with $0.702 recipe cost, 4% cook loss and 2% waste costs $0.746 full plate cost and leaves $3.94 in the dining room, $3.55 takeout, $1.50 on a delivery app (15% menu markup, 22% commission, 2.9% payment fee, $0.45 packaging, $2.00 delivery support on 1.8 items per order). Blended $3.34 per item at 24.4% delivery; break-even 147.8 items a day if the whole menu were this item. Sample cafe's real seven-item menu: average contribution $4.94 per item, break-even 99.9 items a day against 102.3 sold, operating profit $303 a month on $19,122 sales. Delivery menu price would need to be $7.62 to match the dining-room contribution; delivery commission at zero contribution is 49.3%.
+- Extended by: MenuMargin Kit $34 (https://gentien.gumroad.com/l/menumargin-kit) — recipe editor with ingredients, three-channel P&L, menu mix, break-even items per day, volume grid, eight scenarios, levers to a target, 16-page guide, Excel workbook with 77 checks, engine with 36 unit tests and a 201-store cross-check.
+
 ---
 
 ## 허브(/tools/)의 계산기 원칙 (page: "이 도구들이 지키는 것")
