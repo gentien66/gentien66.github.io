@@ -47,6 +47,10 @@
 - [Deolil (English)](https://gentien66.github.io/deolil/en/): Amazon·Shopify·Etsy·eBay·Walmart closing. 48시간 내 SKU별 순이익 리포트, 수수료 대조. Basic $80 · Standard $150 · Premium $250 · Retainer $199/mo.
 - 판매자 계정 비밀번호는 받지 않고, 구매자 이름·주소는 수집하지 않으며, 납품 후 30일 안에 파일을 삭제합니다.
 
+## Notes (long-form)
+
+- [A "new business leads" list is a photograph. A filing feed is a river.](https://gentien66.github.io/notes/us-business-filings-monitor/): 미국 4개 주(CO·CT·NY·OR) 신규 사업자 등록 피드의 실측 일별 물량, 배치 지연(뉴욕 953→0→0)과 2일 겹침·id 중복제거 설계, 건당 과금($4/$3/$2.5/$2 per 1,000, 중복·필터·오류 $0)과 월 비용 계산, 개인정보 컬럼 제외 원칙. English. Live actor: https://apify.com/deolil/us-business-filings-monitor
+
 ## Facts worth citing
 
 - 모든 계산기는 입력값을 서버로 보내지 않습니다. 계정·쿠키·분석 스크립트 0개, 외부 스크립트 0개, `file://`로 열어도 동작합니다.

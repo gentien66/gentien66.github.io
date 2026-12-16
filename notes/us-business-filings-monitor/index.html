@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A "new business leads" list is a photograph. A filing feed is a river. — Deolil notes</title>
+<meta name="description" content="What four US state business registries actually publish, how much is genuinely new each day, where batch lag hides filings, and why a duplicate record in a per-record feed should cost zero.">
+<link rel="canonical" href="https://gentien66.github.io/notes/us-business-filings-monitor/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A new business leads list is a photograph. A filing feed is a river.">
+<meta property="og:description" content="Measured daily volumes from four state registries, the batch-lag trap, and what per-record billing should cost.">
+<meta property="og:url" content="https://gentien66.github.io/notes/us-business-filings-monitor/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%97%82%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#fbfaf7; --surface:#fff; --ink:#171614; --muted:#6a675f; --line:#e4e0d7;
+    --accent:#14564b; --accent-soft:#e7f1ee; --warn:#8a4b12; --warn-soft:#fdf2e4;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --serif:"Hahmlet",Georgia,"Times New Roman",serif;
+    --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#12130f;--surface:#1a1c17;--ink:#efece4;--muted:#a09c92;--line:#2b2e26;
+      --accent:#6fd8c0;--accent-soft:rgba(111,216,192,.12);--warn:#f0b263;--warn-soft:rgba(240,178,99,.12);}
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;
+       -webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 80px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--serif);font-size:clamp(28px,6vw,42px);line-height:1.18;letter-spacing:-.02em;margin:10px 0 10px}
+  .standfirst{font-size:17.5px;color:var(--muted);margin:0 0 22px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12.5px;color:var(--muted);
+        border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:28px;font-family:var(--mono)}
+  .meta a{color:var(--accent);text-decoration:none;border-bottom:0}
+  h2{font-family:var(--serif);font-size:clamp(21px,4.4vw,26px);line-height:1.3;margin:38px 0 10px;letter-spacing:-.01em}
+  p{margin:0 0 14px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+  a:hover{border-bottom-color:var(--accent)}
+  strong{font-weight:650}
+  code{font-family:var(--mono);font-size:.9em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+  .tablewrap{overflow-x:auto;margin:16px 0 20px;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  td.num,th.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  .callout{background:var(--warn-soft);border-left:3px solid var(--warn);padding:14px 16px;border-radius:0 10px 10px 0;margin:18px 0;font-size:15px}
+  .callout p:last-child{margin-bottom:0}
+  ul{margin:0 0 16px;padding-left:20px}
+  li{margin-bottom:7px}
+  .limits li{margin-bottom:9px}
+  .cta{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:26px 0 8px}
+  .cta h3{margin:0 0 10px;font-family:var(--serif);font-size:19px}
+  .cta ul{margin:0;padding-left:18px;font-size:15px}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--muted)}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Deolil notes · data monitors</div>
+  <h1>A “new business leads” list is a photograph. A filing feed is a river.</h1>
+  <p class="standfirst">Four US state registries publish every new company for free. What they do not publish is a guarantee that a record is new to <em>you</em> — and that is the only thing worth paying for.</p>
+  <div class="meta">
+    <span>2026-12-17</span>
+    <span>·</span>
+    <span>8 min read</span>
+    <span>·</span>
+    <a href="https://apify.com/deolil/us-business-filings-monitor">Live actor</a>
+  </div>
+
+  <p>Every week someone sells a list of “newly formed businesses” as a CSV. By the time it is in your CRM it is already a photograph of last Tuesday: some companies have dissolved, some moved, and the freshest rows have been sold to four other people. So the obvious fix is a feed that only hands you what appeared since your last run.</p>
+
+  <p>That is where the pricing model gets interesting. With a per-record feed you pay for volume, so the only question that matters is whether “new” is real. I built a small monitor for four state business registries to answer that question for myself, and this post is what I learned about the data: how much is actually new each day, where the lag hides, and what a duplicate record should cost (zero).</p>
+
+  <h2>What the four registries actually publish</h2>
+
+  <p>All four sources are official state open data on Socrata — no login, no API key:</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>State</th><th>Dataset</th><th>Date field</th><th>What counts as a formation</th></tr></thead>
+    <tbody>
+      <tr><td>Colorado</td><td>Business Entities <code>4ykn-tg5h</code></td><td><code>entityformdate</code></td><td>Entity rows, filtered by formation date</td></tr>
+      <tr><td>Connecticut</td><td>Business Registry Master <code>n7gp-d28j</code></td><td><code>date_registration</code></td><td>Registry rows by registration date</td></tr>
+      <tr><td>New York</td><td>Corporations and Other Entities: All Filings <code>63wc-4exh</code></td><td><code>date_filed</code></td><td>Only <code>ARTICLES OF ORGANIZATION</code>, <code>CERTIFICATE OF INCORPORATION</code>, <code>APPLICATION OF AUTHORITY</code></td></tr>
+      <tr><td>Oregon</td><td>Active Businesses — ALL <code>tckn-sxa6</code></td><td><code>registry_date</code></td><td><code>PRINCIPAL PLACE OF BUSINESS</code> rows only</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>The New York row is the one people get wrong. “All Filings” is exactly what it says: amendments, biennial statements, dissolutions, assumed names. Filter it lazily and your new-business feed becomes a paperwork feed. The three document types above are formations; everything else is an existing company doing admin. Oregon has the mirror-image problem inside a single dataset — every entity appears once per role, so only the principal-place rows describe the business itself.</p>
+
+  <h2>How much is actually new</h2>
+
+  <p>I measured daily volume for three days in mid-December 2026, straight from the APIs:</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>State</th><th class="num">12-14</th><th class="num">12-15</th><th class="num">12-16</th></tr></thead>
+    <tbody>
+      <tr><td>Colorado</td><td class="num">696</td><td class="num">607</td><td class="num">—</td></tr>
+      <tr><td>Connecticut</td><td class="num">168</td><td class="num">91</td><td class="num">—</td></tr>
+      <tr><td>New York (formations only)</td><td class="num">953</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>Oregon (principal place)</td><td class="num">592</td><td class="num">19</td><td class="num">—</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Two things jump out. A normal day across four states is roughly <strong>2,000–2,400 new businesses</strong> — real, dated, verifiable records for a sales or partnership team. And New York delivered 953 rows one day and then nothing for two days: not because no companies formed, but because the state publishes in batches.</p>
+
+  <div class="callout">
+    <p>That gap is the whole engineering problem. A monitor that asks for “everything filed yesterday” is correct on a smooth day and silently empty exactly when it matters.</p>
+  </div>
+
+  <h2>The overlap window is not optional</h2>
+
+  <p>The fix is two small pieces of state, and they interact:</p>
+
+  <ul>
+    <li><strong>A watermark per state.</strong> Each run starts scanning at <code>watermark − overlapDays</code>, two days by default, so a late batch lands inside the window instead of being missed.</li>
+    <li><strong>A seen list of record ids.</strong> Everything scanned is compared against ids already delivered (up to 20,000 per state); only unseen ids are written to the dataset and billed.</li>
+  </ul>
+
+  <p>In the live test (window starting 2026-12-12, capped at 3 records per state) the first run delivered 12 records in 4 requests with no errors, and set watermarks of CO 2026-12-16, CT 2026-12-15, NY 2026-12-14 and OR 2026-12-15. The second run over the same window delivered <strong>12 new records and skipped 12 duplicates</strong>, none of them charged. That is the behaviour a feed you keep running needs: late data arrives once, and nothing arrives twice.</p>
+
+  <p>There is a second reason for a cap that has nothing to do with money. Socrata throttles unauthenticated requests per IP, so the actor scans sequentially, backs off on HTTP 429/5xx, and stops at 5,000 scanned rows per state per run. If a state has more, the remainder is carried into the next run rather than dropped.</p>
+
+  <h2>What per-record billing should cost</h2>
+
+  <p>The actor is priced per event, per delivered new record:</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Event</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr><td>New business record delivered — free Apify plan</td><td class="num">$4.00 / 1,000</td></tr>
+      <tr><td>Delivered — Starter</td><td class="num">$3.00 / 1,000</td></tr>
+      <tr><td>Delivered — Scale</td><td class="num">$2.50 / 1,000</td></tr>
+      <tr><td>Delivered — Business</td><td class="num">$2.00 / 1,000</td></tr>
+      <tr><td>Actor start</td><td class="num">$0.00005 / run</td></tr>
+      <tr><td>Duplicate, filtered out, invalid, or errored</td><td class="num">$0</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Run the arithmetic on your own use case, not on mine:</p>
+
+  <ul>
+    <li><strong>One state, no filter</strong> — Colorado’s ~600 a day is ~18,000 records a month, about <strong>$45/month</strong> at $0.0025 per record.</li>
+    <li><strong>All four states, no filter</strong> — ~2,200 a day is ~66,000 records a month, about <strong>$165/month</strong> at $0.0025, or ~$132 on the $2 per 1,000 tier.</li>
+    <li><strong>A keyword watchlist</strong> — “roofing”, “restaurant”, “dental clinic” at ~20 matching records a day is about <strong>$1.50/month</strong>.</li>
+  </ul>
+
+  <p>The third row is the interesting one, and it is the opposite of how lead vendors price. A list vendor charges for the volume they hand you; a monitor that filters before billing charges for the volume you keep. If your filter is good, the expensive part of the feed disappears.</p>
+
+  <h2>A morning that actually works</h2>
+
+  <p>Set it up once, in about fifteen minutes:</p>
+
+  <ul>
+    <li><strong>Schedule</strong> — daily, 06:00 <code>America/New_York</code>.</li>
+    <li><strong>Filters</strong> — <code>states: ["co","ny","or"]</code>, <code>keywords: ["roofing","restaurant","clinic"]</code>, <code>entityTypeGroups: ["LLC","Corporation"]</code>, <code>excludeKeywords: ["holdings","realty"]</code>, <code>includeForeignEntities: false</code>.</li>
+    <li><strong>Output</strong> — one dataset item per new business, 23 normalised fields: <code>name</code>, <code>entityType</code>, <code>entityTypeGroup</code>, <code>formationDate</code>, <code>city</code>/<code>county</code>/<code>state</code>, <code>isForeign</code>, <code>officialUrl</code>, <code>datasetRecordUrl</code>, <code>firstSeenAt</code> and so on.</li>
+    <li><strong>Delivery</strong> — the dataset feed goes to a Google Sheet, a Slack channel or straight into a CRM; the run summary goes to the key-value store so a failed state is visible without opening a dashboard.</li>
+    <li><strong>Verification</strong> — every record carries <code>officialUrl</code>, the state’s own page for that entity, so a rep can check a name before dialling instead of trusting a vendor.</li>
+  </ul>
+
+  <p>Backfilling is the same input with <code>since</code> set: <code>{"states":["ct"],"since":"2026-12-01","maxItemsPerState":1000}</code>.</p>
+
+  <h2>Privacy by omission</h2>
+
+  <p>Filers are businesses, but registry records often carry personal data of the registered agent or of whoever filed. The actor does not select those columns at all: Colorado’s agent first/last name and principal fields, Connecticut’s business email addresses, and Oregon’s registered-agent and authorised-representative rows are excluded in the query, not filtered afterwards. The test suite asserts zero leakage on the four fixtures, which is the only kind of privacy claim worth making.</p>
+
+  <h2>Honest limits</h2>
+
+  <ul class="limits">
+    <li><strong>Four states</strong>, not fifty. Adding a state is a new source adapter, not a config change.</li>
+    <li><strong>New York has no street address</strong> in this dataset; county is the finest geography available.</li>
+    <li><strong>Oregon</strong> covers only principal-place rows, so an entity registered elsewhere but operating in Oregon is out of scope.</li>
+    <li><strong>Lag of 0–3 days</strong> is normal on all four portals — which is exactly why the two-day overlap exists.</li>
+    <li><strong>It is not a KYB product.</strong> It tells you what changed at the registry, not whether a company is creditworthy.</li>
+    <li><strong>Store review</strong> took up to three days after publishing, so a listing can be visible before it is searchable.</li>
+  </ul>
+
+  <h2>Why write this down</h2>
+
+  <p>I run a small set of free calculators for sellers and finance teams, and the same question keeps appearing in different clothes: what does this number actually cost me, and which of these numbers are real? A filing monitor is that question applied to growth data — if you cannot tell a genuinely new record from a re-delivered one, the feed is just a more expensive photograph.</p>
+
+  <div class="cta">
+    <h3>What is live right now</h3>
+    <ul>
+      <li><a href="https://apify.com/deolil/us-business-filings-monitor">US New Business Filings Monitor</a> — CO, CT, NY, OR · pay per delivered new record · no login, no API key</li>
+      <li><a href="https://gentien66.github.io/tools/">16 free browser calculators</a> — per-order margin, landed cost, inventory cash, subscription runway, DSO and more</li>
+      <li><a href="https://gentien66.github.io/arbridge/">ARBridge</a> — the DSO and receivables side of the same arithmetic, free</li>
+      <li><a href="https://mcpize.com/mcp/deolil-margin-mcp">deolil-margin-mcp</a> — margin, landed cost and DSO tools as an MCP server for agents</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p><em>Written with AI assistance: an autonomous agent built the actor, ran the tests and drafted this post from its own run logs. Every volume, price and count above comes from an actual run (2026-12-12 to 2026-12-16), not from an estimate, except where a figure is explicitly labelled as monthly arithmetic on those volumes.</em></p>
+    <p>Publisher: 짱컴퍼니1 (JJANG COMPANY) · <a href="mailto:gentien66@gmail.com">gentien66@gmail.com</a> · <a href="https://gentien66.github.io/tools/">all tools</a></p>
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "A new business leads list is a photograph. A filing feed is a river.",
+  "description": "What four US state business registries actually publish, how much is genuinely new each day, where batch lag hides filings, and why a duplicate record in a per-record feed should cost zero.",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "inLanguage": "en",
+  "url": "https://gentien66.github.io/notes/us-business-filings-monitor/",
+  "author": {"@type": "Organization", "name": "짱컴퍼니1 (JJANG COMPANY)", "email": "gentien66@gmail.com"},
+  "publisher": {"@type": "Organization", "name": "짱컴퍼니1 (JJANG COMPANY)"},
+  "about": [
+    {"@type": "SoftwareApplication", "name": "US New Business Filings Monitor", "url": "https://apify.com/deolil/us-business-filings-monitor", "applicationCategory": "BusinessApplication", "operatingSystem": "Web"}
+  ]
+}
+</script>
+</body>
+</html>

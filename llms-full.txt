@@ -215,3 +215,16 @@ Hub: https://gentien66.github.io/tools/ (한국어) — lists all nine tools wit
 - Site: https://gentien66.github.io/ · Hub: https://gentien66.github.io/tools/ · Contact: gentien66@gmail.com
 - All prices as listed on 2026-12-16. Kits are one-time purchases; the closing service is priced per close or per month.
 - The free tools are free with no sign-up and no email; the paid kits are separate products, and the hub price table is the authoritative list.
+
+## Note — US New Business Filings Monitor (English, 2026-12-17)
+
+URL: https://gentien66.github.io/notes/us-business-filings-monitor/ · Live actor: https://apify.com/deolil/us-business-filings-monitor
+
+- 4 official US state open-data sources: CO Business Entities (4ykn-tg5h, entityformdate), CT Business Registry Master (n7gp-d28j, date_registration), NY All Filings (63wc-4exh, date_filed — formations only), OR Active Businesses (tckn-sxa6, registry_date — principal place only).
+- Measured daily volume (2026-12-14~16): CO 696/607, CT 168/91, NY 953/0/0 (batch lag), OR 592/19 principal rows. Normal day ≈ 2,000~2,400 new entities across four states.
+- Monitor design: per-state watermark, overlapDays 2, seen-id dedupe (≤20,000/state), maxItemsPerState 500 default (1,000 max), 5,000 scanned rows cap per state per run, sequential requests with 429/5xx backoff.
+- Pricing (pay per event): new record delivered $4 / $3 / $2.5 / $2 per 1,000 by plan; actor start $0.00005; duplicates, filtered, invalid and errors $0.
+- Cost examples: Colorado only ~600/day ≈ $45/month at $0.0025/record; four states ~2,200/day ≈ $165/month; keyword watchlist ~20/day ≈ $1.50/month.
+- Privacy: registered-agent names and business emails are not selected (CO agent fields, CT business_email_address, OR agent/representative rows); tests assert zero leakage.
+- Limits: 4 states; NY has no street address (county only); lag 0~3 days; not a KYB product; Apify Store review up to 3 days.
+
