@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agency Utilization &amp; Margin Calculator — what a billable hour really costs | Deolil Tools</title>
+<meta name="description" content="Free browser calculator for small agencies and consultancies: cost per billable hour after salary, employer burden and overhead, billable utilization, break-even utilization, monthly profit, the value of one utilization point, and what over-servicing a retainer costs. No sign-up, no upload.">
+<link rel="canonical" href="https://gentien66.github.io/agencypulse/">
+<meta property="og:title" content="Agency Utilization &amp; Margin Calculator">
+<meta property="og:description" content="What a billable hour costs, what utilization pays, and what an over-serviced retainer costs — computed in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gentien66.github.io/agencypulse/">
+<meta property="og:site_name" content="Deolil Tools">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312141c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%238ea2ff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication",
+"name":"Agency Utilization & Margin Calculator",
+"url":"https://gentien66.github.io/agencypulse/",
+"applicationCategory":"BusinessApplication",
+"operatingSystem":"Any (browser)",
+"description":"Calculator for small agencies and consultancies: cost per billable hour after salary, employer burden and overhead allocation; billable utilization; break-even utilization; monthly operating profit; value of one utilization point; retainer over-servicing cost.",
+"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+"featureList":["Cost per billable hour from salary, employer burden and overhead","Billable utilization versus break-even utilization","Operating profit at the current mix","Value of one percentage point of utilization","Retainer over-servicing hours and their cost","Runs offline, no account, no analytics"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is billable utilization?","acceptedAnswer":{"@type":"Answer","text":"The share of the hours you pay the team for that a client actually bought. If four people are paid for 653 hours a month and 396 of those hours are on client work, utilization is 60.6%. It is not the same as being busy: internal meetings, proposals and admin are paid time nobody invoices."}},
+{"@type":"Question","name":"What is break-even utilization?","acceptedAnswer":{"@type":"Answer","text":"The utilization at which revenue covers the labor cost plus overhead. It is the total monthly cost base divided by the net revenue one billable hour brings, then divided by the available hours. Below it the studio is paying salaries out of its own pocket."}},
+{"@type":"Question","name":"Why does the cost per billable hour differ from salary divided by hours?","acceptedAnswer":{"@type":"Answer","text":"Because salary is not the whole cost. Employer taxes and benefits add a percentage on top, and the person is paid for paid hours, not only the billable ones. The cost per billable hour is the full monthly cost, including that burden, divided by the hours that were actually sold."}},
+{"@type":"Question","name":"What is over-servicing on a retainer?","acceptedAnswer":{"@type":"Answer","text":"Hours worked beyond the block the retainer includes. Nobody sends a second invoice for them, but the salary was paid anyway, so each overage hour is a cost with no revenue. This calculator prices those hours at the cost per billable hour."}},
+{"@type":"Question","name":"Does this calculator send my numbers anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. It is one HTML file with no external script, no analytics and no account. Every number is computed in your browser, and it works when the file is opened from a hard drive."}}]}
+</script>
+<style>
+  :root{--ink:#12141c;--ink2:#3a4050;--ink3:#6b7285;--line:#dcdde6;--paper:#f7f7fb;--card:#fff;
+    --accent:#2d3f8f;--accent-d:#1f2c66;--accent-bg:#e9ecf9;--lime:#c8f04b;--warn:#9c3412;--teal:#14614f;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Malgun Gothic",sans-serif;letter-spacing:-.005em}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  nav{position:sticky;top:0;background:rgba(247,247,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+  .logo i{display:inline-block;width:8px;height:8px;background:var(--lime);border-radius:50%;margin-left:3px;vertical-align:super}
+  nav a{color:var(--ink);text-decoration:none;font-size:14px;margin-left:16px}
+  header.hero{padding:46px 0 26px}
+  .eyebrow{display:inline-block;background:var(--lime);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  h1{font-size:clamp(28px,4.6vw,44px);line-height:1.14;letter-spacing:-.035em;margin:16px 0 12px;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 62%)}
+  .lede{font-size:18px;color:#3c4038;max-width:720px;margin:0 0 10px}
+  .note{font-size:13.5px;color:var(--ink3);margin:0}
+  .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:8px 0 30px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .panel h2{font-size:15px;margin:0 0 12px;letter-spacing:.02em;text-transform:uppercase;font-family:var(--mono);color:var(--ink3)}
+  .fld{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center;margin:0 0 8px}
+  .fld label{font-size:14px;color:var(--ink2)}
+  .fld small{display:block;font-size:11.5px;color:var(--ink3)}
+  input[type=number]{width:100%;padding:7px 8px;border:1px solid #c9cddb;border-radius:6px;font:14px var(--mono);text-align:right;background:#fcfcfe}
+  input:focus{outline:2px solid rgba(45,63,143,.2);border-color:var(--accent)}
+  .out{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .out div{background:#fff;padding:10px 12px}
+  .out .k{font:600 10px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+  .out .v{font:700 19px/1.25 var(--mono);margin-top:4px}
+  .out .s{font-size:11px;color:var(--ink3)}
+  .good{color:var(--teal)}.bad{color:var(--warn)}
+  .bar{height:10px;border-radius:5px;background:#e8eaf2;overflow:hidden;margin:10px 0 4px}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  .bar i.neg{background:var(--warn)}
+  .legend{font-size:12px;color:var(--ink3)}
+  section{padding:34px 0;border-top:1px solid var(--line)}
+  h2.sec{font-size:clamp(21px,3vw,28px);letter-spacing:-.03em;margin:0 0 8px;font-weight:800}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card p{margin:0;color:#40443c;font-size:14.5px}
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 8px}
+  summary{font-weight:700;cursor:pointer;font-size:15px}
+  details p{margin:8px 0 0;color:#40443c;font-size:14.5px}
+  .cta{background:var(--ink);color:#fff;border-radius:16px;padding:26px 24px;margin:26px 0 10px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+  .cta h3{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
+  .cta p{margin:0;color:#c9cde0;font-size:14.5px}
+  .btn{display:inline-block;background:var(--lime);color:var(--ink);text-decoration:none;padding:13px 20px;border-radius:10px;font-weight:800;font-size:15px;white-space:nowrap}
+  footer{padding:30px 0 60px;color:var(--ink3);font-size:13px}
+  footer a{color:var(--ink)}
+  @media (max-width:860px){.calc{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.cta{grid-template-columns:1fr}}
+  @media (max-width:420px){.out{grid-template-columns:1fr}.fld{grid-template-columns:1fr 92px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="/tools/">deolil<i></i></a>
+  <div>
+    <a href="/tools/">All tools</a>
+    <a href="#how">How it works</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">free · no sign-up · runs offline</span>
+  <h1>Agencies do not lose money on <em>rates</em>. They lose it on <em>hours nobody bought</em>.</h1>
+  <p class="lede">Enter what the team is paid, what the studio costs to keep open, and what the clients pay.
+    This page shows the cost of one billable hour, the utilization you are running, the utilization you need,
+    and what a retainer that runs past its block actually costs.</p>
+  <p class="note">Everything is computed in this browser. No account, no upload, no analytics — it works with the file on a hard drive.</p>
+</div></header>
+
+<div class="wrap">
+<div class="calc">
+  <div class="panel">
+    <h2>The team</h2>
+    <div class="fld"><label for="headcount">Billable people<small>2–15 is the range this is built for</small></label><input type="number" id="headcount" value="4" step="1"></div>
+    <div class="fld"><label for="salary">Average salary<small>USD per year</small></label><input type="number" id="salary" value="81250" step="any"></div>
+    <div class="fld"><label for="burden">Employer burden<small>% on salary: taxes, benefits</small></label><input type="number" id="burden" value="24" step="any"></div>
+    <div class="fld"><label for="paid">Paid hours<small>per week, per person</small></label><input type="number" id="paid" value="40" step="any"></div>
+    <div class="fld"><label for="pto">PTO days<small>per year: holiday, sick, vacation</small></label><input type="number" id="pto" value="15" step="any"></div>
+    <div class="fld"><label for="billable">Billable hours<small>per person, per month</small></label><input type="number" id="billable" value="99" step="any"></div>
+    <h2 style="margin-top:16px">The money</h2>
+    <div class="fld"><label for="overhead">Overhead<small>USD per month: rent, tools, admin, insurance</small></label><input type="number" id="overhead" value="11000" step="any"></div>
+    <div class="fld"><label for="fees">Client fees<small>USD per month, all clients</small></label><input type="number" id="fees" value="44900" step="any"></div>
+    <div class="fld"><label for="direct">Direct costs<small>USD per month: subcontractors, media</small></label><input type="number" id="direct" value="1100" step="any"></div>
+    <h2 style="margin-top:16px">One retainer</h2>
+    <div class="fld"><label for="retfee">Retainer fee<small>USD per month</small></label><input type="number" id="retfee" value="14500" step="any"></div>
+    <div class="fld"><label for="retinc">Included hours<small>the block it buys</small></label><input type="number" id="retinc" value="100" step="any"></div>
+    <div class="fld"><label for="rethus">Hours worked<small>what it actually took</small></label><input type="number" id="rethus" value="128" step="any"></div>
+  </div>
+
+  <div class="panel">
+    <h2>The month it produces</h2>
+    <div class="out" id="out"></div>
+    <div class="bar"><i id="util-bar"></i></div>
+    <div class="legend" id="util-legend"></div>
+    <p class="legend" id="verdict" style="margin:12px 0 0"></p>
+    <h2 style="margin-top:18px">The retainer</h2>
+    <div class="out" id="out-ret"></div>
+    <p class="legend" id="ret-verdict" style="margin:10px 0 0"></p>
+  </div>
+</div>
+</div
+
+<section id="how"><div class="wrap">
+  <h2 class="sec">How the four numbers are built</h2>
+  <p class="lede" style="font-size:16px">A salary is a monthly bill; a billable hour is what that bill has to earn back.</p>
+  <div class="grid2">
+    <div class="card"><h3>1. Cost per billable hour</h3>
+      <p>Salary × (1 + employer burden) ÷ 12 gives the monthly cost of a person. Divided by the hours that person actually sells, it gives the cost of one billable hour. A $81,250 salary at 24% burden is $8,396 a month; at 99 sold hours that is $84.81 an hour before the desk, the tools and the admin are counted.</p></div>
+    <div class="card"><h3>2. Utilization</h3>
+      <p>Paid hours per week × 52 ÷ 12, minus PTO days × 8 ÷ 12, is what the person is available for. Billable hours divided by that is utilization. Four people paid for 653 hours and billing 396 of them run at 60.6%.</p></div>
+    <div class="card"><h3>3. Break-even utilization</h3>
+      <p>Labor plus overhead is the cost base. Revenue minus direct costs, divided by billable hours, is the net rate one sold hour brings. Cost base ÷ (net rate × available hours) is the utilization that pays for everything. Below it, the studio pays salaries from its own pocket.</p></div>
+    <div class="card"><h3>4. Over-servicing</h3>
+      <p>A retainer that includes 100 hours and takes 128 has 28 hours nobody invoiced. At the cost per billable hour, those hours have a price — and they are already gone, because the salary was paid while they were worked.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2 class="sec">Questions worth asking before the next renewal</h2>
+  <details><summary>What is billable utilization?</summary><p>The share of the hours you pay the team for that a client actually bought. If four people are paid for 653 hours a month and 396 of those hours are on client work, utilization is 60.6%. It is not the same as being busy: internal meetings, proposals and admin are paid time nobody invoices.</p></details>
+  <details><summary>What is break-even utilization?</summary><p>The utilization at which revenue covers the labor cost plus overhead. It is the total monthly cost base divided by the net revenue one billable hour brings, then divided by the available hours. Below it the studio is paying salaries out of its own pocket.</p></details>
+  <details><summary>Why does the cost per billable hour differ from salary divided by hours?</summary><p>Because salary is not the whole cost. Employer taxes and benefits add a percentage on top, and the person is paid for paid hours, not only the billable ones. The cost per billable hour is the full monthly cost, including that burden, divided by the hours that were actually sold.</p></details>
+  <details><summary>What is over-servicing on a retainer?</summary><p>Hours worked beyond the block the retainer includes. Nobody sends a second invoice for them, but the salary was paid anyway, so each overage hour is a cost with no revenue. This calculator prices those hours at the cost per billable hour.</p></details>
+  <details><summary>Does this calculator send my numbers anywhere?</summary><p>No. It is one HTML file with no external script, no analytics and no account. Every number is computed in your browser, and it works when the file is opened from a hard drive.</p></details>
+</div></section>
+
+<div class="wrap">
+<div class="cta">
+  <div>
+    <h3>AgencyPulse Kit — $39</h3>
+    <p>The offline workbench behind this page: every person, every retainer and project, the over-servicing tab,
+      the utilization grid, eight scenarios and a 16-page guide. One HTML file, an Excel workbook with visible formulas,
+      and the engine with its tests. No subscription.</p>
+  </div>
+  <a class="btn" href="https://gentien.gumroad.com/l/agencypulse-kit">Get the kit</a>
+</div>
+</div>
+
+<footer><div class="wrap">
+  Built by 덜일 (Deolil) · <a href="https://gentien66.github.io/tools/">all free tools</a> ·
+  <a href="https://gentien66.github.io/llms.txt">llms.txt</a> · arithmetic only, not accounting, legal or tax advice.
+</div></footer>
+
+<script>
+/* AgencyPulse engine v1.0.0
+ *
+ * The economics of a small agency: what a billable hour really costs once the
+ * salary, the employer burden and the desk are counted; what each retainer and
+ * project leaves after that hour is paid for; how much of the team's paid time
+ * is actually sold; and the utilization at which the studio stops eating its
+ * own bench.
+ *
+ * Dependency-free ES5. Used by the offline app (inlined), the free web tool
+ * (inlined), the guide and workbook builds (quickjs), and the test suites.
+ *
+ * Conventions
+ *  - Every rate is a percent number (24 means 24%), every amount is USD.
+ *  - An engagement is either a retainer (a monthly fee for an included block of
+ *    hours) or a project (a monthly fee for delivered work, no block).
+ *  - Direct costs are pass-through costs of an engagement: subcontractors,
+ *    media spend, licences, travel. They are subtracted before labor.
+ *  - Labor cost is a FIXED cost: everybody is paid for their paid hours whether
+ *    or not a client bought them. That is why utilization, not headcount, moves
+ *    profit, and why the bench has a price.
+ *  - Engagement labor cost is allocated at the firm's blended cost per billable
+ *    hour (labor / billable hours). When an engagement's hours are more than the
+ *    team's billable hours, the coverage warning says so instead of silently
+ *    inventing capacity.
+ *  - Break-even utilization = cost base / (net revenue per billable hour x
+ *    available hours). Net revenue per billable hour is revenue minus direct
+ *    costs divided by billable hours, so a project that spends half its fee on
+ *    subcontractors cannot buy the studio as much utilization as it looks.
+ *  - Nothing here reads the clock.
+ *
+ * Benchmarks used only as defaults, never as targets: a 2-15 person studio
+ * usually runs 55-70% billable utilization and 45-60% gross margin on labor.
+ * Every one of them is an input.
+ */
+var AgencyPulse = (function () {
+  'use strict';
+
+  var VERSION = '1.0.0';
+
+  var WEEKS_PER_YEAR = 52;
+  var MONTHS_PER_YEAR = 12;
+  var HOURS_PER_DAY = 8;
+
+  var ENGAGEMENT_TYPES = [
+    { key: 'retainer', label: 'Retainer', note: 'A monthly fee for an included block of hours.' },
+    { key: 'project', label: 'Project', note: 'A monthly fee for delivered work, no hour block.' }
+  ];
+
+  /* ------------------------------------------------------------ helpers */
+
+  function pick(o, k, d) {
+    var v = o ? o[k] : undefined;
+    if (v === undefined || v === null || v === '') { return d; }
+    if (typeof v === 'number' && isNaN(v)) { return d; }
+    return v;
+  }
+
+  function nn(o, k, d) {
+    var v = Number(pick(o, k, d));
+    return isFinite(v) ? v : d;
+  }
+
+  function clamp(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
+
+  function round(x, d) {
+    var m = Math.pow(10, d || 0);
+    return Math.round((x + (x >= 0 ? 1 : -1) * 1e-12) * m) / m;
+  }
+
+  function sum(arr) {
+    var t = 0, i;
+    for (i = 0; i < arr.length; i++) { t += arr[i]; }
+    return t;
+  }
+
+  function isArray(x) { return Object.prototype.toString.call(x) === '[object Array]'; }
+
+  function clone(o) {
+    var out = {}, k;
+    for (k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) { out[k] = o[k]; } }
+    return out;
+  }
+
+  /* ------------------------------------------------------------ defaults */
+
+  function defaultPeople() {
+    return [
+      { name: 'Mina Park', role: 'Design lead', annualSalary: 78000, burdenPct: 24,
+        paidHoursPerWeek: 40, ptoDaysPerYear: 15, billableHoursPerMonth: 112 },
+      { name: 'Theo Alvarez', role: 'Developer', annualSalary: 92000, burdenPct: 24,
+        paidHoursPerWeek: 40, ptoDaysPerYear: 15, billableHoursPerMonth: 128 },
+      { name: 'June Han', role: 'Strategist', annualSalary: 85000, burdenPct: 24,
+        paidHoursPerWeek: 40, ptoDaysPerYear: 18, billableHoursPerMonth: 96 },
+      { name: 'Sam Okafor', role: 'Producer', annualSalary: 70000, burdenPct: 24,
+        paidHoursPerWeek: 40, ptoDaysPerYear: 12, billableHoursPerMonth: 60 }
+    ];
+  }
+
+  function defaultOverhead() {
+    return {
+      rentPerMonth: 4200,
+      softwarePerMonth: 850,
+      adminSalariesPerMonth: 3600,
+      insurancePerMonth: 420,
+      marketingPerMonth: 1200,
+      accountingPerMonth: 380,
+      otherPerMonth: 350
+    };
+  }
+
+  function defaultEngagements() {
+    return [
+      { name: 'Northwind rebrand', client: 'Northwind', type: 'retainer',
+        feePerMonth: 14500, includedHoursPerMonth: 100, hoursPerMonth: 128,
+        directCostPerMonth: 300 },
+      { name: 'Kestrel growth', client: 'Kestrel', type: 'retainer',
+        feePerMonth: 9800, includedHoursPerMonth: 70, hoursPerMonth: 64,
+        directCostPerMonth: 150 },
+      { name: 'Harbor site build', client: 'Harbor', type: 'project',
+        feePerMonth: 11000, includedHoursPerMonth: 0, hoursPerMonth: 120,
+        directCostPerMonth: 400 },
+      { name: 'Lumen campaign', client: 'Lumen', type: 'project',
+        feePerMonth: 9600, includedHoursPerMonth: 0, hoursPerMonth: 84,
+        directCostPerMonth: 250 }
+    ];
+  }
+
+  /* --------------------------------------------------------- normalising */
+
+  function normPerson(p, i) {
+    p = p || {};
+    var paidPerWeek = clamp(nn(p, 'paidHoursPerWeek', 40), 0, HOURS_PER_DAY * 7);
+    var paid = paidPerWeek * WEEKS_PER_YEAR / MONTHS_PER_YEAR;
+    var ptoDays = clamp(nn(p, 'ptoDaysPerYear', 15), 0, 365);
+    var pto = ptoDays * HOURS_PER_DAY / MONTHS_PER_YEAR;
+    var available = Math.max(0, paid - pto);
+    var billable = clamp(nn(p, 'billableHoursPerMonth', 0), 0, available);
+    var salary = Math.max(0, nn(p, 'annualSalary', 0));
+    var burden = clamp(nn(p, 'burdenPct', 20), 0, 100);
+    var monthlyCost = salary * (1 + burden / 100) / MONTHS_PER_YEAR;
+    return {
+      index: i,
+      name: String(pick(p, 'name', 'Person ' + (i + 1))),
+      role: String(pick(p, 'role', '')),
+      annualSalary: salary,
+      burdenPct: burden,
+      paidHoursPerWeek: paidPerWeek,
+      ptoDaysPerYear: ptoDays,
+      paidHoursPerMonth: paid,
+      ptoHoursPerMonth: pto,
+      availableHoursPerMonth: available,
+      billableHoursPerMonth: billable,
+      monthlyCost: monthlyCost,
+      annualCost: monthlyCost * MONTHS_PER_YEAR,
+      utilizationPct: available > 0 ? billable / available * 100 : 0,
+      costPerBillableHour: billable > 0 ? monthlyCost / billable : null,
+      costPerAvailableHour: available > 0 ? monthlyCost / available : null,
+      burdenMonthly: monthlyCost - salary / MONTHS_PER_YEAR
+    };
+  }
+
+  function normEngagement(e, i) {
+    e = e || {};
+    var type = String(pick(e, 'type', 'retainer')).toLowerCase();
+    if (type !== 'retainer' && type !== 'project') { type = 'retainer'; }
+    var fee = Math.max(0, nn(e, 'feePerMonth', 0));
+    var hours = Math.max(0, nn(e, 'hoursPerMonth', 0));
+    var included = type === 'retainer'
+      ? Math.max(0, nn(e, 'includedHoursPerMonth', 0)) : 0;
+    var direct = Math.max(0, nn(e, 'directCostPerMonth', 0));
+    var months = clamp(nn(e, 'monthsRemaining', 12), 0, 120);
+    return {
+      index: i,
+      name: String(pick(e, 'name', 'Engagement ' + (i + 1))),
+      client: String(pick(e, 'client', '')),
+      type: type,
+      typeLabel: type === 'retainer' ? 'Retainer' : 'Project',
+      feePerMonth: fee,
+      includedHoursPerMonth: included,
+      hoursPerMonth: hours,
+      directCostPerMonth: direct,
+      monthsRemaining: months,
+      rateCardPerHour: Math.max(0, nn(e, 'rateCardPerHour', 0))
+    };
+  }
+
+  function normOverhead(o) {
+    o = o || {};
+    return {
+      rentPerMonth: Math.max(0, nn(o, 'rentPerMonth', 0)),
+      softwarePerMonth: Math.max(0, nn(o, 'softwarePerMonth', 0)),
+      adminSalariesPerMonth: Math.max(0, nn(o, 'adminSalariesPerMonth', 0)),
+      insurancePerMonth: Math.max(0, nn(o, 'insurancePerMonth', 0)),
+      marketingPerMonth: Math.max(0, nn(o, 'marketingPerMonth', 0)),
+      accountingPerMonth: Math.max(0, nn(o, 'accountingPerMonth', 0)),
+      otherPerMonth: Math.max(0, nn(o, 'otherPerMonth', 0))
+    };
+  }
+
+  function normalize(cfg) {
+    cfg = cfg || {};
+    var peopleIn = isArray(cfg.people) && cfg.people.length ? cfg.people : defaultPeople();
+    var engIn = isArray(cfg.engagements) && cfg.engagements.length ? cfg.engagements : defaultEngagements();
+    var people = [], engagements = [], i;
+
+    for (i = 0; i < peopleIn.length && i < 40; i++) {
+      people.push(normPerson(peopleIn[i], i));
+    }
+    for (i = 0; i < engIn.length && i < 60; i++) {
+      engagements.push(normEngagement(engIn[i], i));
+    }
+
+    return {
+      name: String(pick(cfg, 'name', 'Boutique studio')),
+      people: people,
+      overhead: normOverhead(cfg.overhead),
+      engagements: engagements,
+      targetMonthlyProfit: nn(cfg, 'targetMonthlyProfit', 0),
+      ownerHourlyValue: Math.max(0, nn(cfg, 'ownerHourlyValue', 0))
+    };
+  }
+
+  function sampleConfig() {
+    return normalize({ people: defaultPeople(), overhead: defaultOverhead(),
+                       engagements: defaultEngagements() });
+  }
+
+  /* ---------------------------------------------------------------- team */
+
+  function team(cfg) {
+    var c = normalize(cfg);
+    var rows = [], i, p, totals;
+    var labor = 0, available = 0, billable = 0;
+    for (i = 0; i < c.people.length; i++) {
+      labor += c.people[i].monthlyCost;
+      available += c.people[i].availableHoursPerMonth;
+      billable += c.people[i].billableHoursPerMonth;
+    }
+    for (i = 0; i < c.people.length; i++) {
+      p = c.people[i];
+      rows.push({
+        index: p.index,
+        name: p.name,
+        role: p.role,
+        annualSalary: p.annualSalary,
+        burdenPct: p.burdenPct,
+        monthlyCost: p.monthlyCost,
+        burdenMonthly: p.burdenMonthly,
+        paidHoursPerMonth: p.paidHoursPerMonth,
+        ptoHoursPerMonth: p.ptoHoursPerMonth,
+        availableHoursPerMonth: p.availableHoursPerMonth,
+        billableHoursPerMonth: p.billableHoursPerMonth,
+        benchHoursPerMonth: p.availableHoursPerMonth - p.billableHoursPerMonth,
+        utilizationPct: p.utilizationPct,
+        costPerBillableHour: p.costPerBillableHour,
+        costPerAvailableHour: p.costPerAvailableHour,
+        laborSharePct: labor > 0 ? p.monthlyCost / labor * 100 : 0
+      });
+    }
+    totals = {
+      headcount: c.people.length,
+      laborMonthly: labor,
+      laborAnnual: labor * MONTHS_PER_YEAR,
+      availableHours: available,
+      billableHours: billable,
+      benchHours: available - billable,
+      utilizationPct: available > 0 ? billable / available * 100 : 0,
+      avgCostPerPerson: c.people.length ? labor / c.people.length : 0,
+      avgSalary: c.people.length ? sum(rows.map(function (r) { return r.annualSalary; })) / c.people.length : 0,
+      blendedCostPerBillableHour: billable > 0 ? labor / billable : null,
+      blendedCostPerAvailableHour: available > 0 ? labor / available : null,
+      benchCostMonthly: available > 0 ? (available - billable) * (labor / available) : 0
+    };
+    return { rows: rows, totals: totals };
+  }
+
+  function overheadMonthly(cfg) {
+    var o = normalize(cfg).overhead;
+    return o.rentPerMonth + o.softwarePerMonth + o.adminSalariesPerMonth +
+      o.insurancePerMonth + o.marketingPerMonth + o.accountingPerMonth + o.otherPerMonth;
+  }
+
+  /* ---------------------------------------------------------- firm P&L */
+
+  function firm(cfg) {
+    var c = normalize(cfg);
+    var T = team(c);
+    var overhead = overheadMonthly(c);
+    var labor = T.totals.laborMonthly;
+    var billable = T.totals.billableHours;
+    var available = T.totals.availableHours;
+
+    var revenue = 0, direct = 0, assigned = 0, i, e;
+    for (i = 0; i < c.engagements.length; i++) {
+      e = c.engagements[i];
+      revenue += e.feePerMonth;
+      direct += e.directCostPerMonth;
+      assigned += e.hoursPerMonth;
+    }
+
+    var costBase = labor + overhead;
+    var contribution = revenue - direct;
+    var profit = contribution - costBase;
+    var netRate = billable > 0 ? contribution / billable : null;
+    var realizedRate = billable > 0 ? revenue / billable : null;
+    var laborPerBillable = billable > 0 ? labor / billable : null;
+    var costPerAvailable = available > 0 ? labor / available : null;
+    var utilization = available > 0 ? billable / available * 100 : 0;
+    var breakEvenUtil = (netRate !== null && available > 0 && netRate > 0)
+      ? costBase / (netRate * available) * 100 : null;
+    var directRatio = revenue > 0 ? direct / revenue : 0;
+    var breakEvenRevenue = (1 - directRatio) > 0 ? costBase / (1 - directRatio) : null;
+
+    return {
+      name: c.name,
+      headcount: T.totals.headcount,
+      revenue: revenue,
+      directCosts: direct,
+      contribution: contribution,
+      laborCost: labor,
+      overheadCost: overhead,
+      costBase: costBase,
+      profit: profit,
+      profitAnnual: profit * MONTHS_PER_YEAR,
+      operatingMarginPct: revenue > 0 ? profit / revenue * 100 : 0,
+      contributionMarginPct: revenue > 0 ? contribution / revenue * 100 : 0,
+      laborSharePct: revenue > 0 ? labor / revenue * 100 : 0,
+      overheadSharePct: revenue > 0 ? overhead / revenue * 100 : 0,
+      directSharePct: directRatio * 100,
+      billableHours: billable,
+      availableHours: available,
+      benchHours: available - billable,
+      assignedHours: assigned,
+      coveragePct: billable > 0 ? assigned / billable * 100 : 0,
+      utilizationPct: utilization,
+      breakEvenUtilizationPct: breakEvenUtil,
+      utilizationGapPct: breakEvenUtil === null ? null : utilization - breakEvenUtil,
+      realizedRatePerHour: realizedRate,
+      netRatePerHour: netRate,
+      laborCostPerBillableHour: laborPerBillable,
+      laborCostPerAvailableHour: costPerAvailable,
+      profitPerBillableHour: billable > 0 ? profit / billable : null,
+      profitPerPerson: T.totals.headcount ? profit / T.totals.headcount : 0,
+      revenuePerPerson: T.totals.headcount ? revenue / T.totals.headcount : 0,
+      revenuePerBillableHour: realizedRate,
+      benchCostMonthly: available > 0 ? (available - billable) * costPerAvailable : 0,
+      breakEvenRevenue: breakEvenRevenue,
+      revenueGapToBreakEven: breakEvenRevenue === null ? null : revenue - breakEvenRevenue,
+      valueOfOneUtilizationPoint: netRate !== null ? available * 0.01 * netRate : 0,
+      valueOfOnePercentPrice: revenue * 0.01,
+      breakEvenBillableHours: netRate !== null && netRate > 0 ? costBase / netRate : null
+    };
+  }
+
+  /* -------------------------------------------------------- engagements */
+
+  function engagements(cfg) {
+    var c = normalize(cfg);
+    var F = firm(c);
+    var laborPerBillable = F.laborCostPerBillableHour;
+    var rows = [], i, e, laborCost, gross, r;
+    var totalFee = 0, totalLabor = 0, totalDirect = 0, totalHours = 0, totalOver = 0;
+
+    for (i = 0; i < c.engagements.length; i++) {
+      e = c.engagements[i];
+      laborCost = laborPerBillable === null ? 0 : e.hoursPerMonth * laborPerBillable;
+      gross = e.feePerMonth - e.directCostPerMonth - laborCost;
+      var overageHours = e.type === 'retainer'
+        ? Math.max(0, e.hoursPerMonth - e.includedHoursPerMonth) : 0;
+      var unusedBlock = e.type === 'retainer'
+        ? Math.max(0, e.includedHoursPerMonth - e.hoursPerMonth) : 0;
+      var overCost = laborPerBillable === null ? 0 : overageHours * laborPerBillable;
+      var includedRate = e.includedHoursPerMonth > 0 ? e.feePerMonth / e.includedHoursPerMonth : null;
+      var cardRate = e.rateCardPerHour > 0 ? e.rateCardPerHour : null;
+      rows.push({
+        index: i,
+        name: e.name,
+        client: e.client,
+        type: e.type,
+        typeLabel: e.typeLabel,
+        feePerMonth: e.feePerMonth,
+        directCostPerMonth: e.directCostPerMonth,
+        hoursPerMonth: e.hoursPerMonth,
+        includedHoursPerMonth: e.includedHoursPerMonth,
+        laborCostPerMonth: laborCost,
+        grossProfit: gross,
+        grossMarginPct: e.feePerMonth > 0 ? gross / e.feePerMonth * 100 : 0,
+        effectiveRate: e.hoursPerMonth > 0 ? e.feePerMonth / e.hoursPerMonth : null,
+        netRate: e.hoursPerMonth > 0 ? (e.feePerMonth - e.directCostPerMonth) / e.hoursPerMonth : null,
+        profitPerHour: e.hoursPerMonth > 0 ? gross / e.hoursPerMonth : null,
+        overageHours: overageHours,
+        overServiceCost: overCost,
+        unusedBlockHours: unusedBlock,
+        blockUsePct: e.includedHoursPerMonth > 0 ? e.hoursPerMonth / e.includedHoursPerMonth * 100 : null,
+        includedRatePerHour: includedRate,
+        rateCardPerHour: cardRate,
+        realizationPct: cardRate !== null && e.hoursPerMonth > 0
+          ? (e.feePerMonth / e.hoursPerMonth) / cardRate * 100 : null,
+        breakEvenHours: e.feePerMonth > 0 && laborPerBillable !== null && laborPerBillable > 0
+          ? (e.feePerMonth - e.directCostPerMonth) / laborPerBillable : null,
+        status: e.type === 'retainer'
+          ? (overageHours > 0 ? 'over-serviced'
+            : (e.includedHoursPerMonth > 0 && e.hoursPerMonth < e.includedHoursPerMonth * 0.9
+              ? 'under-used block' : 'inside block'))
+          : (gross < 0 ? 'loss-making' : 'fixed fee'),
+        revenueSharePct: F.revenue > 0 ? e.feePerMonth / F.revenue * 100 : 0,
+        laborSharePct: F.laborCost > 0 ? laborCost / F.laborCost * 100 : 0
+      });
+      totalFee += e.feePerMonth;
+      totalLabor += laborCost;
+      totalDirect += e.directCostPerMonth;
+      totalHours += e.hoursPerMonth;
+      totalOver += overCost;
+    }
+
+    var best = null, worst = null, j;
+    for (j = 0; j < rows.length; j++) {
+      if (rows[j].profitPerHour === null) { continue; }
+      if (best === null || rows[j].profitPerHour > best.profitPerHour) { best = rows[j]; }
+      if (worst === null || rows[j].profitPerHour < worst.profitPerHour) { worst = rows[j]; }
+    }
+    var overRows = rows.filter(function (x) { return x.overageHours > 0; });
+
+    return {
+      rows: rows,
+      totals: {
+        fee: totalFee,
+        laborCost: totalLabor,
+        directCost: totalDirect,
+        grossProfit: totalFee - totalDirect - totalLabor,
+        hours: totalHours,
+        overageHours: sum(overRows.map(function (x) { return x.overageHours; })),
+        overServiceCost: totalOver,
+        effectiveRate: totalHours > 0 ? totalFee / totalHours : null,
+        netRate: totalHours > 0 ? (totalFee - totalDirect) / totalHours : null,
+        grossMarginPct: totalFee > 0 ? (totalFee - totalDirect - totalLabor) / totalFee * 100 : 0
+      },
+      best: best,
+      worst: worst,
+      overServiced: overRows,
+      retainerCount: rows.filter(function (x) { return x.type === 'retainer'; }).length,
+      projectCount: rows.filter(function (x) { return x.type === 'project'; }).length
+    };
+  }
+
+  /* --------------------------------------------------------- utilization */
+
+  /* The same studio at a different utilization: capacity is fixed, so every
+     extra sold hour adds the net rate per hour straight to profit. */
+  function utilizationGrid(cfg, levels) {
+    var c = normalize(cfg);
+    var F = firm(c);
+    var out = [], i, lvl, hours, rev, profit;
+    var marks = levels || [50, 55, 60, 65, 70, 75, 80, 85, 90];
+    var dirPerHour = F.billableHours > 0 ? F.directCosts / F.billableHours : 0;
+    for (i = 0; i < marks.length; i++) {
+      lvl = marks[i];
+      hours = F.availableHours * lvl / 100;
+      rev = hours * (F.netRatePerHour === null ? 0 : F.netRatePerHour);
+      profit = rev - F.costBase;
+      out.push({
+        utilizationPct: lvl,
+        hours: hours,
+        revenue: hours * (F.realizedRatePerHour === null ? 0 : F.realizedRatePerHour),
+        netRevenue: rev,
+        directCost: hours * dirPerHour,
+        profit: profit,
+        marginPct: rev > 0 ? profit / rev * 100 : 0,
+        profitPerHour: hours > 0 ? profit / hours : null,
+        deltaProfit: profit - F.profit
+      });
+    }
+    return {
+      rows: out,
+      current: F.utilizationPct,
+      breakEven: F.breakEvenUtilizationPct,
+      availableHours: F.availableHours,
+      netRatePerHour: F.netRatePerHour
+    };
+  }
+
+  /* ----------------------------------------------------------- scenarios */
+
+  function sumFees(fees) {
+    return sum(fees);
+  }
+
+  function scenarioDefs() {
+    return [
+      { key: 'base', label: 'As entered', note: 'The numbers you typed.' },
+      { key: 'fees-up', label: 'Every fee +10%', note: 'Same hours, same team, a price rise on renewal.',
+        patch: function (c) {
+          return { engagements: c.engagements.map(function (e) {
+            var x = clone(e); x.feePerMonth = e.feePerMonth * 1.1; return x; }) };
+        } },
+      { key: 'fees-down', label: 'Every fee -10%', note: 'The discount you give to keep a client.',
+        patch: function (c) {
+          return { engagements: c.engagements.map(function (e) {
+            var x = clone(e); x.feePerMonth = e.feePerMonth * 0.9; return x; }) };
+        } },
+      { key: 'recover-overage', label: 'Bill the over-serviced hours', note: 'The retainer block grows to the hours actually worked, at the same rate.',
+        patch: function (c) {
+          return { engagements: c.engagements.map(function (e) {
+            var x = clone(e);
+            if (e.type === 'retainer' && e.includedHoursPerMonth > 0 && e.hoursPerMonth > e.includedHoursPerMonth) {
+              var rate = e.feePerMonth / e.includedHoursPerMonth;
+              x.feePerMonth = e.hoursPerMonth * rate;
+              x.includedHoursPerMonth = e.hoursPerMonth;
+            }
+            return x; }) };
+        } },
+      { key: 'overhead-down', label: 'Overhead -15%', note: 'A smaller office, fewer tools, renegotiated admin.',
+        patch: function (c) {
+          var o = clone(c.overhead), k;
+          for (k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) { o[k] = o[k] * 0.85; } }
+          return { overhead: o };
+        } },
+      { key: 'drop-thinnest', label: 'Drop the thinnest engagement', note: 'The fee leaves, the salaries stay: a client cut is only a saving if capacity goes with it.',
+        patch: function (c) {
+          var E = engagements(c);
+          if (!E.worst) { return {}; }
+          return { engagements: c.engagements.filter(function (e) { return e.index !== E.worst.index; }) };
+        } },
+      { key: 'hire', label: 'Hire one more at $88k', note: 'One senior, 110 billable hours a month, no new client yet.',
+        patch: function (c) {
+          var people = c.people.map(clone);
+          people.push({ name: 'New hire', role: 'Senior', annualSalary: 88000,
+            burdenPct: 24, paidHoursPerWeek: 40, ptoDaysPerYear: 15,
+            billableHoursPerMonth: 110 });
+          return { people: people };
+        } },
+      { key: 'util-up-5', label: 'Sell 5 more points of utilization', note: 'The same people, five points more of their available time sold at the current net rate.',
+        patch: function (c) {
+          var F = firm(c);
+          if (!(F.netRatePerHour > 0) || F.billableHours <= 0) { return {}; }
+          var extra = F.availableHours * 0.05;
+          var grown = c.engagements.map(function (e) {
+            var x = clone(e);
+            var share = e.hoursPerMonth / F.billableHours;
+            var addHours = extra * share;
+            x.hoursPerMonth = e.hoursPerMonth + addHours;
+            x.feePerMonth = e.feePerMonth + addHours * F.netRatePerHour;
+            return x;
+          });
+          var people = c.people.map(function (p) {
+            var x = clone(p);
+            x.billableHoursPerMonth = Math.min(p.availableHoursPerMonth,
+              p.billableHoursPerMonth + p.availableHoursPerMonth * 0.05);
+            return x;
+          });
+          return { engagements: grown, people: people };
+        } }
+    ];
+  }
+
+  function scenarioMetrics(cfg) {
+    var F = firm(cfg);
+    var E = engagements(cfg);
+    return {
+      revenue: F.revenue,
+      profit: F.profit,
+      profitAnnual: F.profitAnnual,
+      marginPct: F.operatingMarginPct,
+      utilizationPct: F.utilizationPct,
+      breakEvenUtilizationPct: F.breakEvenUtilizationPct,
+      profitPerHour: F.profitPerBillableHour,
+      overServiceCost: E.totals.overServiceCost,
+      headcount: F.headcount,
+      benchHours: F.benchHours
+    };
+  }
+
+  function scenarios(cfg) {
+    var c = normalize(cfg);
+    var defs = scenarioDefs();
+    var base = scenarioMetrics(c);
+    var rows = [], i, def, patch, merged, m;
+    for (i = 0; i < defs.length; i++) {
+      def = defs[i];
+      patch = def.patch ? def.patch(c) : {};
+      merged = clone(c);
+      var k;
+      for (k in patch) { if (Object.prototype.hasOwnProperty.call(patch, k)) { merged[k] = patch[k]; } }
+      m = scenarioMetrics(merged);
+      rows.push({
+        key: def.key,
+        label: def.label,
+        note: def.note,
+        metrics: m,
+        deltaProfit: m.profit - base.profit,
+        deltaAnnual: m.profitAnnual - base.profitAnnual,
+        deltaMargin: m.marginPct - base.marginPct,
+        deltaUtilization: m.utilizationPct - base.utilizationPct
+      });
+    }
+    return { base: base, rows: rows };
+  }
+
+  /* --------------------------------------------------------------- lever */
+
+  /* Three levers a studio owner controls: sell more of the capacity, charge
+     more for it, or spend less keeping it. Solved on the same cost base. */
+  function lever(cfg) {
+    var c = normalize(cfg);
+    var F = firm(c);
+    var E = engagements(c);
+    var target = c.targetMonthlyProfit;
+    var gap = target - F.profit;
+    var out = {
+      target: target,
+      current: F.profit,
+      gap: gap,
+      already: gap <= 0,
+      netRatePerHour: F.netRatePerHour,
+      costBase: F.costBase,
+      hoursNeeded: null,
+      utilizationNeededPct: null,
+      feeRisePct: null,
+      revenueNeeded: null,
+      overheadCutNeeded: null,
+      overheadCutPct: null,
+      overServiceCapacity: E.totals.overageHours,
+      overServiceCost: E.totals.overServiceCost
+    };
+    if (gap <= 0) { return out; }
+
+    if (F.netRatePerHour > 0) {
+      out.hoursNeeded = gap / F.netRatePerHour;
+      out.utilizationNeededPct = (F.billableHours + out.hoursNeeded) / F.availableHours * 100;
+    }
+    var directRatio = F.revenue > 0 ? F.directCosts / F.revenue : 0;
+    if ((1 - directRatio) > 0) {
+      out.revenueNeeded = gap / (1 - directRatio);
+      out.feeRisePct = F.revenue > 0 ? out.revenueNeeded / F.revenue * 100 : null;
+    }
+    if (F.overheadCost > 0) {
+      out.overheadCutNeeded = gap;
+      out.overheadCutPct = gap / F.overheadCost * 100;
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------ warnings */
+
+  function warnings(cfg) {
+    var c = normalize(cfg);
+    var F = firm(c);
+    var E = engagements(c);
+    var T = team(c);
+    var out = [];
+
+    if (F.profit < 0) {
+      out.push({ level: 'warn', text: 'The studio loses ' + fmtUSD(-F.profit) + ' a month at ' +
+        fmtPct(F.utilizationPct, 1) + ' utilization. It needs ' +
+        (F.breakEvenUtilizationPct === null ? 'a positive net rate' : fmtPct(F.breakEvenUtilizationPct, 1)) +
+        ': ' + fmtPct(Math.abs(F.utilizationGapPct || 0), 1) + ' more of the team\'s paid time sold, ' +
+        fmtNum(F.breakEvenBillableHours === null ? 0 : F.breakEvenBillableHours - F.billableHours, 1) +
+        ' billable hours a month.' });
+    } else {
+      out.push({ level: 'info', text: 'Break-even utilization is ' +
+        (F.breakEvenUtilizationPct === null ? '—' : fmtPct(F.breakEvenUtilizationPct, 1)) +
+        '; the studio is running at ' + fmtPct(F.utilizationPct, 1) + ', ' +
+        fmtPct(F.utilizationGapPct, 1) + ' above it. One more point of utilization is worth ' +
+        fmtUSD(F.valueOfOneUtilizationPoint) + ' a month.' });
+    }
+
+    if (E.totals.overServiceCost > 0) {
+      out.push({ level: 'warn', text: 'Over-servicing costs ' + fmtUSD(E.totals.overServiceCost) +
+        ' a month: ' + fmtNum(E.totals.overageHours, 1) + ' hours worked beyond the retainer blocks, at ' +
+        fmtUSD(F.laborCostPerBillableHour, 2) + ' a billable hour. That is ' +
+        fmtPct(E.totals.overageHours / (F.billableHours || 1) * 100, 1) + ' of everything the team sold.' });
+    }
+
+    for (var i = 0; i < E.rows.length; i++) {
+      var r = E.rows[i];
+      if (r.grossProfit < 0) {
+        out.push({ level: 'warn', text: r.name + ' loses ' + fmtUSD(-r.grossProfit) +
+          ' a month after labor and direct costs, at ' + fmtUSD(r.effectiveRate, 2) +
+          ' an hour against a ' + fmtUSD(F.laborCostPerBillableHour, 2) + ' cost.' });
+      } else if (r.grossMarginPct < 15 && r.feePerMonth > 0) {
+        out.push({ level: 'info', text: r.name + ' runs at ' + fmtPct(r.grossMarginPct, 1) +
+          ' gross margin on ' + fmtUSD(r.feePerMonth) + ' a month: ten extra hours of scope ' +
+          'takes ' + fmtUSD(r.profitPerHour * 10) + ' of it, and the fee is large enough to hide that.' });
+      }
+    }
+
+    if (E.best && E.worst && E.best.index !== E.worst.index && E.rows.length >= 2) {
+      out.push({ level: 'info', text: 'Profit per hour ranges from ' + fmtUSD(E.worst.profitPerHour, 2) +
+        ' (' + E.worst.name + ') to ' + fmtUSD(E.best.profitPerHour, 2) + ' (' + E.best.name +
+        '). The average hides both.' });
+    }
+
+    if (F.utilizationPct > 85) {
+      out.push({ level: 'warn', text: 'Above 85% utilization the next sale is a delivery risk, not revenue: ' +
+        'there is no bench left for the work that always turns up.' });
+    }
+
+    for (var j = 0; j < T.rows.length; j++) {
+      var p = T.rows[j];
+      if (p.utilizationPct < 40 && p.availableHoursPerMonth > 40) {
+        out.push({ level: 'info', text: p.name + ' is ' + fmtPct(p.utilizationPct, 0) +
+          ' billable, ' + fmtNum(p.benchHoursPerMonth, 1) + ' hours a month that nobody bought: ' +
+          fmtUSD(p.benchHoursPerMonth * p.costPerAvailableHour) + ' of capacity.' });
+      }
+    }
+
+    if (Math.abs(F.coveragePct - 100) > 3) {
+      out.push({ level: 'warn', text: 'Engagements account for ' + fmtNum(F.assignedHours, 1) +
+        ' hours and the team bills ' + fmtNum(F.billableHours, 1) + ' (' + fmtPct(F.coveragePct, 1) +
+        '). Fix the hours before trusting the margins: ' + (F.coveragePct > 100
+          ? 'work is being delivered that no one has hours for.' : 'billable time is not attached to a client.') });
+    }
+
+    if (F.laborSharePct > 60) {
+      out.push({ level: 'warn', text: 'Labor is ' + fmtPct(F.laborSharePct, 1) + ' of revenue. Above 60% ' +
+        'there is no room for a slow month, a bad quote or a client who pays late.' });
+    }
+
+    if (E.rows.length) {
+      var top = E.rows[0];
+      for (var k = 1; k < E.rows.length; k++) {
+        if (E.rows[k].feePerMonth > top.feePerMonth) { top = E.rows[k]; }
+      }
+      if (top.revenueSharePct > 35) {
+        out.push({ level: 'info', text: top.name + ' is ' + fmtPct(top.revenueSharePct, 1) +
+          ' of revenue. Losing that one client would take the studio from ' + fmtUSD(F.profit) +
+          ' to ' + fmtUSD(F.profit - top.grossProfit) + ' a month.' });
+      }
+    }
+
+    if (F.benchCostMonthly > 0 && F.benchHours > 0) {
+      out.push({ level: 'info', text: 'The bench — ' + fmtNum(F.benchHours, 1) + ' paid hours a month with no client — costs ' +
+        fmtUSD(F.benchCostMonthly) + ', or ' + fmtPct(F.benchCostMonthly / (F.revenue || 1) * 100, 1) +
+        ' of revenue. It is also the only thing that keeps delivery from breaking.' });
+    }
+    return out;
+  }
+
+  /* --------------------------------------------------------- formatting */
+
+  function fmtUSD(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 0 : d;
+    var neg = x < 0;
+    var s = Math.abs(x).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-$' : '$') + s;
+  }
+
+  function fmtNum(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 0 : d;
+    var neg = x < 0;
+    var s = Math.abs(x).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  }
+
+  function fmtPct(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 1 : d;
+    return fmtNum(x, d) + '%';
+  }
+
+  return {
+    VERSION: VERSION,
+    ENGAGEMENT_TYPES: ENGAGEMENT_TYPES,
+    normalize: normalize,
+    sampleConfig: sampleConfig,
+    defaultPeople: defaultPeople,
+    defaultOverhead: defaultOverhead,
+    defaultEngagements: defaultEngagements,
+    team: team,
+    overheadMonthly: overheadMonthly,
+    firm: firm,
+    engagements: engagements,
+    utilizationGrid: utilizationGrid,
+    scenarios: scenarios,
+    scenarioMetrics: scenarioMetrics,
+    lever: lever,
+    warnings: warnings,
+    round: round,
+    fmtUSD: fmtUSD,
+    fmtNum: fmtNum,
+    fmtPct: fmtPct
+  };
+})();
+
+if (typeof module !== 'undefined' && module.exports) { module.exports = AgencyPulse; }
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = AgencyPulse;
+
+  function v(id) { var x = Number(document.getElementById(id).value); return isFinite(x) ? x : 0; }
+  function usd(x, d) { return E.fmtUSD(x, d === undefined ? 0 : d); }
+  function pct(x, d) { return E.fmtPct(x, d === undefined ? 1 : d); }
+  function num(x, d) { return E.fmtNum(x, d === undefined ? 0 : d); }
+
+  function team() {
+    var headcount = Math.max(1, Math.min(60, Math.round(v('headcount'))));
+    var person = { name: 'Team', role: '', annualSalary: v('salary'), burdenPct: v('burden'),
+      paidHoursPerWeek: v('paid'), ptoDaysPerYear: v('pto'), billableHoursPerMonth: v('billable') };
+    var people = [];
+    for (var i = 0; i < headcount; i++) { people.push(person); }
+    return people;
+  }
+
+  function overhead() {
+    return { rentPerMonth: 0, softwarePerMonth: 0, adminSalariesPerMonth: 0, insurancePerMonth: 0,
+      marketingPerMonth: 0, accountingPerMonth: 0, otherPerMonth: v('overhead') };
+  }
+
+  /* The month: every client together is one engagement that sells exactly the
+     hours the team bills, so utilization and revenue cannot drift apart. */
+  function monthConfig() {
+    var people = team();
+    var hours = 0;
+    for (var i = 0; i < people.length; i++) {
+      var p = E.normalize({ people: [people[i]] }).people[0];
+      hours += p.billableHoursPerMonth;
+    }
+    return { name: 'Your studio', people: people, overhead: overhead(),
+      engagements: [{ name: 'All clients', client: '', type: 'project', feePerMonth: v('fees'),
+        includedHoursPerMonth: 0, hoursPerMonth: hours, directCostPerMonth: v('direct'),
+        monthsRemaining: 12, rateCardPerHour: 0 }],
+      targetMonthlyProfit: 0 };
+  }
+
+  /* The retainer is priced on its own: its hours are a slice of the team, not
+     the whole month, so it must not change the monthly totals above. */
+  function retainerConfig(costPerBillableHour) {
+    void costPerBillableHour;
+    return { name: 'Retainer', people: team(), overhead: overhead(),
+      engagements: [{ name: 'Retainer', client: '', type: 'retainer', feePerMonth: v('retfee'),
+        includedHoursPerMonth: v('retinc'), hoursPerMonth: v('rethus'),
+        directCostPerMonth: 0, monthsRemaining: 12, rateCardPerHour: 0 }],
+      targetMonthlyProfit: 0 };
+  }
+
+  function cell(k, val, sub, cls) {
+    return '<div><div class="k">' + k + '</div><div class="v ' + (cls || '') + '">' + val +
+      '</div><div class="s">' + sub + '</div></div>';
+  }
+
+  function render() {
+    var cfg = monthConfig();
+    var F = E.firm(cfg);
+    var cls = F.profit >= 0 ? 'good' : 'bad';
+
+    document.getElementById('out').innerHTML =
+      cell('Cost / billable hour', usd(F.laborCostPerBillableHour, 2), 'salary + burden, per sold hour') +
+      cell('Utilization', pct(F.utilizationPct, 1), num(F.billableHours, 0) + ' of ' + num(F.availableHours, 0) + ' paid hours', cls) +
+      cell('Break-even utilization', F.breakEvenUtilizationPct === null ? '\u2014' : pct(F.breakEvenUtilizationPct, 1),
+        F.breakEvenUtilizationPct === null ? 'no positive net rate' : (F.utilizationGapPct >= 0 ? 'you are above it' : 'you are below it'),
+        F.utilizationGapPct !== null && F.utilizationGapPct >= 0 ? 'good' : 'bad') +
+      cell('Operating profit', usd(F.profit), pct(F.operatingMarginPct, 1) + ' of revenue', cls) +
+      cell('Profit / billable hour', usd(F.profitPerBillableHour, 2), 'after everything') +
+      cell('One more point', usd(F.valueOfOneUtilizationPoint), 'per 1% of utilization', 'good') +
+      cell('Labor / month', usd(F.laborCost), pct(F.laborSharePct, 1) + ' of revenue') +
+      cell('Bench cost', usd(F.benchCostMonthly), num(F.benchHours, 0) + ' paid hours unsold');
+
+    var w = Math.max(0, Math.min(100, F.utilizationPct));
+    var bar = document.getElementById('util-bar');
+    bar.style.width = w + '%';
+    bar.className = (F.utilizationGapPct !== null && F.utilizationGapPct >= 0) ? '' : 'neg';
+    document.getElementById('util-legend').textContent =
+      'Sold ' + pct(F.utilizationPct, 1) + ' of paid time \u00b7 break-even ' +
+      (F.breakEvenUtilizationPct === null ? '\u2014' : pct(F.breakEvenUtilizationPct, 1)) +
+      ' \u00b7 the bench is ' + num(F.benchHours, 0) + ' hours a month.';
+
+    document.getElementById('verdict').innerHTML = F.profit >= 0
+      ? 'At these numbers the studio keeps <b>' + usd(F.profit) + '</b> a month, ' + pct(F.operatingMarginPct, 1) +
+        ' of revenue. Each extra point of utilization would add ' + usd(F.valueOfOneUtilizationPoint) + '.'
+      : 'At these numbers the studio loses <b>' + usd(-F.profit) + '</b> a month: it needs ' +
+        (F.breakEvenUtilizationPct === null ? 'a positive net rate first' : pct(F.breakEvenUtilizationPct, 1) + ' utilization') +
+        ', which is ' + num((F.breakEvenBillableHours || 0) - F.billableHours, 1) + ' more billable hours.';
+
+    var X = E.engagements(retainerConfig(F.laborCostPerBillableHour));
+    var r = X.rows[0];
+    var overCost = F.laborCostPerBillableHour === null ? 0 : r.overageHours * F.laborCostPerBillableHour;
+    document.getElementById('out-ret').innerHTML =
+      cell('Over-serviced hours', num(r.overageHours, 1), 'past the ' + num(r.includedHoursPerMonth, 0) + '-hour block',
+        r.overageHours > 0 ? 'bad' : 'good') +
+      cell('Cost of those hours', usd(overCost), 'at ' + usd(F.laborCostPerBillableHour, 2) + ' an hour', r.overageHours > 0 ? 'bad' : 'good') +
+      cell('Included rate', usd(r.includedRatePerHour, 2), 'fee / included hours') +
+      cell('Effective rate', usd(r.effectiveRate, 2), 'fee / hours worked');
+    document.getElementById('ret-verdict').innerHTML = r.overageHours > 0
+      ? 'The retainer buys ' + num(r.includedHoursPerMonth, 0) + ' hours and takes ' + num(r.hoursPerMonth, 0) +
+        ': <b>' + usd(overCost) + '</b> a month of paid time with no invoice, ' +
+        pct(r.overageHours / (r.includedHoursPerMonth || 1) * 100, 1) + ' over the block.'
+      : 'The retainer is inside its block: ' + pct(r.blockUsePct, 1) + ' of the hours bought are being used.';
+  }
+
+  var ids = ['headcount', 'salary', 'burden', 'paid', 'pto', 'billable', 'overhead', 'fees', 'direct',
+    'retfee', 'retinc', 'rethus'];
+  for (var i = 0; i < ids.length; i++) {
+    document.getElementById(ids[i]).addEventListener('input', render);
+    document.getElementById(ids[i]).addEventListener('change', render);
+  }
+  render();
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

@@ -2,8 +2,8 @@
 
 GitHub Pages 저장소입니다. 아래 무료 도구·서비스 페이지를 하위 폴더로 배포합니다.
 
-> **무료 계산기 9종 한눈에 보기 → [https://gentien66.github.io/tools/](https://gentien66.github.io/tools/)**
-> 정산·마진(한/영), 프리랜서 고정가 실질 시급, AI 앱 토큰 원가, 재고가 잡아먹는 현금, 구독 서비스의 현금 소진일, 2026년 연말정산 환급, 2026년 1월 부가세, 단기임대 1박당 순수익. 전부 가입 없이 브라우저에서만 동작합니다.
+> **무료 계산기 10종 한눈에 보기 → [https://gentien66.github.io/tools/](https://gentien66.github.io/tools/)**
+> 정산·마진(한/영), 프리랜서 고정가 실질 시급, AI 앱 토큰 원가, 재고가 잡아먹는 현금, 구독 서비스의 현금 소진일, 2026년 연말정산 환급, 2026년 1월 부가세, 단기임대 1박당 순수익, 에이전시 가용률·시간당 원가. 전부 가입 없이 브라우저에서만 동작합니다.
 >
 > AI·검색 엔진용 안내: [`/llms.txt`](https://gentien66.github.io/llms.txt) · [`/llms-full.txt`](https://gentien66.github.io/llms-full.txt) · [`/sitemap.xml`](https://gentien66.github.io/sitemap.xml)
 
@@ -18,6 +18,7 @@ GitHub Pages 저장소입니다. 아래 무료 도구·서비스 페이지를 �
 | CashShelf — 재고 현금 | 착지원가, 안전재고와 발주점, MOQ가 강제하는 주문량, 재고회전, 현금전환주기 | https://gentien66.github.io/cashshelf/ | [`cashshelf/`](cashshelf/) |
 | RunwayLedger — 구독 런웨이 | 현금 소진일·런웨이, 손익분기 MRR, 연간 할인 손익분기율, LTV·CAC 회수기간 | https://gentien66.github.io/runwayledger/ | [`runwayledger/`](runwayledger/) |
 | 2026년 귀속 연말정산 환급 시뮬레이터 | 예상 환급액, 12월 31일 전 추가 공제 효과 | https://gentien66.github.io/tax2026/ | [`tax2026/`](tax2026/) |
+| AgencyPulse — 대행사 가용률·시간당 원가 | 청구가능 시간당 원가(급여+부담률·PTO), 가용률·손익분기 가용률, 리테이너 초과근무 손실, 벤치 비용 | https://gentien66.github.io/agencypulse/ | [`agencypulse/`](agencypulse/) |
 | 2026년 1월 부가세 시뮬레이터 | 매출·매입 증빙별 매출세액/매입세액, 카드 발행세액공제, 간이과세·일반과세 비교, 별도통장 적립액, 가산세 | https://gentien66.github.io/vat2026/ | [`vat2026/`](vat2026/) |
 
 모든 도구는 **의존성 0의 단일 HTML**(ScopeLedger는 `engine.js` 동봉)이고, 입력값은 서버로 전송되지 않습니다. 계정·쿠키·분석 스크립트를 쓰지 않으며 `file://`로 열어도 동작합니다.

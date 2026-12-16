@@ -112,6 +112,16 @@ Hub: https://gentien66.github.io/tools/ (한국어) — lists all nine tools wit
 - Default example (as printed on the hub): 1박 $185 · 가동률 68% · 평균 3.2박 → 순현금 $822/월 · 1박당 $40.28 · 손익분기 가동률 52.2% · 게스트 결제 $5,309 · 비수기 버퍼 $618.
 - Extended by: StayLedger Kit $34 (https://gentien.gumroad.com/l/stayledger-kit) — per-night and per-hour economics, changeover/minimum-stay solver, 12-month seasonality with the off-season cash buffer, nine scenarios, 16-page guide.
 
+## 10. AgencyPulse — agency utilization and margin calculator
+
+- URL: https://gentien66.github.io/agencypulse/ · Language: English interface (this llms-full entry in Korean) · Currency: USD
+- Type: free calculator, no sign-up, nothing sent anywhere, works from a local file.
+- Premise on the page: an agency does not lose money on its rates, it loses it on the hours nobody bought. A billable hour's cost is salary plus employer burden divided by the hours actually sold; utilization is sold hours over paid hours; break-even utilization is where the revenue from sold hours covers labor plus overhead.
+- Inputs: billable headcount, average salary, employer burden %, paid hours per week, PTO days per year, billable hours per person per month, overhead per month, client fees per month, direct costs per month, and one retainer (fee, included hours, hours worked).
+- Outputs: cost per billable hour, utilization, break-even utilization, operating profit and margin, profit per billable hour, value of one utilization point, labor as a share of revenue, bench hours and bench cost, plus the retainer's over-serviced hours and their cost.
+- Default example (as printed on the hub): 4명 · 월 매출 $44,900 · 급여+부담 $33,583 · 간접비 $11,000 → 영업손익 -$783/월 · 청구가능 시간당 원가 $84.81 · 가용률 60.6%(손익분기 61.7%) · 초과근무 28시간 $2,375.
+- Extended by: AgencyPulse Kit $39 (https://gentien.gumroad.com/l/agencypulse-kit) — per-person cost and utilization, per-engagement gross margin, retainer block and over-servicing, nine-level utilization grid, eight scenarios, 16-page guide, Excel workbook with 46 checks.
+
 ---
 
 ## 허브(/tools/)의 계산기 원칙 (page: "이 도구들이 지키는 것")
