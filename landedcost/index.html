@@ -1,0 +1,1282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free landed cost &amp; import margin calculator — LandedCost</title>
+<meta name="description" content="Free calculator for import sellers, Amazon FBA and Shopify brands: factory price (EXW) to landed cost per unit with freight, insurance, duty, brokerage, port and inland transport; DTC, Amazon and wholesale contribution per unit; profit a month and how many days one order ties up your cash. Runs in your browser, nothing is uploaded.">
+<link rel="canonical" href="https://gentien66.github.io/landedcost/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gentien66.github.io/landedcost/">
+<meta property="og:site_name" content="LandedCost">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free landed cost &amp; import margin calculator">
+<meta property="og:description" content="Factory price to landed cost per unit — freight, insurance, duty, brokerage — then DTC, Amazon and wholesale contribution and the cash one order ties up.">
+<style>
+  :root{--ink:#101018;--ink2:#343a49;--ink3:#697083;--line:#dcdde6;--paper:#f6f7fb;--card:#fff;
+        --accent:#145244;--accent-d:#0d3a30;--accent-bg:#e3f1ec;--teal:#0f5c4a;--teal-bg:#e3f2ec;
+        --warn:#9c2a12;--warn-bg:#fbeae3;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:26px 20px 60px}
+  header{border-bottom:1px solid var(--line);background:#fff}
+  header .wrap{padding:18px 20px 15px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+  .brand{font:700 22px/1.1 Georgia,"Times New Roman",serif}
+  .brand span{color:var(--accent)}
+  .tag{font-size:12px;color:var(--ink3)}
+  h1{font:700 27px/1.25 Georgia,serif;margin:0 0 8px}
+  .lead{color:var(--ink2);font-size:15.5px;margin:0 0 20px;max-width:75ch}
+  .layout{display:grid;grid-template-columns:392px minmax(0,1fr);gap:22px;align-items:start}
+  .layout > div{min-width:0}
+  .card{overflow-x:auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 16px}
+  .card h2{font:700 13px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 10px}
+  .field{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center;margin:0 0 7px}
+  .field label{font-size:12.8px;color:var(--ink2)}
+  .field small{display:block;font-size:10.6px;color:var(--ink3);line-height:1.3}
+  input{width:100%;padding:5px 6px;border:1px solid #c9cddb;border-radius:5px;background:#fcfcfe;font:12.5px/1.3 var(--mono);text-align:right}
+  input:focus{outline:2px solid rgba(20,82,68,.22);border-color:var(--accent)}
+  .out{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:0 0 14px}
+  .cell{background:#fff;padding:12px 13px}
+  .cell .k{font:600 10.5px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+  .cell .v{font:700 21px/1.2 var(--mono);margin-top:4px}
+  .cell .n{font-size:11px;color:var(--ink3)}
+  .cell.bad .v{color:var(--warn)}.cell.good .v{color:var(--teal)}
+  .verdict{background:var(--accent-bg);border-left:3px solid var(--accent);padding:10px 13px;border-radius:0 7px 7px 0;font-size:13.5px;margin:0 0 14px}
+  .verdict b{color:var(--ink)}
+  .verdict.warn{background:var(--warn-bg);border-left-color:var(--warn)}
+  .verdict.teal{background:var(--teal-bg);border-left-color:var(--teal)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 6px}
+  th,td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font:700 10px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);background:#f5f6fb}
+  td.num{font-family:var(--mono)}
+  tfoot td{font-weight:700}
+  details{border-top:1px solid var(--line);padding:10px 0}
+  details summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{color:var(--ink2);font-size:13.5px;margin:8px 0 0}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 0}
+  .cta a{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:11px 16px;border-radius:7px;font-weight:600;font-size:14px}
+  .cta a.ghost{background:#fff;color:var(--accent-d);border:1px solid #c9cddb}
+  .fine{font-size:12px;color:var(--ink3);margin-top:12px}
+  footer{border-top:1px solid var(--line);margin-top:30px;padding-top:14px;font-size:12px;color:var(--ink3)}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}}
+  @media (max-width:430px){.out{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "LandedCost free landed cost & import margin calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "url": "https://gentien66.github.io/landedcost/",
+  "description": "Calculates landed cost per unit from a factory price with freight, insurance, duty, brokerage, port and inland transport, then the contribution of DTC, Amazon FBA and wholesale channels and the cash one order ties up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Deolil" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is landed cost per unit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The factory price plus everything it takes to get the goods to your warehouse: main freight, origin and destination charges, insurance, customs duty, brokerage and inland transport, divided by the units in the order. A $7.40 factory price can land at $9.01 a unit once freight, duty and handling are counted." } },
+    { "@type": "Question", "name": "Is duty charged on the goods price or on freight too?",
+      "acceptedAnswer": { "@type": "Answer", "text": "On the CIF value in most customs regimes: goods plus main freight plus insurance. A freight surge therefore raises the duty as well, and a supplier-currency move raises both the goods and the duty on them. The calculator uses that basis; if your broker assesses duty on the goods value alone, set insurance and freight out of the CIF comparison or use the workbook." } },
+    { "@type": "Question", "name": "How do I compare Amazon FBA with my own store and wholesale?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Take the same landed cost per unit and subtract each channel's own fees, fulfilment, advertising, storage and return costs from that channel's own price. Amazon takes a referral percentage and a fulfilment fee; wholesale has no advertising but sells at a lower price and pays 45 days later. Compare contribution per unit first, then the cash timing." } },
+    { "@type": "Question", "name": "What does the maximum factory price mean?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The EXW price at which the month's profit reaches zero with every other input unchanged. It is the ceiling for a supplier negotiation: if a price rise stays below it the order still pays; above it, the order loses money. The kit also shows the EXW price that hits a profit target." } },
+    { "@type": "Question", "name": "How long is my cash tied up in one order?",
+      "acceptedAnswer": { "@type": "Answer", "text": "From the day the deposit leaves to the day cumulative payouts cover the landed cost of the order: lead time (production, transit, customs, inbound), the sell-through of the order's quantity, and the channel's settlement delay. A 1,800-unit order at 600 units a month with a 62-day lead time and a 16.95-day weighted settlement recovers in about 109 days." } },
+    { "@type": "Question", "name": "Does this calculator send my numbers anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation happens in your browser, there is no account, no cookie and no network request for the maths." } }
+  ]
+}
+</script>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">Landed<span>Cost</span></div>
+  <div class="tag">free landed cost &amp; import margin calculator · runs offline in your browser</div></div></header>
+
+<div class="wrap">
+  <h1>The factory price is not the cost</h1>
+  <p class="lead">Freight, insurance, duty, brokerage, port and inland transport land a $7.40 factory price at $9.01 on your shelf — before a channel takes its fee. This page computes the landed cost per unit, what DTC, Amazon FBA and wholesale each leave after their own costs, the profit a month, and how many days one order ties up your cash.</p>
+
+  <div class="layout">
+    <div>
+      <div class="card">
+        <h2>Product and duty</h2>
+        <div id="f-product"></div>
+      </div>
+      <div class="card">
+        <h2>Freight and import charges</h2>
+        <div id="f-freight"></div>
+      </div>
+      <div class="card">
+        <h2>Channels</h2>
+        <div id="f-channels"></div>
+      </div>
+      <div class="card">
+        <h2>Month and timing</h2>
+        <div id="f-month"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="out" id="out"></div>
+      <div class="verdict" id="verdict"></div>
+
+      <div class="card">
+        <h2>Landed cost, per unit</h2>
+        <table id="tbl">
+          <thead><tr><th>Line</th><th>Per unit</th><th>Total order</th><th>Share</th></tr></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+        <p class="fine">Duty and insurance are assessed on the CIF value: goods + main freight + insurance.</p>
+      </div>
+
+      <div class="card">
+        <h2>Three channels, one landed unit</h2>
+        <table id="tbl2">
+          <thead><tr><th>Channel</th><th>Price</th><th>Contribution / unit</th><th>Margin</th><th>Settlement</th></tr></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>The cash one order ties up</h2>
+        <table id="tbl3">
+          <thead><tr><th>Step</th><th>Day</th><th>Amount</th></tr></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+
+      <div class="cta">
+        <a href="https://gentien.gumroad.com/l/landedcost-kit">LandedCost Kit — the full workbench, $39</a>
+        <a class="ghost" href="https://gentien66.github.io/tools/">More free calculators</a>
+      </div>
+      <p class="fine">The kit adds eight tabs: LCL / FCL / air freight comparison, three channel P&amp;Ls, the month, the order cash timeline, eight stress scenarios (FX, freight, duty, transit), break-even price and maximum factory price levers, an Excel workbook with formulas and a 16-page guide.</p>
+
+      <h2 style="font:700 17px/1.25 Georgia,serif;margin:26px 0 4px">Questions</h2>
+      <details><summary>What is landed cost per unit?</summary><p>The factory price plus everything it takes to get the goods to your warehouse: main freight, origin and destination charges, insurance, customs duty, brokerage and inland transport, divided by the units in the order. A $7.40 factory price can land at $9.01 a unit.</p></details>
+      <details><summary>Is duty charged on the goods price or on freight too?</summary><p>On the CIF value in most customs regimes: goods plus main freight plus insurance. A freight surge raises the duty as well, and a supplier-currency move raises the goods and the duty on them.</p></details>
+      <details><summary>How do I compare Amazon FBA with my own store and wholesale?</summary><p>Take the same landed cost per unit and subtract each channel's own fees, fulfilment, advertising, storage and return costs from that channel's own price. Compare contribution per unit first, then the cash timing.</p></details>
+      <details><summary>What does the maximum factory price mean?</summary><p>The EXW price at which the month's profit reaches zero with every other input unchanged. It is the ceiling for a supplier negotiation; the kit also shows the EXW price that hits a profit target.</p></details>
+      <details><summary>How long is my cash tied up in one order?</summary><p>From the deposit to the day cumulative payouts cover the landed cost: lead time (production, transit, customs, inbound), the sell-through of the order quantity and the channel's settlement delay.</p></details>
+      <details><summary>Does this calculator send my numbers anywhere?</summary><p>No. Everything is computed in your browser: no account, no cookie, no request for the maths.</p></details>
+
+      <footer>LandedCost — free calculator. USD figures; change the currency by keeping every amount in your own currency. No sign-up, no tracking.</footer>
+    </div>
+  </div>
+</div>
+
+<script>
+/* LandedCost engine v1.0.0
+ *
+ * The true cost of an imported product: from the factory gate (EXW) through
+ * freight, insurance, duty, brokerage, port and inland transport to the
+ * warehouse shelf; then what each sales channel (DTC, Amazon FBA, wholesale)
+ * leaves after its fees, fulfilment, storage, returns and the order timing
+ * that decides how long the cash is tied up.
+ *
+ * Dependency-free ES5. Used by the offline app (inlined), the free web tool
+ * (inlined), the guide and workbook builds (quickjs), and the test suites.
+ *
+ * Conventions
+ *  - Every rate is a percent number (7.5 means 7.5%), every amount is USD.
+ *  - Prices are per unit unless a field says "PerUnit"/"Monthly".
+ *  - Freight is charged per shipment on the whole purchase order (orderQty).
+ *  - Duty and insurance are assessed on the CIF value: goods + main freight +
+ *    insurance. Insurance is taken on goods + main freight.
+ *  - The landed cost is paid on every unit shipped. A returned unit recovers
+ *    restockRecoveryPct of that landed cost; the rest is lost.
+ *  - Channel economics are per unit sold in that channel. Monthly figures
+ *    multiply by the channel's monthlyUnits.
+ *  - Cash: the deposit leaves at day 0, the balance leaves on balanceDay, the
+ *    import charges (everything except goods) leave when the goods arrive,
+ *    and the money comes back after the goods sell and the channel settles.
+ *  - Nothing here reads the clock.
+ */
+
+var LandedCost = (function () {
+  'use strict';
+
+  var VERSION = '1.0.0';
+  var CHANNEL_KEYS = ['dtc', 'amazon', 'b2b'];
+
+  /* ------------------------------------------------------------ helpers */
+
+  function pick(o, k, d) {
+    var v = o ? o[k] : undefined;
+    if (v === undefined || v === null || v === '') { return d; }
+    if (typeof v === 'number' && isNaN(v)) { return d; }
+    return v;
+  }
+
+  function nn(o, k, d) {
+    var v = Number(pick(o, k, d));
+    return isFinite(v) ? v : d;
+  }
+
+  function clamp(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
+
+  function round(x, d) {
+    var m = Math.pow(10, d || 0);
+    return Math.round((x + (x >= 0 ? 1 : -1) * 1e-12) * m) / m;
+  }
+
+  function isArray(x) { return Object.prototype.toString.call(x) === '[object Array]'; }
+
+  function clone(o) {
+    var out = {}, k;
+    for (k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) { out[k] = o[k]; } }
+    return out;
+  }
+
+  /* ------------------------------------------------------------ defaults */
+
+  function defaultChannels() {
+    return {
+      dtc: {
+        name: 'DTC store',
+        monthlyUnits: 240,
+        price: 32.00,
+        shippingCharged: 4.00,
+        feePct: 2.9,
+        feeFixed: 0.30,
+        adPct: 18,
+        pickPack: 1.60,
+        outboundShipping: 5.20,
+        storagePerUnitMonth: 0.08,
+        storageMonths: 1.5,
+        returnRatePct: 6,
+        returnHandling: 6.50,
+        restockRecoveryPct: 80,
+        damageAllowancePct: 1.0,
+        settlementDays: 2
+      },
+      amazon: {
+        name: 'Amazon FBA',
+        monthlyUnits: 210,
+        price: 34.99,
+        shippingCharged: 0,
+        feePct: 15,
+        feeFixed: 0,
+        adPct: 10,
+        pickPack: 4.75,
+        outboundShipping: 0,
+        storagePerUnitMonth: 0.10,
+        storageMonths: 2,
+        returnRatePct: 8,
+        returnHandling: 4.20,
+        restockRecoveryPct: 70,
+        damageAllowancePct: 1.5,
+        settlementDays: 14
+      },
+      b2b: {
+        name: 'Wholesale B2B',
+        monthlyUnits: 150,
+        price: 19.00,
+        shippingCharged: 0,
+        feePct: 1.0,
+        feeFixed: 0,
+        adPct: 0,
+        pickPack: 0.65,
+        outboundShipping: 0,
+        storagePerUnitMonth: 0.08,
+        storageMonths: 3,
+        returnRatePct: 2,
+        returnHandling: 2.00,
+        restockRecoveryPct: 90,
+        damageAllowancePct: 0.5,
+        settlementDays: 45
+      }
+    };
+  }
+
+  function defaultConfig() {
+    return {
+      name: 'Harbor & Pine',
+      daysPerMonth: 30,
+      orderQty: 1800,
+      overheadMonthly: 3800,
+      targetMonthlyProfit: 3000,
+      /* product */
+      unitPrice: 7.40,
+      unitsPerCarton: 12,
+      cartonWeightKg: 13.5,
+      cartonCbm: 0.075,
+      dutyRatePct: 7.5,
+      insuranceRatePct: 0.4,
+      /* freight */
+      freightMode: 'lcl',
+      freightUpliftPct: 0,
+      lclRatePerCbm: 92,
+      lclMinCbm: 1,
+      fclRatePerContainer: 2400,
+      fclCapacityCbm: 28,
+      airRatePerKg: 5.2,
+      airVolumetricFactor: 167,
+      originCharges: 160,
+      destinationCharges: 215,
+      brokerage: 110,
+      inlandTransport: 240,
+      /* timing */
+      productionDays: 25,
+      transitDays: 30,
+      customsDays: 4,
+      inboundDays: 3,
+      depositPct: 30,
+      balanceDueAfterShipmentDays: 30,
+      channels: defaultChannels()
+    };
+  }
+
+  /* --------------------------------------------------------- normalising */
+
+  function normChannel(o, fallback) {
+    o = o || {};
+    var d = fallback || defaultChannels().dtc;
+    return {
+      name: String(pick(o, 'name', d.name)),
+      monthlyUnits: Math.max(0, nn(o, 'monthlyUnits', d.monthlyUnits)),
+      price: Math.max(0, nn(o, 'price', d.price)),
+      shippingCharged: Math.max(0, nn(o, 'shippingCharged', d.shippingCharged)),
+      feePct: clamp(nn(o, 'feePct', d.feePct), 0, 100),
+      feeFixed: Math.max(0, nn(o, 'feeFixed', d.feeFixed)),
+      adPct: clamp(nn(o, 'adPct', d.adPct), 0, 100),
+      pickPack: Math.max(0, nn(o, 'pickPack', d.pickPack)),
+      outboundShipping: Math.max(0, nn(o, 'outboundShipping', d.outboundShipping)),
+      storagePerUnitMonth: Math.max(0, nn(o, 'storagePerUnitMonth', d.storagePerUnitMonth)),
+      storageMonths: clamp(nn(o, 'storageMonths', d.storageMonths), 0, 36),
+      returnRatePct: clamp(nn(o, 'returnRatePct', d.returnRatePct), 0, 100),
+      returnHandling: Math.max(0, nn(o, 'returnHandling', d.returnHandling)),
+      restockRecoveryPct: clamp(nn(o, 'restockRecoveryPct', d.restockRecoveryPct), 0, 100),
+      damageAllowancePct: clamp(nn(o, 'damageAllowancePct', d.damageAllowancePct), 0, 100),
+      settlementDays: clamp(nn(o, 'settlementDays', d.settlementDays), 0, 365)
+    };
+  }
+
+  function normalize(cfg) {
+    cfg = cfg || {};
+    var d = defaultConfig();
+    var mode = String(pick(cfg, 'freightMode', d.freightMode)).toLowerCase();
+    if (mode !== 'lcl' && mode !== 'fcl' && mode !== 'air') { mode = 'lcl'; }
+    var chIn = cfg.channels || {};
+    var chDef = defaultChannels();
+    var channels = {};
+    for (var i = 0; i < CHANNEL_KEYS.length; i++) {
+      var k = CHANNEL_KEYS[i];
+      channels[k] = normChannel(chIn[k], chDef[k]);
+    }
+    return {
+      name: String(pick(cfg, 'name', d.name)),
+      daysPerMonth: clamp(nn(cfg, 'daysPerMonth', d.daysPerMonth), 1, 31),
+      orderQty: Math.max(1, nn(cfg, 'orderQty', d.orderQty)),
+      overheadMonthly: Math.max(0, nn(cfg, 'overheadMonthly', d.overheadMonthly)),
+      targetMonthlyProfit: nn(cfg, 'targetMonthlyProfit', d.targetMonthlyProfit),
+      unitPrice: Math.max(0, nn(cfg, 'unitPrice', d.unitPrice)),
+      unitsPerCarton: Math.max(1, nn(cfg, 'unitsPerCarton', d.unitsPerCarton)),
+      cartonWeightKg: Math.max(0, nn(cfg, 'cartonWeightKg', d.cartonWeightKg)),
+      cartonCbm: Math.max(0, nn(cfg, 'cartonCbm', d.cartonCbm)),
+      dutyRatePct: clamp(nn(cfg, 'dutyRatePct', d.dutyRatePct), 0, 100),
+      insuranceRatePct: clamp(nn(cfg, 'insuranceRatePct', d.insuranceRatePct), 0, 100),
+      freightMode: mode,
+      freightUpliftPct: clamp(nn(cfg, 'freightUpliftPct', d.freightUpliftPct), 0, 500),
+      lclRatePerCbm: Math.max(0, nn(cfg, 'lclRatePerCbm', d.lclRatePerCbm)),
+      lclMinCbm: Math.max(0, nn(cfg, 'lclMinCbm', d.lclMinCbm)),
+      fclRatePerContainer: Math.max(0, nn(cfg, 'fclRatePerContainer', d.fclRatePerContainer)),
+      fclCapacityCbm: Math.max(0.1, nn(cfg, 'fclCapacityCbm', d.fclCapacityCbm)),
+      airRatePerKg: Math.max(0, nn(cfg, 'airRatePerKg', d.airRatePerKg)),
+      airVolumetricFactor: Math.max(0, nn(cfg, 'airVolumetricFactor', d.airVolumetricFactor)),
+      originCharges: Math.max(0, nn(cfg, 'originCharges', d.originCharges)),
+      destinationCharges: Math.max(0, nn(cfg, 'destinationCharges', d.destinationCharges)),
+      brokerage: Math.max(0, nn(cfg, 'brokerage', d.brokerage)),
+      inlandTransport: Math.max(0, nn(cfg, 'inlandTransport', d.inlandTransport)),
+      productionDays: clamp(nn(cfg, 'productionDays', d.productionDays), 0, 365),
+      transitDays: clamp(nn(cfg, 'transitDays', d.transitDays), 0, 365),
+      customsDays: clamp(nn(cfg, 'customsDays', d.customsDays), 0, 365),
+      inboundDays: clamp(nn(cfg, 'inboundDays', d.inboundDays), 0, 90),
+      depositPct: clamp(nn(cfg, 'depositPct', d.depositPct), 0, 100),
+      balanceDueAfterShipmentDays: clamp(nn(cfg, 'balanceDueAfterShipmentDays', d.balanceDueAfterShipmentDays), 0, 365),
+      channels: channels
+    };
+  }
+
+  function sampleConfig() { return normalize(defaultConfig()); }
+
+  function rawConfig(cfg) {
+    var c = normalize(cfg);
+    return {
+      name: c.name, daysPerMonth: c.daysPerMonth, orderQty: c.orderQty,
+      overheadMonthly: c.overheadMonthly, targetMonthlyProfit: c.targetMonthlyProfit,
+      unitPrice: c.unitPrice, unitsPerCarton: c.unitsPerCarton, cartonWeightKg: c.cartonWeightKg,
+      cartonCbm: c.cartonCbm, dutyRatePct: c.dutyRatePct, insuranceRatePct: c.insuranceRatePct,
+      freightMode: c.freightMode, freightUpliftPct: c.freightUpliftPct,
+      lclRatePerCbm: c.lclRatePerCbm, lclMinCbm: c.lclMinCbm,
+      fclRatePerContainer: c.fclRatePerContainer, fclCapacityCbm: c.fclCapacityCbm,
+      airRatePerKg: c.airRatePerKg, airVolumetricFactor: c.airVolumetricFactor,
+      originCharges: c.originCharges, destinationCharges: c.destinationCharges,
+      brokerage: c.brokerage, inlandTransport: c.inlandTransport,
+      productionDays: c.productionDays, transitDays: c.transitDays,
+      customsDays: c.customsDays, inboundDays: c.inboundDays,
+      depositPct: c.depositPct, balanceDueAfterShipmentDays: c.balanceDueAfterShipmentDays,
+      channels: {
+        dtc: clone(c.channels.dtc), amazon: clone(c.channels.amazon), b2b: clone(c.channels.b2b)
+      }
+    };
+  }
+
+  /* ------------------------------------------------------------ landing */
+
+  function landing(cfg) {
+    var c = normalize(cfg);
+    var qty = c.orderQty;
+    var cartons = Math.ceil(qty / c.unitsPerCarton);
+    var totalCbm = cartons * c.cartonCbm;
+    var totalWeightKg = cartons * c.cartonWeightKg;
+    var volumetricKg = totalCbm * c.airVolumetricFactor;
+    var chargeableWeightKg = Math.max(totalWeightKg, volumetricKg);
+    var goodsTotal = c.unitPrice * qty;
+
+    var containers = null;
+    var mainFreightBase;
+    if (c.freightMode === 'fcl') {
+      containers = Math.max(1, Math.ceil(totalCbm / c.fclCapacityCbm));
+      mainFreightBase = containers * c.fclRatePerContainer;
+    } else if (c.freightMode === 'air') {
+      mainFreightBase = chargeableWeightKg * c.airRatePerKg;
+    } else {
+      mainFreightBase = Math.max(totalCbm, c.lclMinCbm) * c.lclRatePerCbm;
+    }
+    var mainFreightTotal = mainFreightBase * (1 + c.freightUpliftPct / 100);
+    var insuranceTotal = (goodsTotal + mainFreightTotal) * c.insuranceRatePct / 100;
+    var customsValueTotal = goodsTotal + mainFreightTotal + insuranceTotal;
+    var dutyTotal = customsValueTotal * c.dutyRatePct / 100;
+    var originTotal = c.originCharges;
+    var destinationTotal = c.destinationCharges;
+    var brokerageTotal = c.brokerage;
+    var inlandTotal = c.inlandTransport;
+
+    var logisticsTotal = originTotal + mainFreightTotal + insuranceTotal + dutyTotal +
+      destinationTotal + brokerageTotal + inlandTotal;
+    var totalImportCost = goodsTotal + logisticsTotal;
+    var landedPerUnit = totalImportCost / qty;
+
+    function perUnit(x) { return x / qty; }
+
+    var breakdown = [
+      { key: 'goods', label: 'Goods (EXW)', perUnit: perUnit(goodsTotal), total: goodsTotal },
+      { key: 'mainFreight', label: 'Main freight', perUnit: perUnit(mainFreightTotal), total: mainFreightTotal },
+      { key: 'origin', label: 'Origin charges', perUnit: perUnit(originTotal), total: originTotal },
+      { key: 'insurance', label: 'Insurance', perUnit: perUnit(insuranceTotal), total: insuranceTotal },
+      { key: 'duty', label: 'Duty', perUnit: perUnit(dutyTotal), total: dutyTotal },
+      { key: 'destination', label: 'Destination port charges', perUnit: perUnit(destinationTotal), total: destinationTotal },
+      { key: 'brokerage', label: 'Customs brokerage', perUnit: perUnit(brokerageTotal), total: brokerageTotal },
+      { key: 'inland', label: 'Inland transport', perUnit: perUnit(inlandTotal), total: inlandTotal }
+    ];
+    for (var i = 0; i < breakdown.length; i++) {
+      breakdown[i].sharePct = landedPerUnit > 0 ? breakdown[i].perUnit / landedPerUnit * 100 : 0;
+    }
+
+    return {
+      orderQty: qty,
+      unitPrice: c.unitPrice,
+      goodsTotal: goodsTotal,
+      goodsPerUnit: perUnit(goodsTotal),
+      cartons: cartons,
+      totalCbm: totalCbm,
+      totalWeightKg: totalWeightKg,
+      volumetricKg: volumetricKg,
+      chargeableWeightKg: chargeableWeightKg,
+      freightMode: c.freightMode,
+      freightUpliftPct: c.freightUpliftPct,
+      containers: containers,
+      mainFreightBase: mainFreightBase,
+      mainFreightTotal: mainFreightTotal,
+      mainFreightPerUnit: perUnit(mainFreightTotal),
+      originTotal: originTotal, originPerUnit: perUnit(originTotal),
+      destinationTotal: destinationTotal, destinationPerUnit: perUnit(destinationTotal),
+      brokerageTotal: brokerageTotal, brokeragePerUnit: perUnit(brokerageTotal),
+      inlandTotal: inlandTotal, inlandPerUnit: perUnit(inlandTotal),
+      insuranceTotal: insuranceTotal, insurancePerUnit: perUnit(insuranceTotal),
+      customsValueTotal: customsValueTotal,
+      dutyRatePct: c.dutyRatePct,
+      dutyTotal: dutyTotal, dutyPerUnit: perUnit(dutyTotal),
+      logisticsTotal: logisticsTotal,
+      logisticsPerUnit: perUnit(logisticsTotal),
+      totalImportCost: totalImportCost,
+      landedPerUnit: landedPerUnit,
+      upliftPerUnit: landedPerUnit - perUnit(goodsTotal),
+      upliftPct: c.unitPrice > 0 ? (landedPerUnit / c.unitPrice - 1) * 100 : null,
+      logisticsSharePct: landedPerUnit > 0 ? perUnit(logisticsTotal) / landedPerUnit * 100 : 0,
+      dutyEffectivePct: goodsTotal > 0 ? dutyTotal / goodsTotal * 100 : null,
+      breakdown: breakdown
+    };
+  }
+
+  /* ----------------------------------------------------------- channels */
+
+  function econFor(c, key, L) {
+    var ch = c.channels[key];
+    var r = ch.returnRatePct / 100;
+    var rec = ch.restockRecoveryPct / 100;
+    var dmg = ch.damageAllowancePct / 100;
+
+    var grossRevenue = ch.price + ch.shippingCharged;
+    var refunds = ch.price * r;
+    var netRevenue = grossRevenue - refunds;
+    var commission = ch.price * ch.feePct / 100 + ch.feeFixed;
+    var adSpend = ch.price * ch.adPct / 100;
+    var fulfillment = ch.pickPack + ch.outboundShipping;
+    var storage = ch.storagePerUnitMonth * ch.storageMonths;
+    var damageAllowance = grossRevenue * dmg;
+    var returnsHandling = r * ch.returnHandling;
+    var returnRecovery = L.landedPerUnit * r * rec;
+    var landedEffective = L.landedPerUnit - returnRecovery;
+    var variableCosts = commission + adSpend + fulfillment + storage + damageAllowance +
+      returnsHandling + landedEffective;
+    var contribution = netRevenue - variableCosts;
+
+    return {
+      key: key,
+      name: ch.name,
+      monthlyUnits: ch.monthlyUnits,
+      price: ch.price,
+      shippingCharged: ch.shippingCharged,
+      grossRevenue: grossRevenue,
+      refunds: refunds,
+      netRevenue: netRevenue,
+      commission: commission,
+      adSpend: adSpend,
+      fulfillment: fulfillment,
+      pickPack: ch.pickPack,
+      outboundShipping: ch.outboundShipping,
+      storage: storage,
+      storagePerUnitMonth: ch.storagePerUnitMonth,
+      storageMonths: ch.storageMonths,
+      damageAllowance: damageAllowance,
+      returnsHandling: returnsHandling,
+      returnRecovery: returnRecovery,
+      landedEffective: landedEffective,
+      landedPerUnit: L.landedPerUnit,
+      variableCosts: variableCosts,
+      contribution: contribution,
+      contributionMarginPct: netRevenue > 0 ? contribution / netRevenue * 100 : null,
+      feePct: ch.feePct,
+      feeFixed: ch.feeFixed,
+      adPct: ch.adPct,
+      returnRatePct: ch.returnRatePct,
+      returnHandling: ch.returnHandling,
+      restockRecoveryPct: ch.restockRecoveryPct,
+      damageAllowancePct: ch.damageAllowancePct,
+      settlementDays: ch.settlementDays,
+      cashProceedsPerUnit: netRevenue - commission
+    };
+  }
+
+  function channels(cfg) {
+    var c = normalize(cfg);
+    var L = landing(c);
+    var out = {};
+    for (var i = 0; i < CHANNEL_KEYS.length; i++) {
+      out[CHANNEL_KEYS[i]] = econFor(c, CHANNEL_KEYS[i], L);
+    }
+    return out;
+  }
+
+  /* --------------------------------------------------------------- month */
+
+  function month(cfg) {
+    var c = normalize(cfg);
+    var L = landing(c);
+    var ch = {};
+    var totalUnits = 0, i, k;
+    for (i = 0; i < CHANNEL_KEYS.length; i++) {
+      k = CHANNEL_KEYS[i];
+      ch[k] = econFor(c, k, L);
+      totalUnits += c.channels[k].monthlyUnits;
+    }
+
+    function sum(field) {
+      var t = 0;
+      for (var j = 0; j < CHANNEL_KEYS.length; j++) {
+        t += c.channels[CHANNEL_KEYS[j]].monthlyUnits * ch[CHANNEL_KEYS[j]][field];
+      }
+      return t;
+    }
+
+    var grossRevenue = sum('grossRevenue');
+    var refunds = sum('refunds');
+    var netRevenue = sum('netRevenue');
+    var commission = sum('commission');
+    var adSpend = sum('adSpend');
+    var fulfillment = sum('fulfillment');
+    var storage = sum('storage');
+    var damageAllowance = sum('damageAllowance');
+    var returnsHandling = sum('returnsHandling');
+    var landedCost = sum('landedEffective');
+    var variableCosts = commission + adSpend + fulfillment + storage + damageAllowance +
+      returnsHandling + landedCost;
+    var contribution = netRevenue - variableCosts;
+    var overhead = c.overheadMonthly;
+    var profit = contribution - overhead;
+    var weightedSettlementDays = null;
+    if (totalUnits > 0) {
+      weightedSettlementDays = 0;
+      for (i = 0; i < CHANNEL_KEYS.length; i++) {
+        k = CHANNEL_KEYS[i];
+        weightedSettlementDays += c.channels[k].monthlyUnits * c.channels[k].settlementDays / totalUnits;
+      }
+    }
+
+    var mix = {};
+    for (i = 0; i < CHANNEL_KEYS.length; i++) {
+      k = CHANNEL_KEYS[i];
+      mix[k] = {
+        units: c.channels[k].monthlyUnits,
+        unitSharePct: totalUnits > 0 ? c.channels[k].monthlyUnits / totalUnits * 100 : 0,
+        revenue: c.channels[k].monthlyUnits * ch[k].grossRevenue,
+        revenueSharePct: grossRevenue > 0 ? c.channels[k].monthlyUnits * ch[k].grossRevenue / grossRevenue * 100 : 0,
+        contribution: c.channels[k].monthlyUnits * ch[k].contribution,
+        contributionSharePct: contribution !== 0 ? c.channels[k].monthlyUnits * ch[k].contribution / contribution * 100 : 0
+      };
+    }
+
+    return {
+      channels: ch,
+      totalUnits: totalUnits,
+      mix: mix,
+      grossRevenue: grossRevenue,
+      refunds: refunds,
+      netRevenue: netRevenue,
+      commission: commission,
+      adSpend: adSpend,
+      fulfillment: fulfillment,
+      storage: storage,
+      damageAllowance: damageAllowance,
+      returnsHandling: returnsHandling,
+      landedCost: landedCost,
+      variableCosts: variableCosts,
+      contribution: contribution,
+      contributionPerUnit: totalUnits > 0 ? contribution / totalUnits : null,
+      contributionMarginPct: netRevenue > 0 ? contribution / netRevenue * 100 : null,
+      overhead: overhead,
+      profit: profit,
+      profitPerUnit: totalUnits > 0 ? profit / totalUnits : null,
+      profitMarginPct: grossRevenue > 0 ? profit / grossRevenue * 100 : null,
+      weightedSettlementDays: weightedSettlementDays,
+      /* quick shares for the P&L view */
+      refundPctOfGross: grossRevenue > 0 ? refunds / grossRevenue * 100 : 0,
+      commissionPctOfGross: grossRevenue > 0 ? commission / grossRevenue * 100 : 0,
+      adPctOfGross: grossRevenue > 0 ? adSpend / grossRevenue * 100 : 0,
+      landedPctOfGross: grossRevenue > 0 ? landedCost / grossRevenue * 100 : 0,
+      fulfillmentPctOfGross: grossRevenue > 0 ? fulfillment / grossRevenue * 100 : 0,
+      storagePctOfGross: grossRevenue > 0 ? storage / grossRevenue * 100 : 0,
+      returnsPctOfGross: grossRevenue > 0 ? (returnsHandling + damageAllowance) / grossRevenue * 100 : 0,
+      overheadPctOfGross: grossRevenue > 0 ? overhead / grossRevenue * 100 : 0
+    };
+  }
+
+  /* ---------------------------------------------------------------- cash */
+
+  function cash(cfg) {
+    var c = normalize(cfg);
+    var L = landing(c);
+    var M = month(c);
+    var totalUnits = M.totalUnits;
+    var leadTimeDays = c.productionDays + c.transitDays + c.customsDays + c.inboundDays;
+    var balanceDay = c.productionDays + c.balanceDueAfterShipmentDays;
+    var sellThroughDays = totalUnits > 0 ? c.orderQty / totalUnits * c.daysPerMonth : null;
+
+    var depositAmount = L.goodsTotal * c.depositPct / 100;
+    var balanceAmount = L.goodsTotal - depositAmount;
+    var importCharges = L.totalImportCost - L.goodsTotal;
+    var totalOrderLanded = L.totalImportCost;
+
+    /* cash the order brings back after refunds and marketplace/payment fees */
+    var orderCashProceeds = 0;
+    if (totalUnits > 0) {
+      for (var i = 0; i < CHANNEL_KEYS.length; i++) {
+        var k = CHANNEL_KEYS[i];
+        var unitsFromOrder = c.orderQty * c.channels[k].monthlyUnits / totalUnits;
+        orderCashProceeds += unitsFromOrder * M.channels[k].cashProceedsPerUnit;
+      }
+    }
+    var settledDays = M.weightedSettlementDays || 0;
+    var inflowStartDay = leadTimeDays + settledDays;
+    var inflowRatePerDay = (sellThroughDays !== null && sellThroughDays > 0 && orderCashProceeds > 0)
+      ? orderCashProceeds / sellThroughDays : null;
+    var avgSaleDay = sellThroughDays !== null ? leadTimeDays + sellThroughDays / 2 : null;
+
+    function inflowAt(day) {
+      if (inflowRatePerDay === null || sellThroughDays === null || day <= inflowStartDay) { return 0; }
+      var soldDays = Math.min(day - inflowStartDay, sellThroughDays);
+      return soldDays * inflowRatePerDay;
+    }
+
+    function outflowAt(day) {
+      var out = 0;
+      if (day >= 0) { out += depositAmount; }
+      if (day >= balanceDay) { out += balanceAmount; }
+      if (day >= leadTimeDays) { out += importCharges; }
+      return out;
+    }
+
+    var cashRecoveryDays = null;
+    if (inflowRatePerDay !== null && orderCashProceeds >= totalOrderLanded && inflowRatePerDay > 0) {
+      cashRecoveryDays = inflowStartDay + totalOrderLanded / inflowRatePerDay;
+    }
+
+    var cands = [0, Math.max(0, balanceDay), leadTimeDays];
+    var peakCashTied = 0;
+    for (var j = 0; j < cands.length; j++) {
+      var t = cands[j];
+      var tied = outflowAt(t) - inflowAt(t);
+      if (tied > peakCashTied) { peakCashTied = tied; }
+    }
+
+    return {
+      orderQty: c.orderQty,
+      monthlyUnits: totalUnits,
+      sellThroughDays: sellThroughDays,
+      orderCoverMonths: sellThroughDays !== null && c.daysPerMonth > 0 ? sellThroughDays / c.daysPerMonth : null,
+      productionDays: c.productionDays,
+      transitDays: c.transitDays,
+      customsDays: c.customsDays,
+      inboundDays: c.inboundDays,
+      leadTimeDays: leadTimeDays,
+      balanceDay: balanceDay,
+      depositPct: c.depositPct,
+      depositAmount: depositAmount,
+      balanceAmount: balanceAmount,
+      importCharges: importCharges,
+      totalOrderLanded: totalOrderLanded,
+      weightedSettlementDays: settledDays,
+      inflowStartDay: inflowStartDay,
+      inflowRatePerDay: inflowRatePerDay,
+      orderCashProceeds: orderCashProceeds,
+      avgSaleDay: avgSaleDay,
+      cashRecoveryDays: cashRecoveryDays,
+      peakCashTied: peakCashTied,
+      cashTiedPerUnit: peakCashTied / c.orderQty,
+      ordersPerYear: sellThroughDays !== null && sellThroughDays > 0 ? 365 / sellThroughDays : null,
+      recoveryVsLead: cashRecoveryDays !== null ? cashRecoveryDays - leadTimeDays : null,
+      proceedsCoverLanded: orderCashProceeds >= totalOrderLanded
+    };
+  }
+
+  /* ----------------------------------------------------------- scenarios */
+
+  function scenarioDefs() {
+    return [
+      { key: 'base', label: 'As entered', note: 'The order and month you typed.' },
+      { key: 'fx-up-5', label: 'Supplier currency +5%',
+        note: 'The supplier currency appreciates 5%: the goods cost 5% more, freight and duty follow through CIF.',
+        patch: function (c) { return { unitPrice: c.unitPrice * 1.05 }; } },
+      { key: 'fx-up-10', label: 'Supplier currency +10%',
+        note: 'A ten-percent move in the supplier currency, on the same freight rates.',
+        patch: function (c) { return { unitPrice: c.unitPrice * 1.10 }; } },
+      { key: 'freight-up-30', label: 'Freight +30%',
+        note: 'A rate increase or a peak-season surcharge on the main freight leg.',
+        patch: function (c) { return { freightUpliftPct: c.freightUpliftPct + 30 }; } },
+      { key: 'freight-up-50', label: 'Freight +50%',
+        note: 'A capacity crunch like the ones that arrive every two or three years.',
+        patch: function (c) { return { freightUpliftPct: c.freightUpliftPct + 50 }; } },
+      { key: 'duty-up-5p', label: 'Duty +5 points',
+        note: 'A tariff change lifts the duty rate by five percentage points on the CIF value.',
+        patch: function (c) { return { dutyRatePct: Math.min(100, c.dutyRatePct + 5) }; } },
+      { key: 'duty-up-10p', label: 'Duty +10 points',
+        note: 'A larger tariff change: ten points on the same CIF value.',
+        patch: function (c) { return { dutyRatePct: Math.min(100, c.dutyRatePct + 10) }; } },
+      { key: 'lead-up-14', label: 'Transit +14 days',
+        note: 'A port backlog or a rolled sailing adds two weeks; P&L unchanged, cash locked longer.',
+        patch: function (c) { return { transitDays: c.transitDays + 14 }; } }
+    ];
+  }
+
+  function scenarioMetrics(cfg) {
+    var L = landing(cfg);
+    var M = month(cfg);
+    var K = cash(cfg);
+    return {
+      landedPerUnit: L.landedPerUnit,
+      totalImportCost: L.totalImportCost,
+      dutyTotal: L.dutyTotal,
+      mainFreightTotal: L.mainFreightTotal,
+      grossRevenue: M.grossRevenue,
+      netRevenue: M.netRevenue,
+      contribution: M.contribution,
+      contributionMarginPct: M.contributionMarginPct,
+      profit: M.profit,
+      profitMarginPct: M.profitMarginPct,
+      cashRecoveryDays: K.cashRecoveryDays,
+      peakCashTied: K.peakCashTied,
+      leadTimeDays: K.leadTimeDays
+    };
+  }
+
+  function scenarios(cfg) {
+    var c = normalize(cfg);
+    var raw = rawConfig(c);
+    var defs = scenarioDefs();
+    var base = scenarioMetrics(raw);
+    var rows = [];
+    for (var i = 0; i < defs.length; i++) {
+      var def = defs[i];
+      var patch = def.patch ? def.patch(raw) : {};
+      var merged = {};
+      var k;
+      for (k in raw) { if (Object.prototype.hasOwnProperty.call(raw, k)) { merged[k] = raw[k]; } }
+      for (k in patch) { if (Object.prototype.hasOwnProperty.call(patch, k)) { merged[k] = patch[k]; } }
+      var m = scenarioMetrics(merged);
+      rows.push({
+        key: def.key,
+        label: def.label,
+        note: def.note,
+        metrics: m,
+        deltaProfit: m.profit - base.profit,
+        deltaProfitAnnual: (m.profit - base.profit) * 12,
+        deltaContribution: m.contribution - base.contribution,
+        deltaLanded: m.landedPerUnit - base.landedPerUnit,
+        deltaDuty: m.dutyTotal - base.dutyTotal,
+        deltaCashRecovery: (m.cashRecoveryDays !== null && base.cashRecoveryDays !== null)
+          ? m.cashRecoveryDays - base.cashRecoveryDays : null,
+        deltaPeakCash: m.peakCashTied - base.peakCashTied
+      });
+    }
+    return { base: base, rows: rows };
+  }
+
+  /* -------------------------------------------------------------- levers */
+
+  function landedAtPrice(c, price) {
+    var raw = rawConfig(c);
+    raw.unitPrice = price;
+    return landing(raw).landedPerUnit;
+  }
+
+  function profitAtPrice(c, price) {
+    var raw = rawConfig(c);
+    raw.unitPrice = price;
+    return month(raw).profit;
+  }
+
+  function levers(cfg) {
+    var c = normalize(cfg);
+    var L = landing(c);
+    var M = month(c);
+    var out = { channels: {}, portfolio: {} };
+
+    for (var i = 0; i < CHANNEL_KEYS.length; i++) {
+      var k = CHANNEL_KEYS[i];
+      var ch = c.channels[k];
+      var e = M.channels[k];
+      var r = ch.returnRatePct / 100;
+      var rec = ch.restockRecoveryPct / 100;
+      var d = ch.damageAllowancePct / 100;
+
+      /* price at which the channel's contribution is exactly zero */
+      var denom = (1 - r) - (ch.feePct + ch.adPct + ch.damageAllowancePct) / 100;
+      var numerator = ch.feeFixed + ch.pickPack + ch.outboundShipping +
+        ch.storagePerUnitMonth * ch.storageMonths + r * ch.returnHandling +
+        L.landedPerUnit * (1 - r * rec) -
+        ch.shippingCharged * (1 - d);
+      var breakEvenPrice = denom > 1e-9 ? Math.max(0, numerator / denom) : null;
+
+      /* the landed cost at which this channel's contribution is zero */
+      var fixedBeforeLanded = e.netRevenue - e.commission - e.adSpend - e.fulfillment -
+        e.storage - e.damageAllowance - e.returnsHandling;
+      var maxLandedCost = (1 - r * rec) > 1e-9 ? fixedBeforeLanded / (1 - r * rec) : null;
+      var maxExwPrice = null;
+      if (maxLandedCost !== null) {
+        var slope = landedAtPrice(c, c.unitPrice + 1) - landedAtPrice(c, c.unitPrice);
+        if (slope > 1e-9) {
+          maxExwPrice = c.unitPrice + (maxLandedCost - L.landedPerUnit) / slope;
+        }
+      }
+
+      out.channels[k] = {
+        price: ch.price,
+        breakEvenPrice: breakEvenPrice,
+        priceHeadroomPct: (breakEvenPrice !== null && ch.price > 0) ? (ch.price - breakEvenPrice) / ch.price * 100 : null,
+        breakEvenPriceChangePct: (breakEvenPrice !== null && ch.price > 0) ? (breakEvenPrice / ch.price - 1) * 100 : null,
+        maxLandedCost: maxLandedCost,
+        maxExwPrice: maxExwPrice,
+        exwChangePct: (maxExwPrice !== null && c.unitPrice > 0) ? (maxExwPrice / c.unitPrice - 1) * 100 : null,
+        exwGap: maxExwPrice !== null ? maxExwPrice - c.unitPrice : null,
+        contribution: e.contribution
+      };
+    }
+
+    var profitSlope = profitAtPrice(c, c.unitPrice + 1) - profitAtPrice(c, c.unitPrice);
+    var maxExwProfitZero = null;
+    var maxExwForTarget = null;
+    if (profitSlope < -1e-9) {
+      maxExwProfitZero = c.unitPrice + (0 - M.profit) / profitSlope;
+      maxExwForTarget = c.unitPrice + (c.targetMonthlyProfit - M.profit) / profitSlope;
+    }
+    out.portfolio = {
+      unitPrice: c.unitPrice,
+      profit: M.profit,
+      targetMonthlyProfit: c.targetMonthlyProfit,
+      gap: c.targetMonthlyProfit - M.profit,
+      profitPerDollarOfExw: profitSlope,
+      maxExwPrice: maxExwProfitZero,
+      maxExwChangePct: (maxExwProfitZero !== null && c.unitPrice > 0) ? (maxExwProfitZero / c.unitPrice - 1) * 100 : null,
+      maxExwForTargetProfit: maxExwForTarget,
+      maxExwForTargetChangePct: (maxExwForTarget !== null && c.unitPrice > 0) ? (maxExwForTarget / c.unitPrice - 1) * 100 : null
+    };
+    return out;
+  }
+
+  /* ------------------------------------------------------------ warnings */
+
+  function warnings(cfg) {
+    var c = normalize(cfg);
+    var L = landing(c);
+    var M = month(c);
+    var K = cash(c);
+    var S = scenarios(c);
+    var Lv = levers(c);
+    var out = [];
+    var byKey = {};
+    for (var i = 0; i < S.rows.length; i++) { byKey[S.rows[i].key] = S.rows[i]; }
+    var dtc = M.channels.dtc, amz = M.channels.amazon, b2b = M.channels.b2b;
+
+    if (c.unitPrice > 0) {
+      out.push({ level: 'info', text: 'A ' + fmtUSD(c.unitPrice, 2) + ' factory price lands at ' + fmtUSD(L.landedPerUnit, 2) +
+        ' a unit — ' + fmtUSD(L.upliftPerUnit, 2) + ' (' + fmtPct(L.upliftPct, 1) + ') of freight, duty, insurance and handling on top. ' +
+        'Duty is ' + fmtUSD(L.dutyPerUnit, 2) + ' a unit (' + fmtPct(L.dutyEffectivePct, 1) + ' of the goods price).' });
+    }
+
+    var best = null, worst = null, k;
+    for (var j = 0; j < CHANNEL_KEYS.length; j++) {
+      k = CHANNEL_KEYS[j];
+      var e = M.channels[k];
+      if (e.monthlyUnits <= 0) { continue; }
+      if (best === null || e.contribution > best.contribution) { best = e; }
+      if (worst === null || e.contribution < worst.contribution) { worst = e; }
+    }
+    if (best && worst) {
+      out.push({ level: worst.contribution < 0 ? 'warn' : 'info',
+        text: 'Highest contribution a unit is ' + best.name + ' at ' + fmtUSD(best.contribution, 2) + ' (' +
+          fmtPct(best.contributionMarginPct, 1) + ' of net revenue); ' + worst.name + ' leaves ' +
+          fmtUSD(worst.contribution, 2) + ' (' + fmtPct(worst.contributionMarginPct, 1) + ').' });
+    }
+
+    if (M.profit < 0) {
+      out.push({ level: 'warn', text: 'The month loses ' + fmtUSD(-M.profit, 0) + ': contribution is ' +
+        fmtUSD(M.contribution, 0) + ' against ' + fmtUSD(M.overhead, 0) + ' of overhead.' });
+    } else if (M.profitMarginPct !== null && M.profitMarginPct < 5) {
+      out.push({ level: 'info', text: 'Profit is ' + fmtUSD(M.profit, 0) + ', ' + fmtPct(M.profitMarginPct, 1) +
+        ' of revenue: ' + fmtUSD(M.contribution, 0) + ' of contribution is thin cover for ' +
+        fmtUSD(M.overhead, 0) + ' of overhead.' });
+    }
+
+    if (byKey['fx-up-10']) {
+      out.push({ level: byKey['fx-up-10'].deltaProfit < 0 ? 'warn' : 'info',
+        text: 'A 10% move in the supplier currency takes ' + fmtUSD(Math.abs(byKey['fx-up-10'].deltaProfit), 0) +
+          ' a month off profit (' + fmtUSD(Math.abs(byKey['fx-up-10'].deltaAnnualProfit || byKey['fx-up-10'].deltaProfit * 12), 0) +
+          ' a year); landed cost rises to ' + fmtUSD(byKey['fx-up-10'].metrics.landedPerUnit, 2) + '.' });
+    }
+    if (byKey['freight-up-50']) {
+      out.push({ level: 'info', text: 'Main freight up 50% adds ' + fmtUSD(byKey['freight-up-50'].deltaLanded, 2) +
+        ' a unit and takes ' + fmtUSD(Math.abs(byKey['freight-up-50'].deltaProfit), 0) + ' a month off profit.' });
+    }
+    if (byKey['duty-up-5p']) {
+      out.push({ level: 'info', text: 'Five extra points of duty costs ' + fmtUSD(Math.abs(byKey['duty-up-5p'].deltaProfit), 0) +
+        ' a month; ten points costs ' + fmtUSD(Math.abs(byKey['duty-up-10p'].deltaProfit), 0) + '.' });
+    }
+
+    if (K.sellThroughDays !== null) {
+      out.push({ level: 'info', text: 'One order of ' + fmtNum(c.orderQty, 0) + ' units covers ' + fmtNum(K.sellThroughDays, 0) +
+        ' days of sales (' + fmtNum(K.orderCoverMonths, 1) + ' months). Lead time is ' + fmtNum(K.leadTimeDays, 0) +
+        ' days; the deposit of ' + fmtUSD(K.depositAmount, 0) + ' leaves on day 0 and the balance of ' +
+        fmtUSD(K.balanceAmount, 0) + ' on day ' + fmtNum(K.balanceDay, 0) + '.' });
+    }
+    if (K.cashRecoveryDays !== null) {
+      out.push({ level: K.cashRecoveryDays > 120 ? 'warn' : 'info', text: 'Cash is out for ' + fmtNum(K.cashRecoveryDays, 0) +
+        ' days from the deposit to the last dollar back; the peak tied up is ' + fmtUSD(K.peakCashTied, 0) +
+        ' (' + fmtUSD(K.cashTiedPerUnit, 2) + ' a unit).' });
+    } else {
+      out.push({ level: 'warn', text: 'The order does not pay back its landed cost from the cash the channels pass on: ' +
+        fmtUSD(K.orderCashProceeds, 0) + ' in against ' + fmtUSD(K.totalOrderLanded, 0) + ' out.' });
+    }
+
+    if (Lv.portfolio.maxExwForTargetProfit !== null) {
+      out.push({ level: Lv.portfolio.maxExwForTargetProfit < c.unitPrice ? 'warn' : 'info',
+        text: 'At ' + fmtUSD(c.unitPrice, 2) + ' a unit the factory price leaves ' + fmtUSD(M.profit, 0) + ' a month. The profit target of ' +
+          fmtUSD(c.targetMonthlyProfit, 0) + ' needs the factory price at ' + fmtUSD(Lv.portfolio.maxExwForTargetProfit, 2) +
+          ' or below; at ' + fmtUSD(Lv.portfolio.maxExwPrice, 2) + ' the month breaks even.' });
+    }
+
+    if (dtc.contribution !== undefined && dtc.monthlyUnits > 0 && dtc.contribution > 0) {
+      var dtcLev = Lv.channels.dtc;
+      out.push({ level: 'info', text: 'DTC at ' + fmtUSD(dtc.price, 2) + ' can fall to ' + fmtUSD(dtcLev.breakEvenPrice, 2) +
+        ' before contribution is zero, and the factory price can rise to ' + fmtUSD(dtcLev.maxExwPrice, 2) +
+        ' (' + fmtPct(dtcLev.exwChangePct, 1) + ') before DTC stops paying.' });
+    }
+    if (amz.monthlyUnits > 0) {
+      var amzFees = amz.commission + amz.fulfillment;
+      out.push({ level: 'info', text: 'Amazon FBA keeps ' + fmtUSD(amz.contribution, 2) + ' a unit: fees and fulfilment take ' +
+        fmtUSD(amzFees, 2) + ' of the ' + fmtUSD(amz.grossRevenue, 2) + ' sale (' + fmtPct(amz.grossRevenue > 0 ? amzFees / amz.grossRevenue * 100 : 0, 1) + ').' });
+    }
+    if (b2b.monthlyUnits > 0 && b2b.settlementDays > 0) {
+      out.push({ level: 'info', text: 'Wholesale settles in ' + fmtNum(b2b.settlementDays, 0) + ' days at ' +
+        fmtUSD(b2b.price, 2) + ' a unit and still leaves ' + fmtUSD(b2b.contribution, 2) + '.' });
+    }
+
+    return out;
+  }
+
+  /* --------------------------------------------------------- formatting */
+
+  function commas(s) {
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
+  function fmtUSD(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 0 : d;
+    var neg = x < 0;
+    return (neg ? '-$' : '$') + commas(Math.abs(x).toFixed(d));
+  }
+
+  function fmtNum(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 0 : d;
+    var neg = x < 0;
+    return (neg ? '-' : '') + commas(Math.abs(x).toFixed(d));
+  }
+
+  function fmtPct(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 1 : d;
+    return fmtNum(x, d) + '%';
+  }
+
+  return {
+    VERSION: VERSION,
+    CHANNEL_KEYS: CHANNEL_KEYS,
+    defaultConfig: defaultConfig,
+    defaultChannels: defaultChannels,
+    sampleConfig: sampleConfig,
+    normalize: normalize,
+    landing: landing,
+    channels: channels,
+    month: month,
+    cash: cash,
+    scenarioDefs: scenarioDefs,
+    scenarios: scenarios,
+    levers: levers,
+    warnings: warnings,
+    round: round,
+    fmtUSD: fmtUSD,
+    fmtNum: fmtNum,
+    fmtPct: fmtPct
+  };
+})();
+
+if (typeof module !== 'undefined' && module.exports) { module.exports = LandedCost; }
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = LandedCost;
+  var state = E.defaultConfig();
+
+  var FIELDS = {
+    'f-product': [
+      ['unitPrice', 'Factory price (EXW)', 'USD / unit'],
+      ['orderQty', 'Order quantity', 'units per order'],
+      ['unitsPerCarton', 'Units per carton', ''],
+      ['cartonWeightKg', 'Carton weight', 'kg'],
+      ['cartonCbm', 'Carton volume', 'CBM'],
+      ['dutyRatePct', 'Duty rate', '% of CIF'],
+      ['insuranceRatePct', 'Insurance rate', '% of goods + freight']
+    ],
+    'f-freight': [
+      ['lclRatePerCbm', 'LCL rate', 'USD / CBM'],
+      ['lclMinCbm', 'LCL minimum', 'CBM'],
+      ['originCharges', 'Origin charges', 'USD / order'],
+      ['destinationCharges', 'Destination port', 'USD / order'],
+      ['brokerage', 'Customs brokerage', 'USD / order'],
+      ['inlandTransport', 'Inland transport', 'USD / order']
+    ],
+    'f-channels': [
+      ['dtc.monthlyUnits', 'DTC units a month', ''],
+      ['dtc.price', 'DTC price', 'USD / unit'],
+      ['dtc.shippingCharged', 'DTC shipping charged', 'USD / unit'],
+      ['dtc.feePct', 'DTC fee', '% of price'],
+      ['dtc.adPct', 'DTC advertising', '% of price'],
+      ['dtc.pickPack', 'DTC pick & pack', 'USD / unit'],
+      ['dtc.outboundShipping', 'DTC outbound shipping', 'USD / unit'],
+      ['dtc.returnRatePct', 'DTC return rate', '% of units'],
+      ['dtc.settlementDays', 'DTC settlement', 'days'],
+      ['amazon.monthlyUnits', 'Amazon units a month', ''],
+      ['amazon.price', 'Amazon price', 'USD / unit'],
+      ['amazon.feePct', 'Amazon referral fee', '% of price'],
+      ['amazon.pickPack', 'FBA fulfilment', 'USD / unit'],
+      ['amazon.adPct', 'Amazon advertising', '% of price'],
+      ['amazon.returnRatePct', 'Amazon return rate', '% of units'],
+      ['amazon.settlementDays', 'Amazon settlement', 'days'],
+      ['b2b.monthlyUnits', 'Wholesale units a month', ''],
+      ['b2b.price', 'Wholesale price', 'USD / unit'],
+      ['b2b.feePct', 'Wholesale fee', '% of price'],
+      ['b2b.pickPack', 'Wholesale pick & pack', 'USD / unit'],
+      ['b2b.returnRatePct', 'Wholesale return rate', '% of units'],
+      ['b2b.settlementDays', 'Wholesale settlement', 'days']
+    ],
+    'f-month': [
+      ['overheadMonthly', 'Overhead', 'USD / month'],
+      ['productionDays', 'Production', 'days'],
+      ['transitDays', 'Transit', 'days'],
+      ['customsDays', 'Customs clearance', 'days'],
+      ['inboundDays', 'Inbound to warehouse', 'days'],
+      ['depositPct', 'Deposit', '% at order'],
+      ['balanceDueAfterShipmentDays', 'Balance after shipment', 'days'],
+      ['daysPerMonth', 'Days a month', 'selling days']
+    ]
+  };
+
+  function el(id) { return document.getElementById(id); }
+  function usd(x, d) { return E.fmtUSD(x, d === undefined ? 0 : d); }
+  function pct(x, d) { return E.fmtPct(x, d === undefined ? 1 : d); }
+  function num(x, d) { return E.fmtNum(x, d === undefined ? 0 : d); }
+
+  function build() {
+    var keys = Object.keys(FIELDS);
+    for (var i = 0; i < keys.length; i++) {
+      var host = el(keys[i]), html = '';
+      var fields = FIELDS[keys[i]];
+      for (var j = 0; j < fields.length; j++) {
+        var f = fields[j];
+        html += '<div class="field"><label for="in-' + f[0].replace('.', '-') + '">' + f[1] + '<small>' + f[2] +
+          '</small></label><input type="number" step="any" id="in-' + f[0].replace('.', '-') + '" data-key="' + f[0] + '"></div>';
+      }
+      host.innerHTML = html;
+    }
+    var inputs = document.querySelectorAll('input[data-key]');
+    for (var k = 0; k < inputs.length; k++) {
+      inputs[k].addEventListener('input', onChange);
+    }
+  }
+
+  function readValue(key) {
+    if (key.indexOf('.') >= 0) {
+      var parts = key.split('.');
+      return state.channels[parts[0]][parts[1]];
+    }
+    return state[key];
+  }
+
+  function writeValue(key, v) {
+    if (key.indexOf('.') >= 0) {
+      var parts = key.split('.');
+      state.channels[parts[0]][parts[1]] = v;
+    } else {
+      state[key] = v;
+    }
+  }
+
+  function onChange(ev) {
+    var key = ev.target.getAttribute('data-key');
+    var v = ev.target.value === '' ? 0 : Number(ev.target.value);
+    if (!isFinite(v)) { v = 0; }
+    writeValue(key, v);
+    paint();
+  }
+
+  function fill() {
+    var inputs = document.querySelectorAll('input[data-key]');
+    for (var i = 0; i < inputs.length; i++) {
+      inputs[i].value = readValue(inputs[i].getAttribute('data-key'));
+    }
+  }
+
+  function cell(label, value, note, cls) {
+    return '<div class="cell ' + (cls || '') + '"><div class="k">' + label + '</div><div class="v">' + value +
+      '</div><div class="n">' + (note || '') + '</div></div>';
+  }
+
+  function paint() {
+    var cfg = E.normalize(state);
+    var L = E.landing(cfg), M = E.month(cfg), K = E.cash(cfg), LV = E.levers(cfg);
+    var chs = M.channels;
+
+    el('out').innerHTML =
+      cell('Landed cost / unit', usd(L.landedPerUnit, 2), 'factory ' + usd(L.unitPrice, 2) + ' · +' + pct(L.upliftPct, 1)) +
+      cell('Duty / unit', usd(L.dutyPerUnit, 2), pct(L.dutyRatePct, 1) + ' of CIF · ' + pct(L.dutyEffectivePct, 1) + ' of goods') +
+      cell('DTC contribution / unit', usd(chs.dtc.contribution, 2), pct(chs.dtc.contributionMarginPct, 1) + ' of net revenue', chs.dtc.contribution > 0 ? 'good' : 'bad') +
+      cell('Amazon FBA / unit', usd(chs.amazon.contribution, 2), pct(chs.amazon.contributionMarginPct, 1) + ' of net revenue', chs.amazon.contribution > 0 ? 'good' : 'bad') +
+      cell('Wholesale / unit', usd(chs.b2b.contribution, 2), pct(chs.b2b.contributionMarginPct, 1) + ' of net revenue', chs.b2b.contribution > 0 ? 'good' : 'bad') +
+      cell('Profit a month', usd(M.profit), pct(M.profitMarginPct, 1) + ' of revenue', M.profit < 0 ? 'bad' : 'good') +
+      cell('Cash recovery', K.cashRecoveryDays === null ? 'never' : num(K.cashRecoveryDays, 0) + ' days', 'deposit to last dollar back', K.cashRecoveryDays === null ? 'bad' : '') +
+      cell('Max factory price', usd(LV.portfolio.maxExwPrice, 2), 'month breaks even · ' + pct(LV.portfolio.maxExwChangePct, 1));
+
+    var v = el('verdict');
+    v.className = M.profit < 0 ? 'verdict warn' : 'verdict';
+    v.innerHTML = 'A <b>' + usd(L.unitPrice, 2) + '</b> factory price lands at <b>' + usd(L.landedPerUnit, 2) +
+      '</b> a unit (+' + pct(L.upliftPct, 1) + ' — ' + usd(L.upliftPerUnit, 2) + ' of freight, duty, insurance and handling). ' +
+      'Each unit sold keeps <b>' + usd(chs.dtc.contribution, 2) + '</b> on DTC, <b>' + usd(chs.amazon.contribution, 2) +
+      '</b> on Amazon FBA and <b>' + usd(chs.b2b.contribution, 2) + '</b> on wholesale. At ' + num(M.totalUnits, 0) +
+      ' units a month the month leaves <b>' + usd(M.profit, 0) + '</b> after ' + usd(M.overhead, 0) + ' of overhead; one order of ' +
+      num(cfg.orderQty, 0) + ' units ties up <b>' + usd(K.peakCashTied, 0) + '</b> for <b>' +
+      (K.cashRecoveryDays === null ? '—' : num(K.cashRecoveryDays, 0) + ' days') + '</b>.';
+
+    var body = '';
+    for (var i = 0; i < L.breakdown.length; i++) {
+      var b = L.breakdown[i];
+      body += '<tr' + (b.key === 'goods' ? ' class="total"' : '') + '><td>' + b.label + '</td><td class="num">' +
+        usd(b.perUnit, 2) + '</td><td class="num">' + usd(b.total) + '</td><td class="num">' + pct(b.sharePct, 1) + '</td></tr>';
+    }
+    el('tbl').querySelector('tbody').innerHTML = body;
+    el('tbl').querySelector('tfoot').innerHTML = '<tr><td>Landed cost</td><td class="num">' + usd(L.landedPerUnit, 2) +
+      '</td><td class="num">' + usd(L.totalImportCost) + '</td><td class="num">100.0%</td></tr>';
+
+    var names = { dtc: 'DTC store', amazon: 'Amazon FBA', b2b: 'Wholesale B2B' };
+    var b2 = '';
+    ['dtc', 'amazon', 'b2b'].forEach(function (k) {
+      var c = chs[k];
+      b2 += '<tr><td>' + names[k] + '</td><td class="num">' + usd(c.price, 2) + '</td><td class="num">' + usd(c.contribution, 2) +
+        '</td><td class="num">' + pct(c.contributionMarginPct, 1) + '</td><td class="num">' + num(c.settlementDays, 0) + 'd</td></tr>';
+    });
+    el('tbl2').querySelector('tbody').innerHTML = b2;
+    el('tbl2').querySelector('tfoot').innerHTML = '<tr><td>Monthly units ' + num(M.totalUnits, 0) + '</td><td class="num">—</td><td class="num">' +
+      usd(M.contribution / Math.max(1, M.totalUnits), 2) + ' avg</td><td class="num">' + pct(M.contributionMarginPct, 1) +
+      '</td><td class="num">' + num(M.weightedSettlementDays, 1) + 'd</td></tr>';
+
+    var b3 = '';
+    b3 += '<tr><td>Deposit</td><td class="num">0</td><td class="num">-' + usd(K.depositAmount) + '</td></tr>';
+    b3 += '<tr><td>Balance</td><td class="num">' + num(K.balanceDay, 0) + '</td><td class="num">-' + usd(K.balanceAmount) + '</td></tr>';
+    b3 += '<tr><td>Import charges at arrival</td><td class="num">' + num(K.leadTimeDays, 0) + '</td><td class="num">-' + usd(K.importCharges) + '</td></tr>';
+    b3 += '<tr><td>Average sale day</td><td class="num">' + num(K.avgSaleDay, 0) + '</td><td class="num">—</td></tr>';
+    b3 += '<tr><td>First payout</td><td class="num">' + num(K.inflowStartDay, 1) + '</td><td class="num">—</td></tr>';
+    el('tbl3').querySelector('tbody').innerHTML = b3;
+    el('tbl3').querySelector('tfoot').innerHTML = '<tr><td>Cash recovery / peak tied</td><td class="num">' +
+      (K.cashRecoveryDays === null ? '—' : num(K.cashRecoveryDays, 0)) + '</td><td class="num">' + usd(K.peakCashTied) + '</td></tr>';
+
+    window.__lcFree = { cfg: cfg, L: L, M: M, K: K, LV: LV };
+  }
+
+  function init() {
+    build();
+    fill();
+    paint();
+    window.__ready = true;
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+</body>
+</html>

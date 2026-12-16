@@ -21,6 +21,7 @@ GitHub Pages 저장소입니다. 아래 무료 도구·서비스 페이지를 �
 | AgencyPulse — 대행사 가용률·시간당 원가 | 청구가능 시간당 원가(급여+부담률·PTO), 가용률·손익분기 가용률, 리테이너 초과근무 손실, 벤치 비용 | https://gentien66.github.io/agencypulse/ | [`agencypulse/`](agencypulse/) |
 | MenuMargin — 메뉴 마진·배달 수수료 | 한 접시 원가(로스·폐기), 매장·포장·배달앱 공헌이익, 배달 파리티 가격, 하루 손익분기 판매잔수 | https://gentien66.github.io/menumargin/ | [`menumargin/`](menumargin/) |
 | AdPayback — 광고 손익분기 ROAS·CAC 회수기간 | 반품·수수료·배송·원가 반영 주문 공헌이익, 신규고객 ROAS vs 손익분기 ROAS, CAC payback, 운전자본·스케일 | https://gentien66.github.io/adpayback/ | [`adpayback/`](adpayback/) |
+| LandedCost — 착지단가·수입 채널 마진 | 공장도가에서 운임·보험·CIF 관세·통관·내륙운송을 더한 착지단가, DTC·Amazon FBA·도매 채널별 공헌이익, 발주 현금 회수일수·최대 묶임 자금, 손익분기 공장도가 | https://gentien66.github.io/landedcost/ | [`landedcost/`](landedcost/) |
 | 2026년 1월 부가세 시뮬레이터 | 매출·매입 증빙별 매출세액/매입세액, 카드 발행세액공제, 간이과세·일반과세 비교, 별도통장 적립액, 가산세 | https://gentien66.github.io/vat2026/ | [`vat2026/`](vat2026/) |
 
 모든 도구는 **의존성 0의 단일 HTML**(ScopeLedger는 `engine.js` 동봉)이고, 입력값은 서버로 전송되지 않습니다. 계정·쿠키·분석 스크립트를 쓰지 않으며 `file://`로 열어도 동작합니다.
