@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lead Follow-up Automation Bundle for n8n — Live Demo</title>
+<meta name="description" content="Interactive demo: inquiry capture to a lead sheet, instant summary alert, and scheduled follow-up emails. Three importable n8n workflows for freelancers and solo service businesses.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+main{max-width:980px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;line-height:1.25} .sub{color:#94a3b8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+label{display:block;font-size:13px;color:#94a3b8;margin:10px 0 4px}
+input,textarea,select{width:100%;box-sizing:border-box;background:#0f172a;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:9px}
+button{background:#38bdf8;color:#082f49;border:0;border-radius:9px;padding:11px 18px;font-weight:700;cursor:pointer;margin-top:14px}
+button.secondary{background:#334155;color:#e2e8f0}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #334155;padding:7px;text-align:left;vertical-align:top}
+.step{border-left:3px solid #38bdf8;padding:6px 12px;margin:12px 0;background:#16233c;border-radius:0 10px 10px 0}
+pre{white-space:pre-wrap;background:#0b1220;padding:12px;border-radius:10px;font-size:13px}
+.badge{display:inline-block;background:#164e63;color:#a5f3fc;border-radius:999px;padding:2px 10px;font-size:12px}
+.note{color:#94a3b8;font-size:13px}
+</style></head><body><main>
+<span class="badge">Live interactive demo · runs entirely in your browser</span>
+<h1>n8n Lead Follow-up Automation — Inquiry Capture, Summary Alert &amp; Scheduled Follow-ups</h1>
+<p class="sub">For freelancers and solo service businesses. Submit a sample inquiry below and watch the same three steps the bundle performs in your own n8n + Google account. No data leaves this page; the real workflows run on your accounts with your keys.</p>
+
+<div class="grid">
+<section class="card"><h2>1 · Inquiry form (Workflow 01)</h2>
+<label>Name</label><input id="name" value="Alex Morgan">
+<label>Email</label><input id="email" value="alex@example.com">
+<label>Company</label><input id="company" value="Morgan Studio">
+<label>Service needed</label><input id="service" value="Monthly bookkeeping cleanup">
+<label>Budget signal</label><select id="budget"><option>Under $500</option><option selected>$500–$1,500</option><option>$1,500+</option><option>Not sure yet</option></select>
+<label>Message</label><textarea id="message" rows="4">We are three months behind on invoices and need help before tax season. Could we start next week?</textarea>
+<button id="submit">Submit inquiry →</button>
+<button class="secondary" id="reset">Reset demo</button>
+<p class="note">In the bundle this form (Tally / Typeform / Jotform / your site) posts to an n8n webhook.</p>
+</section>
+
+<section class="card"><h2>What happens next</h2><div id="flow"><p class="note">Submit the form to see: lead-sheet row → summary alert → follow-up schedule.</p></div></section>
+</div>
+
+<section class="card" style="margin-top:18px"><h2>Lead sheet (Google Sheets in the real bundle)</h2>
+<div id="sheet"><p class="note">No leads yet.</p></div></section>
+
+<section class="card" style="margin-top:18px"><h2>What's inside — $79</h2>
+<ul>
+<li><b>Workflow 01 — Inquiry Form to Lead Sheet:</b> webhook → normalized lead row (ID, status, follow-up dates) in Google Sheets.</li>
+<li><b>Workflow 02 — AI Summary + Instant Alert:</b> need / budget signal / suggested reply angle, emailed to you immediately; summary written back to the sheet. (OpenAI key optional — alert works without it.)</li>
+<li><b>Workflow 03 — Follow-up Reminders:</b> polite follow-ups next day, +3 days, +4 days on weekday mornings; stops when the lead replies or closes. Templates included.</li>
+<li><b>Install guide:</b> sheet setup, account connections, form wiring, safe testing, troubleshooting. Typical setup 30–60 minutes.</li>
+</ul>
+<p class="note">You need: n8n (cloud or self-hosted), a Google account (Sheets + Gmail), and a form tool that can send a webhook. Digital download: 3 editable n8n workflow JSON files + install guide. This is a tool, not a guarantee of sales. Created with AI assistance and structured/reviewed by the seller (Jjang Company 2).</p>
+</section>
+</main>
+<script>
+const leads=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fmt(d){return d.toISOString().slice(0,10)}
+$('submit').onclick=()=>{
+  const now=new Date();
+  // Same normalization logic as Workflow 01's "Normalize Lead" code node
+  const lead={
+    lead_id:'L-'+now.toISOString().slice(0,10).replaceAll('-','')+'-'+Math.random().toString(36).slice(2,7).toUpperCase(),
+    created_at:now.toISOString(), name:$('name').value, email:$('email').value,
+    company:$('company').value, service:$('service').value, budget:$('budget').value,
+    message:$('message').value, source:'website-form', status:'New', summary:'',
+    next_followup_at:new Date(now.getTime()+24*3600*1000).toISOString(),
+    followup_stage:0, last_contacted_at:''};
+  // Workflow 02 summary (demo: rule-based stand-in; bundle uses your OpenAI key, optional)
+  lead.summary=`Need: ${lead.service||'—'} · Budget signal: ${lead.budget||'—'} · Reply angle: acknowledge the deadline in their message and offer a short intro call this week.`;
+  leads.push(lead);
+  const d1=new Date(now.getTime()+1*864e5), d2=new Date(now.getTime()+4*864e5), d3=new Date(now.getTime()+8*864e5);
+  $('flow').innerHTML=
+   `<div class="step"><b>① Captured → lead sheet</b><br>Lead <b>${esc(lead.lead_id)}</b> appended with status “New” and first follow-up ${fmt(d1)}.</div>`+
+   `<div class="step"><b>② Instant summary alert emailed to you</b><pre>New inquiry — ${esc(lead.name)} (${esc(lead.company)})\n${esc(lead.summary)}\nMessage: “${esc(lead.message)}”</pre></div>`+
+   `<div class="step"><b>③ Follow-ups scheduled (Workflow 03, weekday 9am)</b><br>Stage 1: ${fmt(d1)} · Stage 2: ${fmt(d2)} (+3 days) · Stage 3: ${fmt(d3)} (+4 days)<br><span class="note">Sending stops automatically when the lead replies or is marked closed.</span></div>`;
+  $('sheet').innerHTML='<table><tr><th>Lead ID</th><th>Name</th><th>Service</th><th>Budget</th><th>Status</th><th>Next follow-up</th><th>Summary</th></tr>'+
+    leads.map(l=>`<tr><td>${esc(l.lead_id)}</td><td>${esc(l.name)}<br><span class="note">${esc(l.email)}</span></td><td>${esc(l.service)}</td><td>${esc(l.budget)}</td><td>${esc(l.status)}</td><td>${esc(l.next_followup_at.slice(0,10))}</td><td>${esc(l.summary)}</td></tr>`).join('')+'</table>';
+};
+$('reset').onclick=()=>{leads.length=0;$('sheet').innerHTML='<p class="note">No leads yet.</p>';$('flow').innerHTML='<p class="note">Submit the form to see the three steps.</p>';};
+</script></body></html>
