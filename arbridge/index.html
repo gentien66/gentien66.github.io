@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSO calculator — where your days sales outstanding comes from</title>
+<meta name="description" content="Free DSO calculator for a B2B receivables book: days sales outstanding split into the part credit terms create and the part lateness creates, aging from the due date, the over-60 tail, the reserve and the cash freed by cutting days.">
+<link rel="canonical" href="https://gentien66.github.io/arbridge/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gentien66.github.io/arbridge/">
+<meta property="og:site_name" content="Deolil">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="DSO calculator — where your days sales outstanding comes from">
+<meta property="og:description" content="Days sales outstanding, best-possible DSO and average days delinquent from your own aging buckets. Aging from the due date, no account, no cookie.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23145244'/%3E%3Cpath d='M7 22h5v-7h5v4h8' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#101018;--ink2:#343a49;--ink3:#697083;--line:#dcdde6;--paper:#f6f7fb;--card:#fff;
+    --accent:#145244;--accent-d:#0d3a30;--accent-bg:#e3f1ec;--warn:#9c2a12;--warn-bg:#fbeae3;
+    --teal:#0f5c4a;--teal-bg:#e3f2ec;--gold:#77560b;--gold-bg:#fbf2da;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:15px 22px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  .top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .brand{font:700 20px/1.1 Georgia,serif}
+  .brand span{color:var(--accent)}
+  .badge{font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:var(--teal-bg);border:1px solid #cfe3dd;border-radius:999px;padding:5px 9px}
+  .top .sp{flex:1}
+  .top a{color:var(--accent);font-size:13px;text-decoration:none;border-bottom:1px solid #bcd7cf}
+  main{padding:26px 0 10px}
+  h1{font:700 30px/1.18 Georgia,serif;letter-spacing:-.01em;margin:0 0 8px}
+  .lead{color:var(--ink2);font-size:16px;max-width:76ch;margin:0 0 18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 18px}
+  .card h2{font:700 15px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .fields{display:grid;grid-template-columns:1fr;gap:8px}
+  .f{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center}
+  .f label{font-size:13px;color:var(--ink2)}
+  .f small{display:block;font-size:10.5px;color:var(--ink3)}
+  input{width:100%;padding:6px 7px;border:1px solid #c9cddb;border-radius:6px;background:#fcfcfe;font:13px/1.3 var(--mono);text-align:right;color:var(--ink)}
+  input:focus{outline:2px solid rgba(20,82,68,.22);border-color:var(--accent)}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:0 0 12px}
+  .kpi{background:#fff;padding:12px 13px}
+  .kpi .k{font:600 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+  .kpi .v{font:700 22px/1.2 var(--mono);margin-top:5px;letter-spacing:-.02em}
+  .kpi .n{font-size:11.5px;color:var(--ink3);margin-top:2px}
+  .kpi.bad .v{color:var(--warn)}
+  .kpi.good .v{color:var(--teal)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 4px}
+  th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font:700 10.5px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);background:#f5f6fb}
+  td.num{font-family:var(--mono)}
+  tr.total td{font-weight:700;background:#f8f9fd}
+  .bar{height:11px;border-radius:5px;background:#e8eaf2;overflow:hidden;margin:0 0 6px}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  .bar i.neg{background:var(--warn)}
+  .brow{display:grid;grid-template-columns:84px 1fr 92px;gap:10px;align-items:center;font-size:12.5px;margin:0 0 2px}
+  .note{background:var(--accent-bg);border-left:3px solid var(--accent);padding:10px 13px;border-radius:0 7px 7px 0;font-size:13.5px;color:var(--ink2);margin:14px 0 0}
+  .note.warn{background:var(--warn-bg);border-left-color:var(--warn)}
+  .note b{color:var(--ink)}
+  .cta{background:#0f2b24;color:#eaf3f0;border-radius:10px;padding:20px 22px;margin:0 0 18px}
+  .cta h2{color:#fff;font:700 21px/1.25 Georgia,serif;margin:0 0 8px;text-transform:none;letter-spacing:0}
+  .cta p{color:#c8dcd5;font-size:14.5px;margin:0 0 12px;max-width:70ch}
+  .cta a{display:inline-block;background:#fff;color:#0d3a30;text-decoration:none;font:700 14px/1 -apple-system,sans-serif;padding:11px 16px;border-radius:7px}
+  .cta ul{color:#c8dcd5;font-size:13.5px;margin:0 0 14px;padding-left:20px}
+  details{border-bottom:1px solid var(--line);padding:11px 0}
+  details:last-child{border-bottom:0}
+  summary{font-weight:600;cursor:pointer;font-size:14.5px}
+  details p{color:var(--ink2);font-size:14px;margin:8px 0 0}
+  h3.sec{font:700 22px/1.25 Georgia,serif;margin:26px 0 10px}
+  p.body{color:var(--ink2);font-size:15px;max-width:78ch}
+  footer{border-top:1px solid var(--line);margin-top:22px;padding:16px 0 40px;color:var(--ink3);font-size:12.5px}
+  @media (max-width:860px){ .grid{grid-template-columns:1fr} h1{font-size:24px} .f{grid-template-columns:1fr 96px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand">ARBridge <span>· free calculator</span></div>
+    <div class="badge">no account · no cookie · offline</div>
+    <div class="sp"></div>
+    <a href="https://gentien66.github.io/tools/">all free tools</a>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <h1>Where your DSO comes from</h1>
+  <p class="lead">Days sales outstanding is one number and two problems. Put your aging buckets in and this page splits
+    DSO into the part your credit terms create and the part lateness creates — the part a collections effort can
+    actually move. Everything is calculated in the page; nothing is sent anywhere.</p>
+
+  <div class="card">
+    <h2>Your book</h2>
+    <div class="grid">
+      <div class="fields">
+        <div class="f"><label>Credit sales in the period<small>invoiced sales, not cash</small></label><input type="number" id="sales" value="936000" step="1000"></div>
+        <div class="f"><label>Days in the period<small>30 month · 90 quarter · 365 year</small></label><input type="number" id="days" value="90" step="1"></div>
+        <div class="f"><label>Your usual terms (days)</label><input type="number" id="terms" value="30" step="1"></div>
+      </div>
+      <div class="fields">
+        <div class="f"><label>Current (not yet due)</label><input type="number" id="b_current" value="276210" step="100"></div>
+        <div class="f"><label>1–30 days past due</label><input type="number" id="b_d1_30" value="104520" step="100"></div>
+        <div class="f"><label>31–60 days past due</label><input type="number" id="b_d31_60" value="82680" step="100"></div>
+        <div class="f"><label>61–90 days past due</label><input type="number" id="b_d61_90" value="33340" step="100"></div>
+        <div class="f"><label>90+ days past due</label><input type="number" id="b_d90" value="30720" step="100"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>The result</h2>
+    <div class="kpis" id="kpis"></div>
+    <div id="bars"></div>
+    <div class="note" id="verdict"></div>
+  </div>
+
+  <div class="card">
+    <h2>What a day of DSO is worth</h2>
+    <table>
+      <thead><tr><th>Days cut</th><th>Cash freed</th><th>Interest saved at 9.5%</th></tr></thead>
+      <tbody id="daysBody"></tbody>
+    </table>
+    <p class="lead" style="font-size:13.5px;margin:8px 0 0">Cash freed = days cut × (credit sales ÷ days in period).
+      It is one-time money, not a profit: it is the balance you stop carrying.</p>
+  </div>
+
+  <div class="card">
+    <h2>Where the lateness sits</h2>
+    <table>
+      <thead><tr><th>Bucket</th><th>Amount</th><th>Share</th><th>Reserve at a common schedule</th></tr></thead>
+      <tbody id="ageBody"></tbody>
+    </table>
+    <div class="note warn"><b>The over-60 number is the one to take to a meeting.</b> It is late enough that reminding
+      has stopped working, and it is where a write-off would come from. A healthy DSO can hide a large over-60 bucket:
+      the average is not the risk.</div>
+  </div>
+
+  <h3 class="sec">How the three numbers differ</h3>
+  <p class="body"><b>DSO</b> is receivables ÷ credit sales × days. It answers “how many days of sales am I carrying”.
+    <b>Best-possible DSO</b> is the current bucket ÷ credit sales × days: what DSO would be if every invoice that is
+    not yet due were paid on the day it falls due. <b>Average days delinquent (ADD)</b> is the difference, and it is
+    the only part that a reminder, a phone call or a payment plan can change.</p>
+  <p class="body">That is why “collect faster” is usually the wrong first instruction. If most of your DSO is
+    best-possible DSO, the fix is credit terms, deposits and how early you invoice — not more letters to customers who
+    are not yet late. If most of it is ADD, the terms are a distraction and the argument is about eight specific
+    invoices.</p>
+  <p class="body">The second thing DSO hides is where the money is. Two books with the same DSO can have ten per cent
+    or forty per cent of the balance past sixty days; the first is a book with slow terms, the second is a book with a
+    collection problem. The buckets above are the difference.</p>
+
+  <div class="cta">
+    <h2>The whole book, not just the ratio</h2>
+    <p>This page gives you the split for one set of buckets. The ARBridge Kit works the book invoice by invoice, for
+      one quarter of a services company, with the parts a calculator cannot show:</p>
+    <ul>
+      <li>43 invoices aged from their own due dates, with partial payments and disputes</li>
+      <li>a reserve by bucket, with a loading on disputed balances</li>
+      <li>a 13-week cash calendar that names the week the buffer breaks</li>
+      <li>a collection queue ranked by expected recovery, priced in hours and cents per dollar</li>
+      <li>eight scenarios, the early-pay and factoring arithmetic, and a 16-page guide</li>
+    </ul>
+    <a href="https://gentien66.gumroad.com/l/arbridge-kit">ARBridge Kit — $34</a>
+  </div>
+
+  <h3 class="sec">Questions</h3>
+  <div class="card">
+    <details><summary>Why age from the due date and not the invoice date?</summary>
+      <p>A customer on net 15 sitting at 40 days is twenty-five days late; a customer on net 60 sitting at 40 days is
+        not late at all. Aging from the invoice date makes those two identical and sends the effort to the wrong
+        account. Every bucket here is days past the due date.</p></details>
+    <details><summary>Should cash and card sales go into credit sales?</summary>
+      <p>No. Cash sales create no receivable, so putting them in the denominator makes DSO look better than it is. Use
+        the invoices you expect to be paid later, over the same period the balance belongs to.</p></details>
+    <details><summary>What is a good DSO?</summary>
+      <p>Your own terms, plus a small amount of lateness. There is no universal benchmark: a business that bills
+        schools and hospitals runs longer than one that bills consumers, and both can be well run. Compare the trend
+        and the ADD, not the industry average.</p></details>
+    <details><summary>Why is the reserve different for each bucket?</summary>
+      <p>Because the buckets do not fail at the same rate. A current invoice is nearly always paid; one past ninety
+        days is a decision. A flat percentage either over-reserves the good part or under-reserves the bad part, and
+        the balance sheet shows the difference.</p></details>
+    <details><summary>Does this work for a company with 40 customers and 200 invoices?</summary>
+      <p>Yes — this page takes bucket totals, so it works from any aged receivables report. The kit takes the invoice
+        file itself, which is what you need for the queue, the disputes and the cash calendar.</p></details>
+    <details><summary>Does my data leave the browser?</summary>
+      <p>No. Everything is computed in the page: no account, no cookie, no analytics, no network request.</p></details>
+  </div>
+
+  <footer>
+    ARBridge Kit v1.0 · Deolil · <a href="https://gentien66.github.io/tools/" style="color:var(--accent)">other free
+    calculators</a> · figures are arithmetic, not advice.
+  </footer>
+</div>
+</main>
+
+<script>
+/* ARBridge engine v1.0.0
+ *
+ * Where a company's DSO actually comes from, and which invoice to chase first.
+ *
+ * The book: open invoices, each with its own due date (issue date plus the
+ * customer's terms), partial payments, credit notes and disputes. The engine
+ * ages every invoice from its due date, not from the period end, and keeps a
+ * disputed invoice in the balance while taking it out of the forecast.
+ *
+ * The measures:
+ *   DSO          receivables / credit sales x days in the period
+ *   best-possible DSO  current receivables / credit sales x days — the part the
+ *                credit terms and the invoice calendar create on their own
+ *   ADD          DSO - best-possible DSO — the part that lateness creates, and
+ *                the only part a collections effort can move
+ *   the tail     share of the balance in 61-90 and 90+, and the names holding it
+ *
+ * The cash: every invoice gets a payment probability from its age bucket and
+ * the customer's risk grade, and a pay date from that customer's own payment
+ * history (floored at the due date and at today). Money already late is
+ * expected now, not on a date the engine invents. The weeks that follow show
+ * what arrives against what must go out, and the first week the buffer breaks.
+ *
+ * The list: a collection queue ranked by expected recovery x urgency, priced in
+ * hours and in dollars per dollar recovered, with the stage each invoice has
+ * reached.
+ *
+ * Dependency-free ES5. Used by the offline app (inlined), the free web tool
+ * (inlined), the guide and workbook builds (quickjs), and the test suites.
+ *
+ * Conventions
+ *  - Money in the configured currency (USD in the samples), days as integers,
+ *    rates as percent numbers (12 means 12%).
+ *  - Dates are 'YYYY-MM-DD' strings. The engine never reads the clock: the
+ *    as-of date is configuration, so two runs on different days agree.
+ *  - Due date = invoice dueDate when given, else issue date + the customer's
+ *    terms. Days past due = as-of - due date (negative while not yet due).
+ *  - An invoice with status 'written-off' is not a receivable and leaves the
+ *    balance, the buckets and the forecast. It is still reported, separately.
+ *  - A disputed invoice stays in the balance (the customer has not refused to
+ *    pay in writing), is reserved at the disputed multiplier, carries a flat
+ *    50% collection probability and is excluded from the dated forecast: there
+ *    is no pay date for a bill under argument. It appears as 'unresolved'.
+ *  - Reserve rates are the company's own policy numbers, not a standard: the
+ *    defaults are one common schedule and are inputs, not recommendations.
+ */
+
+var ARBridge = (function () {
+  'use strict';
+
+  var VERSION = '1.0.0';
+
+  /* ------------------------------------------------------------ helpers */
+
+  function pick(o, k, d) {
+    var v = o ? o[k] : undefined;
+    if (v === undefined || v === null || v === '') { return d; }
+    if (typeof v === 'number' && isNaN(v)) { return d; }
+    return v;
+  }
+
+  function nn(o, k, d) {
+    var v = Number(pick(o, k, d));
+    return isFinite(v) ? v : d;
+  }
+
+  function num(x, d) {
+    var v = Number(x);
+    return isFinite(v) ? v : d;
+  }
+
+  function clamp(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
+
+  function round(x, d) {
+    var m = Math.pow(10, d || 0);
+    return Math.round((x + (x >= 0 ? 1 : -1) * 1e-12) * m) / m;
+  }
+
+  function sum(list, f) {
+    var t = 0;
+    for (var i = 0; i < list.length; i++) { t += f(list[i], i); }
+    return t;
+  }
+
+  /* Dates as day numbers (days since 1970-01-01, proleptic Gregorian). */
+  function ymdToDays(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '').slice(0, 10));
+    if (!m) { return null; }
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) { return null; }
+    y -= (mo <= 2) ? 1 : 0;
+    var era = Math.floor(y / 400);
+    var yoe = y - era * 400;
+    var doy = Math.floor((153 * (mo + (mo > 2 ? -3 : 9)) + 2) / 5) + d - 1;
+    var doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;
+    var days = era * 146097 + doe - 719468;
+    var back = daysToYmd(days);
+    /* reject impossible dates such as 2026-02-31 */
+    if (back.y !== Number(m[1]) || back.m !== mo || back.d !== d) { return null; }
+    return days;
+  }
+
+  function daysToYmd(z) {
+    var zz = z + 719468;
+    var era = Math.floor(zz / 146097);
+    var doe = zz - era * 146097;
+    var yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);
+    var y = yoe + era * 400;
+    var doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));
+    var mp = Math.floor((5 * doy + 2) / 153);
+    var d = doy - Math.floor((153 * mp + 2) / 5) + 1;
+    var m = mp + (mp < 10 ? 3 : -9);
+    return { y: y + (m <= 2 ? 1 : 0), m: m, d: d };
+  }
+
+  function pad2(x) { return (x < 10 ? '0' : '') + x; }
+
+  function ymd(z) {
+    var t = daysToYmd(z);
+    return t.y + '-' + pad2(t.m) + '-' + pad2(t.d);
+  }
+
+  function addDays(s, n) {
+    var d = ymdToDays(s);
+    return d === null ? null : ymd(d + n);
+  }
+
+  /* ------------------------------------------------------------ buckets */
+
+  /* Age buckets by days past due. The midpoint is what the weighted average
+   * days past due charges a bucket: an invoice 45 days late is counted as 45,
+   * an invoice in the current bucket as 0, and the 90+ bucket as 120. */
+  var BUCKETS = [
+    { key: 'current', label: 'Current', mid: 0, base: 0.98 },
+    { key: 'd1_30', label: '1-30', mid: 15, base: 0.93 },
+    { key: 'd31_60', label: '31-60', mid: 45, base: 0.80 },
+    { key: 'd61_90', label: '61-90', mid: 75, base: 0.58 },
+    { key: 'd90', label: '90+', mid: 120, base: 0.30 }
+  ];
+
+  var GRADES = { A: 1.02, B: 0.92, C: 0.78, D: 0.58 };
+
+  var STAGES = {
+    none: { key: 'none', label: 'No action', hours: 0.0 },
+    preDue: { key: 'preDue', label: 'Pre-due reminder', hours: 0.1 },
+    reminder: { key: 'reminder', label: 'Reminder', hours: 0.2 },
+    call: { key: 'call', label: 'Call the AP contact', hours: 0.4 },
+    escalate: { key: 'escalate', label: 'Written escalation', hours: 0.75 },
+    hold: { key: 'hold', label: 'Credit hold + plan', hours: 1.0 },
+    final: { key: 'final', label: 'Final demand / write-off review', hours: 1.5 },
+    dispute: { key: 'dispute', label: 'Resolve the dispute', hours: 0.75 }
+  };
+
+  function bucketOf(dpd) {
+    if (dpd <= 0) { return BUCKETS[0]; }
+    if (dpd <= 30) { return BUCKETS[1]; }
+    if (dpd <= 60) { return BUCKETS[2]; }
+    if (dpd <= 90) { return BUCKETS[3]; }
+    return BUCKETS[4];
+  }
+
+  function stageOf(dpd, disputed) {
+    if (disputed) { return STAGES.dispute; }
+    if (dpd <= -5) { return STAGES.none; }
+    if (dpd <= 0) { return STAGES.preDue; }
+    if (dpd <= 15) { return STAGES.reminder; }
+    if (dpd <= 30) { return STAGES.call; }
+    if (dpd <= 60) { return STAGES.escalate; }
+    if (dpd <= 90) { return STAGES.hold; }
+    return STAGES.final;
+  }
+
+  /* ------------------------------------------------------------ defaults */
+
+  function defaultConfig() {
+    return {
+      currency: 'USD',
+      asOf: '2026-12-31',
+      periodDays: 90,
+      creditSales: 936000,
+      defaultTermsDays: 30,
+      fundingRatePct: 9.5,
+      lateFeeAnnualPct: 12,
+      chargeLateFees: true,
+      collectionHourlyCost: 48,
+      maxCollectionCostSharePct: 8,
+      dsoTargetDays: 35,
+      cashWeeks: 13,
+      openingCash: 85000,
+      weeklyOutflow: 62000,
+      minCashBuffer: 40000,
+      earlyPayDiscountPct: 2,
+      earlyPayDiscountDays: 10,
+      factoringFeePct: 1.8,
+      factoringDays: 30,
+      reserveRates: { current: 0.5, d1_30: 2, d31_60: 5, d61_90: 15, d90: 40 },
+      disputedReserveMultiplier: 1.5,
+      customers: [],
+      invoices: []
+    };
+  }
+
+  function defaultCustomer() {
+    return { id: 'C1', name: 'New customer', termsDays: 30, riskGrade: 'B', expectedPayDays: 44 };
+  }
+
+  function defaultInvoice() {
+    return { id: 'INV-1', customerId: 'C1', issueDate: '2026-12-01', amount: 10000, paid: 0, creditNote: 0 };
+  }
+
+  var SAMPLE_BOOK = {"customers":[{"id":"C1","name":"Nordwind Retail Group","termsDays":45,"riskGrade":"B","expectedPayDays":58},{"id":"C2","name":"Brightline Property Management","termsDays":30,"riskGrade":"A","expectedPayDays":31},{"id":"C3","name":"Halden Foods","termsDays":30,"riskGrade":"C","expectedPayDays":52},{"id":"C4","name":"Meridian Clinics","termsDays":45,"riskGrade":"A","expectedPayDays":44},{"id":"C5","name":"Crestview Schools","termsDays":60,"riskGrade":"A","expectedPayDays":63},{"id":"C6","name":"Portside Logistics","termsDays":30,"riskGrade":"B","expectedPayDays":41},{"id":"C7","name":"Larkspur Hotels","termsDays":45,"riskGrade":"C","expectedPayDays":71},{"id":"C8","name":"Vantage Data Halls","termsDays":60,"riskGrade":"B","expectedPayDays":74},{"id":"C9","name":"Elmwood Dental Group","termsDays":15,"riskGrade":"B","expectedPayDays":24},{"id":"C10","name":"Stonebridge Builders","termsDays":30,"riskGrade":"D","expectedPayDays":78},{"id":"C11","name":"Aurora Fitness Clubs","termsDays":30,"riskGrade":"C","expectedPayDays":49},{"id":"C12","name":"Westgate Pharmacy","termsDays":15,"riskGrade":"A","expectedPayDays":16},{"id":"C13","name":"Foundry Works","termsDays":30,"riskGrade":"B","expectedPayDays":38},{"id":"C14","name":"Kestrel Media","termsDays":30,"riskGrade":"C","expectedPayDays":55},{"id":"C15","name":"Northline Grocers","termsDays":45,"riskGrade":"B","expectedPayDays":60},{"id":"C16","name":"Riverton Auto","termsDays":30,"riskGrade":"C","expectedPayDays":47},{"id":"C17","name":"Solace Homecare","termsDays":15,"riskGrade":"A","expectedPayDays":18},{"id":"C18","name":"Copperfield Offices","termsDays":45,"riskGrade":"D","expectedPayDays":96}],"invoices":[{"id":"INV-2601","customerId":"C1","issueDate":"2026-12-14","amount":38200.0},{"id":"INV-2602","customerId":"C2","issueDate":"2026-12-07","amount":14600.0},{"id":"INV-2603","customerId":"C3","issueDate":"2026-12-20","amount":21800.0},{"id":"INV-2604","customerId":"C4","issueDate":"2026-12-19","amount":26400.0},{"id":"INV-2605","customerId":"C5","issueDate":"2026-12-12","amount":47600.0},{"id":"INV-2606","customerId":"C6","issueDate":"2026-12-04","amount":9820.0},{"id":"INV-2607","customerId":"C7","issueDate":"2026-11-28","amount":17400.0},{"id":"INV-2608","customerId":"C8","issueDate":"2026-12-20","amount":41200.0},{"id":"INV-2609","customerId":"C9","issueDate":"2026-12-20","amount":6150.0},{"id":"INV-2610","customerId":"C10","issueDate":"2026-12-23","amount":12450.0},{"id":"INV-2611","customerId":"C11","issueDate":"2026-12-10","amount":8360.0},{"id":"INV-2612","customerId":"C12","issueDate":"2026-12-18","amount":3250.0},{"id":"INV-2613","customerId":"C13","issueDate":"2026-12-17","amount":14200.0},{"id":"INV-2614","customerId":"C14","issueDate":"2026-12-27","amount":11800.0},{"id":"INV-2615","customerId":"C17","issueDate":"2026-12-17","amount":2980.0},{"id":"INV-2616","customerId":"C2","issueDate":"2026-11-29","amount":8400.0},{"id":"INV-2617","customerId":"C3","issueDate":"2026-11-20","amount":12600.0},{"id":"INV-2618","customerId":"C6","issueDate":"2026-11-24","amount":15800.0,"paid":3000.0},{"id":"INV-2619","customerId":"C9","issueDate":"2026-11-25","amount":5250.0},{"id":"INV-2620","customerId":"C10","issueDate":"2026-11-17","amount":9400.0},{"id":"INV-2621","customerId":"C11","issueDate":"2026-11-26","amount":6900.0},{"id":"INV-2622","customerId":"C12","issueDate":"2026-11-22","amount":4150.0},{"id":"INV-2623","customerId":"C14","issueDate":"2026-11-13","amount":7800.0},{"id":"INV-2624","customerId":"C15","issueDate":"2026-11-13","amount":19300.0},{"id":"INV-2625","customerId":"C16","issueDate":"2026-11-04","amount":5240.0},{"id":"INV-2626","customerId":"C17","issueDate":"2026-12-07","amount":2680.0},{"id":"INV-2627","customerId":"C18","issueDate":"2026-10-31","amount":10000.0},{"id":"INV-2628","customerId":"C1","issueDate":"2026-10-13","amount":22400.0},{"id":"INV-2629","customerId":"C3","issueDate":"2026-10-15","amount":9800.0,"creditNote":800.0},{"id":"INV-2630","customerId":"C7","issueDate":"2026-09-25","amount":14600.0},{"id":"INV-2631","customerId":"C8","issueDate":"2026-09-23","amount":12500.0},{"id":"INV-2632","customerId":"C10","issueDate":"2026-10-04","amount":7800.0},{"id":"INV-2633","customerId":"C16","issueDate":"2026-10-21","amount":4580.0},{"id":"INV-2634","customerId":"C11","issueDate":"2026-10-18","amount":11800.0,"status":"disputed"},{"id":"INV-2635","customerId":"C3","issueDate":"2026-09-20","amount":9400.0},{"id":"INV-2636","customerId":"C7","issueDate":"2026-09-11","amount":11200.0},{"id":"INV-2637","customerId":"C10","issueDate":"2026-09-04","amount":6500.0,"paid":2500.0},{"id":"INV-2638","customerId":"C14","issueDate":"2026-09-13","amount":4400.0},{"id":"INV-2639","customerId":"C18","issueDate":"2026-08-24","amount":4340.0},{"id":"INV-2640","customerId":"C7","issueDate":"2026-07-21","amount":8600.0,"status":"disputed"},{"id":"INV-2641","customerId":"C10","issueDate":"2026-07-22","amount":11200.0},{"id":"INV-2642","customerId":"C11","issueDate":"2026-08-27","amount":5200.0},{"id":"INV-2643","customerId":"C18","issueDate":"2026-08-04","amount":5720.0}]};
+
+  function sampleConfig() {
+    var c = defaultConfig();
+    /* deep copies: the app edits what it is given, and the shipped sample must
+     * survive being edited, reset and loaded again. */
+    c.customers = JSON.parse(JSON.stringify(SAMPLE_BOOK.customers));
+    c.invoices = JSON.parse(JSON.stringify(SAMPLE_BOOK.invoices));
+    return c;
+  }
+
+  /* ------------------------------------------------------------ normalize */
+
+  function normalize(cfg) {
+    var src = cfg && (cfg.customers || cfg.invoices) ? cfg : sampleConfig();
+    var d = defaultConfig();
+    var n = {};
+    var k;
+    for (k in d) {
+      if (Object.prototype.hasOwnProperty.call(d, k)) {
+        n[k] = (k === 'customers' || k === 'invoices') ? [] : d[k];
+      }
+    }
+    n.currency = pick(src, 'currency', d.currency);
+    n.asOf = pick(src, 'asOf', d.asOf);
+    n.periodDays = Math.max(1, nn(src, 'periodDays', d.periodDays));
+    n.creditSales = Math.max(0, nn(src, 'creditSales', d.creditSales));
+    n.defaultTermsDays = Math.max(0, nn(src, 'defaultTermsDays', d.defaultTermsDays));
+    n.fundingRatePct = nn(src, 'fundingRatePct', d.fundingRatePct);
+    n.lateFeeAnnualPct = Math.max(0, nn(src, 'lateFeeAnnualPct', d.lateFeeAnnualPct));
+    n.chargeLateFees = pick(src, 'chargeLateFees', d.chargeLateFees) !== false;
+    n.collectionHourlyCost = Math.max(0, nn(src, 'collectionHourlyCost', d.collectionHourlyCost));
+    n.maxCollectionCostSharePct = clamp(nn(src, 'maxCollectionCostSharePct', d.maxCollectionCostSharePct), 0, 100);
+    n.dsoTargetDays = Math.max(0, nn(src, 'dsoTargetDays', d.dsoTargetDays));
+    n.cashWeeks = clamp(Math.round(nn(src, 'cashWeeks', d.cashWeeks)), 1, 52);
+    n.openingCash = nn(src, 'openingCash', d.openingCash);
+    n.weeklyOutflow = Math.max(0, nn(src, 'weeklyOutflow', d.weeklyOutflow));
+    n.minCashBuffer = nn(src, 'minCashBuffer', d.minCashBuffer);
+    n.newSalesWeekly = Math.max(0, nn(src, 'newSalesWeekly', n.creditSales > 0 ? n.creditSales / n.periodDays * 7 : 0));
+    n.newSalesLagDays = nn(src, 'newSalesLagDays', -1);
+    n.earlyPayDiscountPct = clamp(nn(src, 'earlyPayDiscountPct', d.earlyPayDiscountPct), 0, 90);
+    n.earlyPayDiscountDays = Math.max(0, nn(src, 'earlyPayDiscountDays', d.earlyPayDiscountDays));
+    n.factoringFeePct = Math.max(0, nn(src, 'factoringFeePct', d.factoringFeePct));
+    n.factoringDays = Math.max(1, nn(src, 'factoringDays', d.factoringDays));
+    n.disputedReserveMultiplier = Math.max(0, nn(src, 'disputedReserveMultiplier', d.disputedReserveMultiplier));
+
+    var rr = src.reserveRates || {};
+    n.reserveRates = {};
+    for (k = 0; k < BUCKETS.length; k++) {
+      n.reserveRates[BUCKETS[k].key] = clamp(nn(rr, BUCKETS[k].key, d.reserveRates[BUCKETS[k].key]), 0, 100);
+    }
+
+    n.asOfDay = ymdToDays(n.asOf);
+    if (n.asOfDay === null) { n.asOfDay = ymdToDays(d.asOf); n.asOf = d.asOf; }
+    n.periodStart = ymd(n.asOfDay - Math.round(n.periodDays) + 1);
+    n.periodStartDay = n.asOfDay - Math.round(n.periodDays) + 1;
+
+    var byId = {};
+    var list = src.customers || [];
+    n.customers = [];
+    for (k = 0; k < list.length; k++) {
+      var c = list[k] || {};
+      var cid = String(pick(c, 'id', 'C' + (k + 1)));
+      var cust = {
+        id: cid,
+        name: String(pick(c, 'name', cid)),
+        termsDays: Math.max(0, nn(c, 'termsDays', n.defaultTermsDays)),
+        riskGrade: String(pick(c, 'riskGrade', 'B')).toUpperCase().slice(0, 1),
+        expectedPayDays: nn(c, 'expectedPayDays', nn(c, 'termsDays', n.defaultTermsDays) + 14)
+      };
+      cust.gradeFactor = pick(GRADES, cust.riskGrade, 0.85);
+      byId[cid] = cust;
+      n.customers.push(cust);
+    }
+    /* a customer used by an invoice but missing from the list still matters */
+    var inv0 = src.invoices || [];
+    for (k = 0; k < inv0.length; k++) {
+      var cid0 = String(pick(inv0[k], 'customerId', 'C?'));
+      if (!byId[cid0]) {
+        var ghost = {
+          id: cid0, name: cid0, termsDays: n.defaultTermsDays, riskGrade: 'B',
+          expectedPayDays: n.defaultTermsDays + 14
+        };
+        ghost.gradeFactor = pick(GRADES, ghost.riskGrade, 0.85);
+        byId[cid0] = ghost;
+        n.customers.push(ghost);
+      }
+    }
+
+    n.invoices = [];
+    for (k = 0; k < inv0.length; k++) {
+      var raw = inv0[k] || {};
+      var id = String(pick(raw, 'id', 'INV-' + (k + 1)));
+      var cid1 = String(pick(raw, 'customerId', 'C?'));
+      var cust1 = byId[cid1] || n.customers[0];
+      var issueDay = ymdToDays(pick(raw, 'issueDate', ''));
+      var badDate = (issueDay === null);
+      if (issueDay === null) { issueDay = n.asOfDay; }
+      var dueDay = ymdToDays(pick(raw, 'dueDate', ''));
+      var dueFromTerms = true;
+      if (dueDay === null) { dueDay = issueDay + Math.round(cust1.termsDays); } else { dueFromTerms = false; }
+      var amount = num(pick(raw, 'amount', 0), 0);
+      var paid = num(pick(raw, 'paid', 0), 0);
+      var credit = num(pick(raw, 'creditNote', 0), 0);
+      var status = String(pick(raw, 'status', 'open')).toLowerCase();
+      var disputed = status === 'disputed' || raw.disputed === true;
+      var writtenOff = status === 'written-off' || status === 'writtenoff' || status === 'bad-debt';
+      var open = round(amount - paid - credit, 2);
+      if (open < 0) { open = 0; }
+      var dpd = n.asOfDay - dueDay;
+      var bucket = bucketOf(dpd);
+      var stage = stageOf(dpd, disputed);
+      /* attempts so far: a reminder every two weeks, a call every month after
+       * that, capped at eight. The effort a queue really costs is per attempt,
+       * not per invoice. */
+      var cycles = 1;
+      if (!writtenOff && disputed) {
+        cycles = 1 + Math.floor(Math.max(0, dpd) / 60);
+      } else if (!writtenOff && dpd > 0) {
+        cycles = 1 + Math.floor(dpd / 30);
+      }
+      if (cycles > 8) { cycles = 8; }
+      var hours = round(stage.hours * cycles, 2);
+      var prob;
+      if (writtenOff) {
+        prob = 0;
+      } else if (disputed) {
+        prob = 0.5;
+      } else {
+        prob = clamp(bucket.base * cust1.gradeFactor, 0, 1);
+      }
+      var expectedPayDay = null;
+      var paySource = '';
+      if (!disputed && !writtenOff) {
+        var byHistory = issueDay + Math.round(cust1.expectedPayDays);
+        expectedPayDay = Math.max(byHistory, dueDay, n.asOfDay);
+        paySource = byHistory >= dueDay ? 'history' : 'due';
+        if (expectedPayDay === n.asOfDay && dpd > 0) { paySource = 'late-now'; }
+      }
+      var inv = {
+        id: id,
+        customerId: cid1,
+        customer: cust1.name,
+        riskGrade: cust1.riskGrade,
+        termsDays: cust1.termsDays,
+        issueDate: ymd(issueDay),
+        issueDay: issueDay,
+        dueDate: ymd(dueDay),
+        dueDay: dueDay,
+        dueFromTerms: dueFromTerms,
+        amount: amount,
+        paid: paid,
+        creditNote: credit,
+        open: round(open, 2),
+        status: writtenOff ? 'written-off' : (disputed ? 'disputed' : 'open'),
+        disputed: disputed,
+        writtenOff: writtenOff,
+        badDate: badDate,
+        overpaid: round(paid + credit - amount, 2) > 0.005,
+        dpd: dpd,
+        daysOut: n.asOfDay - issueDay,
+        bucket: bucket.key,
+        bucketLabel: bucket.label,
+        stage: stage.key,
+        stageLabel: stage.label,
+        cycles: cycles,
+        hours: hours,
+        collectProb: round(prob, 4),
+        expectedPayDay: expectedPayDay,
+        expectedPayDate: expectedPayDay === null ? null : ymd(expectedPayDay),
+        paySource: paySource
+      };
+      inv.value = round(inv.open * inv.collectProb, 2);
+      inv.cost = round(inv.hours * n.collectionHourlyCost, 2);
+      inv.lateFee = (n.chargeLateFees && !writtenOff && !disputed && dpd > 0)
+        ? round(inv.open * n.lateFeeAnnualPct / 100 * dpd / 365, 2) : 0;
+      n.invoices.push(inv);
+    }
+
+    n.openInvoices = [];
+    n.writtenOffInvoices = [];
+    for (k = 0; k < n.invoices.length; k++) {
+      if (n.invoices[k].writtenOff) { n.writtenOffInvoices.push(n.invoices[k]); }
+      else { n.openInvoices.push(n.invoices[k]); }
+    }
+    return n;
+  }
+
+  /* ------------------------------------------------------------ aging */
+
+  function aging(n) {
+    var b = [];
+    var i, j, k;
+    for (i = 0; i < BUCKETS.length; i++) {
+      b.push({
+        key: BUCKETS[i].key, label: BUCKETS[i].label, mid: BUCKETS[i].mid,
+        base: BUCKETS[i].base, amount: 0, count: 0, share: 0,
+        reserveRate: n.reserveRates[BUCKETS[i].key], reserve: 0
+      });
+    }
+    var ar = 0, disputed = 0, customerSet = {};
+    for (i = 0; i < n.openInvoices.length; i++) {
+      var inv = n.openInvoices[i];
+      ar += inv.open;
+      if (inv.disputed) { disputed += inv.open; }
+      customerSet[inv.customerId] = true;
+      for (j = 0; j < b.length; j++) {
+        if (b[j].key === inv.bucket) { b[j].amount += inv.open; b[j].count += 1; break; }
+      }
+    }
+    ar = round(ar, 2);
+    for (i = 0; i < b.length; i++) {
+      b[i].amount = round(b[i].amount, 2);
+      b[i].share = ar > 0 ? round(b[i].amount / ar * 100, 4) : 0;
+      var mult = 1;
+      if (b[i].key === 'd61_90' || b[i].key === 'd90') { mult = 1; }
+      b[i].reserve = round(b[i].amount * b[i].reserveRate / 100 * mult, 2);
+    }
+    var current = b[0].amount, overdue = round(ar - current, 2);
+    var over60 = round(b[3].amount + b[4].amount, 2);
+    var over90 = b[4].amount;
+    var daily = n.creditSales / n.periodDays;
+    var dso = n.creditSales > 0 ? round(ar / n.creditSales * n.periodDays, 4) : 0;
+    var bpd = n.creditSales > 0 ? round(current / n.creditSales * n.periodDays, 4) : 0;
+    var weightedDpd = ar > 0 ? round(sum(n.openInvoices, function (x) {
+      var bb = bucketOf(x.dpd);
+      return x.open * (x.dpd > 0 ? bb.mid : 0);
+    }) / ar, 4) : 0;
+    var weightedTerms = ar > 0 ? round(sum(n.openInvoices, function (x) {
+      return x.open * x.termsDays;
+    }) / ar, 4) : 0;
+
+    /* customer concentration */
+    var per = {}, names = {};
+    for (i = 0; i < n.openInvoices.length; i++) {
+      per[n.openInvoices[i].customerId] = (per[n.openInvoices[i].customerId] || 0) + n.openInvoices[i].open;
+      names[n.openInvoices[i].customerId] = n.openInvoices[i].customer;
+    }
+    var rows = [];
+    for (k in per) {
+      if (Object.prototype.hasOwnProperty.call(per, k)) {
+        rows.push({ customerId: k, customer: names[k], open: round(per[k], 2), share: ar > 0 ? round(per[k] / ar * 100, 2) : 0 });
+      }
+    }
+    rows.sort(function (a, c) { return c.open - a.open; });
+    var hhi = 0;
+    for (i = 0; i < rows.length; i++) { hhi += Math.pow(rows[i].share / 100, 2); }
+    var top5 = 0;
+    for (i = 0; i < Math.min(5, rows.length); i++) { top5 += rows[i].open; }
+
+    return {
+      ar: ar,
+      disputed: round(disputed, 2),
+      collectible: round(ar - disputed, 2),
+      invoiceCount: n.openInvoices.length,
+      customerCount: rows.length,
+      buckets: b,
+      current: current,
+      overdue: overdue,
+      overdueShare: ar > 0 ? round(overdue / ar * 100, 2) : 0,
+      over60: over60,
+      over60Share: ar > 0 ? round(over60 / ar * 100, 2) : 0,
+      over90: over90,
+      over90Share: ar > 0 ? round(over90 / ar * 100, 2) : 0,
+      dailyCreditSales: round(daily, 2),
+      dso: dso,
+      bpd: bpd,
+      add: round(dso - bpd, 4),
+      weightedDpd: weightedDpd,
+      weightedTerms: weightedTerms,
+      daysBeyondTerms: round(dso - weightedTerms, 4),
+      currentShare: ar > 0 ? round(current / ar * 100, 2) : 0,
+      customers: rows,
+      top1: rows.length ? rows[0] : null,
+      top1Share: rows.length ? rows[0].share : 0,
+      top5Share: ar > 0 ? round(top5 / ar * 100, 2) : 0,
+      hhi: round(hhi * 10000, 0),
+      writtenOff: round(sum(n.writtenOffInvoices, function (x) { return x.open; }), 2)
+    };
+  }
+
+  /* ------------------------------------------------------------ reserve */
+
+  function reserve(n, a) {
+    a = a || aging(n);
+    var rows = [];
+    var total = 0;
+    for (var i = 0; i < a.buckets.length; i++) {
+      var b = a.buckets[i];
+      var extra = 0;
+      if (b.key === 'd61_90' || b.key === 'd90') {
+        var disputedInBucket = sum(n.openInvoices, function (x) {
+          return (x.bucket === b.key && x.disputed) ? x.open : 0;
+        });
+        extra = round(disputedInBucket * b.reserveRate / 100 * (n.disputedReserveMultiplier - 1), 2);
+      }
+      var amt = round(b.reserve + extra, 2);
+      rows.push({ key: b.key, label: b.label, amount: b.amount, rate: b.reserveRate, reserve: amt, extra: extra });
+      total += amt;
+    }
+    total = round(total, 2);
+    return {
+      rows: rows,
+      total: total,
+      net: round(a.ar - total, 2),
+      pct: a.ar > 0 ? round(total / a.ar * 100, 2) : 0
+    };
+  }
+
+  /* ------------------------------------------------------------ cash forecast */
+
+  function cash(n, a, r) {
+    a = a || aging(n);
+    r = r || reserve(n, a);
+    var weeks = [];
+    var i;
+    for (i = 0; i < n.cashWeeks; i++) {
+      var start = n.asOfDay + i * 7;
+      weeks.push({
+        index: i,
+        startDate: ymd(start),
+        endDate: ymd(start + 6),
+        inflow: 0,
+        newSales: 0,
+        outflow: round(n.weeklyOutflow, 2),
+        net: 0,
+        closing: 0,
+        invoices: 0
+      });
+    }
+    var beyond = 0, unresolved = 0, beyondCount = 0;
+    for (i = 0; i < n.openInvoices.length; i++) {
+      var inv = n.openInvoices[i];
+      if (inv.disputed) { unresolved += inv.open; continue; }
+      var w = Math.floor((inv.expectedPayDay - n.asOfDay) / 7);
+      if (w < 0) { w = 0; }
+      if (w >= n.cashWeeks) {
+        beyond += inv.open * inv.collectProb;
+        beyondCount += 1;
+        continue;
+      }
+      weeks[w].inflow += inv.open * inv.collectProb;
+      weeks[w].invoices += 1;
+    }
+    var closing = n.openingCash;
+    var shortWeeks = [];
+    /* Sales not yet invoiced still turn into cash: at today's run rate, beginning
+     * after the customer's terms. Without this the forecast would pretend the
+     * company stops selling on the as-of date. */
+    var lagDays = n.newSalesLagDays >= 0 ? n.newSalesLagDays : a.weightedTerms;
+    var startWeek = Math.max(0, Math.ceil(lagDays / 7));
+    var newSalesTotal = 0;
+    for (i = 0; i < weeks.length; i++) {
+      var ns = i >= startWeek ? n.newSalesWeekly : 0;
+      weeks[i].newSales = round(ns, 2);
+      weeks[i].inflow += ns;
+      newSalesTotal += ns;
+    }
+    var firstShort = null;
+    for (i = 0; i < weeks.length; i++) {
+      weeks[i].inflow = round(weeks[i].inflow, 2);
+      weeks[i].net = round(weeks[i].inflow - weeks[i].outflow, 2);
+      closing = round(closing + weeks[i].net, 2);
+      weeks[i].closing = closing;
+      if (firstShort === null && closing < n.minCashBuffer) {
+        firstShort = i;
+      }
+      if (closing < n.minCashBuffer) { shortWeeks.push(i); }
+    }
+    var horizon = round(sum(weeks, function (x) { return x.inflow; }), 2);
+    return {
+      weeks: weeks,
+      horizonInflow: horizon,
+      newSalesWeekly: round(n.newSalesWeekly, 2),
+      newSalesLagDays: round(lagDays, 2),
+      newSalesStartWeek: startWeek,
+      newSalesTotal: round(newSalesTotal, 2),
+      horizonOutflow: round(sum(weeks, function (x) { return x.outflow; }), 2),
+      beyondHorizon: round(beyond, 2),
+      beyondCount: beyondCount,
+      unresolved: round(unresolved, 2),
+      openingCash: round(n.openingCash, 2),
+      minCashBuffer: round(n.minCashBuffer, 2),
+      closing: round(closing, 2),
+      minClosing: round(Math.min.apply(null, weeks.map(function (x) { return x.closing; })), 2),
+      firstShortfallWeek: typeof firstShort === 'number' ? firstShort : null,
+      shortfallWeeks: shortWeeks,
+      worstWeek: weeks.length ? weeks[weeks.reduce(function (best, x, idx, arr) {
+        return x.closing < arr[best].closing ? idx : best;
+      }, 0)] : null
+    };
+  }
+
+  /* ------------------------------------------------------------ priority queue */
+
+  function priority(n, a) {
+    a = a || aging(n);
+    var rows = [];
+    for (var i = 0; i < n.openInvoices.length; i++) {
+      var inv = n.openInvoices[i];
+      var urgency = 1 + clamp(inv.dpd, 0, 180) / 90;
+      rows.push({
+        id: inv.id,
+        customerId: inv.customerId,
+        customer: inv.customer,
+        riskGrade: inv.riskGrade,
+        amount: inv.open,
+        dpd: inv.dpd,
+        bucket: inv.bucket,
+        stage: inv.stage,
+        stageLabel: inv.stageLabel,
+        hours: inv.hours,
+        prob: inv.collectProb,
+        recovery: inv.value,
+        cost: inv.cost,
+        costPerDollar: inv.value > 0 ? round(inv.cost / inv.value, 4) : null,
+        score: round(inv.value * urgency, 2),
+        urgency: round(urgency, 2),
+        disputed: inv.disputed
+      });
+    }
+    rows.sort(function (x, y) {
+      if (y.score !== x.score) { return y.score - x.score; }
+      return y.amount - x.amount;
+    });
+    for (i = 0; i < rows.length; i++) { rows[i].rank = i + 1; }
+    var top = rows.slice(0, 10);
+    var totalRecovery = round(sum(rows, function (x) { return x.recovery; }), 2);
+    var totalCost = round(sum(rows, function (x) { return x.cost; }), 2);
+    var totalHours = round(sum(rows, function (x) { return x.hours; }), 2);
+    return {
+      rows: rows,
+      top: top,
+      totalRecovery: totalRecovery,
+      totalCost: totalCost,
+      totalHours: totalHours,
+      costPerDollar: totalRecovery > 0 ? round(totalCost / totalRecovery, 4) : null,
+      topRecovery: round(sum(top, function (x) { return x.recovery; }), 2),
+      topShareOfAr: a.ar > 0 ? round(sum(top, function (x) { return x.amount; }) / a.ar * 100, 2) : 0,
+      budget: round(totalRecovery * n.maxCollectionCostSharePct / 100, 2),
+      overBudget: totalCost > totalRecovery * n.maxCollectionCostSharePct / 100
+    };
+  }
+
+  /* ------------------------------------------------------------ late fees */
+
+  function lateFees(n) {
+    var rows = [], total = 0, eligible = 0;
+    for (var i = 0; i < n.openInvoices.length; i++) {
+      var inv = n.openInvoices[i];
+      if (inv.lateFee > 0) {
+        rows.push({
+          id: inv.id, customer: inv.customer, amount: inv.open, dpd: inv.dpd,
+          rate: n.lateFeeAnnualPct, fee: inv.lateFee
+        });
+        total += inv.lateFee;
+        eligible += 1;
+      }
+    }
+    rows.sort(function (a, b) { return b.fee - a.fee; });
+    return {
+      rows: rows,
+      total: round(total, 2),
+      eligible: eligible,
+      enabled: n.chargeLateFees,
+      rate: n.lateFeeAnnualPct
+    };
+  }
+
+  /* ------------------------------------------------------------ levers */
+
+  function levers(n, a, p, c) {
+    a = a || aging(n);
+    p = p || priority(n, a);
+    c = c || cash(n, a);
+    var daily = a.dailyCreditSales;
+    var target = n.dsoTargetDays;
+    var gapDays = Math.max(0, a.dso - target);
+    var funding = n.fundingRatePct / 100;
+
+    var cashByTarget = round(gapDays * daily, 2);
+
+    var earlyPct = n.earlyPayDiscountPct;
+    var earlyDays = n.earlyPayDiscountDays;
+    var termGap = Math.max(0, a.weightedTerms - earlyDays);
+    var earlyAnnualCostPct = (earlyPct > 0 && termGap > 0)
+      ? round(earlyPct / (100 - earlyPct) * 365 / termGap * 100, 2) : 0;
+    var earlyCashFreed = round(termGap * daily, 2);
+    var earlyInterestSaving = round(earlyCashFreed * funding, 2);
+    var earlyDiscountCost = round(n.creditSales * earlyPct / 100 * 365 / n.periodDays, 2);
+    var earlyNet = round(earlyInterestSaving - earlyDiscountCost, 2);
+
+    var factAnnualCostPct = round(n.factoringFeePct * 365 / n.factoringDays, 2);
+    var factCost = round(a.ar * n.factoringFeePct / 100 * 365 / n.factoringDays, 2);
+    var factSaving = round(a.ar * funding, 2);
+    var factNet = round(factSaving - factCost, 2);
+
+    var oldest = a.over90;
+    var oldestRecovery = round(sum(n.openInvoices, function (x) {
+      return (x.bucket === 'd90' && !x.disputed) ? x.value : 0;
+    }), 2);
+    var oldestCost = round(sum(n.openInvoices, function (x) {
+      return (x.bucket === 'd90' && !x.disputed) ? x.cost : 0;
+    }), 2);
+
+    var termsShorterBy = round(Math.max(0, a.weightedTerms - n.defaultTermsDays), 2);
+    var termsCash = round(termsShorterBy * daily, 2);
+
+    var holds = [];
+    for (var i = 0; i < a.customers.length; i++) {
+      var cust = a.customers[i];
+      var mine = n.openInvoices.filter(function (x) { return x.customerId === cust.customerId; });
+      var over = sum(mine, function (x) { return x.dpd > 0 ? x.open : 0; });
+      var over60 = sum(mine, function (x) { return x.dpd > 60 ? x.open : 0; });
+      var worst = mine.length ? Math.max.apply(null, mine.map(function (x) { return x.dpd; })) : 0;
+      /* a hold is for money that is genuinely stuck: four months late, or a
+       * quarter of the customer's balance past sixty days — not for a customer
+       * who is a fortnight late on one invoice. */
+      var stuck = worst > 90 || (over60 > 0 && over60 / cust.open * 100 >= 25);
+      if (over > 0 && stuck) {
+        holds.push({
+          customerId: cust.customerId, customer: cust.customer, open: cust.open,
+          overdue: round(over, 2), over60: round(over60, 2),
+          overdueShare: round(over / cust.open * 100, 2), worstDpd: worst
+        });
+      }
+    }
+    holds.sort(function (x, y) { return y.overdue - x.overdue; });
+
+    return {
+      dso: a.dso,
+      targetDays: target,
+      gapDays: round(gapDays, 2),
+      cashByTarget: cashByTarget,
+      daysBeyondTerms: a.daysBeyondTerms,
+      weightedTerms: a.weightedTerms,
+      termsShorten: { toDays: n.defaultTermsDays, cashFreed: termsCash },
+      earlyPay: {
+        pct: earlyPct, days: earlyDays, termsUsed: a.weightedTerms,
+        annualCostPct: earlyAnnualCostPct, cashFreed: earlyCashFreed,
+        interestSaving: earlyInterestSaving, discountCost: earlyDiscountCost,
+        netAnnual: earlyNet,
+        worthIt: earlyAnnualCostPct > 0 && earlyAnnualCostPct > n.fundingRatePct ? false : earlyAnnualCostPct > 0
+      },
+      factoring: {
+        feePct: n.factoringFeePct, days: n.factoringDays, annualCostPct: factAnnualCostPct,
+        cashFreed: a.ar, cost: factCost, interestSaving: factSaving, netAnnual: factNet,
+        worthIt: factNet >= 0
+      },
+      oldest: {
+        amount: oldest, recovery: oldestRecovery, cost: oldestCost,
+        net: round(oldestRecovery - oldestCost, 2),
+        costPerDollar: oldestRecovery > 0 ? round(oldestCost / oldestRecovery, 4) : null
+      },
+      collectionBudget: p.budget,
+      holds: holds
+    };
+  }
+
+  /* ------------------------------------------------------------ scenarios */
+
+  function scenarios(n, a, p, c, lv) {
+    a = a || aging(n);
+    p = p || priority(n, a);
+    c = c || cash(n, a);
+    lv = lv || levers(n, a, p, c);
+    var daily = a.dailyCreditSales;
+    var base = {
+      dso: a.dso, ar: a.ar, reserve: reserve(n, a).total, closing: c.closing,
+      shortWeeks: c.shortfallWeeks.length, recovery: p.totalRecovery
+    };
+    var rows = [];
+    function dso(cash) { return daily > 0 ? round(cash / daily, 2) : 0; }
+
+    var collect60 = round(a.over60 * 0.20, 2);
+    rows.push({
+      key: 'collect60', label: 'Collect 20% of the over-60 balance this month',
+      cashNow: collect60, cashAnnual: 0, dsoDelta: -dso(collect60),
+      note: 'one-time: ' + collect60.toFixed(0) + ' from ' + a.over60.toFixed(0) + ' over 60 days'
+    });
+
+    var fiveDays = round(5 * daily, 2);
+    rows.push({
+      key: 'dso5', label: 'Cure five days of DSO (terms, invoicing and follow-up)',
+      cashNow: fiveDays, cashAnnual: round(fiveDays * n.fundingRatePct / 100, 2), dsoDelta: -5,
+      note: '5 days x daily credit sales; the annual figure is the funding cost avoided'
+    });
+
+    var top = a.top1 ? a.top1.open : 0;
+    rows.push({
+      key: 'top30', label: 'Your largest customer pays 30 days later',
+      cashNow: -round(top, 2), cashAnnual: 0,
+      dsoDelta: daily > 0 ? round(Math.min(30, top / daily), 2) : 0,
+      note: (a.top1 ? a.top1.customer + ' holds ' + a.top1Share.toFixed(1) + '% of the book' : 'no customer')
+    });
+
+    var w5 = round(a.over90 * 0.05, 2);
+    rows.push({
+      key: 'writeoff5', label: 'Write off 5% of the 90+ bucket',
+      cashNow: -w5, cashAnnual: round(w5 * n.fundingRatePct / 100, 2), dsoDelta: -dso(w5),
+      note: 'the reserve already carries most of it; the cash does not come back'
+    });
+
+    var t45 = round(Math.max(0, 45 - a.weightedTerms) * daily, 2);
+    rows.push({
+      key: 'terms45', label: 'Move every customer to net 45',
+      cashNow: -t45, cashAnnual: 0,
+      dsoDelta: round(Math.max(0, 45 - a.weightedTerms), 2),
+      note: 'the balance grows before anything else changes'
+    });
+
+    var lf = lateFees(n);
+    rows.push({
+      key: 'latefees', label: 'Charge the contract late fee on overdue invoices',
+      cashNow: lf.total, cashAnnual: round(lf.total * 365 / n.periodDays, 2), dsoDelta: 0,
+      note: 'income only where the contract allows it; the invoice still has to be paid'
+    });
+
+    rows.push({
+      key: 'earlypay', label: 'Offer ' + lv.earlyPay.pct + '/' + lv.earlyPay.days + ' net ' + Math.round(a.weightedTerms),
+      cashNow: lv.earlyPay.cashFreed, cashAnnual: lv.earlyPay.netAnnual, dsoDelta: 0,
+      note: 'cash arrives ' + (Math.round(a.weightedTerms) - lv.earlyPay.days) + ' days earlier for everyone who takes it'
+    });
+
+    var topHours = round(sum(p.top, function (x) { return x.hours; }), 2);
+    var topCost = round(topHours * n.collectionHourlyCost * 12, 2);
+    var topRec = round(sum(p.top, function (x) { return x.recovery; }), 2);
+    rows.push({
+      key: 'collector', label: 'One hour a day on the top ten invoices',
+      cashNow: topRec, cashAnnual: round(topRec - topCost, 2), dsoDelta: -dso(topRec * 0.9),
+      note: topHours.toFixed(1) + ' h per cycle, ' + topCost.toFixed(0) + ' a year at the loaded rate'
+    });
+
+    return { base: base, rows: rows };
+  }
+
+  /* ------------------------------------------------------------ warnings */
+
+  function warnings(n, a, p, c, lf) {
+    a = a || aging(n);
+    p = p || priority(n, a);
+    c = c || cash(n, a);
+    lf = lf || lateFees(n);
+    var out = [];
+    function add(level, code, text) { out.push({ level: level, code: code, text: text }); }
+    var i, inv;
+
+    if (!(n.creditSales > 0)) {
+      add('warn', 'no-sales', 'Credit sales for the period are zero, so DSO cannot be computed. Enter the invoiced sales the receivables belong to.');
+    }
+    for (i = 0; i < n.invoices.length; i++) {
+      inv = n.invoices[i];
+      if (inv.badDate) {
+        add('warn', 'bad-date', inv.id + ' has an issue date that is not a real date; the as-of date was used instead.');
+      }
+      if (inv.dueDay < inv.issueDay) {
+        add('warn', 'due-before-issue', inv.id + ' is due (' + inv.dueDate + ') before it was issued (' + inv.issueDate + ').');
+      }
+      if (inv.overpaid) {
+        add('info', 'overpaid', inv.id + ' is paid beyond its amount by ' + (inv.paid + inv.creditNote - inv.amount).toFixed(2) + '; it carries no balance but a credit is owed.');
+      }
+      if (inv.status === 'open' && inv.daysOut > 180) {
+        add('info', 'very-old', inv.id + ' has been open ' + inv.daysOut + ' days. Confirm the invoice actually reached the customer.');
+      }
+    }
+    var seen = {};
+    for (i = 0; i < n.invoices.length; i++) {
+      if (seen[n.invoices[i].id]) {
+        add('warn', 'dup-id', 'Two invoices share the id ' + n.invoices[i].id + '. Exports merge them silently.');
+      }
+      seen[n.invoices[i].id] = true;
+    }
+    if (a.top1Share >= 40) {
+      add('warn', 'concentration', a.top1.customer + ' holds ' + a.top1Share.toFixed(1) + '% of the balance. One payables clerk on holiday moves your DSO.');
+    }
+    if (a.over90Share >= 15) {
+      add('warn', 'old-tail', a.over90Share.toFixed(1) + '% of the balance is over 90 days. Most of it will not be collected by reminding.');
+    }
+    if (a.ar > 0 && a.disputed / a.ar >= 0.20) {
+      add('warn', 'disputes', (a.disputed / a.ar * 100).toFixed(1) + '% of the balance is in dispute. Until each one is answered, no reminder will move it.');
+    }
+    if (c.firstShortfallWeek !== null) {
+      add('warn', 'cash-gap', 'The cash buffer is broken in week ' + (c.firstShortfallWeek + 1) + ' (' + c.weeks[c.firstShortfallWeek].startDate + '), closing at ' + c.weeks[c.firstShortfallWeek].closing.toFixed(0) + '.');
+    }
+    if (c.beyondHorizon > 0) {
+      add('info', 'beyond', c.beyondHorizon.toFixed(0) + ' of expected cash lands after the ' + n.cashWeeks + '-week window (' + c.beyondCount + ' invoices).');
+    }
+    if (c.unresolved > 0) {
+      add('info', 'unresolved', c.unresolved.toFixed(0) + ' is disputed and has no pay date, so it sits outside the forecast.');
+    }
+    if (p.overBudget) {
+      add('warn', 'effort', 'The queue costs more hours than the collection budget allows (' + p.totalCost.toFixed(0) + ' against ' + p.budget.toFixed(0) + '). Work the top of the list, not the whole list.');
+    }
+    if (lf.enabled === false && a.overdue > 0) {
+      add('info', 'no-latefee', 'Late fees are switched off, so nothing on this book charges the customer for paying late.');
+    }
+    if (!out.length) {
+      add('info', 'clean', 'No structural problems found: every invoice has a real date, a due date after issue, and a unique id.');
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------ formatting */
+
+  var CUR = { USD: '$', EUR: '\u20ac', GBP: '\u00a3', KRW: '\u20a9' };
+
+  function commas(s) {
+    return String(s).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function fmtMoney(x, d, cur) {
+    if (x === null || x === undefined || isNaN(x)) { return '\u2014'; }
+    d = (d === undefined) ? 0 : d;
+    var sym = CUR[cur || 'USD'] || '';
+    var neg = x < 0;
+    return (neg ? '-' : '') + sym + commas(Math.abs(x).toFixed(d));
+  }
+
+  function fmtUSD(x, d) { return fmtMoney(x, d, 'USD'); }
+
+  function fmtNum(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '\u2014'; }
+    d = (d === undefined) ? 0 : d;
+    var neg = x < 0;
+    return (neg ? '-' : '') + commas(Math.abs(x).toFixed(d));
+  }
+
+  function fmtPct(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '\u2014'; }
+    d = (d === undefined) ? 1 : d;
+    return fmtNum(x, d) + '%';
+  }
+
+  function fmtDays(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '\u2014'; }
+    return fmtNum(x, (d === undefined) ? 1 : d) + ' d';
+  }
+
+  return {
+    VERSION: VERSION,
+    BUCKETS: BUCKETS,
+    STAGES: STAGES,
+    GRADES: GRADES,
+    defaultConfig: defaultConfig,
+    defaultCustomer: defaultCustomer,
+    defaultInvoice: defaultInvoice,
+    sampleConfig: sampleConfig,
+    normalize: normalize,
+    aging: aging,
+    reserve: reserve,
+    cash: cash,
+    priority: priority,
+    lateFees: lateFees,
+    levers: levers,
+    scenarios: scenarios,
+    warnings: warnings,
+    bucketOf: bucketOf,
+    stageOf: stageOf,
+    ymdToDays: ymdToDays,
+    dayToYmd: ymd,
+    addDays: addDays,
+    round: round,
+    fmtMoney: fmtMoney,
+    fmtUSD: fmtUSD,
+    fmtNum: fmtNum,
+    fmtPct: fmtPct,
+    fmtDays: fmtDays
+  };
+})();
+
+if (typeof module !== 'undefined' && module.exports) { module.exports = ARBridge; }
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = ARBridge;
+  var KEYS = ['current', 'd1_30', 'd31_60', 'd61_90', 'd90'];
+  var RATES = { current: 0.5, d1_30: 2, d31_60: 5, d61_90: 15, d90: 40 };
+  var MID = { current: 0, d1_30: 15, d31_60: 45, d61_90: 75, d90: 120 };
+
+  function val(id) { var el = document.getElementById(id); return el ? Number(el.value) || 0 : 0; }
+  function set(id, html) { var el = document.getElementById(id); if (el) { el.innerHTML = html; } }
+  function money(x, d) { return E.fmtMoney(x, d === undefined ? 0 : d); }
+  function pct(x, d) { return E.fmtPct(x, d === undefined ? 1 : d); }
+
+  function read() {
+    var buckets = {}, total = 0, i;
+    for (i = 0; i < KEYS.length; i++) {
+      buckets[KEYS[i]] = Math.max(0, val('b_' + KEYS[i]));
+      total += buckets[KEYS[i]];
+    }
+    var terms = Math.max(0, val('terms'));
+    var cfg = E.defaultConfig();
+    cfg.asOf = '2026-12-31';
+    cfg.periodDays = Math.max(1, val('days'));
+    cfg.creditSales = Math.max(0, val('sales'));
+    cfg.defaultTermsDays = terms;
+    cfg.customers = [{ id: 'c', name: 'book', termsDays: terms, riskGrade: 'B', expectedPayDays: terms + 10 }];
+    /* one synthetic invoice per bucket, dated so that the engine's own aging
+     * reproduces the numbers typed above */
+    var offsets = { current: -1, d1_30: 15, d31_60: 45, d61_90: 75, d90: 120 };
+    cfg.invoices = [];
+    for (i = 0; i < KEYS.length; i++) {
+      var k = KEYS[i];
+      if (buckets[k] <= 0) { continue; }
+      cfg.invoices.push({ id: k, customerId: 'c', issueDate: '2026-01-01', dueDate: E.addDays('2026-12-31', -offsets[k]), amount: buckets[k] });
+    }
+    if (!cfg.invoices.length) {
+      cfg.invoices.push({ id: 'none', customerId: 'c', issueDate: '2026-12-31', amount: 0 });
+    }
+    return { cfg: cfg, buckets: buckets, total: total, terms: terms };
+  }
+
+  function render() {
+    var r = read();
+    var n = E.normalize(r.cfg);
+    var a = E.aging(n);
+    var ar = r.total;
+    var dso = r.cfg.creditSales > 0 ? ar / r.cfg.creditSales * r.cfg.periodDays : 0;
+    var bpd = r.cfg.creditSales > 0 ? r.buckets.current / r.cfg.creditSales * r.cfg.periodDays : 0;
+    var add = dso - bpd;
+    var overdue = ar - r.buckets.current;
+    var over60 = r.buckets.d61_90 + r.buckets.d90;
+    var daily = r.cfg.periodDays > 0 ? r.cfg.creditSales / r.cfg.periodDays : 0;
+    var wdpd = ar > 0 ? (r.buckets.d1_30 * 15 + r.buckets.d31_60 * 45 + r.buckets.d61_90 * 75 + r.buckets.d90 * 120) / ar : 0;
+
+    set('kpis',
+      '<div class="kpi"><div class="k">DSO</div><div class="v">' + dso.toFixed(1) + ' d</div><div class="n">' +
+      money(ar) + ' of receivables</div></div>' +
+      '<div class="kpi good"><div class="k">Best possible</div><div class="v">' + bpd.toFixed(1) + ' d</div>' +
+      '<div class="n">terms and invoice timing</div></div>' +
+      '<div class="kpi bad"><div class="k">Lateness (ADD)</div><div class="v">' + add.toFixed(1) + ' d</div>' +
+      '<div class="n">' + (dso > 0 ? pct(add / dso * 100, 0) : '0%') + ' of the DSO</div></div>' +
+      '<div class="kpi"><div class="k">Over 60 days</div><div class="v">' + money(over60) + '</div><div class="n">' +
+      (ar > 0 ? pct(over60 / ar * 100, 1) : '0%') + ' of the book</div></div>'
+    );
+
+    var bars = '';
+    for (var i = 0; i < KEYS.length; i++) {
+      var amt = r.buckets[KEYS[i]];
+      var share = ar > 0 ? amt / ar * 100 : 0;
+      var label = { current: 'Current', d1_30: '1-30', d31_60: '31-60', d61_90: '61-90', d90: '90+' }[KEYS[i]];
+      bars += '<div class="brow"><span>' + label + '</span><span class="bar"><i' + (i > 2 ? ' class="neg"' : '') +
+        ' style="width:' + Math.min(100, share) + '%"></i></span><span class="num" style="text-align:right">' +
+        money(amt) + '</span></div>';
+    }
+    set('bars', bars);
+
+    set('verdict', '<b>' + pct(add / (dso || 1) * 100, 0) + ' of the DSO is lateness</b> — ' + add.toFixed(1) +
+      ' days, worth ' + money(add * daily) + ' of cash. ' + money(over60) + ' is more than sixty days past due, and ' +
+      money(overdue) + ' is past its due date at all. The average late invoice is being paid ' + wdpd.toFixed(0) +
+      ' days after it should have been.');
+
+    var rows = '';
+    var daysList = [5, 10, 15, 20, 30];
+    for (var j = 0; j < daysList.length; j++) {
+      var d = daysList[j];
+      rows += '<tr><td>' + d + ' days</td><td class="num">' + money(d * daily) + '</td><td class="num">' +
+        money(d * daily * 0.095) + '</td></tr>';
+    }
+    set('daysBody', rows);
+
+    var age = '';
+    var reserve = 0;
+    for (var k = 0; k < KEYS.length; k++) {
+      var key = KEYS[k];
+      var amount = r.buckets[key];
+      var res = amount * RATES[key] / 100;
+      reserve += res;
+      age += '<tr><td>' + ({ current: 'Current', d1_30: '1-30', d31_60: '31-60', d61_90: '61-90', d90: '90+' })[key] +
+        '</td><td class="num">' + money(amount) + '</td><td class="num">' + pct(ar > 0 ? amount / ar * 100 : 0, 1) +
+        '</td><td class="num">' + money(res) + ' (' + pct(RATES[key]) + ')</td></tr>';
+    }
+    age += '<tr class="total"><td>Total</td><td class="num">' + money(ar) + '</td><td class="num">100.0%</td>' +
+      '<td class="num">' + money(reserve) + ' (' + pct(ar > 0 ? reserve / ar * 100 : 0, 2) + ')</td></tr>';
+    set('ageBody', age);
+    if (typeof window !== 'undefined') { window.__free = { dso: dso, bpd: bpd, add: add, reserve: reserve, ar: ar }; }
+  }
+
+  var inputs = document.querySelectorAll('input');
+  for (var i = 0; i < inputs.length; i++) {
+    inputs[i].addEventListener('input', render);
+    inputs[i].addEventListener('change', render);
+  }
+  render();
+  if (typeof window !== 'undefined') { window.__freeRender = render; }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "DSO calculator — where your days sales outstanding comes from",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (single HTML file)",
+  "url": "https://gentien66.github.io/arbridge/",
+  "description": "Free DSO calculator for a B2B receivables book: days sales outstanding split into best-possible DSO and average days delinquent, aging from the due date, the over-60 tail and the cash freed by cutting days.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Deolil" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Why age from the due date and not the invoice date?",
+     "acceptedAnswer": {"@type": "Answer", "text": "A customer on net 15 sitting at 40 days is twenty-five days late; a customer on net 60 sitting at 40 days is not late at all. Aging from the invoice date makes the two identical and sends the collections effort to the wrong account."}},
+    {"@type": "Question", "name": "Should cash and card sales go into credit sales?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Cash sales create no receivable, so including them makes DSO look better than it is. Use the invoices you expect to be paid later, over the same period as the balance."}},
+    {"@type": "Question", "name": "What is a good DSO?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Your own terms plus a small amount of lateness. There is no universal benchmark: billing models differ too much between industries. Compare your own trend and the average days delinquent."}},
+    {"@type": "Question", "name": "Why is the reserve different for each aging bucket?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Because the buckets do not fail at the same rate. A current invoice is almost always paid; one past ninety days is a decision. A flat percentage either over-reserves the good part or under-reserves the bad part."}},
+    {"@type": "Question", "name": "Does this work for a company with 200 open invoices?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes: this page takes bucket totals from any aged receivables report. The ARBridge Kit takes the invoice file itself, which is what the collection queue, the disputes and the weekly cash calendar need."}},
+    {"@type": "Question", "name": "Does my data leave the browser?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Everything is computed in the page: no account, no cookie, no analytics and no network request."}}
+  ]
+}
+</script>
+</body>
+</html>

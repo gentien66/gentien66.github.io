@@ -21,7 +21,7 @@
 - [StayLedger — 단기임대 1박당 순수익](https://gentien66.github.io/stayledger/): 에어비앤비(분리·호스트 전액)·부킹닷컴·Vrbo·직접예약 비교, 1박당 순현금, 손익분기 가동률, 게스트 총액. English, USD.
 
 - [FreightMargin — 화물 구간 마진·트럭 원가·유류할증](https://gentien66.github.io/freightmargin/): 한 구간의 운임과 계약 유류할증, 적재·공차 거리를 달린 디젤·타이어·정비·통행료·상하차·기사수당, 트럭의 월 고정비(리스·보험·자동차세·기사 인건비)를 반영한 편당 공헌이익과 손익분기 운임, 디젤 가격이 오를 때 계약 유류할증이 실제로 보전하는 비율. English interface, USD.
-
+- [ARBridge — DSO 분해·연체 채권·13주 현금 달력](https://gentien66.github.io/arbridge/): 매출채권을 다섯 구간으로 나눠 DSO를 계산하고 최선의 DSO와 연체(ADD)로 분해, 60일 초과 잔액·구간별 대손충당금·고객 결제이력 기반 13주 현금 달력·완충선이 깨지는 주. 지급기일에서 나이를 계산. English interface, USD.
 ## Paid kits (one-time, Gumroad / Taling)
 
 - [월간 정산 마감 스타터 키트 — $19](https://gentien.gumroad.com/l/magam-kit): 파이썬 엔진 + 오프라인 계산기 + 32쪽 가이드(반품 3분류·원가 커버리지 규칙).
@@ -37,6 +37,7 @@
 - [AgencyPulse Kit — $39](https://gentien.gumroad.com/l/agencypulse-kit): 오프라인 앱(7탭) + 16쪽 가이드 + 엑셀 8시트(수식·Check 46셀) + 엔진(단위 35·교차검증 201개 설정). 인건비·가용률·리테이너 마진·초과근무.
 - [CreatorPayout Kit — $34](https://gentien.gumroad.com/l/creatorpayout-kit): 오프라인 앱(9탭) + 16쪽 가이드 + 엑셀 8시트(수식 노출·엔진 대조 152셀) + 엔진(단위 51 · 교차검증 202개월 10,302건) — 4개 수익원 실수령액·편집/장비 원가·세금 충당금·정산 지연·손익분기 스폰서 단가.
 - [FreightMargin Kit — $34](https://gentien.gumroad.com/l/freightmargin-kit): 오프라인 앱(9탭) + 16쪽 가이드 + 엑셀 8시트(수식 노출·엔진 대조 45셀) + 엔진(단위 38 · 교차검증 204개월 42,754건) — 구간별 운임·직영/용차 원가·공차율·하역/보관료·정산 리드타임·차량/노선별 공헌이익·시나리오 8종·손익분기 레버.
+- [ARBridge Kit — $34](https://gentien.gumroad.com/l/arbridge-kit): 오프라인 앱(10탭) + 16쪽 가이드 + 엑셀 9시트(수식 노출·엔진 대조 45셀) + 엔진(단위 46 · 교차검증 180개 장부 11,160필드) — 지급기일 기준 에이징·DSO 최선/ADD 분해·구간별 대손충당금·13주 현금 달력·회수기대액 순 수금 큐(시간·회수 1달러당 비용)·연체이자·조기결제 할인/팩토링 연율·시나리오 8종.
 - [2026년 1월 부가세 실전 대비 키트 — 14,900원](https://www.taling.me/talent/64889): 오프라인 앱(5탭) + 16쪽 가이드 + 엔진·검증 스크립트.
 - [2026 연말정산 12월 실행 키트](https://www.taling.me/talent/64872): 탈잉 클래스 64872.
 
