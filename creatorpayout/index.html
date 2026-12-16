@@ -1,0 +1,1182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator take-home calculator — what YouTube, sponsorship, membership and affiliate income really leaves</title>
+<meta name="description" content="Free calculator for creators: ad revenue after invalid traffic and the MCN split, a sponsorship after the agency and the shoot, memberships after the app-store 30%, affiliate after returns — and the editor, gear, overhead and tax reserve that decide what you keep. No sign-up, runs in the browser.">
+<link rel="canonical" href="https://gentien66.github.io/creatorpayout/">
+<meta property="og:title" content="Creator take-home calculator — four streams, one number you keep">
+<meta property="og:description" content="Enter views, RPM, sponsor fee, members and clicks. See billed, platform cuts, production, overhead, tax reserve, kept profit and the money still owed to you by the platforms.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gentien66.github.io/creatorpayout/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Creator take-home calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (single HTML file)",
+  "url": "https://gentien66.github.io/creatorpayout/",
+  "description": "Free browser calculator that turns views, RPM, sponsor fees, memberships and affiliate clicks into what a creator keeps after platform cuts, production costs, overhead and a tax reserve, and shows the receivables a payout lag leaves open.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "AdSense / YouTube ad revenue after invalid traffic and MCN share",
+    "Sponsorship contribution after agency commission, shoot and revision rounds",
+    "Membership revenue after app-store 30% versus web platform and card fees",
+    "Affiliate commission after return reversal",
+    "Editor, thumbnail, gear depreciation, overhead and tax reserve",
+    "Weighted payout days and earned-but-unpaid receivables"
+  ],
+  "publisher": { "@type": "Person", "name": "Deolil" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much of a YouTube view do I actually keep?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Take the share of views that carry an ad, price them at your RPM, then remove invalid traffic and any MCN share. On the example in the calculator, 1,250,000 views at 62% monetised and a $4.20 RPM bill $3,255; 3% invalid traffic and a 15% MCN share leave $2,684 — about $2.15 per 1,000 views published, not $4.20." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a $4,500 sponsorship not add $4,500 to my month?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The agency takes its percentage of the fee before you are paid, and the shoot, the crew day and every revision round are costs of that deal. A $4,500 fee with a 20% agency and $590 of shoot and revisions leaves $3,010. Below a fee of $737.50 the deal does not even pay for its own production." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should members join through the app store or the web?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The app store keeps 30% of the same subscription; a web platform plus card fees is usually under 12%. On a $6 membership that is $4.20 kept through the app against $5.34 on the web. Move 189 app-store members to the web and the month gains $215." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my profit lower than my platform dashboard says?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Platform dashboards report revenue before your own costs. Subtract the editor, thumbnails, the monthly depreciation of the gear you already bought, overhead, and a tax reserve. The calculator keeps all of those on separate lines so the number you keep is not the number you were paid." }
+    },
+    {
+      "@type": "Question",
+      "name": "How long before the money actually arrives?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Each payer runs its own clock: ad revenue about a month after the month it was earned, brands at Net 30 to Net 90, membership platforms in days, affiliate networks after the return window. Weighted across the four streams, the example waits 40.7 days and has $19,507 earned but unpaid — about 2.77 months of costs." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many views do I need to hit a profit target?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Divide the gap by what one more view adds to pre-tax profit. In the example a view adds $0.002147, so an $8,000 kept-profit target — $10,667 pre-tax at a 25% reserve — needs about 2,155,000 views a month, or 172% of today, unless another lever moves instead." }
+    }
+  ]
+}
+</script>
+<style>
+  :root{--ink:#101018;--ink2:#343a49;--ink3:#697083;--line:#dcdde6;--paper:#f6f7fb;--accent:#145244;--accent-d:#0d3a30;--accent-bg:#e3f1ec;--warn:#9c2a12;--gold:#77560b;--gold-bg:#fbf2da;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  header{padding:26px 20px 18px;background:#fff;border-bottom:1px solid var(--line)}
+  .wrap{max-width:1060px;margin:0 auto}
+  .kicker{font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{font:700 30px/1.15 Georgia,"Times New Roman",serif;margin:8px 0 10px;letter-spacing:-.01em}
+  .lede{color:var(--ink2);max-width:70ch;margin:0}
+  main{padding:22px 20px 60px}
+  .layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 16px;overflow-x:auto}
+  .card h2{font:700 15px/1.3 Georgia,serif;margin:0 0 10px}
+  .card h3{margin:14px 0 6px;font:700 10.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink3)}
+  .field{display:grid;grid-template-columns:1fr 96px;gap:8px;align-items:center;margin:0 0 7px}
+  .field label{font-size:13px;color:var(--ink2)}
+  .field small{display:block;font-size:10.5px;color:var(--ink3)}
+  input{width:100%;padding:6px 7px;border:1px solid #c9cddb;border-radius:5px;background:#fcfcfe;font:13px/1.3 var(--mono);text-align:right}
+  input:focus{outline:2px solid rgba(20,82,68,.22);border-color:var(--accent)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 16px}
+  .kpi{background:#fff;padding:12px 13px}
+  .kpi .k{font:600 10px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+  .kpi .v{font:700 20px/1.2 var(--mono);margin-top:5px}
+  .kpi .n{font-size:11px;color:var(--ink3);margin-top:2px}
+  .kpi.bad .v{color:var(--warn)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:7px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font:700 10px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);background:#f5f6fb}
+  td.num{font-family:var(--mono)}
+  tfoot td{font-weight:700;border-top:1px solid #c9cddb}
+  .note{background:var(--accent-bg);border-left:3px solid var(--accent);padding:10px 13px;border-radius:0 7px 7px 0;font-size:13.5px;color:var(--ink2);margin:0 0 16px}
+  .note.warn{background:#fbeae3;border-left-color:var(--warn)}
+  .bar{height:9px;border-radius:4px;background:#e8eaf2;overflow:hidden;margin:3px 0 9px}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  .bar i.neg{background:var(--warn)}
+  .bar i.gold{background:#b98a24}
+  .legend{font-size:11.5px;color:var(--ink3)}
+  .cta{background:#0f1220;color:#eef0f8;border-radius:12px;padding:20px 22px;margin:0 0 16px}
+  .cta h2{font:700 19px/1.3 Georgia,serif;margin:0 0 8px;color:#fff}
+  .cta p{margin:0 0 12px;color:#c9cede;font-size:14px}
+  .cta a{display:inline-block;background:#4ec9a0;color:#06251c;font-weight:700;text-decoration:none;padding:10px 14px;border-radius:7px;font-size:14px}
+  .faq{margin:26px 0 0}
+  .faq h2{font:700 22px/1.25 Georgia,serif;margin:0 0 12px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 15px;margin:0 0 9px}
+  .faq summary{font-weight:600;cursor:pointer;font-size:15px}
+  .faq p{margin:9px 0 0;color:var(--ink2);font-size:14px}
+  footer{padding:22px 20px 40px;color:var(--ink3);font-size:12px;border-top:1px solid var(--line)}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}h1{font-size:24px}}
+  @media (max-width:520px){table{font-size:12px}th,td{padding:5px 4px}}
+  @media (max-width:430px){.kpis{grid-template-columns:1fr}main{padding:16px 12px 40px}header{padding:20px 14px 14px}
+    .field{grid-template-columns:1fr 84px}.lede{font-size:14.5px}.cta{padding:16px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Free tool · runs in your browser</div>
+    <h1>What four creator streams actually leave you</h1>
+    <p class="lede">Views, a sponsor fee, members and affiliate clicks bill different amounts and keep different amounts. Type your numbers: the calculator takes off invalid traffic and the MCN, the agency and the shoot, the app-store 30%, the returns — then the editor, the gear, the overhead and the tax reserve, and shows what is still owed to you by the platforms. Nothing is sent anywhere.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="layout">
+    <div class="card">
+      <h2>Your month</h2>
+      <h3>Audience and ads</h3>
+      <div class="field"><label for="f-views">Monthly views<small>published</small></label><input type="number" id="f-views" step="any"></div>
+      <div class="field"><label for="f-mon">Monetised<small>% of views</small></label><input type="number" id="f-mon" step="any"></div>
+      <div class="field"><label for="f-rpm">RPM<small>USD / 1,000 monetised</small></label><input type="number" id="f-rpm" step="any"></div>
+      <div class="field"><label for="f-invalid">Invalid traffic<small>% of ad revenue</small></label><input type="number" id="f-invalid" step="any"></div>
+      <div class="field"><label for="f-mcn">MCN share<small>% of ad revenue</small></label><input type="number" id="f-mcn" step="any"></div>
+      <h3>Sponsors</h3>
+      <div class="field"><label for="f-deals">Deals a month</label><input type="number" id="f-deals" step="any"></div>
+      <div class="field"><label for="f-fee">Contract fee<small>USD / deal</small></label><input type="number" id="f-fee" step="any"></div>
+      <div class="field"><label for="f-agency">Agency<small>% of the fee</small></label><input type="number" id="f-agency" step="any"></div>
+      <div class="field"><label for="f-shoot">Shoot + revisions<small>USD / deal</small></label><input type="number" id="f-shoot" step="any"></div>
+      <h3>Members</h3>
+      <div class="field"><label for="f-members">Members</label><input type="number" id="f-members" step="any"></div>
+      <div class="field"><label for="f-price">Price<small>USD / month</small></label><input type="number" id="f-price" step="any"></div>
+      <div class="field"><label for="f-inapp">In-app share<small>% of members</small></label><input type="number" id="f-inapp" step="any"></div>
+      <h3>Affiliate</h3>
+      <div class="field"><label for="f-clicks">Clicks</label><input type="number" id="f-clicks" step="any"></div>
+      <div class="field"><label for="f-conv">Conversion<small>% of clicks</small></label><input type="number" id="f-conv" step="any"></div>
+      <div class="field"><label for="f-comm">Commission<small>USD / conversion</small></label><input type="number" id="f-comm" step="any"></div>
+      <h3>The bill</h3>
+      <div class="field"><label for="f-videos">Videos a month</label><input type="number" id="f-videos" step="any"></div>
+      <div class="field"><label for="f-editor">Editor<small>USD / video</small></label><input type="number" id="f-editor" step="any"></div>
+      <div class="field"><label for="f-thumb">Thumbnail<small>USD / video</small></label><input type="number" id="f-thumb" step="any"></div>
+      <div class="field"><label for="f-gear">Gear<small>USD, paid once</small></label><input type="number" id="f-gear" step="any"></div>
+      <div class="field"><label for="f-gearlife">Gear life<small>months</small></label><input type="number" id="f-gearlife" step="any"></div>
+      <div class="field"><label for="f-overhead">Overhead<small>USD / month</small></label><input type="number" id="f-overhead" step="any"></div>
+      <div class="field"><label for="f-tax">Tax reserve<small>% of pre-tax</small></label><input type="number" id="f-tax" step="any"></div>
+    </div>
+
+    <div>
+      <div class="kpis" id="kpis"></div>
+      <div class="note" id="verdict"></div>
+
+      <div class="card">
+        <h2>Stream by stream</h2>
+        <table id="tbl">
+          <thead><tr><th>Stream</th><th>Billed</th><th>Cuts</th><th>Net</th><th>Contribution</th><th>Payout</th></tr></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Where the billed dollar goes</h2>
+        <div id="stack"></div>
+      </div>
+
+      <div class="cta">
+        <h2>The 16-page guide, the workbook and the offline workbench</h2>
+        <p>The free calculator stops at one month. The CreatorPayout Kit adds the sponsorship ladder at every fee, the membership split at every share, payout lags from 0 to 90 days, eight stress scenarios, a break-even for the editor bill and the profit target, an Excel model with formulas you can audit, and a 16-page guide that works the arithmetic on one month line by line — $34, one-time.</p>
+        <a href="https://gentien.gumroad.com/l/creatorpayout-kit">See the kit</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="faq">
+    <h2>Questions the calculator answers</h2>
+    <details open><summary>How much of a YouTube view do I actually keep?</summary><p>Take the share of views that carry an ad, price them at your RPM, then remove invalid traffic and any MCN share. On the example above, 1,250,000 views at 62% monetised and a $4.20 RPM bill $3,255; 3% invalid traffic and a 15% MCN share leave $2,684 — about $2.15 per 1,000 views published, not $4.20.</p></details>
+    <details><summary>Why does a $4,500 sponsorship not add $4,500 to my month?</summary><p>The agency takes its percentage of the fee before you are paid, and the shoot, the crew day and every revision round are costs of that deal. A $4,500 fee with a 20% agency and $590 of shoot and revisions leaves $3,010. Below a fee of $737.50 the deal does not even pay for its own production.</p></details>
+    <details><summary>Should members join through the app store or the web?</summary><p>The app store keeps 30% of the same subscription; a web platform plus card fees is usually under 12%. On a $6 membership that is $4.20 kept through the app against $5.34 on the web. The calculator shows how many members sit on each side and what moving them is worth.</p></details>
+    <details><summary>Why is my profit lower than my platform dashboard says?</summary><p>Platform dashboards report revenue before your own costs. Subtract the editor, thumbnails, the monthly depreciation of gear you already bought, overhead, and a tax reserve. The calculator keeps every one on a separate line so the number you keep is not the number you were paid.</p></details>
+    <details><summary>How long before the money actually arrives?</summary><p>Each payer runs its own clock: ad revenue about a month after the month earned, brands at Net 30 to Net 90, membership platforms in days, affiliate networks after the return window. Weighted across four streams the example waits 40.7 days and has $19,507 earned but unpaid — about 2.77 months of costs.</p></details>
+    <details><summary>How many views do I need to hit a profit target?</summary><p>Divide the gap by what one more view adds to pre-tax profit. In the example a view adds $0.002147, so an $8,000 kept-profit target — $10,667 pre-tax at a 25% reserve — needs about 2,155,000 views a month, or 172% of today, unless another lever moves instead.</p></details>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap">Free calculator · arithmetic only, no account, no network request, nothing stored outside this browser. Built by Deolil. Not accounting, tax or legal advice.</div></footer>
+
+<script>
+/* CreatorPayout engine v1.0.0
+ *
+ * What a creator actually keeps, stream by stream: AdSense / YouTube ad
+ * revenue after invalid traffic and the MCN split; sponsorship after the
+ * agency, the shoot and the revision rounds the contract did not price;
+ * membership after the app-store 30%, the platform fee and card fees;
+ * affiliate commissions after the returns that claw them back. Then the
+ * shared costs — editor, thumbnails, gear depreciation, overhead, tax — and
+ * the days before each platform actually pays.
+ *
+ * Dependency-free ES5. Used by the offline app (inlined), the free web tool
+ * (inlined), the guide and workbook builds (quickjs), and the test suites.
+ *
+ * Conventions
+ *  - Every rate is a percent number (15 means 15%), every amount is USD.
+ *  - Revenue is accrued for one month unless a field says "PerDeal"/"PerMember".
+ *  - Ad revenue is computed on monetised views: monthlyViews x monetisedViewPct,
+ *    priced by rpmGross per 1,000 of those views. Invalid traffic and the MCN
+ *    share are then taken off.
+ *  - Sponsorship pays a contract fee; the agency commission is taken off the
+ *    fee, and the shoot plus every revision round is a cost of that deal.
+ *  - Membership splits members into the app-store share (30% platform tax) and
+ *    the web share (platform fee + card fees). There is no app-store fee on web.
+ *  - Affiliate pays per conversion; returnReversalPct of the commission is
+ *    clawed back later.
+ *  - Shared production (editor, thumbnail, gear depreciation) and overhead are
+ *    monthly. Tax reserve is a percentage of positive pre-tax profit and is
+ *    money kept aside, not money spent.
+ *  - Receivables: each stream pays payoutDays after the work accrues, so the
+ *    steady-state balance owed to the creator is net x payoutDays / daysPerMonth.
+ *  - Nothing here reads the clock.
+ */
+
+var CreatorPayout = (function () {
+  'use strict';
+
+  var VERSION = '1.0.0';
+  var STREAM_KEYS = ['ads', 'sponsor', 'member', 'affiliate'];
+
+  /* ------------------------------------------------------------ helpers */
+
+  function pick(o, k, d) {
+    var v = o ? o[k] : undefined;
+    if (v === undefined || v === null || v === '') { return d; }
+    if (typeof v === 'number' && isNaN(v)) { return d; }
+    return v;
+  }
+
+  function nn(o, k, d) {
+    var v = Number(pick(o, k, d));
+    return isFinite(v) ? v : d;
+  }
+
+  function clamp(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
+
+  function round(x, d) {
+    var m = Math.pow(10, d || 0);
+    return Math.round((x + (x >= 0 ? 1 : -1) * 1e-12) * m) / m;
+  }
+
+  function clone(o) {
+    var out = {}, k;
+    for (k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) { out[k] = o[k]; } }
+    return out;
+  }
+
+  /* ------------------------------------------------------------ defaults */
+
+  function defaultStreams() {
+    return {
+      ads: {
+        name: 'AdSense / YouTube ads',
+        monthlyViews: 1250000,
+        monetisedViewPct: 62,
+        rpmGross: 4.20,
+        invalidTrafficPct: 3,
+        mcnRevenueSharePct: 15,
+        payoutDays: 35
+      },
+      sponsor: {
+        name: 'Sponsorships',
+        dealsPerMonth: 2,
+        feePerDeal: 4500,
+        agencyCommissionPct: 20,
+        productionCostPerDeal: 350,
+        revisionRounds: 2,
+        costPerRevision: 120,
+        payoutDays: 45
+      },
+      member: {
+        name: 'Memberships',
+        members: 420,
+        monthlyPrice: 6,
+        inAppSharePct: 45,
+        appStoreFeePct: 30,
+        platformFeePct: 8,
+        paymentFeePct: 3,
+        churnPct: 5,
+        payoutDays: 10
+      },
+      affiliate: {
+        name: 'Affiliate / merch links',
+        monthlyClicks: 8000,
+        conversionPct: 2.4,
+        commissionPerConversion: 14.50,
+        returnReversalPct: 12,
+        payoutDays: 60
+      }
+    };
+  }
+
+  function defaultConfig() {
+    return {
+      name: 'Signal & Static',
+      daysPerMonth: 30,
+      overheadMonthly: 2400,
+      targetMonthlyProfit: 8000,
+      taxReservePct: 25,
+      videosPerMonth: 8,
+      editorCostPerVideo: 180,
+      thumbnailCostPerVideo: 45,
+      gearCostTotal: 12400,
+      gearLifeMonths: 48,
+      streams: defaultStreams()
+    };
+  }
+
+  /* --------------------------------------------------------- normalising */
+
+  function normStream(key, o, d) {
+    o = o || {};
+    var out = { name: String(pick(o, 'name', d.name)) };
+    var i, k;
+    if (key === 'ads') {
+      out.monthlyViews = Math.max(0, nn(o, 'monthlyViews', d.monthlyViews));
+      out.monetisedViewPct = clamp(nn(o, 'monetisedViewPct', d.monetisedViewPct), 0, 100);
+      out.rpmGross = Math.max(0, nn(o, 'rpmGross', d.rpmGross));
+      out.invalidTrafficPct = clamp(nn(o, 'invalidTrafficPct', d.invalidTrafficPct), 0, 100);
+      out.mcnRevenueSharePct = clamp(nn(o, 'mcnRevenueSharePct', d.mcnRevenueSharePct), 0, 100);
+      out.payoutDays = clamp(nn(o, 'payoutDays', d.payoutDays), 0, 365);
+    } else if (key === 'sponsor') {
+      out.dealsPerMonth = Math.max(0, nn(o, 'dealsPerMonth', d.dealsPerMonth));
+      out.feePerDeal = Math.max(0, nn(o, 'feePerDeal', d.feePerDeal));
+      out.agencyCommissionPct = clamp(nn(o, 'agencyCommissionPct', d.agencyCommissionPct), 0, 100);
+      out.productionCostPerDeal = Math.max(0, nn(o, 'productionCostPerDeal', d.productionCostPerDeal));
+      out.revisionRounds = clamp(nn(o, 'revisionRounds', d.revisionRounds), 0, 20);
+      out.costPerRevision = Math.max(0, nn(o, 'costPerRevision', d.costPerRevision));
+      out.payoutDays = clamp(nn(o, 'payoutDays', d.payoutDays), 0, 365);
+    } else if (key === 'member') {
+      out.members = Math.max(0, nn(o, 'members', d.members));
+      out.monthlyPrice = Math.max(0, nn(o, 'monthlyPrice', d.monthlyPrice));
+      out.inAppSharePct = clamp(nn(o, 'inAppSharePct', d.inAppSharePct), 0, 100);
+      out.appStoreFeePct = clamp(nn(o, 'appStoreFeePct', d.appStoreFeePct), 0, 100);
+      out.platformFeePct = clamp(nn(o, 'platformFeePct', d.platformFeePct), 0, 100);
+      out.paymentFeePct = clamp(nn(o, 'paymentFeePct', d.paymentFeePct), 0, 100);
+      out.churnPct = clamp(nn(o, 'churnPct', d.churnPct), 0, 100);
+      out.payoutDays = clamp(nn(o, 'payoutDays', d.payoutDays), 0, 365);
+    } else {
+      out.monthlyClicks = Math.max(0, nn(o, 'monthlyClicks', d.monthlyClicks));
+      out.conversionPct = clamp(nn(o, 'conversionPct', d.conversionPct), 0, 100);
+      out.commissionPerConversion = Math.max(0, nn(o, 'commissionPerConversion', d.commissionPerConversion));
+      out.returnReversalPct = clamp(nn(o, 'returnReversalPct', d.returnReversalPct), 0, 100);
+      out.payoutDays = clamp(nn(o, 'payoutDays', d.payoutDays), 0, 365);
+    }
+    return out;
+  }
+
+  function normalize(cfg) {
+    cfg = cfg || {};
+    var d = defaultConfig();
+    var stIn = cfg.streams || {};
+    var stDef = defaultStreams();
+    var streams = {};
+    for (var i = 0; i < STREAM_KEYS.length; i++) {
+      streams[STREAM_KEYS[i]] = normStream(STREAM_KEYS[i], stIn[STREAM_KEYS[i]], stDef[STREAM_KEYS[i]]);
+    }
+    return {
+      name: String(pick(cfg, 'name', d.name)),
+      daysPerMonth: clamp(nn(cfg, 'daysPerMonth', d.daysPerMonth), 1, 31),
+      overheadMonthly: Math.max(0, nn(cfg, 'overheadMonthly', d.overheadMonthly)),
+      targetMonthlyProfit: nn(cfg, 'targetMonthlyProfit', d.targetMonthlyProfit),
+      taxReservePct: clamp(nn(cfg, 'taxReservePct', d.taxReservePct), 0, 60),
+      videosPerMonth: Math.max(0, nn(cfg, 'videosPerMonth', d.videosPerMonth)),
+      editorCostPerVideo: Math.max(0, nn(cfg, 'editorCostPerVideo', d.editorCostPerVideo)),
+      thumbnailCostPerVideo: Math.max(0, nn(cfg, 'thumbnailCostPerVideo', d.thumbnailCostPerVideo)),
+      gearCostTotal: Math.max(0, nn(cfg, 'gearCostTotal', d.gearCostTotal)),
+      gearLifeMonths: clamp(nn(cfg, 'gearLifeMonths', d.gearLifeMonths), 1, 240),
+      streams: streams,
+      /* derived inputs, kept here so every view agrees on them */
+      gearDepreciationMonthly: Math.max(0, nn(cfg, 'gearCostTotal', d.gearCostTotal)) /
+        clamp(nn(cfg, 'gearLifeMonths', d.gearLifeMonths), 1, 240)
+    };
+  }
+
+  function sampleConfig() { return normalize(defaultConfig()); }
+
+  function rawConfig(cfg) {
+    var c = normalize(cfg);
+    return {
+      name: c.name, daysPerMonth: c.daysPerMonth, overheadMonthly: c.overheadMonthly,
+      targetMonthlyProfit: c.targetMonthlyProfit, taxReservePct: c.taxReservePct,
+      videosPerMonth: c.videosPerMonth, editorCostPerVideo: c.editorCostPerVideo,
+      thumbnailCostPerVideo: c.thumbnailCostPerVideo, gearCostTotal: c.gearCostTotal,
+      gearLifeMonths: c.gearLifeMonths,
+      streams: {
+        ads: clone(c.streams.ads), sponsor: clone(c.streams.sponsor),
+        member: clone(c.streams.member), affiliate: clone(c.streams.affiliate)
+      }
+    };
+  }
+
+  /* ------------------------------------------------------- stream revenue */
+
+  function adsEcon(s) {
+    var monetisedViews = s.monthlyViews * s.monetisedViewPct / 100;
+    var gross = monetisedViews / 1000 * s.rpmGross;
+    var invalid = gross * s.invalidTrafficPct / 100;
+    var afterInvalid = gross - invalid;
+    var mcn = afterInvalid * s.mcnRevenueSharePct / 100;
+    var net = afterInvalid - mcn;
+    return {
+      key: 'ads',
+      name: s.name,
+      monthlyViews: s.monthlyViews,
+      monetisedViews: monetisedViews,
+      monetisedViewPct: s.monetisedViewPct,
+      rpmGross: s.rpmGross,
+      gross: gross,
+      invalidTraffic: invalid,
+      mcnCut: mcn,
+      platformFees: invalid + mcn,
+      directCosts: 0,
+      net: net,
+      contribution: net,
+      effectiveRpm: s.monthlyViews > 0 ? net / s.monthlyViews * 1000 : null,
+      ppm: s.monthlyViews > 0 ? net / s.monthlyViews * 1000000 : null,
+      payoutDays: s.payoutDays,
+      invalidTrafficPct: s.invalidTrafficPct,
+      mcnRevenueSharePct: s.mcnRevenueSharePct,
+      takeRatePct: gross > 0 ? net / gross * 100 : null
+    };
+  }
+
+  function sponsorEcon(s) {
+    var gross = s.dealsPerMonth * s.feePerDeal;
+    var agency = gross * s.agencyCommissionPct / 100;
+    var productionPerDeal = s.productionCostPerDeal + s.revisionRounds * s.costPerRevision;
+    var production = s.dealsPerMonth * productionPerDeal;
+    var net = gross - agency;
+    var contribution = net - production;
+    return {
+      key: 'sponsor',
+      name: s.name,
+      dealsPerMonth: s.dealsPerMonth,
+      feePerDeal: s.feePerDeal,
+      gross: gross,
+      agencyCut: agency,
+      platformFees: agency,
+      productionPerDeal: productionPerDeal,
+      productionCost: production,
+      directCosts: production,
+      net: net,
+      contribution: contribution,
+      netPerDeal: s.dealsPerMonth > 0 ? net / s.dealsPerMonth : null,
+      contributionPerDeal: s.dealsPerMonth > 0 ? contribution / s.dealsPerMonth : null,
+      payoutDays: s.payoutDays,
+      agencyCommissionPct: s.agencyCommissionPct,
+      revisionRounds: s.revisionRounds,
+      costPerRevision: s.costPerRevision,
+      productionCostPerDealField: s.productionCostPerDeal,
+      takeRatePct: gross > 0 ? contribution / gross * 100 : null
+    };
+  }
+
+  function memberEcon(s) {
+    var gross = s.members * s.monthlyPrice;
+    var inAppMembers = s.members * s.inAppSharePct / 100;
+    var webMembers = s.members - inAppMembers;
+    var appFee = inAppMembers * s.monthlyPrice * s.appStoreFeePct / 100;
+    var platformFee = webMembers * s.monthlyPrice * s.platformFeePct / 100;
+    var paymentFee = webMembers * s.monthlyPrice * s.paymentFeePct / 100;
+    var platformFees = appFee + platformFee + paymentFee;
+    var net = gross - platformFees;
+    var churn = s.churnPct / 100;
+    return {
+      key: 'member',
+      name: s.name,
+      members: s.members,
+      monthlyPrice: s.monthlyPrice,
+      gross: gross,
+      inAppMembers: inAppMembers,
+      webMembers: webMembers,
+      inAppSharePct: s.inAppSharePct,
+      appFee: appFee,
+      platformFee: platformFee,
+      paymentFee: paymentFee,
+      platformFees: platformFees,
+      directCosts: 0,
+      net: net,
+      contribution: net,
+      netPerMember: s.members > 0 ? net / s.members : null,
+      netPerInAppMember: s.monthlyPrice * (1 - s.appStoreFeePct / 100),
+      netPerWebMember: s.monthlyPrice * (1 - (s.platformFeePct + s.paymentFeePct) / 100),
+      churnPct: s.churnPct,
+      ltvMonths: churn > 0 ? 1 / churn : null,
+      valuePerMember: churn > 0 && s.members > 0 ? (net / s.members) / churn : null,
+      payoutDays: s.payoutDays,
+      appStoreFeePct: s.appStoreFeePct,
+      platformFeePct: s.platformFeePct,
+      paymentFeePct: s.paymentFeePct,
+      takeRatePct: gross > 0 ? net / gross * 100 : null
+    };
+  }
+
+  function affiliateEcon(s) {
+    var conversions = s.monthlyClicks * s.conversionPct / 100;
+    var gross = conversions * s.commissionPerConversion;
+    var reversal = gross * s.returnReversalPct / 100;
+    var net = gross - reversal;
+    return {
+      key: 'affiliate',
+      name: s.name,
+      monthlyClicks: s.monthlyClicks,
+      conversionPct: s.conversionPct,
+      conversions: conversions,
+      commissionPerConversion: s.commissionPerConversion,
+      gross: gross,
+      reversal: reversal,
+      platformFees: reversal,
+      directCosts: 0,
+      net: net,
+      contribution: net,
+      netPerClick: s.monthlyClicks > 0 ? net / s.monthlyClicks : null,
+      netPerConversion: s.conversions > 0 ? net / s.conversions : null,
+      returnReversalPct: s.returnReversalPct,
+      payoutDays: s.payoutDays,
+      takeRatePct: gross > 0 ? net / gross * 100 : null
+    };
+  }
+
+  function revenue(cfg) {
+    var c = normalize(cfg);
+    var s = c.streams;
+    return {
+      ads: adsEcon(s.ads),
+      sponsor: sponsorEcon(s.sponsor),
+      member: memberEcon(s.member),
+      affiliate: affiliateEcon(s.affiliate)
+    };
+  }
+
+  /* --------------------------------------------------------------- month */
+
+  function month(cfg) {
+    var c = normalize(cfg);
+    var ch = revenue(c);
+    var grossRevenue = 0, platformFees = 0, netRevenue = 0, directCosts = 0, i, k;
+    for (i = 0; i < STREAM_KEYS.length; i++) {
+      k = STREAM_KEYS[i];
+      grossRevenue += ch[k].gross;
+      platformFees += ch[k].platformFees;
+      netRevenue += ch[k].net;
+      directCosts += ch[k].directCosts;
+    }
+
+    var editorCost = c.videosPerMonth * c.editorCostPerVideo;
+    var thumbnailCost = c.videosPerMonth * c.thumbnailCostPerVideo;
+    var gearDepreciation = c.gearDepreciationMonthly;
+    var productionCosts = editorCost + thumbnailCost + gearDepreciation;
+    var contribution = netRevenue - directCosts - productionCosts;
+    var overhead = c.overheadMonthly;
+    var pretaxProfit = contribution - overhead;
+    var taxReserve = pretaxProfit > 0 ? pretaxProfit * c.taxReservePct / 100 : 0;
+    var profit = pretaxProfit - taxReserve;
+
+    var mix = {}, totalNet = 0;
+    for (i = 0; i < STREAM_KEYS.length; i++) {
+      k = STREAM_KEYS[i];
+      totalNet += ch[k].net;
+    }
+    var weightedPayoutDays = null;
+    if (totalNet > 0) {
+      weightedPayoutDays = 0;
+      for (i = 0; i < STREAM_KEYS.length; i++) {
+        k = STREAM_KEYS[i];
+        weightedPayoutDays += ch[k].net * ch[k].payoutDays / totalNet;
+      }
+    }
+    for (i = 0; i < STREAM_KEYS.length; i++) {
+      k = STREAM_KEYS[i];
+      mix[k] = {
+        gross: ch[k].gross,
+        grossSharePct: grossRevenue > 0 ? ch[k].gross / grossRevenue * 100 : 0,
+        net: ch[k].net,
+        netSharePct: totalNet > 0 ? ch[k].net / totalNet * 100 : 0,
+        contribution: ch[k].contribution,
+        contributionSharePct: contribution !== 0 ? ch[k].contribution / contribution * 100 : 0
+      };
+    }
+
+    return {
+      streams: ch,
+      mix: mix,
+      grossRevenue: grossRevenue,
+      platformFees: platformFees,
+      netRevenue: netRevenue,
+      directCosts: directCosts,
+      editorCost: editorCost,
+      thumbnailCost: thumbnailCost,
+      gearDepreciation: gearDepreciation,
+      productionCosts: productionCosts,
+      totalCosts: directCosts + productionCosts,
+      contribution: contribution,
+      overhead: overhead,
+      pretaxProfit: pretaxProfit,
+      taxReservePct: c.taxReservePct,
+      taxReserve: taxReserve,
+      profit: profit,
+      profitPerVideo: c.videosPerMonth > 0 ? profit / c.videosPerMonth : null,
+      profitPerStreamPct: grossRevenue > 0 ? profit / grossRevenue * 100 : 0,
+      profitMarginPct: grossRevenue > 0 ? profit / grossRevenue * 100 : null,
+      pretaxMarginPct: grossRevenue > 0 ? pretaxProfit / grossRevenue * 100 : null,
+      takeRatePct: grossRevenue > 0 ? netRevenue / grossRevenue * 100 : null,
+      platformFeesPctOfGross: grossRevenue > 0 ? platformFees / grossRevenue * 100 : 0,
+      productionPctOfGross: grossRevenue > 0 ? productionCosts / grossRevenue * 100 : 0,
+      overheadPctOfGross: grossRevenue > 0 ? overhead / grossRevenue * 100 : 0,
+      taxPctOfGross: grossRevenue > 0 ? taxReserve / grossRevenue * 100 : 0,
+      weightedPayoutDays: weightedPayoutDays,
+      videosPerMonth: c.videosPerMonth,
+      productionCostPerVideo: c.videosPerMonth > 0 ? productionCosts / c.videosPerMonth : null,
+      revenuePerVideo: c.videosPerMonth > 0 ? grossRevenue / c.videosPerMonth : null
+    };
+  }
+
+  /* ---------------------------------------------------------------- cash */
+
+  function cash(cfg) {
+    var c = normalize(cfg);
+    var R = revenue(c);
+    var M = month(c);
+    var out = {};
+    var receivables = 0, totalNet = 0, i, k;
+    for (i = 0; i < STREAM_KEYS.length; i++) {
+      k = STREAM_KEYS[i];
+      var rec = R[k].net * R[k].payoutDays / c.daysPerMonth;
+      totalNet += R[k].net;
+      receivables += rec;
+      out[k] = {
+        net: R[k].net,
+        payoutDays: R[k].payoutDays,
+        receivables: rec,
+        shareOfNetPct: 0,
+        receivableSharePct: 0
+      };
+    }
+    for (i = 0; i < STREAM_KEYS.length; i++) {
+      k = STREAM_KEYS[i];
+      out[k].shareOfNetPct = totalNet > 0 ? R[k].net / totalNet * 100 : 0;
+      out[k].receivableSharePct = receivables > 0 ? out[k].receivables / receivables * 100 : 0;
+    }
+
+    var weightedPayoutDays = null;
+    if (totalNet > 0) {
+      weightedPayoutDays = 0;
+      for (i = 0; i < STREAM_KEYS.length; i++) {
+        k = STREAM_KEYS[i];
+        weightedPayoutDays += R[k].net * R[k].payoutDays / totalNet;
+      }
+    }
+
+    var slowest = null, fastest = null;
+    for (i = 0; i < STREAM_KEYS.length; i++) {
+      k = STREAM_KEYS[i];
+      if (R[k].net <= 0) { continue; }
+      if (slowest === null || R[k].payoutDays > slowest.payoutDays) { slowest = { key: k, name: R[k].name, payoutDays: R[k].payoutDays }; }
+      if (fastest === null || R[k].payoutDays < fastest.payoutDays) { fastest = { key: k, name: R[k].name, payoutDays: R[k].payoutDays }; }
+    }
+
+    var monthlyCosts = M.totalCosts + M.overhead + M.taxReserve;
+    var taxHeld = M.taxReserve;
+    return {
+      streams: out,
+      monthlyNetRevenue: totalNet,
+      receivables: receivables,
+      weightedPayoutDays: weightedPayoutDays,
+      payoutLagDays: weightedPayoutDays,
+      slowest: slowest,
+      fastest: fastest,
+      monthlyCosts: monthlyCosts,
+      cashCostsBeforeRevenue: M.totalCosts + M.overhead,
+      taxHeld: taxHeld,
+      cashBuffer: receivables + taxHeld,
+      bufferMonths: monthlyCosts > 0 ? (receivables + taxHeld) / monthlyCosts : null,
+      receivableMonths: totalNet > 0 ? receivables / totalNet : null,
+      receivablesPerVideo: c.videosPerMonth > 0 ? receivables / c.videosPerMonth : null,
+      slowestSharePct: slowest !== null && receivables > 0 ? out[slowest.key].receivables / receivables * 100 : null,
+      /* the day each platform pays, if the month closed today */
+      slowestPayDay: slowest !== null ? slowest.payoutDays : null,
+      fastestPayDay: fastest !== null ? fastest.payoutDays : null
+    };
+  }
+
+  /* ----------------------------------------------------------- scenarios */
+
+  function scenarioDefs() {
+    return [
+      { key: 'base', label: 'As entered', note: 'The month you typed, unchanged.' },
+      { key: 'views-down-30', label: 'Views -30%', note: 'A recommendation or algorithm change takes three views in ten; ad revenue follows, the editor bill does not.',
+        patch: function (c) { return { streams: { ads: { monthlyViews: c.streams.ads.monthlyViews * 0.70 } } }; } },
+      { key: 'rpm-down-20', label: 'Ad RPM -20%', note: 'A seasonal ad-market slide: the same views earn a fifth less per thousand.',
+        patch: function (c) { return { streams: { ads: { rpmGross: c.streams.ads.rpmGross * 0.80 } } }; } },
+      { key: 'sponsor-lost', label: 'One sponsor deal lost', note: 'A renewal does not come back: the fee, the agency cut and the shoot all go with it.',
+        patch: function (c) { return { streams: { sponsor: { dealsPerMonth: Math.max(0, c.streams.sponsor.dealsPerMonth - 1) } } }; } },
+      { key: 'members-down-15', label: 'Members -15%', note: 'A price change or a slow month: one member in seven leaves.',
+        patch: function (c) { return { streams: { member: { members: c.streams.member.members * 0.85 } } }; } },
+      { key: 'inapp-up-25p', label: 'In-app share +25 points', note: 'More members join through the app, where the store takes 30% instead of the web platform fee.',
+        patch: function (c) { return { streams: { member: { inAppSharePct: Math.min(100, c.streams.member.inAppSharePct + 25) } } }; } },
+      { key: 'brand-net-30', label: 'Brand pays Net +30 days', note: 'A sponsor moves from Net 45 to Net 75: the P&L is untouched, the receivable is not.',
+        patch: function (c) { return { streams: { sponsor: { payoutDays: c.streams.sponsor.payoutDays + 30 } } }; } },
+      { key: 'editor-up-25', label: 'Editor rate +25%', note: 'Your editor raises the rate, or you outsource more of each cut.',
+        patch: function (c) { return { editorCostPerVideo: c.editorCostPerVideo * 1.25 }; } }
+    ];
+  }
+
+  function mergeStreams(base, patch) {
+    var out = { ads: clone(base.ads), sponsor: clone(base.sponsor), member: clone(base.member), affiliate: clone(base.affiliate) };
+    var st = patch.streams || {}, k, f;
+    for (k in st) {
+      if (!Object.prototype.hasOwnProperty.call(st, k)) { continue; }
+      for (f in st[k]) {
+        if (Object.prototype.hasOwnProperty.call(st[k], f)) { out[k][f] = st[k][f]; }
+      }
+    }
+    return out;
+  }
+
+  function applyPatch(base, patch) {
+    var merged = clone(base);
+    var k;
+    for (k in patch) {
+      if (!Object.prototype.hasOwnProperty.call(patch, k) || k === 'streams') { continue; }
+      merged[k] = patch[k];
+    }
+    merged.streams = mergeStreams(base.streams, patch);
+    return merged;
+  }
+
+  function scenarioMetrics(cfg) {
+    var M = month(cfg);
+    var K = cash(cfg);
+    return {
+      grossRevenue: M.grossRevenue,
+      netRevenue: M.netRevenue,
+      contribution: M.contribution,
+      pretaxProfit: M.pretaxProfit,
+      profit: M.profit,
+      profitMarginPct: M.profitMarginPct,
+      receivables: K.receivables,
+      weightedPayoutDays: K.weightedPayoutDays,
+      bufferMonths: K.bufferMonths
+    };
+  }
+
+  function scenarios(cfg) {
+    var c = normalize(cfg);
+    var raw = rawConfig(c);
+    var defs = scenarioDefs();
+    var base = scenarioMetrics(raw);
+    var rows = [];
+    for (var i = 0; i < defs.length; i++) {
+      var def = defs[i];
+      var patch = def.patch ? def.patch(raw) : {};
+      var m = scenarioMetrics(applyPatch(raw, patch));
+      rows.push({
+        key: def.key,
+        label: def.label,
+        note: def.note,
+        metrics: m,
+        deltaProfit: m.profit - base.profit,
+        deltaProfitAnnual: (m.profit - base.profit) * 12,
+        deltaGross: m.grossRevenue - base.grossRevenue,
+        deltaNet: m.netRevenue - base.netRevenue,
+        deltaReceivables: m.receivables - base.receivables,
+        deltaPayoutDays: (m.weightedPayoutDays !== null && base.weightedPayoutDays !== null)
+          ? m.weightedPayoutDays - base.weightedPayoutDays : null
+      });
+    }
+    return { base: base, rows: rows };
+  }
+
+  /* -------------------------------------------------------------- levers */
+
+  function profitOf(c, views) {
+    var raw = rawConfig(c);
+    raw.streams.ads.monthlyViews = views;
+    return month(raw);
+  }
+
+  function levers(cfg) {
+    var c = normalize(cfg);
+    var R = revenue(c);
+    var M = month(c);
+    var out = { streams: {}, portfolio: {} };
+
+    /* ads: the views at which ad revenue alone covers the video production bill */
+    var videoBill = c.videosPerMonth * (c.editorCostPerVideo + c.thumbnailCostPerVideo);
+    var netPerView = c.streams.ads.monthlyViews > 0 ? R.ads.net / c.streams.ads.monthlyViews : null;
+    var viewsForEditor = (netPerView !== null && netPerView > 0) ? videoBill / netPerView : null;
+    var monetisedPerView = c.streams.ads.monetisedViewPct / 100;
+    var keepPerGrossDollar = (1 - c.streams.ads.invalidTrafficPct / 100) * (1 - c.streams.ads.mcnRevenueSharePct / 100);
+    var rpmForEditor = (monetisedPerView > 0 && keepPerGrossDollar > 0)
+      ? videoBill / (c.streams.ads.monthlyViews * monetisedPerView / 1000) / keepPerGrossDollar : null;
+    out.streams.ads = {
+      netPerView: netPerView,
+      netPerThousandViews: netPerView !== null ? netPerView * 1000 : null,
+      dailyViews: c.streams.ads.monthlyViews / c.daysPerMonth,
+      videoBill: videoBill,
+      viewsForEditor: viewsForEditor,
+      viewsForEditorPctOfToday: (viewsForEditor !== null && c.streams.ads.monthlyViews > 0) ? viewsForEditor / c.streams.ads.monthlyViews * 100 : null,
+      viewsForEditorChangePct: (viewsForEditor !== null && c.streams.ads.monthlyViews > 0) ? (viewsForEditor / c.streams.ads.monthlyViews - 1) * 100 : null,
+      rpmForEditor: rpmForEditor,
+      rpmHeadroomPct: (rpmForEditor !== null && c.streams.ads.rpmGross > 0) ? (c.streams.ads.rpmGross / rpmForEditor - 1) * 100 : null
+    };
+
+    /* sponsor: the fee at which the deal pays for its own shoot */
+    var prodPerDeal = c.streams.sponsor.productionCostPerDeal + c.streams.sponsor.revisionRounds * c.streams.sponsor.costPerRevision;
+    var agency = c.streams.sponsor.agencyCommissionPct / 100;
+    var breakEvenFee = (1 - agency) > 1e-9 ? prodPerDeal / (1 - agency) : null;
+    out.streams.sponsor = {
+      productionPerDeal: prodPerDeal,
+      breakEvenFeePerDeal: breakEvenFee,
+      feePerDeal: c.streams.sponsor.feePerDeal,
+      feeHeadroomPct: (breakEvenFee !== null && c.streams.sponsor.feePerDeal > 0) ? (c.streams.sponsor.feePerDeal - breakEvenFee) / c.streams.sponsor.feePerDeal * 100 : null,
+      contributionPerDeal: R.sponsor.contributionPerDeal,
+      dealsToCoverOverhead: R.sponsor.contributionPerDeal > 0 ? (M.overhead + M.productionCosts) / R.sponsor.contributionPerDeal : null,
+      agencyCutPerDeal: c.streams.sponsor.feePerDeal * agency
+    };
+
+    /* member: what moving the in-app share to web is worth */
+    var inAppMembers = R.member.inAppMembers;
+    var perMemberApp = R.member.netPerInAppMember;
+    var perMemberWeb = R.member.netPerWebMember;
+    var webShiftGain = inAppMembers * (perMemberWeb - perMemberApp);
+    out.streams.member = {
+      netPerMember: R.member.netPerMember,
+      netPerInAppMember: perMemberApp,
+      netPerWebMember: perMemberWeb,
+      inAppMembers: inAppMembers,
+      webShiftGain: webShiftGain,
+      webShiftPerMember: perMemberWeb - perMemberApp,
+      webShiftGainPctOfProfit: M.profit !== 0 ? webShiftGain / M.profit * 100 : null,
+      membersToCoverFixed: R.member.netPerMember > 0 ? (M.productionCosts + M.overhead) / R.member.netPerMember : null,
+      memberValue: R.member.valuePerMember,
+      ltvMonths: R.member.ltvMonths
+    };
+
+    /* affiliate: the clicks that would cover the fixed bill on their own */
+    out.streams.affiliate = {
+      netPerClick: R.affiliate.netPerClick,
+      netPerConversion: R.affiliate.netPerConversion,
+      clicksForFixed: (R.affiliate.netPerClick !== null && R.affiliate.netPerClick > 0) ? (M.productionCosts + M.overhead) / R.affiliate.netPerClick : null,
+      monthlyNet: R.affiliate.net
+    };
+
+    /* portfolio: views to break even and views for the profit target */
+    var views = c.streams.ads.monthlyViews;
+    var profitSlope = netPerView;  /* one more view adds this much pre-tax profit */
+    var pretaxTarget = c.taxReservePct < 100 ? c.targetMonthlyProfit / (1 - c.taxReservePct / 100) : null;
+    var viewsBreakEven = null, viewsForTarget = null;
+    if (profitSlope !== null && profitSlope > 0) {
+      if (M.pretaxProfit > 0) { viewsBreakEven = views - M.pretaxProfit / profitSlope; }
+      if (pretaxTarget !== null) { viewsForTarget = views + (pretaxTarget - M.pretaxProfit) / profitSlope; }
+    }
+    out.portfolio = {
+      views: views,
+      profit: M.profit,
+      pretaxProfit: M.pretaxProfit,
+      targetMonthlyProfit: c.targetMonthlyProfit,
+      gap: c.targetMonthlyProfit - M.profit,
+      pretaxTarget: pretaxTarget,
+      profitPerThousandViews: netPerView !== null ? netPerView * 1000 : null,
+      viewsBreakEven: viewsBreakEven !== null ? Math.max(0, viewsBreakEven) : null,
+      viewsForTarget: viewsForTarget !== null ? Math.max(0, viewsForTarget) : null,
+      viewsForTargetPctOfToday: (viewsForTarget !== null && views > 0) ? viewsForTarget / views * 100 : null,
+      viewsBreakEvenChangePct: (viewsBreakEven !== null && views > 0) ? viewsBreakEven / views * 100 - 100 : null,
+      revenuePerThousandViews: views > 0 ? M.grossRevenue / views * 1000 : null,
+      netPerThousandViews: views > 0 ? M.netRevenue / views * 1000 : null
+    };
+    return out;
+  }
+
+  /* ------------------------------------------------------------ warnings */
+
+  function warnings(cfg) {
+    var c = normalize(cfg);
+    var R = revenue(c);
+    var M = month(c);
+    var K = cash(c);
+    var S = scenarios(c);
+    var Lv = levers(c);
+    var out = [];
+    var byKey = {}, i;
+    for (i = 0; i < S.rows.length; i++) { byKey[S.rows[i].key] = S.rows[i]; }
+
+    out.push({ level: 'info', text: 'Of ' + fmtUSD(M.grossRevenue, 0) + ' billed, ' + fmtUSD(M.platformFees, 0) + ' (' +
+      fmtPct(M.platformFeesPctOfGross, 1) + ') goes to platforms, stores and the MCN before you see it; ' +
+      fmtUSD(M.directCosts, 0) + ' goes to the shoots themselves; ' + fmtUSD(M.productionCosts, 0) +
+      ' to editing, thumbnails and gear.' });
+
+    if (M.pretaxProfit > 0) {
+      out.push({ level: 'info', text: 'Pre-tax profit is ' + fmtUSD(M.pretaxProfit, 0) + '. Setting aside ' + fmtPct(c.taxReservePct, 0) +
+        ' leaves ' + fmtUSD(M.profit, 0) + ' — ' + fmtPct(M.profitMarginPct, 1) + ' of everything billed.' });
+    } else {
+      out.push({ level: 'warn', text: 'The month loses ' + fmtUSD(-M.pretaxProfit, 0) + ' before tax: the streams leave ' +
+        fmtUSD(M.contribution, 0) + ' against ' + fmtUSD(M.overhead, 0) + ' of overhead.' });
+    }
+
+    var best = null, worst = null, k;
+    for (i = 0; i < STREAM_KEYS.length; i++) {
+      k = STREAM_KEYS[i];
+      if (R[k].gross <= 0) { continue; }
+      if (best === null || R[k].contribution > best.contribution) { best = R[k]; }
+      if (worst === null || R[k].contribution < worst.contribution) { worst = R[k]; }
+    }
+    if (best && worst) {
+      out.push({ level: 'info', text: 'The biggest contribution is ' + best.name + ' at ' + fmtUSD(best.contribution, 0) +
+        ' (' + fmtPct(best.contribution / (M.contribution !== 0 ? M.contribution : 1) * 100, 1) + ' of the month); the smallest is ' +
+        worst.name + ' at ' + fmtUSD(worst.contribution, 0) + '.' });
+    }
+
+    out.push({ level: 'info', text: 'Ad revenue keeps ' + fmtUSD(R.ads.net, 0) + ' of ' + fmtUSD(R.ads.gross, 0) +
+      ': ' + fmtUSD(R.ads.invalidTraffic, 0) + ' of invalid traffic and ' + fmtUSD(R.ads.mcnCut, 0) +
+      ' to the MCN (' + fmtPct(R.ads.takeRatePct, 1) + ' kept). That is ' + fmtUSD(R.ads.effectiveRpm, 2) +
+      ' per 1,000 views you actually published.' });
+
+    if (R.sponsor.dealsPerMonth > 0) {
+      out.push({ level: 'info', text: 'Each sponsor deal bills ' + fmtUSD(R.sponsor.feePerDeal, 0) + ' and leaves ' +
+        fmtUSD(R.sponsor.contributionPerDeal, 0) + ' after the ' + fmtPct(c.streams.sponsor.agencyCommissionPct, 0) +
+        ' agency and ' + fmtUSD(R.sponsor.productionPerDeal, 0) + ' of shoot and ' + fmtNum(c.streams.sponsor.revisionRounds, 0) +
+        ' revision round' + (c.streams.sponsor.revisionRounds === 1 ? '' : 's') + '.' });
+    }
+
+    if (R.member.members > 0) {
+      out.push({ level: 'info', text: 'A member pays ' + fmtUSD(c.streams.member.monthlyPrice, 2) + ' and keeps ' +
+        fmtUSD(R.member.netPerMember, 2) + ' for you: ' + fmtUSD(R.member.netPerInAppMember, 2) + ' through the app store against ' +
+        fmtUSD(R.member.netPerWebMember, 2) + ' on the web. Moving the ' + fmtNum(R.member.inAppMembers, 0) +
+        ' app-store members to web would add ' + fmtUSD(Lv.streams.member.webShiftGain, 0) + ' a month.' });
+    }
+
+    if (M.weightedPayoutDays !== null) {
+      out.push({ level: M.weightedPayoutDays > 45 ? 'warn' : 'info', text: 'Your money arrives ' + fmtNum(M.weightedPayoutDays, 1) +
+        ' days after the work, weighted across the streams; ' + fmtUSD(K.receivables, 0) + ' is earned but not yet paid — ' +
+        fmtNum(K.bufferMonths, 2) + ' months of costs. The slowest is ' + (K.slowest ? K.slowest.name + ' at ' + fmtNum(K.slowest.payoutDays, 0) + ' days' : '—') +
+        '.' });
+    }
+
+    if (byKey['views-down-30']) {
+      out.push({ level: 'warn', text: 'Thirty percent fewer views takes ' + fmtUSD(Math.abs(byKey['views-down-30'].deltaProfit), 0) +
+        ' off the money you keep, while the editor and the gear cost the same.' });
+    }
+    if (byKey['sponsor-lost']) {
+      out.push({ level: 'warn', text: 'Losing one sponsor deal takes ' + fmtUSD(Math.abs(byKey['sponsor-lost'].deltaProfit), 0) +
+        ' off the month — more than the whole ad stream\'s ' + fmtUSD(R.ads.net, 0) + '.' });
+    }
+    if (byKey['inapp-up-25p']) {
+      out.push({ level: 'info', text: 'A 25-point shift of members into in-app payment costs ' +
+        fmtUSD(Math.abs(byKey['inapp-up-25p'].deltaProfit), 0) + ' a month, or ' +
+        fmtUSD(Math.abs(byKey['inapp-up-25p'].deltaProfitAnnual), 0) + ' a year.' });
+    }
+    if (byKey['brand-net-30']) {
+      out.push({ level: 'info', text: 'Sponsors moving to Net 75 leaves profit identical and puts ' +
+        fmtUSD(byKey['brand-net-30'].deltaReceivables, 0) + ' more in receivables.' });
+    }
+
+    if (Lv.streams.ads.viewsForEditor !== null) {
+      out.push({ level: 'info', text: 'The editor and thumbnails cost ' + fmtUSD(Lv.streams.ads.videoBill, 0) +
+        ' a month; ad revenue covers that at ' + fmtNum(Math.round(Lv.streams.ads.viewsForEditor), 0) + ' views — ' +
+        fmtPct(Lv.streams.ads.viewsForEditorPctOfToday, 0) + ' of today\'s ' + fmtNum(c.streams.ads.monthlyViews, 0) + '.' });
+    }
+    if (Lv.portfolio.viewsForTarget !== null) {
+      var breakText = Lv.portfolio.viewsBreakEven === null ? 'no views at all'
+        : (Lv.portfolio.viewsBreakEven <= 1 ? 'no views at all' : fmtNum(Math.round(Lv.portfolio.viewsBreakEven), 0) + ' views');
+      out.push({ level: Lv.portfolio.viewsForTarget > c.streams.ads.monthlyViews * 1.5 ? 'warn' : 'info',
+        text: 'Breaking even needs ' + breakText +
+        '; the ' + fmtUSD(c.targetMonthlyProfit, 0) + ' target needs ' + fmtNum(Math.round(Lv.portfolio.viewsForTarget), 0) +
+        ' views (' + fmtPct(Lv.portfolio.viewsForTargetPctOfToday, 0) + ' of today).' });
+    }
+
+    return out;
+  }
+
+  /* --------------------------------------------------------- formatting */
+
+  function commas(s) {
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
+  function fmtUSD(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 0 : d;
+    var neg = x < 0;
+    return (neg ? '-$' : '$') + commas(Math.abs(x).toFixed(d));
+  }
+
+  function fmtNum(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 0 : d;
+    var neg = x < 0;
+    return (neg ? '-' : '') + commas(Math.abs(x).toFixed(d));
+  }
+
+  function fmtPct(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 1 : d;
+    return fmtNum(x, d) + '%';
+  }
+
+  return {
+    VERSION: VERSION,
+    STREAM_KEYS: STREAM_KEYS,
+    defaultConfig: defaultConfig,
+    defaultStreams: defaultStreams,
+    sampleConfig: sampleConfig,
+    normalize: normalize,
+    revenue: revenue,
+    month: month,
+    cash: cash,
+    scenarioDefs: scenarioDefs,
+    scenarios: scenarios,
+    levers: levers,
+    warnings: warnings,
+    round: round,
+    fmtUSD: fmtUSD,
+    fmtNum: fmtNum,
+    fmtPct: fmtPct
+  };
+})();
+
+if (typeof module !== 'undefined' && module.exports) { module.exports = CreatorPayout; }
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = CreatorPayout;
+  var FIELDS = [
+    ['f-views', 'streams.ads.monthlyViews'], ['f-mon', 'streams.ads.monetisedViewPct'],
+    ['f-rpm', 'streams.ads.rpmGross'], ['f-invalid', 'streams.ads.invalidTrafficPct'],
+    ['f-mcn', 'streams.ads.mcnRevenueSharePct'],
+    ['f-deals', 'streams.sponsor.dealsPerMonth'], ['f-fee', 'streams.sponsor.feePerDeal'],
+    ['f-agency', 'streams.sponsor.agencyCommissionPct'], ['f-shoot', 'shoot'],
+    ['f-members', 'streams.member.members'], ['f-price', 'streams.member.monthlyPrice'],
+    ['f-inapp', 'streams.member.inAppSharePct'],
+    ['f-clicks', 'streams.affiliate.monthlyClicks'], ['f-conv', 'streams.affiliate.conversionPct'],
+    ['f-comm', 'streams.affiliate.commissionPerConversion'],
+    ['f-videos', 'videosPerMonth'], ['f-editor', 'editorCostPerVideo'], ['f-thumb', 'thumbnailCostPerVideo'],
+    ['f-gear', 'gearCostTotal'], ['f-gearlife', 'gearLifeMonths'],
+    ['f-overhead', 'overheadMonthly'], ['f-tax', 'taxReservePct']
+  ];
+  var cfg = E.sampleConfig();
+
+  function el(id) { return document.getElementById(id); }
+  function usd(x, d) { return E.fmtUSD(x, d === undefined ? 0 : d); }
+  function pct(x, d) { return E.fmtPct(x, d === undefined ? 1 : d); }
+  function num(x, d) { return E.fmtNum(x, d === undefined ? 0 : d); }
+
+  function readValue(path, c) {
+    if (path === 'shoot') {
+      return c.streams.sponsor.productionCostPerDeal +
+        c.streams.sponsor.revisionRounds * c.streams.sponsor.costPerRevision;
+    }
+    var parts = path.split('.');
+    var o = c;
+    for (var i = 0; i < parts.length; i++) { o = o[parts[i]]; }
+    return o;
+  }
+
+  function writeValue(c, path, v) {
+    if (path === 'shoot') {
+      var other = c.streams.sponsor.revisionRounds * c.streams.sponsor.costPerRevision;
+      c.streams.sponsor.productionCostPerDeal = Math.max(0, v - other);
+      return;
+    }
+    var parts = path.split('.');
+    var o = c;
+    for (var i = 0; i < parts.length - 1; i++) { o = o[parts[i]]; }
+    o[parts[parts.length - 1]] = v;
+  }
+
+  function fill() {
+    for (var i = 0; i < FIELDS.length; i++) {
+      var id = FIELDS[i][0];
+      el(id).value = readValue(FIELDS[i][1], cfg);
+      el(id).addEventListener('input', onInput);
+      el(id).addEventListener('change', onInput);
+    }
+  }
+
+  function onInput(ev) {
+    var id = ev.target.id;
+    var path = null;
+    for (var i = 0; i < FIELDS.length; i++) { if (FIELDS[i][0] === id) { path = FIELDS[i][1]; } }
+    if (!path) { return; }
+    var v = ev.target.value === '' ? 0 : Number(ev.target.value);
+    if (!isFinite(v)) { v = 0; }
+    writeValue(cfg, path, v);
+    var norm = E.normalize(cfg);
+    render(norm);
+  }
+
+  function render(c) {
+    var R = E.revenue(c), M = E.month(c);
+    var kp = '';
+    function kpi(label, value, note, cls) {
+      return '<div class="kpi ' + (cls || '') + '"><div class="k">' + label + '</div><div class="v">' + value +
+        '</div><div class="n">' + (note || '') + '</div></div>';
+    }
+    kp += kpi('Billed / month', usd(M.grossRevenue), num(c.videosPerMonth, 0) + ' videos');
+    kp += kpi('Platform cuts', usd(M.platformFees), pct(M.platformFeesPctOfGross, 1) + ' of billed', 'bad');
+    kp += kpi('Kept after tax', usd(M.profit), pct(M.profitMarginPct, 1) + ' of billed', M.profit < 0 ? 'bad' : '');
+    kp += kpi('Effective RPM', usd(R.ads.effectiveRpm, 2), 'per 1,000 views published');
+    kp += kpi('Sponsor a deal', usd(R.sponsor.contributionPerDeal, 0), 'after agency and shoot');
+    kp += kpi('Per member', usd(R.member.netPerMember, 2), pct(c.streams.member.inAppSharePct, 0) + ' in-app');
+    el('kpis').innerHTML = kp;
+
+    el('verdict').className = M.profit < 0 ? 'note warn' : 'note';
+    el('verdict').innerHTML = 'You bill <b>' + usd(M.grossRevenue) + '</b> a month and keep <b>' + usd(M.profit) +
+      '</b> — ' + pct(M.profitMarginPct, 1) + ' of it. The platforms and agencies take ' + usd(M.platformFees) +
+      ', the shoots ' + usd(M.directCosts) + ', the editor and gear ' + usd(M.productionCosts) + ', overhead ' +
+      usd(M.overhead) + ', and the tax reserve ' + usd(M.taxReserve) + '. That is ' + usd(M.profitPerVideo, 0) + ' a video.';
+
+    var rows = '', total = 0;
+    var keys = ['ads', 'sponsor', 'member', 'affiliate'];
+    for (var i = 0; i < keys.length; i++) {
+      var s = R[keys[i]];
+      total += s.contribution;
+      rows += '<tr><td>' + s.name + '</td><td class="num">' + usd(s.gross) + '</td><td class="num">-' + usd(s.platformFees) +
+        '</td><td class="num">' + usd(s.net) + '</td><td class="num">' + usd(s.contribution) + '</td><td class="num">' +
+        num(s.payoutDays, 0) + 'd</td></tr>';
+    }
+    el('tbl').querySelector('tbody').innerHTML = rows;
+    el('tbl').querySelector('tfoot').innerHTML = '<tr><td>All four</td><td class="num">' + usd(M.grossRevenue) + '</td><td class="num">-' +
+      usd(M.platformFees) + '</td><td class="num">' + usd(M.netRevenue) + '</td><td class="num">' + usd(total) +
+      '</td><td class="num">' + num(M.weightedPayoutDays, 1) + 'd</td></tr>';
+
+    var rev = M.grossRevenue || 1;
+    var parts = [
+      ['Platform, store and agency cuts', M.platformFees, 'neg'],
+      ['Shoots', M.directCosts, 'neg'],
+      ['Editor, thumbnails, gear', M.productionCosts, 'neg'],
+      ['Overhead', M.overhead, 'neg'],
+      ['Tax reserve', M.taxReserve, 'gold'],
+      ['Kept', Math.max(0, M.profit), '']
+    ];
+    var html = '';
+    for (var j = 0; j < parts.length; j++) {
+      var v = Math.max(0, parts[j][1]);
+      html += '<div class="legend">' + parts[j][0] + ' ' + usd(parts[j][1]) + ' (' + pct(v / rev * 100, 1) +
+        ')</div><div class="bar"><i class="' + parts[j][2] + '" style="width:' + Math.max(0, Math.min(100, v / rev * 100)) + '%"></i></div>';
+    }
+    el('stack').innerHTML = html;
+  }
+
+  fill();
+  render(E.normalize(cfg));
+  window.__free = { cfg: function () { return E.normalize(cfg); }, render: render };
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

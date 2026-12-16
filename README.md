@@ -2,8 +2,8 @@
 
 GitHub Pages 저장소입니다. 아래 무료 도구·서비스 페이지를 하위 폴더로 배포합니다.
 
-> **무료 계산기 11종 한눈에 보기 → [https://gentien66.github.io/tools/](https://gentien66.github.io/tools/)**
-> 정산·마진(한/영), 프리랜서 고정가 실질 시급, AI 앱 토큰 원가, 재고가 잡아먹는 현금, 구독 서비스의 현금 소진일, 2026년 연말정산 환급, 2026년 1월 부가세, 단기임대 1박당 순수익, 에이전시 가용률·시간당 원가, 카페·음식점 메뉴 마진·배달 수수료. 전부 가입 없이 브라우저에서만 동작합니다.
+> **무료 계산기 14종 한눈에 보기 → [https://gentien66.github.io/tools/](https://gentien66.github.io/tools/)**
+> 정산·마진(한/영), 프리랜서 고정가 실질 시급, AI 앱 토큰 원가, 재고가 잡아먹는 현금, 구독 서비스의 현금 소진일, 2026년 연말정산 환급, 2026년 1월 부가세, 단기임대 1박당 순수익, 에이전시 가용률·시간당 원가, 카페·음식점 메뉴 마진·배달 수수료, 크리에이터 4개 수익원(광고·스폰서·멤버십·제휴) 실수령액. 전부 가입 없이 브라우저에서만 동작합니다.
 >
 > AI·검색 엔진용 안내: [`/llms.txt`](https://gentien66.github.io/llms.txt) · [`/llms-full.txt`](https://gentien66.github.io/llms-full.txt) · [`/sitemap.xml`](https://gentien66.github.io/sitemap.xml)
 
@@ -22,6 +22,7 @@ GitHub Pages 저장소입니다. 아래 무료 도구·서비스 페이지를 �
 | MenuMargin — 메뉴 마진·배달 수수료 | 한 접시 원가(로스·폐기), 매장·포장·배달앱 공헌이익, 배달 파리티 가격, 하루 손익분기 판매잔수 | https://gentien66.github.io/menumargin/ | [`menumargin/`](menumargin/) |
 | AdPayback — 광고 손익분기 ROAS·CAC 회수기간 | 반품·수수료·배송·원가 반영 주문 공헌이익, 신규고객 ROAS vs 손익분기 ROAS, CAC payback, 운전자본·스케일 | https://gentien66.github.io/adpayback/ | [`adpayback/`](adpayback/) |
 | LandedCost — 착지단가·수입 채널 마진 | 공장도가에서 운임·보험·CIF 관세·통관·내륙운송을 더한 착지단가, DTC·Amazon FBA·도매 채널별 공헌이익, 발주 현금 회수일수·최대 묶임 자금, 손익분기 공장도가 | https://gentien66.github.io/landedcost/ | [`landedcost/`](landedcost/) |
+| CreatorPayout — 크리에이터 4개 수익원 실수령액 | 광고 실효 RPM(무효 트래픽·MCN), 스폰서 건당 공헌이익, 멤버십 앱스토어 vs 웹, 제휴 반품 차감, 편집·장비 감가·세금 충당금 뺀 월 순이익, 정산 지연 미수금, 편집비 본전 조회수 | https://gentien66.github.io/creatorpayout/ | [`creatorpayout/`](creatorpayout/) |
 | 2026년 1월 부가세 시뮬레이터 | 매출·매입 증빙별 매출세액/매입세액, 카드 발행세액공제, 간이과세·일반과세 비교, 별도통장 적립액, 가산세 | https://gentien66.github.io/vat2026/ | [`vat2026/`](vat2026/) |
 
 모든 도구는 **의존성 0의 단일 HTML**(ScopeLedger는 `engine.js` 동봉)이고, 입력값은 서버로 전송되지 않습니다. 계정·쿠키·분석 스크립트를 쓰지 않으며 `file://`로 열어도 동작합니다.
@@ -59,6 +60,7 @@ GitHub Pages 저장소입니다. 아래 무료 도구·서비스 페이지를 �
 - TokenMargin Kit ($29) — [gentien.gumroad.com/l/tokenmargin-kit](https://gentien.gumroad.com/l/tokenmargin-kit)
 - CashShelf Kit (영문, $39) — [gentien.gumroad.com/l/cashshelf-kit](https://gentien.gumroad.com/l/cashshelf-kit)
 - RunwayLedger Kit (영문, $34) — [gentien.gumroad.com/l/runwayledger-kit](https://gentien.gumroad.com/l/runwayledger-kit)
+- CreatorPayout Kit (영문, $34) — [gentien.gumroad.com/l/creatorpayout-kit](https://gentien.gumroad.com/l/creatorpayout-kit)
 - 2026년 1월 부가세 실전 대비 키트 (한국, 14,900원, 탈잉) — [taling.me/talent/64889](https://www.taling.me/talent/64889)
 
 ## 구조

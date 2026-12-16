@@ -156,6 +156,20 @@ Hub: https://gentien66.github.io/tools/ (한국어) — lists all nine tools wit
 
 ---
 
+## CreatorPayout — 크리에이터 4개 수익원 실수령액 계산기 (https://gentien66.github.io/creatorpayout/)
+
+- URL: https://gentien66.github.io/creatorpayout/ · Language: English interface (this llms-full entry in Korean) · Currency: USD
+- Type: free calculator, no sign-up, nothing sent anywhere, works from a local file.
+- Premise on the page: a creator dashboard reports revenue. Ads are quoted as an RPM but paid on monetised views after invalid traffic and an MCN share; a sponsorship fee is not income until the agency and the shoot are paid; the same member keeps 30% less inside an app store; affiliate commissions come back as returns. Then the editor, the thumbnails, the gear and a tax reserve decide what is actually kept.
+- Inputs: monthly views, monetised share, RPM, invalid-traffic %, MCN share; sponsor deals a month, fee, agency %, shoot and revision cost; members, price, in-app share, app-store fee, web platform fee, card fees, churn; affiliate clicks, conversion, commission, return reversal; videos a month, editor and thumbnail cost, gear cost and life, overhead, tax reserve.
+- Outputs: billed, platform/store/agency cuts, net, direct shoot costs, editor, thumbnails, gear depreciation, production, contribution, overhead, pre-tax, tax reserve, kept profit and kept per video; effective RPM per published view; contribution a deal; kept per member on each payment route; net per affiliate click; receivables per stream, weighted payout days and the cash buffer.
+- Default example (as printed on the page): 1,250,000 views at 62% monetised and a $4.20 RPM bill $3,255, and keep $2,684 after 3% invalid traffic and a 15% MCN share ($2.15 per 1,000 published views); two $4,500 sponsorships bill $9,000 and contribute $6,020 after a 20% agency and $590 of shoot and revisions a deal; 420 members at $6 bill $2,520 and keep $2,027 ($4.83 a member; $4.20 through the app store, $5.34 on the web); 8,000 affiliate clicks at 2.4% and $14.50 bill $2,784 and keep $2,450 after a 12% reversal. The month bills $17,559, pays $3,198 of cuts, keeps $6,542 (37.3% of billed, $818 a video) after $1,180 of shoots, $2,058 of production, $2,400 of overhead and a $2,181 reserve. Money arrives 40.7 days after the work, weighted, with $19,507 earned and unpaid (2.77 months of costs). The editor bill of $1,800 is covered by ads at 838,380 views (67% of today); a sponsor deal pays for its own shoot at $737.50; moving the 189 app-store members to the web is worth $215 a month; an $8,000 kept-profit target needs 2,155,447 views.
+- Extended by: CreatorPayout Kit $34 (https://gentien.gumroad.com/l/creatorpayout-kit) — four-stream settlement, sponsor fee ladder, membership split ladder, payout-lag grid, eight scenarios, four levers and the floors, 16-page guide, Excel workbook with 152 checks, engine with 51 unit tests and a 202-month cross-check (10,302 field comparisons).
+
+
+
+---
+
 ## 허브(/tools/)의 계산기 원칙 (page: "이 도구들이 지키는 것")
 
 - 가정을 숨기지 않습니다 — 수수료율을 모르면 기본값으로 밀어붙이지 않고, 어느 값을 넣었는지 화면에 남깁니다.
