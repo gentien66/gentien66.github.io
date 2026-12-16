@@ -167,6 +167,19 @@ Hub: https://gentien66.github.io/tools/ (한국어) — lists all nine tools wit
 - Extended by: CreatorPayout Kit $34 (https://gentien.gumroad.com/l/creatorpayout-kit) — four-stream settlement, sponsor fee ladder, membership split ladder, payout-lag grid, eight scenarios, four levers and the floors, 16-page guide, Excel workbook with 152 checks, engine with 51 unit tests and a 202-month cross-check (10,302 field comparisons).
 
 
+---
+
+## FreightMargin — 화물 구간 마진·트럭 원가 계산기 (https://gentien66.github.io/freightmargin/)
+
+- URL: https://gentien66.github.io/freightmargin/ · Language: English interface (this llms-full entry in Korean) · Currency: USD
+- Type: free calculator, no sign-up, nothing sent anywhere, works from a local file.
+- Premise on the page: a freight rate is quoted per trip and paid weeks later, while diesel, tolls, the driver and the lease arrive the same day. A fare that covers the headhaul and forgets the empty return is a discount; a fuel clause written as a percentage of freight pays back only as much diesel as its sensitivity implies; and a truck is paid for by the month, so a lane with a positive contribution can still lose money once its share of the truck is charged.
+- Inputs: loaded km, empty km, base fare, trips a month, diesel price and clause base, clause sensitivity, litres per 100 km, tyres and maintenance a km, tolls, loading and unloading, driver allowance, driver wage with employer burden, truck fixed cost a month (lease, insurance, vehicle tax, telematics), office share a month.
+- Outputs: fare and fuel clause a trip, diesel, tyres, maintenance, tolls, handling and allowance a trip, trip cost, contribution a trip, month pre-tax and kept profit, revenue and cost per kilometre driven, empty share, break-even fare a trip, trips the fixed bill needs, empty running the month can absorb, the clause sensitivity that would cover the diesel movement exactly, and the diesel price at which the lane stops paying.
+- Default example (as printed on the page): 400 loaded and 20 empty km at a $610 fare with diesel at $1.30 against a $1.15 clause base at 15% sensitivity adds a 1.96% clause ($11.93), so the trip bills $621.93 and costs $358.98 ($180.18 diesel, $23.10 tyres, $35.70 maintenance, $42 tolls, $50 handling, $28 allowance), leaving $262.95 a trip and $8,414 a month. With a $3,219 driver month and $1,940 of truck fixed cost the month keeps $2,056; the fare breaks even at $547.00, and the clause covers 83% of the diesel movement (a 21.99% sensitivity would cover it).
+- Extended by: FreightMargin Kit $34 (https://gentien.gumroad.com/l/freightmargin-kit) — nine-tab offline workbench, 16-page guide, Excel workbook with 45 checks against the engine, engine with 38 unit tests and a 204-month cross-check (42,754 field comparisons), plus eight scenarios, six break-even levers and the two loss-making lanes in the example month.
+
+
 
 ---
 

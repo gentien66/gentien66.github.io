@@ -1,10 +1,10 @@
 # Deolil (덜일) — free calculators for sellers, freelancers and small businesses
 
-> Fourteen free browser calculators at https://gentien66.github.io/tools/ plus paid offline kits. Each calculator is a single HTML file that runs entirely in the visitor's browser: no account, no cookie, no analytics, no external script, and inputs are never sent to a server. Built for online sellers (Korea and global), freelancers, AI-app founders, subscription businesses, short-term rental hosts, small agencies, D2C brands buying paid traffic, import sellers and creators earning from ads, sponsorships, memberships and affiliate links. Publisher: 짱컴퍼니1 (JJANG COMPANY), contact gentien66@gmail.com.
+> Fifteen free browser calculators at https://gentien66.github.io/tools/ plus paid offline kits. Each calculator is a single HTML file that runs entirely in the visitor's browser: no account, no cookie, no analytics, no external script, and inputs are never sent to a server. Built for online sellers (Korea and global), freelancers, AI-app founders, subscription businesses, short-term rental hosts, small agencies, D2C brands buying paid traffic, import sellers, creators earning from ads, sponsorships, memberships and affiliate links, and small freight carriers, 3PLs and freight brokers. Publisher: 짱컴퍼니1 (JJANG COMPANY), contact gentien66@gmail.com.
 
-## Free tools (14)
+## Free tools (15)
 
-- [무료 계산기 14종 — 허브 / hub](https://gentien66.github.io/tools/): 도구 열네 개를 한 화면에 정리한 허브. 각 도구의 기본 예시를 넣었을 때의 실제 출력값과 유료 키트 가격표가 함께 있습니다. Korean.
+- [무료 계산기 15종 — 허브 / hub](https://gentien66.github.io/tools/): 도구 열다섯 개를 한 화면에 정리한 허브. 각 도구의 기본 예시를 넣었을 때의 실제 출력값과 유료 키트 가격표가 함께 있습니다. Korean.
 - [마감 계산기 (한국)](https://gentien66.github.io/deolil/calculator/): 스마트스토어·쿠팡 셀러용 건당 순이익, 실제 마진, 본전 판매가, 손익분기 ROAS. Korean, KRW.
 - [Marketplace Profit & Fee Calculator (EN)](https://gentien66.github.io/deolil/en/calculator/): Amazon·Shopify·Etsy·eBay·Walmart·TikTok 프리셋. Per-order profit, net margin, break-even price, break-even ACoS, max CPC, price for a target margin. English, USD.
 - [ScopeLedger — Fixed-Price Reality Check](https://gentien66.github.io/scopeledger/): 고정가 견적의 실질 시급, 목표 시급에서 감당 가능한 생산시간, 흡수한 무급 스코프, 입금 지연 비용, 인쇄용 변경오더. English.
@@ -20,6 +20,8 @@
 - [CreatorPayout — 크리에이터 4개 수익원 실수령액](https://gentien66.github.io/creatorpayout/): 광고(무효 트래픽·MCN 분배), 스폰서십(에이전시 수수료·촬영·수정 라운드), 멤버십(앱스토어 30% vs 웹), 제휴(반품 차감)가 실제로 남기는 금액과 편집자·썸네일·장비 감가·오버헤드·세금 충당금을 뺀 월 순이익, 정산 지연으로 아직 받지 못한 돈, 편집비 본전 조회수. English interface, USD.
 - [StayLedger — 단기임대 1박당 순수익](https://gentien66.github.io/stayledger/): 에어비앤비(분리·호스트 전액)·부킹닷컴·Vrbo·직접예약 비교, 1박당 순현금, 손익분기 가동률, 게스트 총액. English, USD.
 
+- [FreightMargin — 화물 구간 마진·트럭 원가·유류할증](https://gentien66.github.io/freightmargin/): 한 구간의 운임과 계약 유류할증, 적재·공차 거리를 달린 디젤·타이어·정비·통행료·상하차·기사수당, 트럭의 월 고정비(리스·보험·자동차세·기사 인건비)를 반영한 편당 공헌이익과 손익분기 운임, 디젤 가격이 오를 때 계약 유류할증이 실제로 보전하는 비율. English interface, USD.
+
 ## Paid kits (one-time, Gumroad / Taling)
 
 - [월간 정산 마감 스타터 키트 — $19](https://gentien.gumroad.com/l/magam-kit): 파이썬 엔진 + 오프라인 계산기 + 32쪽 가이드(반품 3분류·원가 커버리지 규칙).
@@ -34,6 +36,7 @@
 - [LandedCost Kit — $39](https://gentien.gumroad.com/l/landedcost-kit): 오프라인 앱(8탭) + 16쪽 가이드 + 엑셀 8시트(수식 노출·엔진 대조 148셀) + 엔진(단위 38 · 교차검증 201개 발주 16,884건) — 착지단가·운임·관세·채널별 공헌이익·발주 현금 회수일수·손익분기 가격.
 - [AgencyPulse Kit — $39](https://gentien.gumroad.com/l/agencypulse-kit): 오프라인 앱(7탭) + 16쪽 가이드 + 엑셀 8시트(수식·Check 46셀) + 엔진(단위 35·교차검증 201개 설정). 인건비·가용률·리테이너 마진·초과근무.
 - [CreatorPayout Kit — $34](https://gentien.gumroad.com/l/creatorpayout-kit): 오프라인 앱(9탭) + 16쪽 가이드 + 엑셀 8시트(수식 노출·엔진 대조 152셀) + 엔진(단위 51 · 교차검증 202개월 10,302건) — 4개 수익원 실수령액·편집/장비 원가·세금 충당금·정산 지연·손익분기 스폰서 단가.
+- [FreightMargin Kit — $34](https://gentien.gumroad.com/l/freightmargin-kit): 오프라인 앱(9탭) + 16쪽 가이드 + 엑셀 8시트(수식 노출·엔진 대조 45셀) + 엔진(단위 38 · 교차검증 204개월 42,754건) — 구간별 운임·직영/용차 원가·공차율·하역/보관료·정산 리드타임·차량/노선별 공헌이익·시나리오 8종·손익분기 레버.
 - [2026년 1월 부가세 실전 대비 키트 — 14,900원](https://www.taling.me/talent/64889): 오프라인 앱(5탭) + 16쪽 가이드 + 엔진·검증 스크립트.
 - [2026 연말정산 12월 실행 키트](https://www.taling.me/talent/64872): 탈잉 클래스 64872.
 

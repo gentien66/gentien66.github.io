@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight trip margin calculator — what one lane really earns</title>
+<meta name="description" content="Free freight margin calculator for small carriers, 3PLs and freight brokers: one lane's revenue with the fuel clause, diesel, tyres, maintenance, tolls, handling, the driver allowance and the truck's fixed bill — the contribution a trip leaves and the fare that breaks even.">
+<link rel="canonical" href="https://gentien66.github.io/freightmargin/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gentien66.github.io/freightmargin/">
+<meta property="og:site_name" content="Deolil">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Freight trip margin calculator — what one lane really earns">
+<meta property="og:description" content="One lane, every cost that scales with the trip, and the fixed bill the truck carries whether it moves or not. Offline, no account, no cookie.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23145244'/%3E%3Cpath d='M6 21h9V11h6l5 5v5h-2' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#101018;--ink2:#343a49;--ink3:#697083;--line:#dcdde6;--paper:#f6f7fb;--card:#fff;
+    --accent:#145244;--accent-d:#0d3a30;--accent-bg:#e3f1ec;--warn:#9c2a12;--warn-bg:#fbeae3;
+    --teal:#0f5c4a;--teal-bg:#e3f2ec;--gold:#77560b;--gold-bg:#fbf2da;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:15px 22px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  .top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .brand{font:700 20px/1.1 Georgia,serif}
+  .brand span{color:var(--accent)}
+  .badge{font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:var(--teal-bg);border:1px solid #cfe3dd;border-radius:999px;padding:5px 9px}
+  .top .sp{flex:1}
+  .top a{color:var(--accent);font-size:13px;text-decoration:none;border-bottom:1px solid #bcd7cf}
+  main{padding:26px 0 10px}
+  h1{font:700 30px/1.18 Georgia,serif;letter-spacing:-.01em;margin:0 0 8px}
+  .lead{color:var(--ink2);font-size:16px;max-width:74ch;margin:0 0 18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 18px}
+  .card h2{font:700 15px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+  .f{display:grid;grid-template-columns:1fr 96px;gap:8px;align-items:center}
+  .f label{font-size:13px;color:var(--ink2)}
+  .f small{display:block;font-size:10.5px;color:var(--ink3)}
+  input{width:100%;padding:6px 7px;border:1px solid #c9cddb;border-radius:6px;background:#fcfcfe;font:13px/1.3 var(--mono);text-align:right;color:var(--ink)}
+  input:focus{outline:2px solid rgba(20,82,68,.22);border-color:var(--accent)}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .kpi{background:#fff;padding:12px 13px}
+  .kpi .k{font:600 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+  .kpi .v{font:700 22px/1.2 var(--mono);margin-top:5px;letter-spacing:-.02em}
+  .kpi .n{font-size:11.5px;color:var(--ink3);margin-top:2px}
+  .kpi.bad .v{color:var(--warn)}
+  .kpi.good .v{color:var(--teal)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 4px}
+  th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font:700 10.5px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);background:#f5f6fb}
+  td.num{font-family:var(--mono)}
+  tr.total td{font-weight:700;background:#f8f9fd}
+  tr.sub td:first-child{padding-left:18px;color:var(--ink3)}
+  .note{background:var(--accent-bg);border-left:3px solid var(--accent);padding:10px 13px;border-radius:0 7px 7px 0;font-size:13.5px;color:var(--ink2);margin:14px 0 0}
+  .note.warn{background:var(--warn-bg);border-left-color:var(--warn)}
+  .note b{color:var(--ink)}
+  .cta{background:#0f2b24;color:#eaf3f0;border-radius:10px;padding:20px 22px;margin:0 0 18px}
+  .cta h2{color:#fff;font:700 21px/1.25 Georgia,serif;margin:0 0 8px;text-transform:none;letter-spacing:0}
+  .cta p{color:#c8dcd5;font-size:14.5px;margin:0 0 12px;max-width:70ch}
+  .cta a{display:inline-block;background:#fff;color:#0d3a30;text-decoration:none;font:700 14px/1 -apple-system,sans-serif;padding:11px 16px;border-radius:7px}
+  .cta ul{color:#c8dcd5;font-size:13.5px;margin:0 0 14px;padding-left:20px}
+  details{border-bottom:1px solid var(--line);padding:11px 0}
+  details:last-child{border-bottom:0}
+  summary{font-weight:600;cursor:pointer;font-size:14.5px}
+  details p{color:var(--ink2);font-size:14px;margin:8px 0 0}
+  footer{color:var(--ink3);font-size:12px;padding:22px 0 40px}
+  .bar{height:9px;border-radius:4px;background:#e8eaf2;overflow:hidden;margin:3px 0 9px}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  .bar i.neg{background:var(--warn)}
+  .bar i.gold{background:#b98a24}
+  .bar i.pos{background:var(--teal)}
+  .legend{font-size:11.5px;color:var(--ink3)}
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    h1{font-size:25px}
+    .wrap{padding:0 14px}
+    .card{padding:15px 14px}
+    .kpis{grid-template-columns:1fr 1fr}
+    table{font-size:12.5px}
+    th,td{padding:5px 5px}
+  }
+  @media (max-width:360px){
+    .fields{grid-template-columns:1fr}
+    .kpis{grid-template-columns:1fr}
+    h1{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand">Freight<span>Margin</span></div>
+  <div class="badge">free calculator</div>
+  <div class="sp"></div>
+  <a href="https://gentien66.github.io/tools/">All free tools</a>
+</div></header>
+
+<main class="wrap">
+  <h1>What one lane really earns</h1>
+  <p class="lead">A freight rate is quoted per trip and paid weeks later; the costs arrive the same day. Enter one lane and the numbers that come with it — the fuel clause, the diesel it actually burns, tyres, maintenance, tolls, handling, the driver's allowance and the truck's monthly bill — and see what the trip leaves before anyone tells you it is profitable.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>The lane</h2>
+      <div class="fields">
+        <div class="f"><label>Loaded km<small>one way</small></label><input id="distanceKm" type="number" step="1" value="400"></div>
+        <div class="f"><label>Empty km<small>per trip</small></label><input id="emptyKm" type="number" step="1" value="20"></div>
+        <div class="f"><label>Base fare a trip<small>what the shipper quotes</small></label><input id="baseRate" type="number" step="1" value="610"></div>
+        <div class="f"><label>Trips a month<small>this lane</small></label><input id="tripsPerMonth" type="number" step="1" value="32"></div>
+        <div class="f"><label>Diesel a litre<small>today's price</small></label><input id="fuelPrice" type="number" step="0.01" value="1.30"></div>
+        <div class="f"><label>Diesel base price<small>the clause's base</small></label><input id="fuelBasePrice" type="number" step="0.01" value="1.15"></div>
+        <div class="f"><label>Clause sensitivity %<small>freight % per 1% diesel</small></label><input id="fuelIndexSensitivityPct" type="number" step="0.5" value="15"></div>
+        <div class="f"><label>Litres / 100 km<small>loaded and empty</small></label><input id="fuelPer100Km" type="number" step="1" value="33"></div>
+        <div class="f"><label>Tyres a km</label><input id="tirePerKm" type="number" step="0.001" value="0.055"></div>
+        <div class="f"><label>Maintenance a km</label><input id="maintenancePerKm" type="number" step="0.001" value="0.085"></div>
+        <div class="f"><label>Tolls a trip</label><input id="tollPerTrip" type="number" step="1" value="42"></div>
+        <div class="f"><label>Loading + unloading<small>a trip</small></label><input id="handlingPerTrip" type="number" step="1" value="50"></div>
+        <div class="f"><label>Driver allowance a trip</label><input id="driverAllowancePerTrip" type="number" step="1" value="28"></div>
+        <div class="f"><label>Driver wage a month<small>employer burden included</small></label><input id="driverWageMonthly" type="number" step="50" value="3219"></div>
+        <div class="f"><label>Truck fixed a month<small>lease, insurance, tax, telematics</small></label><input id="vehicleFixedMonthly" type="number" step="50" value="1940"></div>
+        <div class="f"><label>Office share a month<small>dispatch, software, admin</small></label><input id="overheadMonthly" type="number" step="100" value="1200"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>The answer</h2>
+      <div class="kpis" id="kpis"></div>
+      <div id="stack" style="margin-top:14px"></div>
+      <table id="tbl">
+        <thead><tr><th>Line</th><th>Per trip</th><th>A month</th></tr></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+      <p class="note" id="note"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Break-even, in the units the decision is made in</h2>
+    <table id="tbl-be">
+      <thead><tr><th>Question</th><th>Answer</th><th>Now</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="note" id="be-note"></p>
+  </div>
+
+  <div class="cta">
+    <h2>One lane is the easy part</h2>
+    <p>The hard part is the month: three lanes sharing two trucks, one of them subcontracted, a warehouse sold by the pallet-day, shippers who pay in 45 days while the subcontractor wants 15, and eight ways the month can go wrong. FreightMargin Kit does all of it in one offline file.</p>
+    <ul>
+      <li>The full workbook: lanes, trucks, warehouse, month, settlement cash, eight scenarios, six levers — plus CSV.</li>
+      <li>An eight-sheet Excel model with visible formulas and a Check sheet that compares every derived cell with the engine.</li>
+      <li>A 16-page guide worked through one operator's month, including the fuel clause that quietly stops covering diesel.</li>
+    </ul>
+    <a href="https://gentien.gumroad.com/l/freightmargin-kit">FreightMargin Kit — $34</a>
+  </div>
+
+  <div class="card">
+    <h2>Questions the calculator answers</h2>
+    <details><summary>Why is the fuel surcharge not the diesel bill?</summary>
+      <p>The clause adds a percentage of the freight for each point the diesel index moves, so what it pays back depends on how much freight the fleet bills per litre burned. This page shows both: the surcharge billed, and the sensitivity the clause would need before it covers the diesel movement exactly.</p></details>
+    <details><summary>Should the empty leg go into the cost or into the fare?</summary>
+      <p>Both, but only once. The empty kilometres burn diesel, tyres and maintenance — they belong in the cost of the trip. If the fare is also quoted as if the truck teleported back, the lane is being paid for a distance it did not drive. The calculator charges the empty leg and reports empty running as a share of all km.</p></details>
+    <details><summary>Why does a lane with a positive contribution still lose money?</summary>
+      <p>Because the truck is paid whether or not the lane runs. The fare has to cover the trip and its share of the lease, insurance, vehicle tax and the driver's month. The break-even fare on this page includes that share; a lane below it is being subsidised by the others.</p></details>
+    <details><summary>Is a profitable month the same as a month that pays its bills?</summary>
+      <p>No. Shippers pay on terms and drivers are paid monthly, so a month can show a profit and still need cash before it starts. The kit adds the settlement layer — receivables, subcontractor payables and payroll lag — and shows the standing cash the operation needs.</p></details>
+    <details><summary>Does this work for a freight broker with no trucks?</summary>
+      <p>Yes. A brokered lane has no vehicle: the all-in cost per trip replaces diesel, tyres, maintenance and the driver, and the fixed bill is only the office. The kit handles own and subcontracted lanes in the same month.</p></details>
+    <details><summary>Does my data leave the browser?</summary>
+      <p>No. Everything is computed in this page. There is no account, no cookie, no analytics and no network request — you can save the file and use it offline.</p></details>
+  </div>
+
+  <footer>
+    Free calculator from Deolil · engine FreightMargin 1.0.0 · figures are a model of the numbers you enter, not an audit of your books. No account, no cookie, no network request.
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Freight trip margin calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (single HTML file)",
+  "url": "https://gentien66.github.io/freightmargin/",
+  "description": "Free freight margin calculator for small carriers, 3PLs and freight brokers: lane revenue with the fuel clause, diesel, tyres, maintenance, tolls, handling, the driver allowance and the truck's fixed bill, plus the fare that breaks even.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Deolil" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Why is the fuel surcharge not the diesel bill?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The clause adds a percentage of the freight for each point the diesel index moves, so what it pays back depends on how much freight the fleet bills per litre burned. The calculator shows the surcharge billed and the sensitivity the clause would need to cover the diesel movement exactly."}},
+    {"@type": "Question", "name": "Should the empty leg go into the cost or into the fare?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Into the cost, once. The empty kilometres burn diesel, tyres and maintenance. If the fare also ignores the return distance, the lane is being paid for a distance it did not drive."}},
+    {"@type": "Question", "name": "Why does a lane with a positive contribution still lose money?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Because the truck is paid whether or not the lane runs. The fare has to cover the trip and its share of lease, insurance, vehicle tax and the driver's month; the break-even fare here includes that share."}},
+    {"@type": "Question", "name": "Is a profitable month the same as a month that pays its bills?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Shippers pay on terms and drivers are paid monthly, so a month can show a profit and still need cash before it starts. The kit adds receivables, subcontractor payables and payroll lag."}},
+    {"@type": "Question", "name": "Does this work for a freight broker with no trucks?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. A brokered lane has no vehicle: the all-in cost per trip replaces diesel, tyres, maintenance and the driver, and the fixed bill is only the office."}},
+    {"@type": "Question", "name": "Does my data leave the browser?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Everything is computed in the page: no account, no cookie, no analytics and no network request."}}
+  ]
+}
+</script>
+<script>
+/* FreightMargin engine v1.0.0
+ *
+ * What a freight business actually keeps, per trip, per truck and per month:
+ * lane revenue with the fuel surcharge computed the way shippers actually
+ * index it, own-fleet trip cost (diesel at real litres/km, tyres, maintenance,
+ * tolls, loading and unloading, driver allowance), subcontracted trips priced
+ * all-in, empty running, warehouse storage and handling sold by pallet-day,
+ * the settlement lead time that decides how much of the month's money is still
+ * with somebody else, and the four levers that move a loss to a profit.
+ *
+ * Dependency-free ES5. Used by the offline app (inlined), the free web tool
+ * (inlined), the guide and workbook builds (quickjs), and the test suites.
+ *
+ * Conventions
+ *  - Every rate is a percent number (11 means 11%), every amount is USD,
+ *    every distance is km, every fuel volume is litres.
+ *  - One month of accrual. Trips are monthly trips per vehicle.
+ *  - Fuel surcharge: shippers publish a clause that adds a fixed percentage of
+ *    the base freight for each point of diesel movement against a base price:
+ *        surchargePct = (price - base) / base x 100 x fuelIndexSensitivityPct / 100
+ *    The sensitivity is what decides whether the clause covers the diesel bill,
+ *    and the engine reports the sensitivity that would cover it exactly.
+ *    A fuel price below the base therefore produces a negative surcharge, which
+ *    is what a real fuel-discount clause does.
+ *  - Own-fleet trip cost = diesel (litres/100km x (loaded + empty km)) + tyres
+ *    + maintenance + tolls + loading + unloading + driver trip allowance.
+ *    The driver's monthly wage, the lease, insurance, vehicle tax and
+ *    telematics are fixed per vehicle per month, incurred even at zero trips.
+ *  - A subcontracted lane (driverMode 'sub') has no vehicle and no fixed cost:
+ *    subCostPerTrip is all-in, plus whatever tolls and handling we still pay.
+ *  - Vehicle capacity: hoursPerDay x operatingDays x vehicle count, against
+ *    trip hours = (loaded km + empty km) / average speed + loading + unloading.
+ *    Planned trips above capacity are scaled down proportionally and reported
+ *    in warnings; the engine never silently adds a truck.
+ *  - Warehouse: storage billed per pallet-day, handling billed per pallet in
+ *    and out; cost is the rent plus the labour plus the packaging per pallet.
+ *  - Receivables accrue at shipperPayDays; subcontracted carriers are paid at
+ *    carrierPayDays; payroll lags payrollLagDays. Both are days of a 30-day
+ *    month, so the steady-state balance is revenue x days / 30.
+ *  - Nothing here reads the clock.
+ */
+
+var FreightMargin = (function () {
+  'use strict';
+
+  var VERSION = '1.0.0';
+
+  /* ------------------------------------------------------------ helpers */
+
+  function pick(o, k, d) {
+    var v = o ? o[k] : undefined;
+    if (v === undefined || v === null || v === '') { return d; }
+    if (typeof v === 'number' && isNaN(v)) { return d; }
+    return v;
+  }
+
+  function nn(o, k, d) {
+    var v = Number(pick(o, k, d));
+    return isFinite(v) ? v : d;
+  }
+
+  function num(x, d) {
+    var v = Number(x);
+    return isFinite(v) ? v : d;
+  }
+
+  function clamp(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
+
+  function round(x, d) {
+    var m = Math.pow(10, d || 0);
+    return Math.round((x + (x >= 0 ? 1 : -1) * 1e-12) * m) / m;
+  }
+
+  function clone(o) {
+    return JSON.parse(JSON.stringify(o));
+  }
+
+  function sum(list, f) {
+    var t = 0;
+    for (var i = 0; i < list.length; i++) { t += f(list[i], i); }
+    return t;
+  }
+
+  /* ------------------------------------------------------------ defaults */
+
+  function defaultVehicle(i) {
+    return {
+      id: 'v' + ((i === undefined ? 0 : i) + 1),
+      name: 'Truck',
+      count: 1,
+      fuelPer100Km: 28,
+      leaseMonthly: 0,
+      insuranceMonthly: 0,
+      motMonthly: 0,
+      telematicsMonthly: 0,
+      tirePerKm: 0.04,
+      maintenancePerKm: 0.06,
+      driverWageMonthly: 0,
+      driverBurdenPct: 11,
+      payrollLagDays: 12
+    };
+  }
+
+  function defaultLane(i) {
+    return {
+      id: 'l' + ((i === undefined ? 0 : i) + 1),
+      name: 'Lane',
+      vehicleId: null,
+      driverMode: 'own',
+      rateMode: 'trip',
+      baseRate: 0,
+      distanceKm: 100,
+      emptyKm: 0,
+      tripsPerMonth: 0,
+      avgSpeedKph: 45,
+      loadHours: 1,
+      unloadHours: 1,
+      tollPerTrip: 0,
+      loadingPerTrip: 0,
+      unloadingPerTrip: 0,
+      driverAllowancePerTrip: 0,
+      subCostPerTrip: 0
+    };
+  }
+
+  function defaultStorage() {
+    return {
+      pallets: 0,
+      storageRatePerPalletDay: 0,
+      avgDays: 0,
+      handlingInPerPallet: 0,
+      handlingOutPerPallet: 0,
+      handlingCostPerPallet: 0,
+      rentMonthly: 0,
+      labourMonthly: 0
+    };
+  }
+
+  function defaultConfig() {
+    return {
+      currency: 'USD',
+      operatingDays: 24,
+      hoursPerDay: 10,
+      fuelPrice: 1.40,
+      fuelBasePrice: 1.15,
+      fuelIndexSensitivityPct: 15,
+      shipperPayDays: 45,
+      carrierPayDays: 15,
+      overheadMonthly: 0,
+      taxReservePct: 8,
+      targetProfit: 0,
+      vehicles: [defaultVehicle(0)],
+      lanes: [defaultLane(0)],
+      storage: defaultStorage()
+    };
+  }
+
+  function normVehicle(o, i) {
+    var d = defaultVehicle(i);
+    return {
+      id: String(pick(o, 'id', d.id)),
+      name: String(pick(o, 'name', d.name)),
+      count: Math.max(0, nn(o, 'count', d.count)),
+      fuelPer100Km: Math.max(0, nn(o, 'fuelPer100Km', d.fuelPer100Km)),
+      leaseMonthly: Math.max(0, nn(o, 'leaseMonthly', d.leaseMonthly)),
+      insuranceMonthly: Math.max(0, nn(o, 'insuranceMonthly', d.insuranceMonthly)),
+      motMonthly: Math.max(0, nn(o, 'motMonthly', d.motMonthly)),
+      telematicsMonthly: Math.max(0, nn(o, 'telematicsMonthly', d.telematicsMonthly)),
+      tirePerKm: Math.max(0, nn(o, 'tirePerKm', d.tirePerKm)),
+      maintenancePerKm: Math.max(0, nn(o, 'maintenancePerKm', d.maintenancePerKm)),
+      driverWageMonthly: Math.max(0, nn(o, 'driverWageMonthly', d.driverWageMonthly)),
+      driverBurdenPct: clamp(nn(o, 'driverBurdenPct', d.driverBurdenPct), 0, 100),
+      payrollLagDays: Math.max(0, nn(o, 'payrollLagDays', d.payrollLagDays))
+    };
+  }
+
+  function normLane(o, i) {
+    var d = defaultLane(i);
+    var mode = String(pick(o, 'driverMode', d.driverMode)).toLowerCase();
+    if (mode !== 'sub') { mode = 'own'; }
+    var rm = String(pick(o, 'rateMode', d.rateMode)).toLowerCase();
+    if (rm !== 'km') { rm = 'trip'; }
+    var vid = pick(o, 'vehicleId', null);
+    return {
+      id: String(pick(o, 'id', d.id)),
+      name: String(pick(o, 'name', d.name)),
+      vehicleId: (vid === null || vid === '' || vid === undefined) ? null : String(vid),
+      driverMode: mode,
+      rateMode: rm,
+      baseRate: Math.max(0, nn(o, 'baseRate', d.baseRate)),
+      distanceKm: Math.max(0, nn(o, 'distanceKm', d.distanceKm)),
+      emptyKm: Math.max(0, nn(o, 'emptyKm', d.emptyKm)),
+      tripsPerMonth: Math.max(0, nn(o, 'tripsPerMonth', d.tripsPerMonth)),
+      avgSpeedKph: Math.max(1, nn(o, 'avgSpeedKph', d.avgSpeedKph)),
+      loadHours: Math.max(0, nn(o, 'loadHours', d.loadHours)),
+      unloadHours: Math.max(0, nn(o, 'unloadHours', d.unloadHours)),
+      tollPerTrip: Math.max(0, nn(o, 'tollPerTrip', d.tollPerTrip)),
+      loadingPerTrip: Math.max(0, nn(o, 'loadingPerTrip', d.loadingPerTrip)),
+      unloadingPerTrip: Math.max(0, nn(o, 'unloadingPerTrip', d.unloadingPerTrip)),
+      driverAllowancePerTrip: Math.max(0, nn(o, 'driverAllowancePerTrip', d.driverAllowancePerTrip)),
+      subCostPerTrip: Math.max(0, nn(o, 'subCostPerTrip', d.subCostPerTrip))
+    };
+  }
+
+  function normStorage(o) {
+    var d = defaultStorage();
+    return {
+      pallets: Math.max(0, nn(o, 'pallets', d.pallets)),
+      storageRatePerPalletDay: Math.max(0, nn(o, 'storageRatePerPalletDay', d.storageRatePerPalletDay)),
+      avgDays: Math.max(0, nn(o, 'avgDays', d.avgDays)),
+      handlingInPerPallet: Math.max(0, nn(o, 'handlingInPerPallet', d.handlingInPerPallet)),
+      handlingOutPerPallet: Math.max(0, nn(o, 'handlingOutPerPallet', d.handlingOutPerPallet)),
+      handlingCostPerPallet: Math.max(0, nn(o, 'handlingCostPerPallet', d.handlingCostPerPallet)),
+      rentMonthly: Math.max(0, nn(o, 'rentMonthly', d.rentMonthly)),
+      labourMonthly: Math.max(0, nn(o, 'labourMonthly', d.labourMonthly))
+    };
+  }
+
+  function normalize(cfg) {
+    var d = defaultConfig();
+    var c = cfg || {};
+    var vs = (c.vehicles && c.vehicles.length) ? c.vehicles : d.vehicles;
+    var ls = (c.lanes && c.lanes.length) ? c.lanes : d.lanes;
+    var out = {
+      currency: String(pick(c, 'currency', d.currency)),
+      operatingDays: Math.max(0, nn(c, 'operatingDays', d.operatingDays)),
+      hoursPerDay: Math.max(0, nn(c, 'hoursPerDay', d.hoursPerDay)),
+      fuelPrice: Math.max(0, nn(c, 'fuelPrice', d.fuelPrice)),
+      fuelBasePrice: Math.max(0.0001, nn(c, 'fuelBasePrice', d.fuelBasePrice)),
+      fuelIndexSensitivityPct: clamp(nn(c, 'fuelIndexSensitivityPct', d.fuelIndexSensitivityPct), 0, 200),
+      shipperPayDays: Math.max(0, nn(c, 'shipperPayDays', d.shipperPayDays)),
+      carrierPayDays: Math.max(0, nn(c, 'carrierPayDays', d.carrierPayDays)),
+      overheadMonthly: Math.max(0, nn(c, 'overheadMonthly', d.overheadMonthly)),
+      taxReservePct: clamp(nn(c, 'taxReservePct', d.taxReservePct), 0, 100),
+      targetProfit: nn(c, 'targetProfit', d.targetProfit),
+      vehicles: [],
+      lanes: [],
+      storage: normStorage(c.storage)
+    };
+    for (var i = 0; i < vs.length; i++) { out.vehicles.push(normVehicle(vs[i], i)); }
+    for (var j = 0; j < ls.length; j++) { out.lanes.push(normLane(ls[j], j)); }
+    return out;
+  }
+
+  function sampleConfig() {
+    return normalize({
+      currency: 'USD',
+      operatingDays: 24,
+      hoursPerDay: 10.5,
+      fuelPrice: 1.30,
+      fuelBasePrice: 1.15,
+      fuelIndexSensitivityPct: 15,
+      shipperPayDays: 45,
+      carrierPayDays: 15,
+      overheadMonthly: 4800,
+      taxReservePct: 8,
+      targetProfit: 6000,
+      vehicles: [
+        { id: 'v1', name: '26t tractor + 13.6m trailer', count: 2, fuelPer100Km: 33,
+          leaseMonthly: 1500, insuranceMonthly: 350, motMonthly: 70, telematicsMonthly: 20,
+          tirePerKm: 0.055, maintenancePerKm: 0.085, driverWageMonthly: 2900,
+          driverBurdenPct: 11, payrollLagDays: 12 },
+        { id: 'v2', name: '5t rigid', count: 2, fuelPer100Km: 19,
+          leaseMonthly: 700, insuranceMonthly: 160, motMonthly: 45, telematicsMonthly: 15,
+          tirePerKm: 0.032, maintenancePerKm: 0.050, driverWageMonthly: 2300,
+          driverBurdenPct: 11, payrollLagDays: 12 }
+      ],
+      lanes: [
+        { id: 'l1', name: 'Seoul–Busan FTL', vehicleId: 'v1', driverMode: 'own', rateMode: 'trip',
+          baseRate: 610, distanceKm: 400, emptyKm: 20, tripsPerMonth: 32, avgSpeedKph: 55,
+          loadHours: 1.2, unloadHours: 0.8, tollPerTrip: 42, loadingPerTrip: 25, unloadingPerTrip: 25,
+          driverAllowancePerTrip: 28 },
+        { id: 'l2', name: 'Seoul–Gwangju FTL', vehicleId: 'v1', driverMode: 'own', rateMode: 'trip',
+          baseRate: 510, distanceKm: 330, emptyKm: 15, tripsPerMonth: 18, avgSpeedKph: 55,
+          loadHours: 1.2, unloadHours: 0.8, tollPerTrip: 36, loadingPerTrip: 22, unloadingPerTrip: 22,
+          driverAllowancePerTrip: 26 },
+        { id: 'l3', name: 'Busan port shuttle (5t)', vehicleId: 'v2', driverMode: 'own', rateMode: 'trip',
+          baseRate: 210, distanceKm: 120, emptyKm: 30, tripsPerMonth: 55, avgSpeedKph: 45,
+          loadHours: 1.0, unloadHours: 0.5, tollPerTrip: 8, loadingPerTrip: 12, unloadingPerTrip: 12,
+          driverAllowancePerTrip: 18 },
+        { id: 'l4', name: 'Metro multi-drop (5t)', vehicleId: 'v2', driverMode: 'own', rateMode: 'km',
+          baseRate: 1.00, distanceKm: 180, emptyKm: 12, tripsPerMonth: 20, avgSpeedKph: 40,
+          loadHours: 2.0, unloadHours: 3.0, tollPerTrip: 0, loadingPerTrip: 6, unloadingPerTrip: 18,
+          driverAllowancePerTrip: 15 },
+        { id: 'l5', name: 'Busan–Ulsan container (sub)', vehicleId: null, driverMode: 'sub', rateMode: 'trip',
+          baseRate: 150, distanceKm: 65, emptyKm: 0, tripsPerMonth: 80, avgSpeedKph: 45,
+          loadHours: 0.8, unloadHours: 0.8, tollPerTrip: 6, loadingPerTrip: 10, unloadingPerTrip: 10,
+          subCostPerTrip: 108 }
+      ],
+      storage: {
+        pallets: 1850, storageRatePerPalletDay: 0.32, avgDays: 11,
+        handlingInPerPallet: 1.6, handlingOutPerPallet: 1.4, handlingCostPerPallet: 0.55,
+        rentMonthly: 4800, labourMonthly: 3200
+      }
+    });
+  }
+
+  /* ------------------------------------------------------ fleet & lanes */
+
+  function vehicleOf(cfg, id) {
+    for (var i = 0; i < cfg.vehicles.length; i++) {
+      if (cfg.vehicles[i].id === id) { return cfg.vehicles[i]; }
+    }
+    return null;
+  }
+
+  function surchargePct(cfg) {
+    /* The clause: freight goes up by fuelIndexSensitivityPct percent for every
+       1 percent the diesel index moves above its base price. A price below the
+       base produces a negative surcharge, exactly as the clause reads. */
+    return (cfg.fuelPrice - cfg.fuelBasePrice) / cfg.fuelBasePrice * 100
+      * cfg.fuelIndexSensitivityPct / 100;
+  }
+
+  function tripHours(lane) {
+    return (lane.distanceKm + lane.emptyKm) / lane.avgSpeedKph + lane.loadHours + lane.unloadHours;
+  }
+
+  function fleet(cfg) {
+    var sc = surchargePct(cfg);
+    var perKm = {};
+    var i, lane, veh;
+    var capByVehicle = {};
+    var demandByVehicle = {};
+    var hoursByVehicle = {};
+
+    for (i = 0; i < cfg.vehicles.length; i++) {
+      veh = cfg.vehicles[i];
+      capByVehicle[veh.id] = cfg.hoursPerDay * cfg.operatingDays * veh.count;
+      demandByVehicle[veh.id] = 0;
+      hoursByVehicle[veh.id] = 0;
+      perKm[veh.id] = { kmCost: cfg.fuelPrice * veh.fuelPer100Km / 100 + veh.tirePerKm + veh.maintenancePerKm };
+    }
+    for (i = 0; i < cfg.lanes.length; i++) {
+      lane = cfg.lanes[i];
+      if (lane.driverMode === 'own' && lane.vehicleId && demandByVehicle[lane.vehicleId] !== undefined) {
+        demandByVehicle[lane.vehicleId] += tripHours(lane) * lane.tripsPerMonth;
+      }
+    }
+
+    var scale = {};
+    for (var vid in capByVehicle) {
+      if (!capByVehicle.hasOwnProperty(vid)) { continue; }
+      var cap = capByVehicle[vid];
+      var dem = demandByVehicle[vid];
+      scale[vid] = (dem > cap && dem > 0) ? cap / dem : 1;
+    }
+
+    var rows = [];
+    var totalKmAll = 0, emptyKmAll = 0, loadedKmAll = 0;
+
+    for (i = 0; i < cfg.lanes.length; i++) {
+      lane = cfg.lanes[i];
+      veh = (lane.driverMode === 'own' && lane.vehicleId) ? vehicleOf(cfg, lane.vehicleId) : null;
+      var own = lane.driverMode === 'own' && !!veh;
+      var factor = (own && scale[lane.vehicleId] !== undefined) ? scale[lane.vehicleId] : 1;
+      var trips = lane.tripsPerMonth * factor;
+      var hours = tripHours(lane);
+      var totalKm = lane.distanceKm + lane.emptyKm;
+      var grossRate = lane.rateMode === 'km' ? lane.baseRate * lane.distanceKm : lane.baseRate;
+      var surcharge = grossRate * sc / 100;
+      var rev = grossRate + surcharge;
+      var litres = 0, fuel = 0, tire = 0, maint = 0, driverTrip = 0, subCost = 0;
+      if (own) {
+        litres = totalKm * veh.fuelPer100Km / 100;
+        fuel = litres * cfg.fuelPrice;
+        tire = totalKm * veh.tirePerKm;
+        maint = totalKm * veh.maintenancePerKm;
+        driverTrip = lane.driverAllowancePerTrip;
+      } else {
+        subCost = lane.subCostPerTrip;
+      }
+      var variable = fuel + tire + maint + lane.tollPerTrip + lane.loadingPerTrip + lane.unloadingPerTrip + driverTrip + subCost;
+      var contribution = rev - variable;
+      rows.push({
+        id: lane.id,
+        name: lane.name,
+        rateMode: lane.rateMode,
+        distanceKm: lane.distanceKm,
+        emptyKmLane: lane.emptyKm,
+        segment: own ? 'own' : 'sub',
+        vehicleId: own ? lane.vehicleId : null,
+        plannedTrips: lane.tripsPerMonth,
+        trips: trips,
+        capacityFactor: factor,
+        tripHours: hours,
+        emptyRatioPct: totalKm > 0 ? lane.emptyKm / totalKm * 100 : 0,
+        surchargePct: sc,
+        grossRatePerTrip: grossRate,
+        surchargePerTrip: surcharge,
+        revenuePerTrip: rev,
+        fuelLitresPerTrip: litres,
+        fuelPerTrip: fuel,
+        tirePerTrip: tire,
+        maintenancePerTrip: maint,
+        tollPerTrip: lane.tollPerTrip,
+        loadingPerTrip: lane.loadingPerTrip,
+        unloadingPerTrip: lane.unloadingPerTrip,
+        driverTripPerTrip: driverTrip,
+        subCostPerTrip: subCost,
+        variablePerTrip: variable,
+        contributionPerTrip: contribution,
+        revenue: rev * trips,
+        variableCost: variable * trips,
+        contribution: contribution * trips,
+        fuelCost: fuel * trips,
+        subCost: subCost * trips,
+        revenuePerKm: totalKm > 0 ? rev / totalKm : 0,
+        costPerKm: totalKm > 0 ? variable / totalKm : 0,
+        loadedKm: lane.distanceKm * trips,
+        totalKm: totalKm * trips
+      });
+      totalKmAll += totalKm * trips;
+      emptyKmAll += lane.emptyKm * trips;
+      loadedKmAll += lane.distanceKm * trips;
+      if (own) { hoursByVehicle[lane.vehicleId] = (hoursByVehicle[lane.vehicleId] || 0) + hours * trips; }
+    }
+
+    var vrows = [];
+    for (i = 0; i < cfg.vehicles.length; i++) {
+      veh = cfg.vehicles[i];
+      var vLanes = [];
+      for (var r = 0; r < rows.length; r++) {
+        if (rows[r].segment === 'own' && rows[r].vehicleId === veh.id) { vLanes.push(rows[r]); }
+      }
+      var vRev = 0, vVar = 0, vFuel = 0, vDriverTrip = 0, vTrips = 0;
+      for (var k = 0; k < vLanes.length; k++) {
+        vRev += vLanes[k].revenue;
+        vVar += vLanes[k].variableCost;
+        vFuel += vLanes[k].fuelCost;
+        vDriverTrip += vLanes[k].driverTripPerTrip * vLanes[k].trips;
+        vTrips += vLanes[k].trips;
+      }
+      var driverCost = veh.driverWageMonthly * (1 + veh.driverBurdenPct / 100) * veh.count;
+      var fixed = (veh.leaseMonthly + veh.insuranceMonthly + veh.motMonthly + veh.telematicsMonthly) * veh.count + driverCost;
+      var hoursUsed = hoursByVehicle[veh.id] || 0;
+      var hoursAvail = cfg.hoursPerDay * cfg.operatingDays * veh.count;
+      vrows.push({
+        id: veh.id,
+        name: veh.name,
+        count: veh.count,
+        lanes: vLanes.length,
+        trips: vTrips,
+        capacityFactor: scale[veh.id] === undefined ? 1 : scale[veh.id],
+        hoursUsed: hoursUsed,
+        hoursAvailable: hoursAvail,
+        utilisationPct: hoursAvail > 0 ? hoursUsed / hoursAvail * 100 : 0,
+        revenue: vRev,
+        variableCost: vVar,
+        contribution: vRev - vVar,
+        fuelCost: vFuel,
+        driverFixed: driverCost,
+        driverTripAllowance: vDriverTrip,
+        fixed: fixed,
+        vehicleResult: vRev - vVar - fixed,
+        revenuePerTrip: vTrips > 0 ? vRev / vTrips : 0
+      });
+    }
+
+    var subRows = [];
+    for (i = 0; i < rows.length; i++) { if (rows[i].segment === 'sub') { subRows.push(rows[i]); } }
+
+    return {
+      rows: rows,
+      vehicles: vrows,
+      subRows: subRows,
+      surchargePct: sc,
+      trips: sum(rows, function (x) { return x.trips; }),
+      revenue: sum(rows, function (x) { return x.revenue; }),
+      variableCost: sum(rows, function (x) { return x.variableCost; }),
+      contribution: sum(rows, function (x) { return x.contribution; }),
+      fuelCost: sum(rows, function (x) { return x.fuelCost; }),
+      fuelLitres: sum(rows, function (x) { return x.fuelLitresPerTrip * x.trips; }),
+      tolls: sum(rows, function (x) { return x.tollPerTrip * x.trips; }),
+      handling: sum(rows, function (x) { return (x.loadingPerTrip + x.unloadingPerTrip) * x.trips; }),
+      driverTripAllowance: sum(rows, function (x) { return x.driverTripPerTrip * x.trips; }),
+      subCost: sum(rows, function (x) { return x.subCost; }),
+      vehicleFixed: sum(vrows, function (x) { return x.fixed; }),
+      driverFixed: sum(vrows, function (x) { return x.driverFixed; }),
+      totalKm: totalKmAll,
+      emptyKm: emptyKmAll,
+      loadedKm: loadedKmAll,
+      emptyRatioPct: totalKmAll > 0 ? emptyKmAll / totalKmAll * 100 : 0,
+      hoursUsed: sum(vrows, function (x) { return x.hoursUsed; }),
+      hoursAvailable: sum(vrows, function (x) { return x.hoursAvailable; }),
+      utilisationPct: sum(vrows, function (x) { return x.hoursAvailable; }) > 0
+        ? sum(vrows, function (x) { return x.hoursUsed; }) / sum(vrows, function (x) { return x.hoursAvailable; }) * 100 : 0
+    };
+  }
+
+  /* --------------------------------------------------------- warehouse */
+
+  function storage(cfg) {
+    var s = cfg.storage;
+    var palletDays = s.pallets * s.avgDays;
+    var storageRevenue = palletDays * s.storageRatePerPalletDay;
+    var handlingRevenue = s.pallets * (s.handlingInPerPallet + s.handlingOutPerPallet);
+    var revenue = storageRevenue + handlingRevenue;
+    var cost = s.rentMonthly + s.labourMonthly + s.pallets * s.handlingCostPerPallet;
+    return {
+      palletDays: palletDays,
+      storageRevenue: storageRevenue,
+      handlingRevenue: handlingRevenue,
+      revenue: revenue,
+      rent: s.rentMonthly,
+      labour: s.labourMonthly,
+      handlingCost: s.pallets * s.handlingCostPerPallet,
+      cost: cost,
+      contribution: revenue - cost,
+      storageRatePerPalletDay: s.storageRatePerPalletDay,
+      costPerPalletDay: palletDays > 0 ? cost / palletDays : 0,
+      revenuePerPalletDay: palletDays > 0 ? storageRevenue / palletDays : 0
+    };
+  }
+
+  /* ------------------------------------------------------------- month */
+
+  function month(cfg) {
+    var f = fleet(cfg);
+    var st = storage(cfg);
+    var revenue = f.revenue + st.revenue;
+    var variable = f.variableCost + st.cost;
+    var contribution = revenue - variable;
+    var fixed = f.vehicleFixed + cfg.overheadMonthly;
+    var pretax = contribution - fixed;
+    var tax = pretax > 0 ? pretax * cfg.taxReservePct / 100 : 0;
+    var profit = pretax - tax;
+    var vehicleFixedMax = f.vehicleFixed;
+    return {
+      revenue: revenue,
+      laneRevenue: f.revenue,
+      storageRevenue: st.revenue,
+      fuelSurcharge: sum(f.rows, function (x) { return x.surchargePerTrip * x.trips; }),
+      variableCost: variable,
+      fleetVariable: f.variableCost,
+      storageCost: st.cost,
+      fuelCost: f.fuelCost,
+      tolls: f.tolls,
+      handling: f.handling,
+      tireCost: sum(f.rows, function (x) { return x.tirePerTrip * x.trips; }),
+      maintenanceCost: sum(f.rows, function (x) { return x.maintenancePerTrip * x.trips; }),
+      driverTripAllowance: f.driverTripAllowance,
+      subCost: f.subCost,
+      contribution: contribution,
+      contributionPct: revenue > 0 ? contribution / revenue * 100 : 0,
+      vehicleFixed: vehicleFixedMax,
+      overhead: cfg.overheadMonthly,
+      fixed: fixed,
+      pretaxProfit: pretax,
+      pretaxMarginPct: revenue > 0 ? pretax / revenue * 100 : 0,
+      taxReserve: tax,
+      profit: profit,
+      profitMarginPct: revenue > 0 ? profit / revenue * 100 : 0,
+      trips: f.trips,
+      revenuePerTrip: f.trips > 0 ? f.revenue / f.trips : 0,
+      costPerTrip: f.trips > 0 ? (f.variableCost + f.vehicleFixed) / f.trips : 0,
+      revenuePerLoadedKm: f.loadedKm > 0 ? revenue / f.loadedKm : 0,
+      costPerLoadedKm: f.loadedKm > 0 ? (variable + fixed) / f.loadedKm : 0,
+      fuelPctOfRevenue: revenue > 0 ? f.fuelCost / revenue * 100 : 0,
+      driverPctOfRevenue: revenue > 0 ? (f.driverFixed + f.driverTripAllowance) / revenue * 100 : 0,
+      emptyRatioPct: f.emptyRatioPct,
+      utilisationPct: f.utilisationPct,
+      contributionCover: fixed > 0 ? contribution / fixed : null,
+      totalKm: f.totalKm,
+      loadedKm: f.loadedKm,
+      emptyKm: f.emptyKm,
+      overheadPct: revenue > 0 ? cfg.overheadMonthly / revenue * 100 : 0,
+      fleet: f,
+      storage: st
+    };
+  }
+
+  /* -------------------------------------------------------------- cash */
+
+  function cash(cfg) {
+    var f = fleet(cfg);
+    var st = storage(cfg);
+    var revenue = f.revenue + st.revenue;
+    var driverFixed = f.driverFixed;
+    var lag = 12;
+    if (cfg.vehicles.length) {
+      var acc = 0, w = 0;
+      for (var i = 0; i < cfg.vehicles.length; i++) {
+        var v = cfg.vehicles[i];
+        var cost = v.driverWageMonthly * (1 + v.driverBurdenPct / 100) * v.count;
+        acc += cost * v.payrollLagDays;
+        w += cost;
+      }
+      lag = w > 0 ? acc / w : 0;
+    }
+    var receivables = revenue * cfg.shipperPayDays / 30;
+    var payables = f.subCost * cfg.carrierPayDays / 30;
+    var wagesTied = driverFixed * lag / 30;
+    var tied = receivables - payables + wagesTied;
+    var costs = f.variableCost + st.cost + f.vehicleFixed + cfg.overheadMonthly;
+    return {
+      receivables: receivables,
+      payables: payables,
+      wagesTied: wagesTied,
+      netTied: tied,
+      tiedDaysOfRevenue: revenue > 0 ? tied / revenue * 30 : 0,
+      cashInPerMonth: revenue,
+      cashOutPerMonth: costs,
+      cashGapDays: cfg.shipperPayDays - cfg.carrierPayDays,
+      shipperPayDays: cfg.shipperPayDays,
+      carrierPayDays: cfg.carrierPayDays,
+      payrollLagDays: lag,
+      subSharePct: revenue > 0 ? f.subCost / revenue * 100 : 0,
+      tiedPerTruck: cfg.vehicles.length ? tied / sum(cfg.vehicles, function (x) { return x.count; }) : null
+    };
+  }
+
+  /* --------------------------------------------------------- scenarios */
+
+  function scenarioDefs() {
+    return [
+      { key: 'fuel15', label: 'Diesel +15% (no extra surcharge clause)', group: 'cost',
+        note: 'The tank moves, the surcharge clause does not.',
+        patch: function (c) { return { fuelPrice: c.fuelPrice * 1.15 }; } },
+      { key: 'empty5', label: 'Empty running +5 points', group: 'cost',
+        note: 'Return legs get harder to fill.',
+        patch: function (c) {
+          var ls = [];
+          for (var i = 0; i < c.lanes.length; i++) {
+            var l = clone(c.lanes[i]);
+            var r = (l.distanceKm + l.emptyKm) > 0 ? l.emptyKm / (l.distanceKm + l.emptyKm) : 0;
+            var target = Math.min(95, r * 100 + 5) / 100;
+            l.emptyKm = l.distanceKm > 0 ? (target * l.distanceKm) / (1 - target) : l.emptyKm;
+            ls.push(l);
+          }
+          return { lanes: ls };
+        } },
+      { key: 'rate5', label: 'Freight rates −5%', group: 'price',
+        note: 'A shipper tender round, or one lane renegotiated.',
+        patch: function (c) {
+          var ls = [];
+          for (var i = 0; i < c.lanes.length; i++) {
+            var l = clone(c.lanes[i]); l.baseRate = l.baseRate * 0.95; ls.push(l);
+          }
+          return { lanes: ls };
+        } },
+      { key: 'wage8', label: 'Driver wages +8%', group: 'cost',
+        note: 'Retention, not generosity: drivers are the scarce input.',
+        patch: function (c) {
+          var vs = [];
+          for (var i = 0; i < c.vehicles.length; i++) {
+            var v = clone(c.vehicles[i]); v.driverWageMonthly = v.driverWageMonthly * 1.08; vs.push(v);
+          }
+          return { vehicles: vs };
+        } },
+      { key: 'toll10', label: 'Tolls +10%', group: 'cost',
+        note: 'Toll indexation arrives before the surcharge does.',
+        patch: function (c) {
+          var ls = [];
+          for (var i = 0; i < c.lanes.length; i++) {
+            var l = clone(c.lanes[i]); l.tollPerTrip = l.tollPerTrip * 1.10; ls.push(l);
+          }
+          return { lanes: ls };
+        } },
+      { key: 'net30', label: 'Settlement terms +30 days', group: 'cash',
+        note: 'The same profit, a month later, with the drivers still paid on time.',
+        patch: function (c) { return { shipperPayDays: c.shipperPayDays + 30 }; } },
+      { key: 'volume20', label: 'Volume −20%', group: 'demand',
+        note: 'Fixed costs do not move with volume, which is the whole problem.',
+        patch: function (c) {
+          var ls = [];
+          for (var i = 0; i < c.lanes.length; i++) {
+            var l = clone(c.lanes[i]); l.tripsPerMonth = l.tripsPerMonth * 0.80; ls.push(l);
+          }
+          return { lanes: ls };
+        } },
+      { key: 'truck1', label: 'One more truck, same volume', group: 'capacity',
+        note: 'Capacity added before the work: the fixed bill arrives first.',
+        patch: function (c) {
+          var vs = clone(c.vehicles);
+          if (vs.length) { vs[0].count = vs[0].count + 1; }
+          return { vehicles: vs };
+        } }
+    ];
+  }
+
+  function applyPatch(base, patch) {
+    var c = clone(base);
+    for (var k in patch) {
+      if (!patch.hasOwnProperty(k)) { continue; }
+      c[k] = patch[k];
+    }
+    return normalize(c);
+  }
+
+  function scenarioMetrics(cfg) {
+    var m = month(cfg);
+    var k = cash(cfg);
+    return {
+      revenue: m.revenue,
+      contribution: m.contribution,
+      pretaxProfit: m.pretaxProfit,
+      profit: m.profit,
+      profitMarginPct: m.profitMarginPct,
+      netTied: k.netTied,
+      trips: m.trips,
+      contributionPct: m.contributionPct
+    };
+  }
+
+  function scenarios(cfg) {
+    var base = scenarioMetrics(cfg);
+    var defs = scenarioDefs();
+    var rows = [];
+    for (var i = 0; i < defs.length; i++) {
+      var d = defs[i];
+      var c2 = applyPatch(cfg, d.patch(cfg));
+      var m2 = scenarioMetrics(c2);
+      rows.push({
+        key: d.key,
+        label: d.label,
+        group: d.group,
+        note: d.note,
+        revenue: m2.revenue,
+        contribution: m2.contribution,
+        pretaxProfit: m2.pretaxProfit,
+        profit: m2.profit,
+        profitMarginPct: m2.profitMarginPct,
+        netTied: m2.netTied,
+        deltaProfit: m2.profit - base.profit,
+        deltaPct: base.profit !== 0 ? (m2.profit - base.profit) / Math.abs(base.profit) * 100 : null,
+        survives: m2.pretaxProfit >= 0
+      });
+    }
+    return { base: base, rows: rows };
+  }
+
+  /* ------------------------------------------------------------ levers */
+
+  function levers(cfg) {
+    var m = month(cfg);
+    var f = m.fleet;
+    var st = m.storage;
+    var fixed = m.fixed;
+    var rev = m.revenue;
+    var contrib = m.contribution;
+    var cmRatio = rev > 0 ? contrib / rev : 0;
+
+    var breakEvenRevenue = cmRatio > 0 ? fixed / cmRatio : null;
+    var revenueShortfall = breakEvenRevenue === null ? null : Math.max(0, breakEvenRevenue - rev);
+    var uplift = null;
+    if (cmRatio > 0 && rev > 0) {
+      var need = (fixed + cfg.targetProfit) / cmRatio;
+      uplift = (need - rev) / rev * 100;
+    }
+
+    /* Lane level: allocate vehicle fixed by scheduled-trip share, overhead by
+       revenue share, then solve for the base rate that makes the lane break even. */
+    var overhead = cfg.overheadMonthly;
+    var rows = [];
+    var i, r, v;
+    var vById = {};
+    for (i = 0; i < f.vehicles.length; i++) { vById[f.vehicles[i].id] = f.vehicles[i]; }
+    for (i = 0; i < f.rows.length; i++) {
+      r = f.rows[i];
+      var allocFixed = 0;
+      if (r.segment === 'own' && vById[r.vehicleId]) {
+        v = vById[r.vehicleId];
+        var share = v.trips > 0 ? r.trips / v.trips : 0;
+        allocFixed = v.fixed * share;
+      }
+      var ovh = rev > 0 ? overhead * r.revenue / rev : 0;
+      var laneProfit = r.contribution - allocFixed - ovh;
+      var beRate = null;
+      var laneCfg = cfg.lanes[i];
+      if (r.trips > 0) {
+        var needPerTrip = r.variablePerTrip + (allocFixed + ovh) / r.trips;
+        beRate = needPerTrip / (1 + r.surchargePct / 100);
+        if (laneCfg.rateMode === 'km') { beRate = laneCfg.distanceKm > 0 ? beRate / laneCfg.distanceKm : null; }
+      }
+      var curRate = r.grossRatePerTrip / (laneCfg.rateMode === 'km' ? Math.max(1e-9, laneCfg.distanceKm) : 1);
+      rows.push({
+        id: r.id,
+        name: r.name,
+        segment: r.segment,
+        trips: r.trips,
+        revenue: r.revenue,
+        contribution: r.contribution,
+        allocatedFixed: allocFixed,
+        overheadShare: ovh,
+        laneProfit: laneProfit,
+        breakEvenBaseRate: beRate,
+        currentBaseRate: curRate,
+        rateGapPct: (beRate !== null && curRate > 0) ? (beRate / curRate - 1) * 100 : null,
+        contributionPerTrip: r.contributionPerTrip,
+        breakEvenFarePerTrip: r.trips > 0 ? r.variablePerTrip + (allocFixed + ovh) / r.trips : null
+      });
+    }
+
+    /* Empty-running headroom: how much more empty km the fleet could carry
+       before contribution equals fixed cost. */
+    var kmCostByLane = {};
+    for (i = 0; i < cfg.vehicles.length; i++) {
+      v = cfg.vehicles[i];
+      kmCostByLane[v.id] = cfg.fuelPrice * v.fuelPer100Km / 100 + v.tirePerKm + v.maintenancePerKm;
+    }
+    var emptyCost = 0, emptyKm = 0, loadedKm = 0;
+    for (i = 0; i < cfg.lanes.length; i++) {
+      var lane = cfg.lanes[i];
+      var fr = f.rows[i];
+      var cPerKm = (lane.driverMode === 'own' && lane.vehicleId && kmCostByLane[lane.vehicleId] !== undefined)
+        ? kmCostByLane[lane.vehicleId] : 0;
+      emptyCost += lane.emptyKm * cPerKm * fr.trips;
+      emptyKm += lane.emptyKm * fr.trips;
+      loadedKm += lane.distanceKm * fr.trips;
+    }
+    var headroom = contrib - fixed;
+    var extraEmptyKm = (emptyCost > 0) ? headroom / (emptyCost / Math.max(1e-9, emptyKm)) : null;
+    var breakEvenEmptyRatioPct = null;
+    if (extraEmptyKm !== null && emptyKm + loadedKm > 0) {
+      var newEmpty = Math.max(0, emptyKm + extraEmptyKm);
+      breakEvenEmptyRatioPct = (newEmpty + loadedKm) > 0 ? newEmpty / (newEmpty + loadedKm) * 100 : null;
+    }
+    var maxExtraEmptyKmTotal = extraEmptyKm;
+
+    /* Diesel break-even price. Revenue and diesel cost are both linear in price. */
+    var grossRevenue = 0;
+    for (i = 0; i < f.rows.length; i++) {
+      grossRevenue += f.rows[i].grossRatePerTrip * f.rows[i].trips;
+    }
+    var litres = f.fuelLitres;
+    var otherVariable = m.variableCost - f.fuelCost;
+    var aSlope = grossRevenue * (cfg.fuelIndexSensitivityPct / 100) / cfg.fuelBasePrice;
+    var slope = aSlope - litres;
+    var intercept = aSlope * cfg.fuelBasePrice + otherVariable + fixed
+      - m.storage.revenue - grossRevenue;
+    var breakEvenFuelPrice = (slope !== 0) ? intercept / slope : null;
+    var fuelHeadroomPct = (breakEvenFuelPrice !== null && cfg.fuelPrice > 0)
+      ? (breakEvenFuelPrice / cfg.fuelPrice - 1) * 100 : null;
+
+    /* Does the fuel clause cover the diesel it is supposed to index? Per 1% of
+       diesel movement the clause adds grossRevenue x sensitivity/100/100, and
+       the diesel bill rises litres x basePrice/100. */
+    var surchargeCoveragePct = null;
+    var surchargeSensitivityNeededPct = null;
+    if (litres > 0 && grossRevenue > 0) {
+      surchargeSensitivityNeededPct = litres * cfg.fuelBasePrice / grossRevenue * 100;
+      surchargeCoveragePct = cfg.fuelIndexSensitivityPct /
+        Math.max(1e-9, surchargeSensitivityNeededPct) * 100;
+    }
+    var surchargeRevenue = 0;
+    for (i = 0; i < f.rows.length; i++) { surchargeRevenue += f.rows[i].surchargePerTrip * f.rows[i].trips; }
+
+    /* Utilisation break-even: scale trips by a factor until contribution = fixed. */
+    var scaleNeed = contrib > 0 ? fixed / contrib : null;
+    var breakEvenUtilisationPct = (scaleNeed !== null && f.utilisationPct > 0)
+      ? f.utilisationPct * scaleNeed : null;
+    var breakEvenCapacityFeasible = (scaleNeed !== null) ? scaleNeed <= 1 : null;
+
+    /* Driver wage headroom. */
+    var driverCost = f.driverFixed;
+    var nonDriverFixed = fixed - driverCost;
+    var driverBudget = contrib - nonDriverFixed;
+    var driverWageHeadroomPct = driverCost > 0 ? (driverBudget / driverCost - 1) * 100 : null;
+
+    /* Storage rate break-even. */
+    var beStorageRate = null;
+    if (st.palletDays > 0) {
+      beStorageRate = (st.cost - st.handlingRevenue) / st.palletDays;
+    }
+
+    var lossLanes = 0;
+    for (i = 0; i < rows.length; i++) { if (rows[i].laneProfit < 0) { lossLanes += 1; } }
+
+    return {
+      rows: rows,
+      lossLanes: lossLanes,
+      breakEvenRevenue: breakEvenRevenue,
+      revenueShortfall: revenueShortfall,
+      targetProfit: cfg.targetProfit,
+      requiredUpliftPct: uplift,
+      requiredRevenue: (cmRatio > 0) ? (fixed + cfg.targetProfit) / cmRatio : null,
+      breakEvenEmptyRatioPct: breakEvenEmptyRatioPct,
+      maxExtraEmptyKmTotal: maxExtraEmptyKmTotal,
+      breakEvenFuelPrice: breakEvenFuelPrice,
+      fuelHeadroomPct: fuelHeadroomPct,
+      surchargeCoveragePct: surchargeCoveragePct,
+      surchargeSensitivityNeededPct: surchargeSensitivityNeededPct,
+      surchargeRevenue: surchargeRevenue,
+      breakEvenUtilisationPct: breakEvenUtilisationPct,
+      breakEvenCapacityFeasible: breakEvenCapacityFeasible,
+      driverWageHeadroomPct: driverWageHeadroomPct,
+      breakEvenStorageRate: beStorageRate,
+      contributionMarginPct: cmRatio * 100,
+      fleet: {
+        revenue: f.revenue,
+        contribution: f.contribution,
+        fixed: fixed,
+        trips: f.trips,
+        utilisationPct: f.utilisationPct,
+        emptyRatioPct: f.emptyRatioPct
+      },
+      storageBreakEvenGap: beStorageRate === null ? null : st.storageRatePerPalletDay - beStorageRate
+    };
+  }
+
+  /* ---------------------------------------------------------- warnings */
+
+  function warnings(cfg) {
+    var out = [];
+    var f = fleet(cfg);
+    var m = month(cfg);
+    var k = cash(cfg);
+    var lv = levers(cfg);
+    var i;
+
+    for (i = 0; i < cfg.lanes.length; i++) {
+      if (cfg.lanes[i].driverMode === 'own') {
+        var vFind = vehicleOf(cfg, cfg.lanes[i].vehicleId);
+        if (!vFind) {
+          out.push({ code: 'no-vehicle', level: 'warn', subject: cfg.lanes[i].name,
+            message: 'Own-driver lane has no vehicle assigned, so diesel and tyres are not counted.' });
+        }
+      }
+    }
+    for (i = 0; i < f.vehicles.length; i++) {
+      if (f.vehicles[i].capacityFactor < 1) {
+        out.push({ code: 'capacity', level: 'warn', subject: f.vehicles[i].name,
+          message: 'Planned trips need ' + round(f.vehicles[i].hoursUsed / Math.max(1e-9, f.vehicles[i].capacityFactor), 1)
+            + ' hours but only ' + round(f.vehicles[i].hoursAvailable, 1) + ' are available; trips scaled to '
+            + round(f.vehicles[i].capacityFactor * 100, 1) + '% of the plan.' });
+      }
+    }
+    for (i = 0; i < lv.rows.length; i++) {
+      if (lv.rows[i].laneProfit < 0) {
+        out.push({ code: 'lane-loss', level: 'warn', subject: lv.rows[i].name,
+          message: 'Lane loses ' + round(Math.abs(lv.rows[i].laneProfit), 0) + ' a month after its share of the truck and overhead.' });
+      }
+      if (lv.rows[i].rateGapPct !== null && lv.rows[i].rateGapPct > 0.5) {
+        out.push({ code: 'rate-gap', level: 'info', subject: lv.rows[i].name,
+          message: 'Base rate would need to be ' + round(lv.rows[i].rateGapPct, 1) + '% higher to break even on this lane.' });
+      }
+    }
+    if (f.emptyRatioPct > 30) {
+      out.push({ code: 'empty', level: 'warn', subject: 'fleet',
+        message: 'Empty running is ' + round(f.emptyRatioPct, 1) + '% of all km; every point above 20% costs money twice (diesel and lost revenue).' });
+    }
+    if (lv.surchargeCoveragePct !== null && lv.surchargeCoveragePct < 100) {
+      out.push({ code: 'surcharge-share', level: 'info', subject: 'contract',
+        message: 'The fuel clause covers ' + round(lv.surchargeCoveragePct, 0) + '% of the diesel movement; '
+          + round(lv.surchargeSensitivityNeededPct, 1) + '% sensitivity would cover it exactly.' });
+    }
+    if (cfg.fuelPrice < cfg.fuelBasePrice) {
+      out.push({ code: 'fuel-discount', level: 'info', subject: 'contract',
+        message: 'Diesel is below the surcharge base, so the clause currently produces a negative surcharge of ' + round(f.surchargePct, 2) + '%.' });
+    }
+    if (m.driverPctOfRevenue > 55) {
+      out.push({ code: 'driver-share', level: 'warn', subject: 'fleet',
+        message: 'Driver cost is ' + round(m.driverPctOfRevenue, 1) + '% of revenue; above 55% there is little left for the truck.' });
+    }
+    if (k.tiedDaysOfRevenue > 60) {
+      out.push({ code: 'cash-gap', level: 'warn', subject: 'cash',
+        message: 'Cash tied up equals ' + round(k.tiedDaysOfRevenue, 0) + ' days of revenue (' + round(k.netTied, 0) + ').' });
+    }
+    if (m.storage.palletDays > 0 && m.storage.contribution < 0) {
+      out.push({ code: 'storage-loss', level: 'warn', subject: 'warehouse',
+        message: 'Storage loses ' + round(Math.abs(m.storage.contribution), 0) + ' a month at ' + round(m.storage.storageRatePerPalletDay, 2) + ' per pallet-day.' });
+    }
+    if (m.utilisationPct < 70) {
+      out.push({ code: 'utilisation', level: 'info', subject: 'fleet',
+        message: 'Driver hours are ' + round(m.utilisationPct, 1) + '% used; idle hours are paid hours.' });
+    }
+    if (m.pretaxProfit < 0) {
+      out.push({ code: 'loss', level: 'warn', subject: 'month',
+        message: 'The month runs a pre-tax loss of ' + round(Math.abs(m.pretaxProfit), 0) + '.' });
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------ format */
+
+  function commas(s) {
+    var parts = String(s).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
+  var CUR = { USD: '$', EUR: '€', GBP: '£', KRW: '₩' };
+
+  function fmtMoney(x, d, cur) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 0 : d;
+    var sym = CUR[cur || 'USD'] || '';
+    var neg = x < 0;
+    return (neg ? '-' : '') + sym + commas(Math.abs(x).toFixed(d));
+  }
+
+  function fmtUSD(x, d) { return fmtMoney(x, d, 'USD'); }
+
+  function fmtNum(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 0 : d;
+    var neg = x < 0;
+    return (neg ? '-' : '') + commas(Math.abs(x).toFixed(d));
+  }
+
+  function fmtPct(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 1 : d;
+    return fmtNum(x, d) + '%';
+  }
+
+  return {
+    VERSION: VERSION,
+    defaultConfig: defaultConfig,
+    defaultVehicle: defaultVehicle,
+    defaultLane: defaultLane,
+    defaultStorage: defaultStorage,
+    sampleConfig: sampleConfig,
+    normalize: normalize,
+    surchargePct: surchargePct,
+    tripHours: tripHours,
+    fleet: fleet,
+    storage: storage,
+    month: month,
+    cash: cash,
+    scenarioDefs: scenarioDefs,
+    scenarios: scenarios,
+    levers: levers,
+    warnings: warnings,
+    round: round,
+    fmtUSD: fmtUSD,
+    fmtNum: fmtNum,
+    fmtPct: fmtPct
+  };
+})();
+
+if (typeof module !== 'undefined' && module.exports) { module.exports = FreightMargin; }
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = FreightMargin;
+  function el(id) { return document.getElementById(id); }
+  function usd(x, d) { return E.fmtUSD(x, d === undefined ? 0 : d); }
+  function pct(x, d) { return E.fmtPct(x, d === undefined ? 1 : d); }
+
+  var IDS = ['distanceKm', 'emptyKm', 'baseRate', 'tripsPerMonth', 'fuelPrice', 'fuelBasePrice',
+    'fuelIndexSensitivityPct', 'fuelPer100Km', 'tirePerKm', 'maintenancePerKm', 'tollPerTrip',
+    'handlingPerTrip', 'driverAllowancePerTrip', 'driverWageMonthly', 'vehicleFixedMonthly', 'overheadMonthly'];
+
+  function read(key) { return Number(el(key).value) || 0; }
+
+  function config() {
+    var handling = read('handlingPerTrip');
+    var fuel = read('fuelPer100Km');
+    return E.normalize({
+      operatingDays: 1, hoursPerDay: 100000,
+      fuelPrice: read('fuelPrice'), fuelBasePrice: read('fuelBasePrice'),
+      fuelIndexSensitivityPct: read('fuelIndexSensitivityPct'),
+      shipperPayDays: 45, carrierPayDays: 15,
+      overheadMonthly: read('overheadMonthly'), taxReservePct: 8, targetProfit: 0,
+      vehicles: [{ id: 'v1', name: 'Truck', count: 1, fuelPer100Km: fuel,
+        leaseMonthly: read('vehicleFixedMonthly'), insuranceMonthly: 0, motMonthly: 0,
+        telematicsMonthly: 0, tirePerKm: read('tirePerKm'), maintenancePerKm: read('maintenancePerKm'),
+        driverWageMonthly: read('driverWageMonthly'), driverBurdenPct: 0, payrollLagDays: 12 }],
+      lanes: [{ id: 'l1', name: 'Your lane', vehicleId: 'v1', driverMode: 'own', rateMode: 'trip',
+        baseRate: read('baseRate'), distanceKm: read('distanceKm'), emptyKm: read('emptyKm'),
+        tripsPerMonth: read('tripsPerMonth'), avgSpeedKph: 55, loadHours: 1.2, unloadHours: 0.8,
+        tollPerTrip: read('tollPerTrip'), loadingPerTrip: handling / 2, unloadingPerTrip: handling / 2,
+        driverAllowancePerTrip: read('driverAllowancePerTrip') }],
+      storage: {}
+    });
+  }
+
+  function kpi(label, value, note, cls) {
+    return '<div class="kpi ' + (cls || '') + '"><div class="k">' + label + '</div><div class="v">' + value +
+      '</div><div class="n">' + (note || '') + '</div></div>';
+  }
+
+  function render() {
+    var cfg = config();
+    var M = E.month(cfg);
+    var LV = E.levers(cfg);
+    var r = M.fleet.rows[0];
+    var K = E.cash(cfg);
+
+    el('kpis').innerHTML =
+      kpi('Revenue a trip', usd(r.revenuePerTrip, 2), usd(r.grossRatePerTrip, 0) + ' + ' + usd(r.surchargePerTrip, 2) + ' clause') +
+      kpi('Cost a trip', usd(r.variablePerTrip, 2), 'diesel ' + usd(r.fuelPerTrip, 2), 'bad') +
+      kpi('Contribution a trip', usd(r.contributionPerTrip, 2), pct(r.revenuePerTrip > 0 ? r.contributionPerTrip / r.revenuePerTrip * 100 : 0, 1) + ' of the fare', r.contributionPerTrip < 0 ? 'bad' : 'good') +
+      kpi('The month', usd(M.pretaxProfit), 'before tax reserve', M.pretaxProfit < 0 ? 'bad' : 'good');
+
+    var rev = r.revenuePerTrip || 1;
+    var parts = [
+      ['Diesel', r.fuelPerTrip, 'neg'], ['Tyres and maintenance', r.tirePerTrip + r.maintenancePerTrip, 'neg'],
+      ['Tolls and handling', r.tollPerTrip + r.loadingPerTrip + r.unloadingPerTrip, 'neg'],
+      ['Driver allowance', r.driverTripPerTrip, 'neg'],
+      ['Contribution', Math.max(0, r.contributionPerTrip), 'pos']
+    ];
+    var html = '<div class="legend">Revenue a trip ' + usd(r.revenuePerTrip, 2) + '.</div>';
+    for (var i = 0; i < parts.length; i++) {
+      var v = Math.max(0, parts[i][1]);
+      html += '<div class="legend">' + parts[i][0] + ' ' + usd(parts[i][1], 2) + '</div><div class="bar"><i class="' +
+        parts[i][2] + '" style="width:' + Math.max(0, Math.min(100, v / rev * 100)) + '%"></i></div>';
+    }
+    el('stack').innerHTML = html;
+
+    var b = '';
+    function row(label, per, month, cls) {
+      return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td><td class="num">' + usd(per, 2) +
+        '</td><td class="num">' + usd(month, 0) + '</td></tr>';
+    }
+    b += row('Freight', r.grossRatePerTrip, r.grossRatePerTrip * r.trips, 'total');
+    b += row('Fuel clause', r.surchargePerTrip, r.surchargePerTrip * r.trips, 'sub');
+    b += row('Diesel', -r.fuelPerTrip, -r.fuelCost, 'sub');
+    b += row('Tyres and maintenance', -(r.tirePerTrip + r.maintenancePerTrip), -(r.tirePerTrip + r.maintenancePerTrip) * r.trips, 'sub');
+    b += row('Tolls', -r.tollPerTrip, -r.tollPerTrip * r.trips, 'sub');
+    b += row('Loading and unloading', -(r.loadingPerTrip + r.unloadingPerTrip), -(r.loadingPerTrip + r.unloadingPerTrip) * r.trips, 'sub');
+    b += row('Driver allowance', -r.driverTripPerTrip, -r.driverTripPerTrip * r.trips, 'sub');
+    b += row('Contribution', r.contributionPerTrip, r.contribution, 'total');
+    b += row('Truck fixed a month', -(M.vehicleFixed / Math.max(1, r.trips)), -M.vehicleFixed);
+    b += row('Office share', -(M.overhead / Math.max(1, r.trips)), -M.overhead);
+    el('tbl').querySelector('tbody').innerHTML = b;
+    el('tbl').querySelector('tfoot').innerHTML = '<tr><td>Pre-tax</td><td class="num">' +
+      usd(M.pretaxProfit / Math.max(1, r.trips), 2) + '</td><td class="num">' + usd(M.pretaxProfit, 0) + '</td></tr>';
+
+    el('note').className = M.pretaxProfit < 0 ? 'note warn' : 'note';
+    el('note').innerHTML = 'The clause adds <b>' + pct(M.fleet.surchargePct, 2) + '</b> to the freight and pays <b>' +
+      usd(M.fuelSurcharge, 0) + '</b> a month; the diesel bill is <b>' + usd(M.fuelCost, 0) + '</b>. ' +
+      'At ' + usd(cfg.fuelPrice, 2) + ' a litre the trip burns ' + E.fmtNum(r.fuelLitresPerTrip, 1) + ' litres over ' +
+      E.fmtNum(cfg.lanes[0].distanceKm + cfg.lanes[0].emptyKm, 0) + ' km, and ' +
+      pct(r.emptyRatioPct, 1) + ' of those kilometres carry nothing.';
+
+    var be = LV.rows[0];
+    var tb = '';
+    tb += '<tr><td>Fare a trip that breaks even</td><td class="num">' + (be.breakEvenBaseRate === null ? '—' : usd(be.breakEvenBaseRate, 2)) +
+      '</td><td class="num">' + usd(r.grossRatePerTrip, 2) + '</td></tr>';
+    tb += '<tr><td>Gap to break-even</td><td class="num">' + (be.rateGapPct === null ? '—' : pct(be.rateGapPct, 1)) +
+      '</td><td class="num">' + (be.rateGapPct === null ? '—' : (be.rateGapPct > 0 ? 'raise the fare' : 'above break-even')) + '</td></tr>';
+    tb += '<tr><td>Trips to carry the fixed bill</td><td class="num">' +
+      (r.contributionPerTrip > 0 ? E.fmtNum((M.vehicleFixed + M.overhead) / r.contributionPerTrip, 0) : 'never at this fare') +
+      '</td><td class="num">' + E.fmtNum(r.trips, 0) + '</td></tr>';
+    tb += '<tr><td>Empty running before a loss</td><td class="num">' +
+      (LV.breakEvenEmptyRatioPct === null ? '—' : pct(LV.breakEvenEmptyRatioPct, 1)) + '</td><td class="num">' +
+      pct(r.emptyRatioPct, 1) + '</td></tr>';
+    tb += '<tr><td>Clause sensitivity that covers diesel</td><td class="num">' +
+      (LV.surchargeSensitivityNeededPct === null ? '—' : pct(LV.surchargeSensitivityNeededPct, 2)) + '</td><td class="num">' +
+      pct(cfg.fuelIndexSensitivityPct, 2) + '</td></tr>';
+    tb += '<tr><td>Diesel price at which the lane stops paying</td><td class="num">' +
+      (LV.breakEvenFuelPrice === null ? '—' : usd(LV.breakEvenFuelPrice, 2)) + '</td><td class="num">' +
+      usd(cfg.fuelPrice, 2) + '</td></tr>';
+    el('tbl-be').querySelector('tbody').innerHTML = tb;
+
+    el('be-note').innerHTML = 'The month needs <b>' + usd(K.netTied, 0) + '</b> of standing cash at 45-day shipper terms — ' +
+      E.fmtNum(K.tiedDaysOfRevenue, 0) + ' days of revenue — even when it shows a profit.';
+  }
+
+  for (var i = 0; i < IDS.length; i++) {
+    (function (id) {
+      var node = el(id);
+      if (node) { node.addEventListener('input', render); node.addEventListener('change', render); }
+    })(IDS[i]);
+  }
+  render();
+  window.__fmFree = { config: config, month: function () { return E.month(config()); } };
+})();
+</script>
+</body>
+</html>
