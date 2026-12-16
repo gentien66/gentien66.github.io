@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free break-even ROAS &amp; CAC payback calculator — AdPayback</title>
+<meta name="description" content="Free calculator for D2C brands and marketplace sellers: what one order leaves after returns, payment fees, shipping and fulfilment; the break-even ROAS that follows; CAC, LTV/CAC and cash payback in days; and the working capital a month of growth asks for. Runs in your browser, nothing is uploaded.">
+<link rel="canonical" href="https://gentien66.github.io/adpayback/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gentien66.github.io/adpayback/">
+<meta property="og:site_name" content="AdPayback">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free break-even ROAS &amp; CAC payback calculator">
+<meta property="og:description" content="The break-even ROAS after returns, fees, shipping and cost of goods — with CAC payback in days and the working capital growth needs.">
+<style>
+  :root{--ink:#101018;--ink2:#343a49;--ink3:#697083;--line:#dcdde6;--paper:#f6f7fb;--card:#fff;
+        --accent:#1b3f8f;--accent-d:#132e6b;--accent-bg:#e8edfa;--teal:#0f5c4a;--teal-bg:#e3f2ec;
+        --warn:#9c2a12;--warn-bg:#fbeae3;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:26px 20px 60px}
+  header{border-bottom:1px solid var(--line);background:#fff}
+  header .wrap{padding:18px 20px 15px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+  .brand{font:700 22px/1.1 Georgia,"Times New Roman",serif}
+  .brand span{color:var(--accent)}
+  .tag{font-size:12px;color:var(--ink3)}
+  h1{font:700 27px/1.25 Georgia,serif;margin:0 0 8px}
+  .lead{color:var(--ink2);font-size:15.5px;margin:0 0 20px;max-width:75ch}
+  .layout{display:grid;grid-template-columns:392px minmax(0,1fr);gap:22px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 16px}
+  .card h2{font:700 13px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 10px}
+  .field{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center;margin:0 0 7px}
+  .field label{font-size:12.8px;color:var(--ink2)}
+  .field small{display:block;font-size:10.6px;color:var(--ink3);line-height:1.3}
+  input{width:100%;padding:5px 6px;border:1px solid #c9cddb;border-radius:5px;background:#fcfcfe;font:12.5px/1.3 var(--mono);text-align:right}
+  input:focus{outline:2px solid rgba(27,63,143,.22);border-color:var(--accent)}
+  .out{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:0 0 14px}
+  .cell{background:#fff;padding:12px 13px}
+  .cell .k{font:600 10.5px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+  .cell .v{font:700 21px/1.2 var(--mono);margin-top:4px}
+  .cell .n{font-size:11px;color:var(--ink3)}
+  .cell.bad .v{color:var(--warn)}.cell.good .v{color:var(--teal)}
+  .verdict{background:var(--accent-bg);border-left:3px solid var(--accent);padding:10px 13px;border-radius:0 7px 7px 0;font-size:13.5px;margin:0 0 14px}
+  .verdict b{color:var(--ink)}
+  .verdict.warn{background:var(--warn-bg);border-left-color:var(--warn)}
+  .verdict.teal{background:var(--teal-bg);border-left-color:var(--teal)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 6px}
+  th,td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font:700 10px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);background:#f5f6fb}
+  td.num{font-family:var(--mono)}
+  tfoot td{font-weight:700}
+  details{border-top:1px solid var(--line);padding:10px 0}
+  details summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{color:var(--ink2);font-size:13.5px;margin:8px 0 0}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 0}
+  .cta a{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:11px 16px;border-radius:7px;font-weight:600;font-size:14px}
+  .cta a.ghost{background:#fff;color:var(--accent-d);border:1px solid #c9cddb}
+  .fine{font-size:12px;color:var(--ink3);margin-top:12px}
+  footer{border-top:1px solid var(--line);margin-top:30px;padding-top:14px;font-size:12px;color:var(--ink3)}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}}
+  @media (max-width:430px){.out{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AdPayback free break-even ROAS calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "url": "https://gentien66.github.io/adpayback/",
+  "description": "Calculates contribution per order after returns, payment fees, shipping and fulfilment, the break-even ROAS, CAC, LTV/CAC, cash payback days and the working capital a month of growth requires.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Deolil" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is a break-even ROAS?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The ROAS at which the contribution of an order equals the cost of acquiring it. On a first order it is the order value divided by what the order leaves after returns, payment fees, shipping, fulfilment and cost of goods — not one divided by the product margin." } },
+    { "@type": "Question", "name": "Why is my ROAS 3 but I am still losing money?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because the reported ROAS includes revenue the ads did not buy (repeat orders, direct and email traffic) and ignores refunds, payment fees, shipping and cost of goods. Dividing first-order revenue by ad spend, and comparing that with the first-order break-even ROAS, shows whether acquisition pays for itself." } },
+    { "@type": "Question", "name": "What is CAC payback in days?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The number of days until the contribution a customer has generated covers the cost of acquiring them, counted on cash: the ad invoice leaves immediately, the order pays out after the settlement delay, and repeat orders arrive every cycle with their own delay." } },
+    { "@type": "Question", "name": "How do returns change the break-even ROAS?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A returned order refunds product revenue but still pays outbound shipping, fulfilment and, usually, return postage and handling; the goods come back only as far as the restock policy allows. Every point of return rate therefore raises the break-even ROAS." } },
+    { "@type": "Question", "name": "How much cash does growing need?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Working capital per month is inventory days plus settlement days minus supplier terms, applied to cost of goods and revenue. Growing from one order level to another needs that working capital on the bigger number before the extra contribution arrives." } },
+    { "@type": "Question", "name": "Does this calculator send my numbers anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation happens in your browser, there is no account, no cookie and no network request for the maths." } }
+  ]
+}
+</script>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">Ad<span>Payback</span></div>
+  <div class="tag">free break-even ROAS &amp; CAC payback calculator · runs offline in your browser</div></div></header>
+
+<div class="wrap">
+  <h1>The ROAS that pays for the customer</h1>
+  <p class="lead">Reported ROAS counts revenue you did not have to buy. This page starts from one order: what it refunds, what it pays in fees, shipping and cost of goods, and what is left to pay for a customer. From that it gives the break-even ROAS — first order and blended — plus CAC, LTV/CAC, cash payback in days and the working capital growth asks for.</p>
+
+  <div class="layout">
+    <div>
+      <div class="card">
+        <h2>One first order</h2>
+        <div id="f-order"></div>
+      </div>
+      <div class="card">
+        <h2>Repeat and acquisition</h2>
+        <div id="f-repeat"></div>
+      </div>
+      <div class="card">
+        <h2>Month and cash</h2>
+        <div id="f-month"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="out" id="out"></div>
+      <div class="verdict" id="verdict"></div>
+
+      <div class="card">
+        <h2>The order, line by line</h2>
+        <table id="tbl">
+          <thead><tr><th>Line</th><th>First order</th><th>Repeat order</th></tr></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+        <p class="fine">Contribution is before ad spend and before overhead. It is the money an order hands to acquisition.</p>
+      </div>
+
+      <div class="card">
+        <h2>Three numbers most dashboards leave out</h2>
+        <table id="tbl2">
+          <thead><tr><th>Number</th><th>Today</th><th>What would change it</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="cta">
+        <a href="https://gentien66.gumroad.com/l/adpayback-kit">AdPayback Kit — the full workbench, $39</a>
+        <a class="ghost" href="https://gentien66.github.io/tools/">More free calculators</a>
+      </div>
+      <p class="fine">The kit adds eight tabs: the month as a P&amp;L, the cohort cash curve, working capital, a scale grid, eight scenarios, the levers, an Excel workbook with formulas and a 16-page guide.</p>
+
+      <h2 style="font:700 17px/1.25 Georgia,serif;margin:26px 0 4px">Questions</h2>
+      <details><summary>What is a break-even ROAS?</summary><p>The ROAS at which an order's contribution equals the cost of acquiring it. On a first order it is the order value divided by what the order leaves after returns, payment fees, shipping, fulfilment and cost of goods — not one divided by the product margin.</p></details>
+      <details><summary>Why is my ROAS 3 but I am still losing money?</summary><p>Because the reported ROAS includes revenue the ads did not buy — repeat orders, direct and email traffic — and ignores refunds, payment fees, shipping and cost of goods. Divide first-order revenue by ad spend and compare it with the first-order break-even ROAS.</p></details>
+      <details><summary>What is CAC payback in days?</summary><p>The days until a customer's contribution covers the cost of acquiring them, counted on cash: the ad invoice leaves immediately, the order pays out after the settlement delay, and repeats arrive every cycle with their own delay.</p></details>
+      <details><summary>How do returns change the break-even ROAS?</summary><p>A returned order refunds product revenue but still pays outbound shipping, fulfilment and usually return postage and handling; the goods come back only as far as the restock policy allows. Every point of return rate raises the break-even ROAS.</p></details>
+      <details><summary>How much cash does growing need?</summary><p>Working capital is inventory days plus settlement days minus supplier terms, applied to cost of goods and revenue. Growing to a higher order level needs that working capital on the bigger number before the extra contribution arrives.</p></details>
+      <details><summary>Does this calculator send my numbers anywhere?</summary><p>No. Everything is computed in your browser: no account, no cookie, no request for the maths.</p></details>
+
+      <footer>AdPayback — free calculator. USD figures; change the currency by keeping every amount in your own currency. No sign-up, no tracking.</footer>
+    </div>
+  </div>
+</div>
+
+<script>
+/* AdPayback engine v1.0.0
+ *
+ * The economics of paid acquisition for a D2C brand, marketplace seller or
+ * subscription app: what one order really leaves after returns, payment fees,
+ * shipping, fulfilment and cost of goods; the break-even ROAS that follows from
+ * it; what a new customer costs (CAC), what that customer is worth (LTV) and
+ * how many days the cash takes to come back (payback); and how much working
+ * capital a bigger month eats before it pays anything.
+ *
+ * Dependency-free ES5. Used by the offline app (inlined), the free web tool
+ * (inlined), the guide and workbook builds (quickjs), and the test suites.
+ *
+ * Conventions
+ *  - Every rate is a percent number (12 means 12%), every amount is USD.
+ *  - "Order" figures are per order placed, before returns are known. A returned
+ *    order still pays outbound shipping and fulfilment: the parcel left.
+ *  - Revenue as an ad platform reports it ("gross") = product revenue after
+ *    discount plus the shipping the customer was charged, before refunds.
+ *  - Contribution is after every variable cost of the order but before ad spend
+ *    and before overhead. It is the money an order hands to acquisition.
+ *  - Payback is on cash: the ad invoice leaves on day 0, the order's money
+ *    arrives settlementDays later, and repeat orders arrive every cycleDays
+ *    with their own settlement delay.
+ *  - Nothing here reads the clock.
+ */
+
+var AdPayback = (function () {
+  'use strict';
+
+  var VERSION = '1.0.0';
+
+  /* ------------------------------------------------------------ helpers */
+
+  function pick(o, k, d) {
+    var v = o ? o[k] : undefined;
+    if (v === undefined || v === null || v === '') { return d; }
+    if (typeof v === 'number' && isNaN(v)) { return d; }
+    return v;
+  }
+
+  function nn(o, k, d) {
+    var v = Number(pick(o, k, d));
+    return isFinite(v) ? v : d;
+  }
+
+  function clamp(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
+
+  function round(x, d) {
+    var m = Math.pow(10, d || 0);
+    return Math.round((x + (x >= 0 ? 1 : -1) * 1e-12) * m) / m;
+  }
+
+  function isArray(x) { return Object.prototype.toString.call(x) === '[object Array]'; }
+
+  function clone(o) {
+    var out = {}, k;
+    for (k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) { out[k] = o[k]; } }
+    return out;
+  }
+
+  /* ------------------------------------------------------------ defaults */
+
+  function defaultOrder() {
+    return {
+      aov: 68.00,
+      discountPct: 12,
+      shippingCharged: 4.00,
+      shippingCost: 7.50,
+      cogs: 19.20,
+      fulfillment: 3.10,
+      returnRatePct: 22,
+      restockRecoveryPct: 55,
+      returnShipping: 7.20,
+      returnHandling: 2.50,
+      paymentFeePct: 2.9,
+      paymentFixed: 0.30
+    };
+  }
+
+  function defaultRepeat() {
+    return { aovFactorPct: 115, returnRatePct: 12, ordersPerCustomer: 1.8, cycleDays: 62 };
+  }
+
+  function defaultConfig() {
+    return {
+      name: 'Parched Goods',
+      daysPerMonth: 30,
+      monthlyOrders: 4200,
+      newOrderSharePct: 60,
+      adSpendMonthly: 89000,
+      overheadMonthly: 12000,
+      targetMonthlyProfit: 12000,
+      targetRoas: 4.0,
+      targetPaybackDays: 90,
+      scaleToOrders: 8000,
+      settlementDays: 14,
+      inventoryCoverDays: 75,
+      supplierTermsDays: 30,
+      cardFloatDays: 30,
+      order: defaultOrder(),
+      repeat: defaultRepeat()
+    };
+  }
+
+  /* --------------------------------------------------------- normalising */
+
+  function normOrder(o) {
+    o = o || {};
+    var d = defaultOrder();
+    return {
+      aov: Math.max(0, nn(o, 'aov', d.aov)),
+      discountPct: clamp(nn(o, 'discountPct', d.discountPct), 0, 100),
+      shippingCharged: Math.max(0, nn(o, 'shippingCharged', d.shippingCharged)),
+      shippingCost: Math.max(0, nn(o, 'shippingCost', d.shippingCost)),
+      cogs: Math.max(0, nn(o, 'cogs', d.cogs)),
+      fulfillment: Math.max(0, nn(o, 'fulfillment', d.fulfillment)),
+      returnRatePct: clamp(nn(o, 'returnRatePct', d.returnRatePct), 0, 100),
+      restockRecoveryPct: clamp(nn(o, 'restockRecoveryPct', d.restockRecoveryPct), 0, 100),
+      returnShipping: Math.max(0, nn(o, 'returnShipping', d.returnShipping)),
+      returnHandling: Math.max(0, nn(o, 'returnHandling', d.returnHandling)),
+      paymentFeePct: clamp(nn(o, 'paymentFeePct', d.paymentFeePct), 0, 100),
+      paymentFixed: Math.max(0, nn(o, 'paymentFixed', d.paymentFixed))
+    };
+  }
+
+  function normalize(cfg) {
+    cfg = cfg || {};
+    var d = defaultConfig();
+    var r = cfg.repeat || {};
+    var dr = defaultRepeat();
+    return {
+      name: String(pick(cfg, 'name', d.name)),
+      daysPerMonth: Math.max(1, Math.min(31, nn(cfg, 'daysPerMonth', d.daysPerMonth))),
+      monthlyOrders: Math.max(0, nn(cfg, 'monthlyOrders', d.monthlyOrders)),
+      newOrderSharePct: clamp(nn(cfg, 'newOrderSharePct', d.newOrderSharePct), 0, 100),
+      adSpendMonthly: Math.max(0, nn(cfg, 'adSpendMonthly', d.adSpendMonthly)),
+      overheadMonthly: Math.max(0, nn(cfg, 'overheadMonthly', d.overheadMonthly)),
+      targetMonthlyProfit: nn(cfg, 'targetMonthlyProfit', d.targetMonthlyProfit),
+      targetRoas: Math.max(0, nn(cfg, 'targetRoas', d.targetRoas)),
+      targetPaybackDays: Math.max(0, nn(cfg, 'targetPaybackDays', d.targetPaybackDays)),
+      scaleToOrders: Math.max(0, nn(cfg, 'scaleToOrders', d.scaleToOrders)),
+      settlementDays: clamp(nn(cfg, 'settlementDays', d.settlementDays), 0, 365),
+      inventoryCoverDays: clamp(nn(cfg, 'inventoryCoverDays', d.inventoryCoverDays), 0, 730),
+      supplierTermsDays: clamp(nn(cfg, 'supplierTermsDays', d.supplierTermsDays), 0, 365),
+      cardFloatDays: clamp(nn(cfg, 'cardFloatDays', d.cardFloatDays), 0, 90),
+      order: normOrder(cfg.order),
+      repeat: {
+        aovFactorPct: clamp(nn(r, 'aovFactorPct', dr.aovFactorPct), 0, 300),
+        returnRatePct: clamp(nn(r, 'returnRatePct', dr.returnRatePct), 0, 100),
+        ordersPerCustomer: clamp(nn(r, 'ordersPerCustomer', dr.ordersPerCustomer), 0, 20),
+        cycleDays: clamp(nn(r, 'cycleDays', dr.cycleDays), 1, 365)
+      }
+    };
+  }
+
+  function sampleConfig() { return normalize(defaultConfig()); }
+
+  function rawConfig(cfg) {
+    var c = normalize(cfg);
+    return {
+      name: c.name, daysPerMonth: c.daysPerMonth, monthlyOrders: c.monthlyOrders,
+      newOrderSharePct: c.newOrderSharePct, adSpendMonthly: c.adSpendMonthly,
+      overheadMonthly: c.overheadMonthly, targetMonthlyProfit: c.targetMonthlyProfit,
+      targetRoas: c.targetRoas, targetPaybackDays: c.targetPaybackDays,
+      scaleToOrders: c.scaleToOrders, settlementDays: c.settlementDays,
+      inventoryCoverDays: c.inventoryCoverDays, supplierTermsDays: c.supplierTermsDays,
+      cardFloatDays: c.cardFloatDays,
+      order: clone(c.order), repeat: clone(c.repeat)
+    };
+  }
+
+  /* ------------------------------------------------------- one order */
+
+  /* The economics of a single order, before any acquisition cost. */
+  function orderValue(o) {
+    o = normOrder(o);
+    var discountAmount = o.aov * o.discountPct / 100;
+    var productRevenue = o.aov - discountAmount;
+    var shippingRevenue = o.shippingCharged;
+    var grossRevenue = productRevenue + shippingRevenue;
+    var returnRate = o.returnRatePct / 100;
+    var refundedProduct = productRevenue * returnRate;
+    var refundTotal = refundedProduct;
+    var netRevenue = productRevenue - refundedProduct + shippingRevenue;
+    var cogsRecovered = o.cogs * returnRate * o.restockRecoveryPct / 100;
+    var cogsBooked = o.cogs - cogsRecovered;
+    var outboundShipping = o.shippingCost;
+    var returnShippingCost = returnRate * o.returnShipping;
+    var returnHandlingCost = returnRate * o.returnHandling;
+    var returnCost = returnShippingCost + returnHandlingCost;
+    var paymentFees = netRevenue * o.paymentFeePct / 100 + o.paymentFixed * (1 + returnRate);
+    var fulfillmentCost = o.fulfillment;
+    var variableCosts = cogsBooked + outboundShipping + returnCost + paymentFees + fulfillmentCost;
+    var contribution = netRevenue - variableCosts;
+    var returnTotalCost = refundTotal + returnShippingCost + returnHandlingCost - cogsRecovered;
+    return {
+      aov: o.aov,
+      discountPct: o.discountPct,
+      discountAmount: discountAmount,
+      productRevenue: productRevenue,
+      shippingCharged: shippingRevenue,
+      grossRevenue: grossRevenue,
+      returnRatePct: o.returnRatePct,
+      refunds: refundTotal,
+      netRevenue: netRevenue,
+      cogs: cogsBooked,
+      cogsFull: o.cogs,
+      cogsRecovered: cogsRecovered,
+      shippingCost: outboundShipping,
+      returnShippingCost: returnShippingCost,
+      returnHandlingCost: returnHandlingCost,
+      returnCost: returnCost,
+      returnTotalCost: returnTotalCost,
+      paymentFees: paymentFees,
+      fulfillment: fulfillmentCost,
+      variableCosts: variableCosts,
+      contribution: contribution,
+      contributionPctNet: netRevenue > 0 ? contribution / netRevenue * 100 : null,
+      contributionPctGross: grossRevenue > 0 ? contribution / grossRevenue * 100 : null,
+      breakEvenRoas: contribution > 0 ? grossRevenue / contribution : null,
+      breakEvenRoasNet: contribution > 0 ? netRevenue / contribution : null,
+      refundPctOfGross: grossRevenue > 0 ? refundTotal / grossRevenue * 100 : 0,
+      costBreakdown: {
+        cogs: cogsBooked, shipping: outboundShipping, returns: returnCost,
+        payment: paymentFees, fulfillment: fulfillmentCost
+      }
+    };
+  }
+
+  /* New-customer order and repeat order, side by side. */
+  function unit(cfg) {
+    var c = normalize(cfg);
+    var nw = orderValue(c.order);
+    var repIn = clone(c.order);
+    repIn.aov = c.order.aov * c.repeat.aovFactorPct / 100;
+    repIn.returnRatePct = c.repeat.returnRatePct;
+    var rp = orderValue(repIn);
+    var totalOrders = c.monthlyOrders;
+    var newOrders = totalOrders * c.newOrderSharePct / 100;
+    var repeatOrders = totalOrders - newOrders;
+    var contribution = newOrders * nw.contribution + repeatOrders * rp.contribution;
+    return {
+      newOrder: nw,
+      repeatOrder: rp,
+      repeatAov: rp.aov,
+      newOrdersMonthly: newOrders,
+      repeatOrdersMonthly: repeatOrders,
+      contributionMonthly: contribution,
+      blendedContributionPerOrder: totalOrders > 0 ? contribution / totalOrders : null
+    };
+  }
+
+  /* ------------------------------------------------------- acquisition */
+
+  function cashAtDay(day, sd, cm1, cmR, n, cycle) {
+    if (day < sd) { return 0; }
+    if (cmR <= 0) { return cm1; }
+    var repeats = Math.min(n, Math.max(0, (day - sd) / cycle));
+    return cm1 + repeats * cmR;
+  }
+
+  function paybackDays(sd, cm1, cmR, n, cycle, cac) {
+    if (cac <= 0) { return 0; }
+    if (cm1 >= cac) { return sd; }
+    if (cmR <= 0) { return null; }
+    if (cm1 + n * cmR < cac) { return null; }
+    return sd + (cac - cm1) * cycle / cmR;
+  }
+
+  function acquisition(cfg) {
+    var c = normalize(cfg);
+    var U = unit(c);
+    var newOrders = U.newOrdersMonthly;
+    var cac = newOrders > 0 ? c.adSpendMonthly / newOrders : null;
+    var cm1 = U.newOrder.contribution;
+    var cmR = U.repeatOrder.contribution;
+    var n = c.repeat.ordersPerCustomer;
+    var cycle = c.repeat.cycleDays;
+    var ltv = cm1 + n * cmR;
+    var payback = cac === null ? null : paybackDays(c.settlementDays, cm1, cmR, n, cycle, cac);
+    var maxCacAtTarget = cm1 + cmR * Math.min(n, Math.max(0, (c.targetPaybackDays - c.settlementDays) / cycle));
+    var curve = [], m;
+    for (m = 0; m <= 12; m++) {
+      curve.push({
+        month: m,
+        day: m * 30,
+        cumulative: cashAtDay(m * 30, c.settlementDays, cm1, cmR, n, cycle),
+        covered: cac !== null && cashAtDay(m * 30, c.settlementDays, cm1, cmR, n, cycle) >= cac
+      });
+    }
+    return {
+      adSpendMonthly: c.adSpendMonthly,
+      newOrdersMonthly: newOrders,
+      cac: cac,
+      contributionPerNewOrder: cm1,
+      contributionPerRepeatOrder: cmR,
+      repeatOrdersPerCustomer: n,
+      repeatCycleDays: cycle,
+      ltv: ltv,
+      repeatContribution: n * cmR,
+      repeatShareOfLtvPct: ltv !== 0 ? n * cmR / ltv * 100 : 0,
+      ltvToCac: (cac !== null && cac > 0) ? ltv / cac : null,
+      paybackDays: payback,
+      paybackDaysNoRepeat: (cac === null) ? null : (cm1 >= cac ? c.settlementDays : null),
+      breakEvenRoas: (U.newOrder.contribution > 0) ? U.newOrder.grossRevenue / U.newOrder.contribution : null,
+      newCustomerRoas: (cac !== null && cac > 0) ? U.newOrder.grossRevenue / cac : null,
+      maxCacAtTarget: maxCacAtTarget,
+      cacHeadroomPct: (cac !== null && cac > 0) ? (maxCacAtTarget / cac - 1) * 100 : null,
+      revenuePerNewCustomer: U.newOrder.grossRevenue + n * U.repeatOrder.grossRevenue,
+      curve: curve,
+      targetPaybackDays: c.targetPaybackDays,
+      settlementDays: c.settlementDays
+    };
+  }
+
+  /* -------------------------------------------------------------- month */
+
+  function month(cfg) {
+    var c = normalize(cfg);
+    var U = unit(c);
+    var nw = U.newOrder, rp = U.repeatOrder;
+    var newOrders = U.newOrdersMonthly, repeatOrders = U.repeatOrdersMonthly;
+    var orders = newOrders + repeatOrders;
+
+    function mix(key) { return newOrders * nw[key] + repeatOrders * rp[key]; }
+
+    var productRevenue = mix('productRevenue');
+    var discounts = mix('discountAmount');
+    var shippingRevenue = mix('shippingCharged');
+    var grossRevenue = productRevenue + shippingRevenue;
+    var newRevenue = newOrders * nw.grossRevenue;
+    var repeatRevenue = repeatOrders * rp.grossRevenue;
+    var refunds = mix('refunds');
+    var netRevenue = productRevenue - refunds + shippingRevenue;
+    var cogs = mix('cogs');
+    var shippingCost = mix('shippingCost');
+    var returnShippingCost = mix('returnShippingCost');
+    var returnHandlingCost = mix('returnHandlingCost');
+    var returnCost = returnShippingCost + returnHandlingCost;
+    var paymentFees = mix('paymentFees');
+    var fulfillment = mix('fulfillment');
+    var variableCosts = cogs + shippingCost + returnCost + paymentFees + fulfillment;
+    var contribution = netRevenue - variableCosts;
+    var adSpend = c.adSpendMonthly;
+    var overhead = c.overheadMonthly;
+    var profit = contribution - adSpend - overhead;
+    var cac = newOrders > 0 ? adSpend / newOrders : null;
+    var reportedRoas = adSpend > 0 ? grossRevenue / adSpend : null;
+    var newCustomerRoas = adSpend > 0 ? newRevenue / adSpend : null;
+    var breakEvenRoas = contribution > 0 && orders > 0 ? grossRevenue / contribution : null;
+    var breakEvenRoasNew = nw.contribution > 0 ? nw.grossRevenue / nw.contribution : null;
+    return {
+      orders: orders,
+      newOrders: newOrders,
+      repeatOrders: repeatOrders,
+      productRevenue: productRevenue,
+      discounts: discounts,
+      shippingRevenue: shippingRevenue,
+      grossRevenue: grossRevenue,
+      newRevenue: newRevenue,
+      repeatRevenue: repeatRevenue,
+      repeatRevenueSharePct: grossRevenue > 0 ? repeatRevenue / grossRevenue * 100 : 0,
+      refunds: refunds,
+      netRevenue: netRevenue,
+      cogs: cogs,
+      shippingCost: shippingCost,
+      returnShippingCost: returnShippingCost,
+      returnHandlingCost: returnHandlingCost,
+      returnCost: returnCost,
+      paymentFees: paymentFees,
+      fulfillment: fulfillment,
+      variableCosts: variableCosts,
+      contribution: contribution,
+      contributionMarginPct: netRevenue > 0 ? contribution / netRevenue * 100 : null,
+      adSpend: adSpend,
+      cac: cac,
+      contributionAfterAd: contribution - adSpend,
+      overhead: overhead,
+      profit: profit,
+      profitMarginPct: grossRevenue > 0 ? profit / grossRevenue * 100 : null,
+      reportedRoas: reportedRoas,
+      newCustomerRoas: newCustomerRoas,
+      breakEvenRoas: breakEvenRoas,
+      breakEvenRoasNew: breakEvenRoasNew,
+      roasGapPct: (reportedRoas !== null && breakEvenRoas) ? (reportedRoas / breakEvenRoas - 1) * 100 : null,
+      newRoasGapPct: (newCustomerRoas !== null && breakEvenRoasNew) ? (newCustomerRoas / breakEvenRoasNew - 1) * 100 : null,
+      mer: adSpend > 0 ? grossRevenue / adSpend : null,
+      refundPctOfGross: grossRevenue > 0 ? refunds / grossRevenue * 100 : 0,
+      cogsPctOfGross: grossRevenue > 0 ? cogs / grossRevenue * 100 : 0,
+      shippingPctOfGross: grossRevenue > 0 ? shippingCost / grossRevenue * 100 : 0,
+      feePctOfGross: grossRevenue > 0 ? paymentFees / grossRevenue * 100 : 0,
+      contributionPerOrder: orders > 0 ? contribution / orders : null,
+      profitPerOrder: orders > 0 ? profit / orders : null,
+      ordersPerDay: c.daysPerMonth > 0 ? orders / c.daysPerMonth : null
+    };
+  }
+
+  /* ------------------------------------------------------------ cash */
+
+  function cash(cfg) {
+    var c = normalize(cfg);
+    var M = month(c);
+    var dpm = c.daysPerMonth;
+    var inventory = M.cogs * c.inventoryCoverDays / dpm;
+    var receivables = M.netRevenue * c.settlementDays / dpm;
+    var payables = M.cogs * c.supplierTermsDays / dpm;
+    var adFloat = M.adSpend * c.cardFloatDays / dpm;
+    var nwc = inventory + receivables - payables - adFloat;
+    var cycleDays = c.inventoryCoverDays + c.settlementDays - c.supplierTermsDays;
+    return {
+      monthlyCogs: M.cogs,
+      monthlyNetRevenue: M.netRevenue,
+      inventoryDays: c.inventoryCoverDays,
+      settlementDays: c.settlementDays,
+      supplierTermsDays: c.supplierTermsDays,
+      cardFloatDays: c.cardFloatDays,
+      inventory: inventory,
+      receivables: receivables,
+      payables: payables,
+      adFloat: adFloat,
+      nwc: nwc,
+      cashCycleDays: cycleDays,
+      nwcPerRevenueDollar: M.netRevenue > 0 ? nwc / M.netRevenue : null,
+      nwcPerOrder: M.orders > 0 ? nwc / M.orders : null,
+      nwcPctOfRevenue: M.netRevenue > 0 ? nwc / M.netRevenue * 100 : null,
+      /* cash the month itself produces if nothing grows: profit is already cash
+         once the working capital is steady */
+      monthlyCashChange: M.profit
+    };
+  }
+
+  /* ------------------------------------------------------------ scale */
+
+  var SCALE_LEVELS = [50, 75, 100, 125, 150, 200, 250];
+
+  function scale(cfg, levels) {
+    var c = normalize(cfg);
+    var M = month(c);
+    var K = cash(c);
+    var marks = isArray(levels) && levels.length ? levels : SCALE_LEVELS;
+    var rows = [], i;
+    var perOrderAfterAd = M.orders > 0 ? (M.contribution - M.adSpend) / M.orders : 0;
+    for (i = 0; i < marks.length; i++) {
+      var lvl = marks[i] / 100;
+      var orders = M.orders * lvl;
+      var contribution = M.contribution * lvl;
+      var ad = M.adSpend * lvl;
+      var profit = contribution - ad - M.overhead;
+      var nwc = K.nwc * lvl;
+      rows.push({
+        levelPct: marks[i],
+        orders: orders,
+        ordersPerDay: c.daysPerMonth > 0 ? orders / c.daysPerMonth : null,
+        grossRevenue: M.grossRevenue * lvl,
+        contribution: contribution,
+        adSpend: ad,
+        profit: profit,
+        profitPerOrder: orders > 0 ? profit / orders : null,
+        nwc: nwc,
+        extraNwc: nwc - K.nwc,
+        deltaProfit: profit - M.profit
+      });
+    }
+    var target = c.scaleToOrders;
+    var delta = target - M.orders;
+    var factor = M.orders > 0 ? target / M.orders : 0;
+    var extraContribution = M.contribution * (factor - 1);
+    var extraAd = M.adSpend * (factor - 1);
+    var extraNwc = K.nwc * (factor - 1);
+    var extraProfitMonthly = extraContribution - extraAd;
+    return {
+      rows: rows,
+      currentOrders: M.orders,
+      targetOrders: target,
+      deltaOrders: delta,
+      factor: factor,
+      extraContributionMonthly: extraContribution,
+      extraAdMonthly: extraAd,
+      extraProfitMonthly: extraProfitMonthly,
+      extraNwc: extraNwc,
+      contributionPerOrderAfterAd: perOrderAfterAd,
+      /* months of the extra contribution needed to fund the extra working capital */
+      growthPaybackMonths: extraProfitMonthly > 0 ? extraNwc / extraProfitMonthly : null,
+      cashPerRevenueDollar: (M.grossRevenue > 0 && factor > 0) ? (K.nwc * (factor - 1)) / (M.grossRevenue * (factor - 1)) : null,
+      nwcAtTarget: K.nwc * factor
+    };
+  }
+
+  /* -------------------------------------------------------- scenarios */
+
+  function scenarioDefs() {
+    return [
+      { key: 'base', label: 'As entered', note: 'The month you typed.' },
+      { key: 'returns-up-5', label: 'Return rate +5 points',
+        note: 'A size run or a hero SKU starts coming back more often; prices unchanged.',
+        patch: function (c) {
+          var o = clone(c.order), r = clone(c.repeat);
+          o.returnRatePct = Math.min(100, o.returnRatePct + 5);
+          r.returnRatePct = Math.min(100, r.returnRatePct + 5);
+          return { order: o, repeat: r };
+        } },
+      { key: 'aov-up-5', label: 'AOV +5%',
+        note: 'A bundle, a better upsell or a small price rise: same orders, same costs.',
+        patch: function (c) {
+          var o = clone(c.order); o.aov = o.aov * 1.05; return { order: o };
+        } },
+      { key: 'cogs-up-5', label: 'COGS +5%',
+        note: 'A supplier raises prices or the mix shifts to a costlier SKU.',
+        patch: function (c) {
+          var o = clone(c.order); o.cogs = o.cogs * 1.05; return { order: o };
+        } },
+      { key: 'cac-up-20', label: 'CAC +20%',
+        note: 'Auction pressure: the same orders cost twenty percent more in ad spend.',
+        patch: function (c) { return { adSpendMonthly: c.adSpendMonthly * 1.2 }; } },
+      { key: 'repeat-up-25', label: 'Repeat orders +25%',
+        note: 'A retention flow lifts repeat orders by a quarter: the same ad spend, the same total orders, more of them repeat.',
+        patch: function (c) {
+          return { newOrderSharePct: Math.max(0, 100 - (100 - c.newOrderSharePct) * 1.25) };
+        } },
+      { key: 'settlement-up-7', label: 'Settlement +7 days',
+        note: 'The marketplace or processor holds payouts a week longer; P&L unchanged.',
+        patch: function (c) { return { settlementDays: c.settlementDays + 7 }; } },
+      { key: 'scale-up-50', label: 'Orders +50%',
+        note: 'The same unit economics one and a half times over, ad spend included: more profit, more cash tied up.',
+        patch: function (c) { return { monthlyOrders: c.monthlyOrders * 1.5, adSpendMonthly: c.adSpendMonthly * 1.5 }; } }
+    ];
+  }
+
+  function scenarioMetrics(cfg) {
+    var M = month(cfg);
+    var A = acquisition(cfg);
+    var K = cash(cfg);
+    return {
+      grossRevenue: M.grossRevenue,
+      contribution: M.contribution,
+      contributionAfterAd: M.contributionAfterAd,
+      profit: M.profit,
+      profitMarginPct: M.profitMarginPct,
+      reportedRoas: M.reportedRoas,
+      newCustomerRoas: M.newCustomerRoas,
+      breakEvenRoas: M.breakEvenRoas,
+      breakEvenRoasNew: M.breakEvenRoasNew,
+      cac: M.cac,
+      paybackDays: A.paybackDays,
+      ltvToCac: A.ltvToCac,
+      nwc: K.nwc,
+      cashCycleDays: K.cashCycleDays,
+      orders: M.orders
+    };
+  }
+
+  function scenarios(cfg) {
+    var c = normalize(cfg);
+    var raw = rawConfig(c);
+    var defs = scenarioDefs();
+    var base = scenarioMetrics(raw);
+    var rows = [], i, def, patch, merged, m, k;
+    for (i = 0; i < defs.length; i++) {
+      def = defs[i];
+      patch = def.patch ? def.patch(raw) : {};
+      merged = {};
+      for (k in raw) { if (Object.prototype.hasOwnProperty.call(raw, k)) { merged[k] = raw[k]; } }
+      for (k in patch) { if (Object.prototype.hasOwnProperty.call(patch, k)) { merged[k] = patch[k]; } }
+      m = scenarioMetrics(merged);
+      rows.push({
+        key: def.key, label: def.label, note: def.note, metrics: m,
+        deltaProfit: m.profit - base.profit,
+        deltaProfitAnnual: (m.profit - base.profit) * 12,
+        deltaContribution: m.contribution - base.contribution,
+        deltaPayback: (m.paybackDays === null || base.paybackDays === null) ? null : m.paybackDays - base.paybackDays,
+        deltaNwc: m.nwc - base.nwc,
+        deltaPaybackDays: (m.paybackDays !== null && base.paybackDays !== null) ? m.paybackDays - base.paybackDays : null
+      });
+    }
+    return { base: base, rows: rows };
+  }
+
+  /* ------------------------------------------------------------ levers */
+
+  function ltvAtAov(baseCfg, aov) {
+    var cfg = rawConfig(baseCfg);
+    cfg.order.aov = aov;
+    var U = unit(cfg);
+    return U.newOrder.contribution + cfg.repeat.ordersPerCustomer * U.repeatOrder.contribution;
+  }
+
+  function ltvAtReturnRate(baseCfg, rate) {
+    var cfg = rawConfig(baseCfg);
+    cfg.order.returnRatePct = rate;
+    cfg.repeat.returnRatePct = rate;
+    var U = unit(cfg);
+    return U.newOrder.contribution + cfg.repeat.ordersPerCustomer * U.repeatOrder.contribution;
+  }
+
+  function cm1AtAov(baseCfg, aov) {
+    var cfg = rawConfig(baseCfg);
+    cfg.order.aov = aov;
+    return unit(cfg).newOrder.contribution;
+  }
+
+  function levers(cfg) {
+    var c = normalize(cfg);
+    var A = acquisition(c);
+    var M = month(c);
+    var out = {
+      cac: A.cac,
+      targetPaybackDays: c.targetPaybackDays,
+      maxCacAtTarget: A.maxCacAtTarget,
+      maxCacGap: (A.cac !== null) ? A.maxCacAtTarget - A.cac : null,
+      maxCacForTargetProfit: null,
+      adSpendForTargetProfit: null,
+      aovForFirstOrderPayback: null,
+      aovForFirstOrderRisePct: null,
+      requiredAov: null,
+      aovCovered: null,
+      requiredAovRisePct: null,
+      requiredAovRiseAmount: null,
+      maxReturnRate: null,
+      maxReturnRateHeadroomPct: null,
+      targetMonthlyProfit: c.targetMonthlyProfit,
+      gap: c.targetMonthlyProfit - M.profit
+    };
+    /* ad spend that lands exactly on the target profit (contribution does not
+       depend on ad spend in this model) */
+    out.adSpendForTargetProfit = M.contribution - c.overheadMonthly - c.targetMonthlyProfit;
+    if (A.newOrdersMonthly > 0) {
+      out.maxCacForTargetProfit = out.adSpendForTargetProfit / A.newOrdersMonthly;
+    }
+    if (A.cac !== null && A.cac > 0) {
+      /* LTV is linear in AOV (every revenue-linked cost moves with it), so two
+         evaluations give the exact slope and therefore the AOV that makes a
+         customer exactly worth the CAC. */
+      var l0 = ltvAtAov(c, c.order.aov);
+      var l1 = ltvAtAov(c, c.order.aov * 1.1);
+      var slope = (l1 - l0) / (c.order.aov * 0.1);
+      out.aovCovered = l0 >= A.cac;
+      if (slope > 1e-9 && l0 < A.cac) {
+        var need = (A.cac - l0) / slope;
+        out.requiredAov = c.order.aov + need;
+        out.requiredAovRiseAmount = need;
+        out.requiredAovRisePct = c.order.aov > 0 ? need / c.order.aov * 100 : null;
+      }
+      /* AOV at which the FIRST order alone covers the CAC: the number that
+         decides whether growth can be paid for without waiting for repeats. */
+      var c0 = cm1AtAov(c, c.order.aov);
+      var c1 = cm1AtAov(c, c.order.aov * 1.1);
+      var cslope = (c1 - c0) / (c.order.aov * 0.1);
+      if (cslope > 1e-9 && c0 < A.cac) {
+        var need2 = (A.cac - c0) / cslope;
+        out.aovForFirstOrderPayback = c.order.aov + need2;
+        out.aovForFirstOrderRisePct = c.order.aov > 0 ? need2 / c.order.aov * 100 : null;
+      } else if (c0 >= A.cac) {
+        out.aovForFirstOrderPayback = c.order.aov;
+        out.aovForFirstOrderRisePct = 0;
+      }
+      var lo = 0, hi = 90, i, mid, v;
+      if (ltvAtReturnRate(c, 0) >= A.cac) {
+        for (i = 0; i < 60; i++) {
+          mid = (lo + hi) / 2;
+          v = ltvAtReturnRate(c, mid);
+          if (v >= A.cac) { lo = mid; } else { hi = mid; }
+        }
+        out.maxReturnRate = lo;
+        out.maxReturnRateHeadroomPct = c.order.returnRatePct > 0
+          ? (lo - c.order.returnRatePct) / c.order.returnRatePct * 100 : null;
+      }
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------ warnings */
+
+  function warnings(cfg) {
+    var c = normalize(cfg);
+    var U = unit(c);
+    var M = month(c);
+    var A = acquisition(c);
+    var K = cash(c);
+    var out = [];
+
+    if (M.contribution > 0) {
+      out.push({ level: 'info', text: 'Every order hands acquisition ' + fmtUSD(M.contributionPerOrder, 2) +
+        ' of contribution. A first order hands over ' + fmtUSD(U.newOrder.contribution, 2) +
+        '; a repeat order ' + fmtUSD(U.repeatOrder.contribution, 2) + '.' });
+    } else {
+      out.push({ level: 'warn', text: 'The average order hands acquisition ' + fmtUSD(M.contributionPerOrder, 2) +
+        ': there is nothing left to pay for a customer. No ROAS fixes this; the order has to change.' });
+    }
+
+    if (M.breakEvenRoas !== null && M.reportedRoas !== null) {
+      out.push({ level: 'info', text: 'Reported ROAS is ' + fmtNum(M.reportedRoas, 2) +
+        '. On the revenue the ads actually created (' + fmtUSD(M.newRevenue, 0) + ' of first orders) it is ' +
+        fmtNum(M.newCustomerRoas, 2) + ', against a first-order break-even of ' + fmtNum(M.breakEvenRoasNew, 2) + '.' });
+      if (M.newCustomerRoas !== null && M.breakEvenRoasNew !== null && M.newCustomerRoas < M.breakEvenRoasNew) {
+        out.push({ level: 'warn', text: 'Each new customer arrives ' + fmtPct((1 - M.newCustomerRoas / M.breakEvenRoasNew) * 100, 1) +
+          ' short of paying for their own acquisition: ' + fmtUSD(U.newOrder.contribution, 2) + ' of contribution against ' +
+          fmtUSD(A.cac, 2) + ' of CAC. The month still shows ' + fmtUSD(M.profit, 0) + ' because repeat orders, ' +
+          fmtPct(M.repeatRevenueSharePct, 0) + ' of revenue, were not bought with this month\'s ad spend.' });
+      }
+    }
+
+    if (A.paybackDays === null) {
+      out.push({ level: 'warn', text: 'A new customer never pays back the ' + fmtUSD(A.cac, 2) +
+        ' CAC: lifetime contribution is ' + fmtUSD(A.ltv, 2) + '. Either the first order or the repeat has to improve.' });
+    } else {
+      out.push({ level: A.paybackDays > c.targetPaybackDays ? 'warn' : 'info',
+        text: 'A new customer takes ' + fmtNum(A.paybackDays, 0) + ' days to pay back ' + fmtUSD(A.cac, 2) +
+          ' (target ' + fmtNum(c.targetPaybackDays, 0) + '). LTV/CAC is ' + fmtNum(A.ltvToCac, 2) + '.' });
+    }
+
+    if (A.ltvToCac !== null && A.ltvToCac < 3) {
+      out.push({ level: 'info', text: 'LTV/CAC of ' + fmtNum(A.ltvToCac, 2) +
+        ' is below the 3x rule most D2C brands use — and the rule assumes the repeat arrives. ' +
+        fmtPct(A.repeatShareOfLtvPct, 0) + ' of the LTV is repeat contribution.' });
+    }
+
+    if (K.cashCycleDays > 60) {
+      out.push({ level: 'warn', text: 'Cash is tied up for ' + fmtNum(K.cashCycleDays, 0) + ' days (' +
+        fmtNum(K.inventoryDays, 0) + ' inventory + ' + fmtNum(K.settlementDays, 0) + ' settlement - ' +
+        fmtNum(K.supplierTermsDays, 0) + ' supplier terms). Working capital is ' + fmtUSD(K.nwc, 0) +
+        ', ' + fmtPct(K.nwcPctOfRevenue, 1) + ' of monthly revenue.' });
+    } else {
+      out.push({ level: 'info', text: 'The cash cycle is ' + fmtNum(K.cashCycleDays, 0) +
+        ' days and working capital is ' + fmtUSD(K.nwc, 0) + ' (' + fmtPct(K.nwcPctOfRevenue, 1) + ' of monthly revenue).' });
+    }
+
+    if (M.profit >= 0 && M.profit < M.netRevenue * 0.05) {
+      out.push({ level: 'info', text: 'Profit is ' + fmtUSD(M.profit, 0) + ', ' + fmtPct(M.profitMarginPct, 1) +
+        ' of revenue: one bad return month or a CAC rise of ' + fmtUSD(A.cac * 0.1, 2) + ' takes it out.' });
+    }
+    if (M.profit < 0) {
+      out.push({ level: 'warn', text: 'The month loses ' + fmtUSD(-M.profit, 0) + '. Contribution after ad spend is ' +
+        fmtUSD(M.contributionAfterAd, 0) + ' and overhead is ' + fmtUSD(M.overhead, 0) + '.' });
+    }
+
+    if (M.refundPctOfGross > 15) {
+      out.push({ level: 'warn', text: 'Refunds are ' + fmtPct(M.refundPctOfGross, 1) + ' of gross revenue (' +
+        fmtUSD(M.refunds, 0) + ' a month). At this level the return rate is a pricing input, not an operations problem.' });
+    }
+
+    if (M.shippingCost > M.shippingRevenue) {
+      out.push({ level: 'info', text: 'Shipping costs ' + fmtUSD(M.shippingCost - M.shippingRevenue, 0) +
+        ' a month more than customers pay for it — ' + fmtUSD(M.shippingCost / Math.max(1, M.orders) - M.shippingRevenue / Math.max(1, M.orders), 2) +
+        ' an order that has to come out of contribution.' });
+    }
+
+    var S = scale(c);
+    if (S.extraProfitMonthly <= 0 && S.deltaOrders > 0) {
+      out.push({ level: 'warn', text: 'Growing from ' + fmtNum(S.currentOrders, 0) + ' to ' + fmtNum(S.targetOrders, 0) +
+        ' orders a month adds nothing to profit: contribution after ad spend per order is ' +
+        fmtUSD(S.contributionPerOrderAfterAd, 2) + ' and every extra order needs ' + fmtUSD(S.extraNwc / Math.max(1, S.deltaOrders), 2) +
+        ' of working capital first.' });
+    } else if (S.growthPaybackMonths !== null) {
+      out.push({ level: 'info', text: 'Reaching ' + fmtNum(S.targetOrders, 0) + ' orders ties up an extra ' +
+        fmtUSD(S.extraNwc, 0) + ' of working capital and adds ' + fmtUSD(S.extraProfitMonthly, 0) +
+        ' of profit a month: ' + fmtNum(S.growthPaybackMonths, 1) + ' months before the growth has funded itself.' });
+    }
+
+    return out;
+  }
+
+  /* --------------------------------------------------------- formatting */
+
+  function commas(s) {
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
+  function fmtUSD(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 0 : d;
+    var neg = x < 0;
+    return (neg ? '-$' : '$') + commas(Math.abs(x).toFixed(d));
+  }
+
+  function fmtNum(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 0 : d;
+    var neg = x < 0;
+    return (neg ? '-' : '') + commas(Math.abs(x).toFixed(d));
+  }
+
+  function fmtPct(x, d) {
+    if (x === null || x === undefined || isNaN(x)) { return '—'; }
+    d = (d === undefined) ? 1 : d;
+    return fmtNum(x, d) + '%';
+  }
+
+  return {
+    VERSION: VERSION,
+    SCALE_LEVELS: SCALE_LEVELS,
+    defaultConfig: defaultConfig,
+    defaultOrder: defaultOrder,
+    defaultRepeat: defaultRepeat,
+    sampleConfig: sampleConfig,
+    normalize: normalize,
+    orderValue: orderValue,
+    unit: unit,
+    acquisition: acquisition,
+    month: month,
+    cash: cash,
+    scale: scale,
+    scenarioDefs: scenarioDefs,
+    scenarios: scenarios,
+    levers: levers,
+    warnings: warnings,
+    paybackDays: paybackDays,
+    round: round,
+    fmtUSD: fmtUSD,
+    fmtNum: fmtNum,
+    fmtPct: fmtPct
+  };
+})();
+
+if (typeof module !== 'undefined' && module.exports) { module.exports = AdPayback; }
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = AdPayback;
+  var state = E.defaultConfig();
+
+  var FIELDS = {
+    'f-order': [
+      ['aov', 'AOV before discount', 'product revenue per order'],
+      ['discountPct', 'Discount', '% of AOV'],
+      ['shippingCharged', 'Shipping charged', 'per order'],
+      ['shippingCost', 'Shipping cost', 'per order'],
+      ['cogs', 'Cost of goods', 'per order'],
+      ['fulfillment', 'Pick, pack, packaging', 'per order'],
+      ['returnRatePct', 'Return rate', '% of orders'],
+      ['restockRecoveryPct', 'Restock recovery', '% of unit cost'],
+      ['returnShipping', 'Return postage', 'per return'],
+      ['returnHandling', 'Return handling', 'per return'],
+      ['paymentFeePct', 'Payment fee', '% of revenue'],
+      ['paymentFixed', 'Payment fee fixed', 'per order']
+    ],
+    'f-repeat': [
+      ['repAovFactorPct', 'Repeat AOV vs first', '%'],
+      ['repReturnRatePct', 'Repeat return rate', '% of orders'],
+      ['repOrdersPerCustomer', 'Repeat orders', 'per customer'],
+      ['repCycleDays', 'Days between orders', 'average'],
+      ['monthlyOrders', 'Orders a month', 'all customers'],
+      ['newOrdersMonthly', 'New customers a month', 'the ads bought them'],
+      ['adSpendMonthly', 'Ad spend a month', 'USD'],
+      ['settlementDays', 'Settlement delay', 'days to payout']
+    ],
+    'f-month': [
+      ['overheadMonthly', 'Overhead', 'USD / month'],
+      ['inventoryCoverDays', 'Inventory cover', 'days of cost'],
+      ['supplierTermsDays', 'Supplier terms', 'days to pay'],
+      ['cardFloatDays', 'Ad card float', 'days to pay'],
+      ['daysPerMonth', 'Days a month', 'billing days']
+    ]
+  };
+
+  function el(id) { return document.getElementById(id); }
+  function usd(x, d) { return E.fmtUSD(x, d === undefined ? 0 : d); }
+  function pct(x, d) { return E.fmtPct(x, d === undefined ? 1 : d); }
+  function num(x, d) { return E.fmtNum(x, d === undefined ? 0 : d); }
+
+  function build() {
+    var keys = Object.keys(FIELDS);
+    for (var i = 0; i < keys.length; i++) {
+      var host = el(keys[i]), html = '';
+      var fields = FIELDS[keys[i]];
+      for (var j = 0; j < fields.length; j++) {
+        var f = fields[j];
+        html += '<div class="field"><label for="in-' + f[0] + '">' + f[1] + '<small>' + f[2] +
+          '</small></label><input type="number" step="any" id="in-' + f[0] + '" data-key="' + f[0] + '"></div>';
+      }
+      host.innerHTML = html;
+    }
+    var inputs = document.querySelectorAll('input[data-key]');
+    for (var k = 0; k < inputs.length; k++) {
+      inputs[k].addEventListener('input', onChange);
+    }
+  }
+
+  function readValue(key) {
+    if (key.indexOf('rep') === 0 && key !== 'repAovFactorPct') {
+      if (key === 'repReturnRatePct') { return state.repeat.returnRatePct; }
+      if (key === 'repOrdersPerCustomer') { return state.repeat.ordersPerCustomer; }
+      if (key === 'repCycleDays') { return state.repeat.cycleDays; }
+    }
+    if (key === 'repAovFactorPct') { return state.repeat.aovFactorPct; }
+    if (state.order[key] !== undefined) { return state.order[key]; }
+    return state[key];
+  }
+
+  function onChange(ev) {
+    var key = ev.target.getAttribute('data-key');
+    var v = ev.target.value === '' ? 0 : Number(ev.target.value);
+    if (!isFinite(v)) { v = 0; }
+    if (key === 'repAovFactorPct') { state.repeat.aovFactorPct = v; }
+    else if (key === 'repReturnRatePct') { state.repeat.returnRatePct = v; }
+    else if (key === 'repOrdersPerCustomer') { state.repeat.ordersPerCustomer = v; }
+    else if (key === 'repCycleDays') { state.repeat.cycleDays = v; }
+    else if (key === 'newOrdersMonthly') { state._newOrders = v; }
+    else if (key === 'monthlyOrders') { delete state._newOrders; state.monthlyOrders = v; }
+    else if (state.order[key] !== undefined) { state.order[key] = v; }
+    else { state[key] = v; }
+    paint();
+  }
+
+  function derivedConfig() {
+    var raw = JSON.parse(JSON.stringify(state));
+    var orders = Math.max(1, raw.monthlyOrders || 1);
+    var nw = raw._newOrders === undefined ? orders * (raw.newOrderSharePct || 60) / 100 : raw._newOrders;
+    raw.newOrderSharePct = Math.max(0, Math.min(100, nw / orders * 100));
+    return E.normalize(raw);
+  }
+
+  function fill() {
+    var inputs = document.querySelectorAll('input[data-key]');
+    for (var i = 0; i < inputs.length; i++) {
+      var key = inputs[i].getAttribute('data-key');
+      if (key === 'newOrdersMonthly') {
+        inputs[i].value = Math.round(state.monthlyOrders * state.newOrderSharePct / 100);
+      } else {
+        inputs[i].value = readValue(key);
+      }
+    }
+  }
+
+  function cell(label, value, note, cls) {
+    return '<div class="cell ' + (cls || '') + '"><div class="k">' + label + '</div><div class="v">' + value +
+      '</div><div class="n">' + (note || '') + '</div></div>';
+  }
+
+  function paint() {
+    var cfg = derivedConfig();
+    var U = E.unit(cfg), M = E.month(cfg), A = E.acquisition(cfg), K = E.cash(cfg), L = E.levers(cfg);
+    var o = U.newOrder, r = U.repeatOrder;
+
+    el('out').innerHTML =
+      cell('Contribution / first order', usd(o.contribution, 2), pct(o.contributionPctNet, 1) + ' of cash kept',
+        o.contribution > 0 ? 'good' : 'bad') +
+      cell('Break-even ROAS', num(o.breakEvenRoas, 2) + 'x', 'first order: value / contribution') +
+      cell('Reported ROAS', num(M.reportedRoas, 2) + 'x', 'all revenue / ad spend') +
+      cell('CAC', usd(A.cac, 2), usd(M.adSpend) + ' / ' + num(A.newOrdersMonthly, 0) + ' new') +
+      cell('Payback', A.paybackDays === null ? 'never' : num(A.paybackDays, 0) + ' days',
+        'cash, after settlement', A.paybackDays === null ? 'bad' : '') +
+      cell('LTV / CAC', num(A.ltvToCac, 2) + 'x', 'includes ' + num(cfg.repeat.ordersPerCustomer, 1) + ' repeats') +
+      cell('Profit a month', usd(M.profit), pct(M.profitMarginPct, 1) + ' of revenue', M.profit < 0 ? 'bad' : 'good') +
+      cell('Working capital', usd(K.nwc), num(K.cashCycleDays, 0) + '-day cash cycle');
+
+    var short = (M.newCustomerRoas !== null && M.breakEvenRoasNew)
+      ? (1 - M.newCustomerRoas / M.breakEvenRoasNew) * 100 : null;
+    var v = el('verdict');
+    if (short !== null && short > 0) {
+      v.className = 'verdict warn';
+      v.innerHTML = 'Reported ROAS of <b>' + num(M.reportedRoas, 2) + 'x</b> is not what the ads earned: first-order revenue is <b>' +
+        num(M.newCustomerRoas, 2) + 'x</b> against a break-even of <b>' + num(M.breakEvenRoasNew, 2) + 'x</b> — ' +
+        pct(short, 1) + ' short. Each new customer brings ' + usd(o.contribution, 2) + ' of contribution against ' +
+        usd(A.cac, 2) + ' of CAC.';
+    } else {
+      v.className = 'verdict teal';
+      v.innerHTML = 'First-order revenue is <b>' + num(M.newCustomerRoas, 2) + 'x</b> against a break-even of <b>' +
+        num(M.breakEvenRoasNew, 2) + 'x</b>: at these numbers each new customer pays for themselves, and the CAC is paid back in <b>' +
+        (A.paybackDays === null ? '—' : num(A.paybackDays, 0) + ' days') + '</b>.';
+    }
+
+    function row(label, a, b) {
+      return '<tr><td>' + label + '</td><td class="num">' + a + '</td><td class="num">' + b + '</td></tr>';
+    }
+    var body = '';
+    body += row('AOV before discount', usd(o.aov, 2), usd(r.aov, 2));
+    body += row('Discount', '-' + usd(o.discountAmount, 2), '-' + usd(r.discountAmount, 2));
+    body += row('Shipping charged', usd(o.shippingCharged, 2), usd(r.shippingCharged, 2));
+    body += row('Revenue as reported', usd(o.grossRevenue, 2), usd(r.grossRevenue, 2));
+    body += row('Refunds', '-' + usd(o.refunds, 2), '-' + usd(r.refunds, 2));
+    body += row('Cost of goods', '-' + usd(o.cogs, 2), '-' + usd(r.cogs, 2));
+    body += row('Outbound shipping', '-' + usd(o.shippingCost, 2), '-' + usd(r.shippingCost, 2));
+    body += row('Return postage and handling', '-' + usd(o.returnCost, 2), '-' + usd(r.returnCost, 2));
+    body += row('Payment fees', '-' + usd(o.paymentFees, 2), '-' + usd(r.paymentFees, 2));
+    body += row('Pick, pack, packaging', '-' + usd(o.fulfillment, 2), '-' + usd(r.fulfillment, 2));
+    el('tbl').querySelector('tbody').innerHTML = body;
+    el('tbl').querySelector('tfoot').innerHTML = '<tr><td>Contribution</td><td class="num">' + usd(o.contribution, 2) +
+      '</td><td class="num">' + usd(r.contribution, 2) + '</td></tr>';
+
+    var b2 = '';
+    b2 += '<tr><td>Break-even ROAS, first order</td><td class="num">' + num(o.breakEvenRoas, 2) + 'x</td><td>' +
+      pct(o.contributionPctGross, 1) + ' of the order value is contribution.</td></tr>';
+    b2 += '<tr><td>New-customer ROAS</td><td class="num">' + num(M.newCustomerRoas, 2) + 'x</td><td>' +
+      usd(M.newRevenue, 0) + ' of first-order revenue on ' + usd(M.adSpend) + ' of ad spend.</td></tr>';
+    b2 += '<tr><td>Payback, in cash</td><td class="num">' + (A.paybackDays === null ? 'never' : num(A.paybackDays, 0) + ' days') +
+      '</td><td>First order pays ' + usd(o.contribution, 2) + ' on day ' + num(cfg.settlementDays, 0) + ', repeats every ' +
+      num(cfg.repeat.cycleDays, 0) + ' days.</td></tr>';
+    b2 += '<tr><td>Growth cash per order</td><td class="num">' + usd(K.nwcPerOrder, 2) + '</td><td>Working capital of ' +
+      usd(K.nwc) + ' on ' + num(M.orders, 0) + ' orders; a bigger month needs it on the bigger number first.</td></tr>';
+    el('tbl2').querySelector('tbody').innerHTML = b2;
+
+    window.__apFree = { cfg: cfg, U: U, M: M, A: A, K: K, L: L };
+  }
+
+  function init() {
+    build();
+    fill();
+    paint();
+    window.__ready = true;
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+</body>
+</html>

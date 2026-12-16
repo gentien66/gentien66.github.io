@@ -1,10 +1,10 @@
 # Deolil (덜일) — free calculators for sellers, freelancers and small businesses
 
-> Eleven free browser calculators at https://gentien66.github.io/tools/ plus paid offline kits. Each calculator is a single HTML file that runs entirely in the visitor's browser: no account, no cookie, no analytics, no external script, and inputs are never sent to a server. Built for online sellers (Korea and global), freelancers, AI-app founders, subscription businesses, short-term rental hosts and small agencies. Publisher: 짱컴퍼니1 (JJANG COMPANY), contact gentien66@gmail.com.
+> Twelve free browser calculators at https://gentien66.github.io/tools/ plus paid offline kits. Each calculator is a single HTML file that runs entirely in the visitor's browser: no account, no cookie, no analytics, no external script, and inputs are never sent to a server. Built for online sellers (Korea and global), freelancers, AI-app founders, subscription businesses, short-term rental hosts, small agencies and D2C brands buying paid traffic. Publisher: 짱컴퍼니1 (JJANG COMPANY), contact gentien66@gmail.com.
 
-## Free tools (11)
+## Free tools (12)
 
-- [무료 계산기 10종 — 허브 / hub](https://gentien66.github.io/tools/): 도구 열 개를 한 화면에 정리한 허브. 각 도구의 기본 예시를 넣었을 때의 실제 출력값과 유료 키트 가격표가 함께 있습니다. Korean.
+- [무료 계산기 12종 — 허브 / hub](https://gentien66.github.io/tools/): 도구 열두 개를 한 화면에 정리한 허브. 각 도구의 기본 예시를 넣었을 때의 실제 출력값과 유료 키트 가격표가 함께 있습니다. Korean.
 - [마감 계산기 (한국)](https://gentien66.github.io/deolil/calculator/): 스마트스토어·쿠팡 셀러용 건당 순이익, 실제 마진, 본전 판매가, 손익분기 ROAS. Korean, KRW.
 - [Marketplace Profit & Fee Calculator (EN)](https://gentien66.github.io/deolil/en/calculator/): Amazon·Shopify·Etsy·eBay·Walmart·TikTok 프리셋. Per-order profit, net margin, break-even price, break-even ACoS, max CPC, price for a target margin. English, USD.
 - [ScopeLedger — Fixed-Price Reality Check](https://gentien66.github.io/scopeledger/): 고정가 견적의 실질 시급, 목표 시급에서 감당 가능한 생산시간, 흡수한 무급 스코프, 입금 지연 비용, 인쇄용 변경오더. English.
@@ -15,6 +15,7 @@
 - [2026년 1월 부가세 시뮬레이터](https://gentien66.github.io/vat2026/): 매출·매입 증빙별 세액, 카드 발행세액공제, 간이과세 vs 일반과세 비교, 별도통장 적립액, 가산세 어림값. Korean, KRW, offline.
 - [AgencyPulse — 대행사 가용률·시간당 원가](https://gentien66.github.io/agencypulse/): 소규모 에이전시·컨설팅 팀(2~15명)의 청구가능 시간당 원가(급여+부담률+PTO), 가용률과 손익분기 가용률, 리테이너 초과근무 손실, 벤치 비용. English interface, USD.
 - [MenuMargin — 카페·베이커리·음식점 메뉴 마진·배달 수수료](https://gentien66.github.io/menumargin/): 한 접시 원가(조리 로스율·폐기율 반영), 매장·포장·배달앱(수수료·결제·포장·배달비 지원) 채널별 공헌이익, 배달 파리티 가격, 하루 손익분기 판매잔수. English interface, USD.
+- [AdPayback — 광고 손익분기 ROAS·CAC 회수기간](https://gentien66.github.io/adpayback/): 반품·PG수수료·배송·원가·정산지연을 반영한 주문 1건 공헌이익, 광고가 실제로 만든 매출만 본 신규고객 ROAS와 손익분기 ROAS, CAC·LTV/CAC·현금 회수일수, 그리고 다음 단계에 필요한 운전자본. English interface, USD.
 - [StayLedger — 단기임대 1박당 순수익](https://gentien66.github.io/stayledger/): 에어비앤비(분리·호스트 전액)·부킹닷컴·Vrbo·직접예약 비교, 1박당 순현금, 손익분기 가동률, 게스트 총액. English, USD.
 
 ## Paid kits (one-time, Gumroad / Taling)
@@ -27,6 +28,7 @@
 - [RunwayLedger Kit — $34](https://gentien.gumroad.com/l/runwayledger-kit): 오프라인 앱(7탭) + 16쪽 가이드 + 엑셀 8시트 + 엔진.
 - [StayLedger Kit — $34](https://gentien.gumroad.com/l/stayledger-kit): 오프라인 앱 + 16쪽 가이드 + 12개월 시즌 모델·현금 버퍼.
 - [MenuMargin Kit — $34](https://gentien.gumroad.com/l/menumargin-kit): 오프라인 앱(7탭) + 16쪽 가이드 + 엑셀 8시트(수식 노출·엔진 대조 77셀) + 엔진(단위 36 · 교차검증 201개 매장 26,584건) — 레시피 원가·로스/폐기·채널별 공헌이익·메뉴 믹스·손익분기 판매잔수.
+- [AdPayback Kit — $39](https://gentien.gumroad.com/l/adpayback-kit): 오프라인 앱(8탭) + 16쪽 가이드 + 엑셀 8시트(수식 노출·엔진 대조 58셀) + 엔진(단위 36 · 교차검증 201개 브랜드 9,045건) — 손익분기 ROAS·CAC 회수일수·운전자본·스케일.
 - [AgencyPulse Kit — $39](https://gentien.gumroad.com/l/agencypulse-kit): 오프라인 앱(7탭) + 16쪽 가이드 + 엑셀 8시트(수식·Check 46셀) + 엔진(단위 35·교차검증 201개 설정). 인건비·가용률·리테이너 마진·초과근무.
 - [2026년 1월 부가세 실전 대비 키트 — 14,900원](https://www.taling.me/talent/64889): 오프라인 앱(5탭) + 16쪽 가이드 + 엔진·검증 스크립트.
 - [2026 연말정산 12월 실행 키트](https://www.taling.me/talent/64872): 탈잉 클래스 64872.

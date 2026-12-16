@@ -132,6 +132,17 @@ Hub: https://gentien66.github.io/tools/ (한국어) — lists all nine tools wit
 - Default example (as printed on the page): a $4.80 Flat White with $0.702 recipe cost, 4% cook loss and 2% waste costs $0.746 full plate cost and leaves $3.94 in the dining room, $3.55 takeout, $1.50 on a delivery app (15% menu markup, 22% commission, 2.9% payment fee, $0.45 packaging, $2.00 delivery support on 1.8 items per order). Blended $3.34 per item at 24.4% delivery; break-even 147.8 items a day if the whole menu were this item. Sample cafe's real seven-item menu: average contribution $4.94 per item, break-even 99.9 items a day against 102.3 sold, operating profit $303 a month on $19,122 sales. Delivery menu price would need to be $7.62 to match the dining-room contribution; delivery commission at zero contribution is 49.3%.
 - Extended by: MenuMargin Kit $34 (https://gentien.gumroad.com/l/menumargin-kit) — recipe editor with ingredients, three-channel P&L, menu mix, break-even items per day, volume grid, eight scenarios, levers to a target, 16-page guide, Excel workbook with 77 checks, engine with 36 unit tests and a 201-store cross-check.
 
+## AdPayback — 광고 손익분기 ROAS·CAC 회수기간 계산기 (https://gentien66.github.io/adpayback/)
+
+- URL: https://gentien66.github.io/adpayback/ · Language: English interface (this llms-full entry in Korean) · Currency: USD
+- Type: free calculator, no sign-up, nothing sent anywhere, works from a local file.
+- Premise on the page: a brand does not lose money on its ROAS, it loses it in the gap between the revenue a platform reports and the contribution an order actually leaves after refunds, payment fees, shipping, return postage and cost of goods — and in the weeks between the ad invoice and the payout.
+- Inputs: AOV, discount %, shipping charged and shipping cost, cost of goods, pick/pack/packaging, return rate %, restock recovery %, return postage, return handling, payment fee % and fixed fee; repeat AOV factor, repeat return rate, repeat orders per customer, days between orders; orders a month, new-customer share, ad spend, overhead, settlement days, inventory cover, supplier terms, ad card float.
+- Outputs: contribution per first order and per repeat order, reported revenue, break-even ROAS (first order) and blended, new-customer ROAS, CAC, LTV and LTV/CAC, cash payback in days after settlement, the CAC a target payback can carry, working capital (inventory + receivables - payables - ad float) and the cash cycle, the extra cash and the extra profit of the next order level with the months it takes to fund it, and four levers (CAC ceiling, AOV floor, return-rate ceiling, ad budget for a target profit).
+- Default example (as printed on the page): $63.84 order value at a 22% return rate, $19.23 contribution per first order; 4,200 orders a month (2,520 new) on $89,000 of ad spend → reported ROAS 3.18x, first-order ROAS 1.81x, break-even ROAS 3.32x, CAC $35.32, LTV $78.00, payback 45 days, profit $2,314 a month, working capital $130,193 on a 59-day cash cycle.
+- Extended by: AdPayback Kit $39 (https://gentien.gumroad.com/l/adpayback-kit) — one-order P&L, month P&L, cohort cash curve, working capital, scale grid, seven scenarios, four levers, 16-page guide, Excel workbook with 58 checks, engine with 36 unit tests and a 201-brand cross-check (9,045 field comparisons).
+
+
 ---
 
 ## 허브(/tools/)의 계산기 원칙 (page: "이 도구들이 지키는 것")
