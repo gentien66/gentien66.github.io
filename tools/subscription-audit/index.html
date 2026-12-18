@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월 구독·고정지출 누수 점검 · 해지 프롬프트 생성기 — 무료 | Deolil Tools</title>
+<meta name="description" content="구독 서비스·금액·사용 빈도를 넣으면 1년 누수액과 해지 1순위를 계산합니다. Gmail·카드 내역에서 숨은 구독을 찾는 복사용 프롬프트, 해지 요청 문구, 5단계 점검 체크리스트까지 무료. 가입 없음, 입력값은 브라우저 밖으로 나가지 않습니다.">
+<link rel="canonical" href="https://gentien66.github.io/tools/subscription-audit/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gentien66.github.io/tools/subscription-audit/">
+<meta property="og:site_name" content="Deolil Tools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="월 구독·고정지출 누수 점검 &amp; 해지 프롬프트 생성기 (무료)">
+<meta property="og:description" content="구독 6개면 1년에 얼마가 새는지 계산하고, 숨은 구독을 찾는 프롬프트와 해지 문구를 바로 복사하세요. 가입 없음, 브라우저에서만 계산.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311150f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c8f04b'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#11150f;--paper:#f7f4ec;--card:#fff;--lime:#c8f04b;--line:#dcd6c6;--muted:#6b6a5f;--neg:#c0392b;--ok:#2e7d32;--soft:#efeade;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Malgun Gothic",sans-serif;line-height:1.62;font-size:16px;letter-spacing:-.005em}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+nav{background:rgba(247,244,236,.94);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo i{display:inline-block;width:7px;height:7px;background:var(--lime);border-radius:50%;margin-left:3px;vertical-align:super;font-style:normal}
+nav .links a{color:var(--ink);text-decoration:none;font-size:13.5px;margin-left:16px}
+nav .links a:hover{text-decoration:underline}
+header.hero{padding:44px 0 26px}
+.eyebrow{display:inline-block;background:var(--lime);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.06em}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.14;letter-spacing:-.04em;margin:14px 0 12px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 62%)}
+.lede{font-size:17px;color:#3c4038;max-width:760px;margin:0 0 14px}
+.note{font-size:13.5px;color:var(--muted);margin:0}
+section{padding:34px 0}
+h2{font-size:clamp(21px,2.8vw,28px);letter-spacing:-.03em;margin:0 0 6px;font-weight:800}
+.section-sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px}
+.card h3{margin:0 0 4px;font-size:16px;letter-spacing:-.02em}
+.card .hint{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;align-items:start}
+.grid2>*{min-width:0}
+.subhead{display:grid;grid-template-columns:minmax(0,1.8fr) 98px 74px 108px 30px;gap:6px;font-size:11.5px;font-weight:700;color:var(--muted);padding:0 2px 6px;letter-spacing:.02em}
+.subrow{display:grid;grid-template-columns:minmax(0,1.8fr) 98px 74px 108px 30px;gap:6px;align-items:center;margin:0 0 8px}
+.subrow .f{display:block;min-width:0}
+.subrow .f>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input[type=text],input[type=number],select{width:100%;padding:9px 8px;border:1px solid #c9c3b2;border-radius:9px;background:#fcfbf6;font:13.5px/1.3 inherit;color:var(--ink);min-width:0}
+input[type=number]{font-family:var(--mono);text-align:right}
+input:focus,select:focus{outline:2px solid rgba(17,21,15,.16);border-color:var(--ink)}
+.del{border:1px solid var(--line);background:var(--soft);border-radius:8px;height:34px;cursor:pointer;color:#5b5545;font-size:13px;line-height:1}
+.del:hover{background:#e6dfcd;color:var(--neg)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+button.btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 14px;border-radius:9px;font:700 13.5px/1.2 inherit;cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--ink);border-color:#bdb6a2}
+button.btn.lime{background:var(--lime);border-color:var(--ink);color:var(--ink)}
+button.btn:hover{opacity:.9}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fcfbf6}
+.kpi .k{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.kpi .v{font:800 21px/1.25 var(--mono);margin-top:4px;letter-spacing:-.02em}
+.kpi .n{font-size:11.5px;color:var(--muted);margin-top:2px}
+.kpi.bad .v{color:var(--neg)}
+.kpi.good .v{color:var(--ok)}
+.kpi.wide{grid-column:1/-1}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:4px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:300px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th:first-child,td:first-child{text-align:left;font-weight:600;word-break:keep-all}
+thead th{background:var(--soft);font-size:11px;color:var(--muted);letter-spacing:.01em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);white-space:nowrap}
+th{white-space:nowrap}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px;border:1px solid var(--line);white-space:nowrap}
+.badge.rare{background:#fbe9e5;border-color:#efc4ba;color:var(--neg)}
+.badge.some{background:#fbf2da;border-color:#e8d6a2;color:#77560b}
+.badge.often{background:#e3f1ec;border-color:#c4dfd5;color:#145244}
+.resnote{background:var(--soft);border-left:3px solid var(--ink);border-radius:0 8px 8px 0;padding:10px 12px;font-size:13px;color:#3c4038;margin:0}
+.resnote b{color:var(--ink)}
+.empty{font-size:13.5px;color:var(--muted);padding:12px 0}
+.cta{background:#0f2b24;color:#eaf3f0;border-radius:14px;padding:20px 22px;margin:16px 0 0}
+.cta h2{color:#fff;font-size:20px;line-height:1.35;letter-spacing:-.02em;margin:0 0 8px}
+.cta p{color:#c8dcd5;font-size:13.5px;margin:0 0 12px;max-width:76ch}
+.cta .btns{display:flex;gap:8px;flex-wrap:wrap}
+.cta a{display:inline-block;background:#fff;color:#0d3a30;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 14px;border-radius:8px;line-height:1.25}
+.cta a.alt{background:var(--lime);color:#11150f}
+.cta a.line{background:transparent;color:#eaf3f0;border:1px solid #6f9b8e}
+.cta .fine{color:#9fc0b6;font-size:12px;margin:10px 0 0}
+.promptbox{border:1px solid var(--line);border-radius:12px;background:#fcfbf6;padding:14px 14px;margin:0 0 12px}
+.promptbox h3{margin:0 0 4px;font-size:15px}
+.promptbox .hint{margin:0 0 8px}
+pre.code{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font:12.5px/1.6 var(--mono);margin:0 0 10px;color:#252a22}
+pre.code.ko{font-family:inherit;font-size:13.5px}
+.copybtn{display:inline-block;border:1px solid var(--ink);background:var(--lime);color:var(--ink);padding:8px 12px;border-radius:8px;font:700 13px/1.2 inherit;cursor:pointer}
+.copybtn.ok{background:var(--ink);color:var(--lime)}
+.chk{list-style:none;padding:0;margin:0;counter-reset:step}
+.chk li{border:1px solid var(--line);border-radius:12px;background:#fcfbf6;padding:11px 12px;margin:0 0 8px;display:flex;gap:10px;align-items:flex-start}
+.chk li input{width:18px;height:18px;margin:3px 0 0;accent-color:#11150f;flex:none}
+.chk li b{display:block;font-size:14.5px}
+.chk li span{display:block;font-size:13px;color:#4a4e44}
+.progress{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin:0 0 12px}
+.pbar{flex:1;height:8px;border-radius:5px;background:#e7e1cf;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--lime);border:1px solid #a9c93e;border-radius:5px;transition:width .2s}
+details{border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:0 0 8px;background:#fff}
+summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details p{margin:8px 0 0;font-size:13.5px;color:#3f433a}
+footer{padding:28px 0 56px;color:var(--muted);font-size:12.5px}
+footer a{color:var(--ink)}
+footer p{margin:4px 0}
+.small{font-size:12.5px;color:var(--muted)}
+@media (max-width:900px){
+  .grid2{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
+  h1{font-size:28px}
+}
+@media (max-width:640px){
+  .subhead{display:none}
+  .subrow{grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fcfbf6;gap:8px}
+  .subrow .f>span{position:static;width:auto;height:auto;clip:auto;display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+  .subrow .del{grid-column:1/-1;height:32px;width:100%}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi .v{font-size:18px}
+  nav .links a{margin-left:10px;font-size:12.5px}
+}
+@media (max-width:380px){.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="/tools/">Deolil<i></i></a>
+  <div class="links">
+    <a href="/tools/">전체 무료 도구</a>
+    <a href="/tools/ai-roi-calculator/">AI 손익 계산기</a>
+    <a href="/deolil/">덜일</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">무료 웹툴 · 가입 없음 · 설치 없음</span>
+  <h1>안 쓰는 구독, 1년이면 <em>얼마가 새는가</em></h1>
+  <p class="lede">구독 서비스 · 금액 · 사용 빈도를 넣으면 월 환산 금액과 <b>1년 누수액</b>, <b>해지 1순위</b>를 바로 계산합니다. 아래 프롬프트를 복사해 메일함·카드 내역에서 숨은 구독까지 찾아보세요.</p>
+  <p class="note">입력값은 브라우저 안에서만 계산되고 어디로도 전송되지 않습니다. 계정·쿠키·분석 스크립트 0개.</p>
+</div></header>
+
+<main class="wrap">
+
+<section style="padding-top:6px">
+  <div class="grid2">
+
+    <div class="card">
+      <h3>내 구독 목록</h3>
+      <p class="hint">최근 청구 금액과 실제 사용 빈도를 넣으세요. 예시 금액은 참고용이니 실제 금액으로 바꾸세요.</p>
+      <div class="subhead" aria-hidden="true">
+        <div>서비스</div><div>금액(원)</div><div>주기</div><div>사용 빈도</div><div></div>
+      </div>
+      <div id="rows"></div>
+      <div class="actions">
+        <button class="btn lime" type="button" id="addRow">+ 구독 추가</button>
+        <button class="btn ghost" type="button" id="resetRows">예시로 되돌리기</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>점검 결과</h3>
+      <p class="hint">사용 빈도 기준으로 해지 우선순위를 매겼습니다.</p>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="k">월 환산 구독료</div>
+          <div class="v" id="kpiMonthly">—</div>
+          <div class="n" id="kpiCount">—</div>
+        </div>
+        <div class="kpi bad">
+          <div class="k">1년 누수액</div>
+          <div class="v" id="kpiAnnual">—</div>
+          <div class="n">모든 구독을 12개월 유지할 때</div>
+        </div>
+        <div class="kpi">
+          <div class="k">해지 1순위 (거의 안 씀)</div>
+          <div class="v" id="kpiRare">—</div>
+          <div class="n">연간 금액</div>
+        </div>
+        <div class="kpi good">
+          <div class="k">줄일 수 있는 금액</div>
+          <div class="v" id="kpiCut">—</div>
+          <div class="n">연간 · 가끔 씀은 절반만 남긴다고 가정</div>
+        </div>
+      </div>
+      <div class="tblwrap">
+        <table aria-label="구독별 연간 금액과 판정">
+          <thead><tr><th>서비스</th><th>월 환산</th><th>연간</th><th>판정</th></tr></thead>
+          <tbody id="breakdown"></tbody>
+        </table>
+      </div>
+      <p class="resnote" id="resNote">구독을 입력하면 여기에 판정 기준이 표시됩니다.</p>
+
+      <div class="cta" style="margin-top:14px">
+        <h2>직접 세팅·정산 대조가 막히시면 19,000원 1개월 체험 진단으로 해결해 드립니다</h2>
+        <p>스마트스토어·쿠팡 정산서를 보내면 상품별 순이익과 정산서 대조표를 1장 리포트로 정리해 드립니다. (채널 1개 · 작업 3일 · 수정 1회)</p>
+        <div class="btns">
+          <a class="alt" href="https://kmong.com/gig/923694" target="_blank" rel="noopener">크몽 #923694 · 19,000원 체험 진단</a>
+          <a href="https://litt.ly/jjangcompany" target="_blank" rel="noopener">리틀리 @jjangcompany</a>
+          <a class="line" href="https://gentien66.github.io/deolil/">덜일 서비스 소개</a>
+        </div>
+        <p class="fine">크몽 #923694에서 ‘1개월 마감 리포트 (체험 진단)’ 패키지가 19,000원입니다(채널 1개·작업 3일·수정 1회). 수익을 보장하지 않습니다. 정산서에 찍힌 금액만 대조하며, 원가가 없는 상품은 추정하지 않고 ‘원가 미등록’으로 표시합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>숨은 구독 찾기 — 복사해서 붙여넣기</h2>
+  <p class="section-sub">카드 내역에는 서비스 이름이 이상하게 찍히고, 무료 체험은 결제 전날 조용히 넘어갑니다. 메일함과 카드 내역을 한 번에 훑어보세요.</p>
+
+  <div class="promptbox">
+    <h3>① 메일함 검색어 (Gmail 검색창에 그대로)</h3>
+    <p class="hint">최근 3개월치를 검색합니다. 네이버 메일 등 다른 메일함에서는 ‘영수증, 결제, 구독, 정기결제, 청구’를 하나씩 검색해 보세요.</p>
+    <pre class="code" id="gmailQuery">(영수증 OR 결제 OR 구독 OR 정기결제 OR 갱신 OR 청구 OR 멤버십) newer_than:90d</pre>
+    <button class="copybtn" type="button" data-copy="gmailQuery">검색어 복사</button>
+  </div>
+
+  <div class="promptbox">
+    <h3>② AI에게 붙여넣는 숨은 구독 찾기 프롬프트</h3>
+    <p class="hint">메일 검색 결과나 카드사 앱에서 받은 최근 3개월 이용내역(CSV·PDF·복사한 텍스트)과 함께 붙여넣으세요. 카드·메일 로그인 정보는 넘기지 마세요.</p>
+    <pre class="code ko" id="aiPrompt">최근 3개월 메일과 카드 이용내역에서 매달 나가는 구독·고정지출을 찾아 아래 표로 정리해 줘.
+| 서비스 | 결제일 | 금액 | 주기(월/연) | 최근 사용 여부 | 해지 난이도 | 판정 |
+- 메일·내역에 없는 금액은 추정하지 말고 '미확인'으로 적어 줘.
+- 해지했는지 애매한 것은 '확인 필요'로 따로 표시해 줘.
+- 무료 체험 중이거나 곧 결제 예정인 항목은 날짜와 함께 따로 모아 줘.
+- 마지막에 월 환산 합계, 연간 합계, 해지 1순위 3개만 따로 알려 줘.</pre>
+    <button class="copybtn" type="button" data-copy="aiPrompt">프롬프트 복사</button>
+  </div>
+
+  <div class="promptbox">
+    <h3>③ 해지 요청 문구 만들기</h3>
+    <p class="hint">해지할 서비스와 다음 결제일을 고르면 메시지·전화용 문구를 만들어 드립니다.</p>
+    <div class="actions" style="margin:0 0 10px">
+      <label style="flex:1 1 200px;font-size:12px;color:var(--muted)">해지할 서비스
+        <select id="cancel-svc" style="margin-top:3px"></select>
+      </label>
+      <label style="flex:1 1 150px;font-size:12px;color:var(--muted)">다음 결제 예정일 (선택)
+        <input type="text" id="cancel-date" placeholder="예: 12월 25일" autocomplete="off" style="margin-top:3px">
+      </label>
+    </div>
+    <pre class="code ko" id="cancelOut"></pre>
+    <button class="copybtn" type="button" data-copy="cancelOut">해지 문구 복사</button>
+  </div>
+</section>
+
+<section>
+  <h2>5단계 점검 체크리스트</h2>
+  <p class="section-sub">위에서부터 순서대로 하면 15~20분 안에 한 바퀴 돕니다. 체크는 이 화면에서만 유지되고 저장되지 않습니다.</p>
+  <div class="progress">
+    <div class="pbar"><i id="chkBar"></i></div>
+    <span id="chkText">0 / 5단계</span>
+  </div>
+  <ul class="chk" id="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1"><b>1. 최근 3개월 카드·계좌 이용내역을 내려받는다</b><span>카드사 앱 → 이용내역 → CSV·PDF 다운로드. 정기결제·자동이체만 눈으로 표시해 둡니다.</span></label></li>
+    <li><input type="checkbox" id="c2"><label for="c2"><b>2. 메일함에서 ‘영수증·결제·구독·정기결제’를 검색한다</b><span>위 ① 검색어를 그대로 넣고, ‘확인 필요’ 항목은 따로 메모합니다. 무료 체험 종료 예정 메일도 함께 찾습니다.</span></label></li>
+    <li><input type="checkbox" id="c3"><label for="c3"><b>3. 구독마다 사용 빈도와 연간 금액을 적는다</b><span>위 표에 서비스·금액·주기·사용 빈도를 넣으면 1년 누수액과 해지 1순위가 나옵니다.</span></label></li>
+    <li><input type="checkbox" id="c4"><label for="c4"><b>4. ‘거의 안 씀’부터 해지한다</b><span>앱 안에서 해지 / 이메일·채팅 해지 / 전화 해지로 나눠 두고, 위 ③ 문구를 복사해 보냅니다.</span></label></li>
+    <li><input type="checkbox" id="c5"><label for="c5"><b>5. 해지 확인을 받고 다음 달 명세서에서 재결제를 확인한다</b><span>해지 확인 메일·확인 번호를 저장해 두고, 다음 달 카드 명세서에 같은 금액이 다시 찍히지 않았는지 봅니다.</span></label></li>
+  </ul>
+</section>
+
+<section>
+  <h2>자주 묻는 질문</h2>
+  <details><summary>연간 누수액은 어떻게 계산하나요?</summary><p>매월 결제는 월 금액 × 12, 매년 결제는 입력한 금액 그대로 1년치로 계산합니다. 월 환산 금액은 매년 결제 금액을 12로 나눕니다. 화면 위 숫자는 반올림한 원화 금액입니다.</p></details>
+  <details><summary>‘줄일 수 있는 금액’에는 어떤 가정이 들어가나요?</summary><p>‘거의 안 씀’은 1년치 전액, ‘가끔 씀’은 절반만 남긴다고 가정합니다. 가끔 쓰는 구독을 실제로 유지할지 해지할지에 따라 실제 절감액은 달라집니다. 가정을 화면에 그대로 적어 두었으니 판단은 실제 사용 습관으로 하세요.</p></details>
+  <details><summary>해지 1순위는 어떻게 정해지나요?</summary><p>사용 빈도가 ‘거의 안 씀’인 구독이 1순위이고, 그 안에서는 연간 금액이 큰 순서로 보여 드립니다. ‘가끔 씀’은 점검 대상, ‘자주 씀’은 유지로 표시합니다.</p></details>
+  <details><summary>해지 요청 문구를 그대로 보내도 되나요?</summary><p>서비스명과 다음 결제일만 바꿔 쓰면 됩니다. 해지 완료 확인 메일이나 확인 번호를 꼭 받아 두고, 다음 달 카드 명세서에서 재결제가 없는지 확인하세요. 위약금·환불 규정은 서비스 약관을 따릅니다.</p></details>
+  <details><summary>입력한 금액이 서버로 전송되나요?</summary><p>아니요. 이 페이지는 단일 HTML 파일이고 서버·계정·쿠키·분석 스크립트·외부 요청이 없습니다. 입력값은 브라우저 안에서만 계산되며 저장되지 않습니다.</p></details>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p>Deolil · 짱컴퍼니1 · 만든 사람 Keunseo Jang · 문의 <a href="mailto:gentien66@gmail.com">gentien66@gmail.com</a></p>
+  <p>이 페이지의 설명은 AI 보조(AI-assisted)로 작성했습니다. 숫자는 입력한 값에 대한 산술이며 수익·절감을 보장하지 않습니다. 전자 결제·환불은 서비스 약관을 따릅니다.</p>
+  <p><a href="/tools/">무료 도구 전체 보기</a> · <a href="/deolil/">덜일 서비스</a> · <a href="https://litt.ly/jjangcompany" target="_blank" rel="noopener">리틀리</a> · <a href="https://kmong.com/gig/923694" target="_blank" rel="noopener">크몽 #923694</a></p>
+</div></footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "월 구독·고정지출 누수 점검 & 해지 프롬프트 생성기",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (single HTML file)",
+  "url": "https://gentien66.github.io/tools/subscription-audit/",
+  "description": "구독 서비스·금액·사용 빈도를 넣으면 월 환산 구독료, 1년 누수액, 해지 1순위와 줄일 수 있는 금액을 계산합니다. Gmail·카드 내역에서 숨은 구독을 찾는 프롬프트, 해지 요청 문구, 5단계 점검 체크리스트를 제공합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Deolil" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "연간 누수액은 어떻게 계산하나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "매월 결제는 월 금액 × 12, 매년 결제는 입력한 금액 그대로 1년치로 계산합니다. 월 환산 금액은 매년 결제 금액을 12로 나눕니다."}},
+    {"@type": "Question", "name": "‘줄일 수 있는 금액’에는 어떤 가정이 들어가나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "‘거의 안 씀’은 1년치 전액, ‘가끔 씀’은 절반만 남긴다고 가정합니다."}},
+    {"@type": "Question", "name": "해지 1순위는 어떻게 정해지나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "사용 빈도가 ‘거의 안 씀’인 구독이 1순위이고, 그 안에서는 연간 금액이 큰 순서로 보여 드립니다."}},
+    {"@type": "Question", "name": "해지 요청 문구를 그대로 보내도 되나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "서비스명과 다음 결제일만 바꿔 쓰면 됩니다. 해지 완료 확인 메일을 받아 두고 다음 달 카드 명세서에서 재결제가 없는지 확인하세요."}},
+    {"@type": "Question", "name": "입력한 금액이 서버로 전송되나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "아니요. 단일 HTML 파일이고 서버·계정·쿠키·분석 스크립트·외부 요청이 없습니다."}}
+  ]
+}
+</script>
+<script>
+(function(){
+  var DEFAULTS = [
+    {name:'동영상 스트리밍', amt:13500, cycle:'M', use:'some'},
+    {name:'음악 스트리밍', amt:10900, cycle:'M', use:'often'},
+    {name:'AI 챗봇 플러스', amt:29000, cycle:'M', use:'often'},
+    {name:'쇼핑 멤버십', amt:7890, cycle:'M', use:'some'},
+    {name:'클라우드 저장소', amt:3300, cycle:'M', use:'rare'},
+    {name:'뉴스레터 연 구독', amt:99000, cycle:'Y', use:'rare'}
+  ];
+  var USE_LABEL = {often:'자주 씀', some:'가끔 씀', rare:'거의 안 씀'};
+  var VERDICT = {
+    rare:{label:'해지 1순위', cls:'rare'},
+    some:{label:'점검 대상', cls:'some'},
+    often:{label:'유지', cls:'often'}
+  };
+  var rowsEl = document.getElementById('rows');
+  var breakdownEl = document.getElementById('breakdown');
+  var cancelSvcEl = document.getElementById('cancel-svc');
+  var cancelDateEl = document.getElementById('cancel-date');
+  var cancelOutEl = document.getElementById('cancelOut');
+
+  function won(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; }
+
+  function makeRow(data){
+    var row = document.createElement('div');
+    row.className = 'subrow';
+
+    var l1 = document.createElement('label'); l1.className = 'f';
+    var s1 = document.createElement('span'); s1.textContent = '서비스';
+    var i1 = document.createElement('input'); i1.className = 'svc'; i1.type = 'text'; i1.placeholder = '서비스명'; i1.autocomplete = 'off'; i1.setAttribute('aria-label','서비스명');
+    if (data && data.name) i1.value = data.name;
+    l1.appendChild(s1); l1.appendChild(i1);
+
+    var l2 = document.createElement('label'); l2.className = 'f';
+    var s2 = document.createElement('span'); s2.textContent = '금액(원)';
+    var i2 = document.createElement('input'); i2.className = 'amt'; i2.type = 'number'; i2.min = '0'; i2.step = '100'; i2.inputMode = 'numeric'; i2.placeholder = '0'; i2.setAttribute('aria-label','금액');
+    if (data && data.amt != null) i2.value = data.amt;
+    l2.appendChild(s2); l2.appendChild(i2);
+
+    var l3 = document.createElement('label'); l3.className = 'f';
+    var s3 = document.createElement('span'); s3.textContent = '주기';
+    var sel3 = document.createElement('select'); sel3.className = 'cycle'; sel3.setAttribute('aria-label','결제 주기');
+    sel3.innerHTML = '<option value="M">매월</option><option value="Y">매년</option>';
+    sel3.value = (data && data.cycle) || 'M';
+    l3.appendChild(s3); l3.appendChild(sel3);
+
+    var l4 = document.createElement('label'); l4.className = 'f';
+    var s4 = document.createElement('span'); s4.textContent = '사용 빈도';
+    var sel4 = document.createElement('select'); sel4.className = 'use'; sel4.setAttribute('aria-label','사용 빈도');
+    sel4.innerHTML = '<option value="often">자주 씀</option><option value="some">가끔 씀</option><option value="rare">거의 안 씀</option>';
+    sel4.value = (data && data.use) || 'often';
+    l4.appendChild(s4); l4.appendChild(sel4);
+
+    var del = document.createElement('button');
+    del.type = 'button'; del.className = 'del'; del.title = '삭제'; del.setAttribute('aria-label','이 줄 삭제'); del.textContent = '✕';
+    del.addEventListener('click', function(){ row.remove(); render(); });
+
+    row.appendChild(l1); row.appendChild(l2); row.appendChild(l3); row.appendChild(l4); row.appendChild(del);
+    row.addEventListener('input', render);
+    row.addEventListener('change', render);
+    return row;
+  }
+
+  function loadDefaults(){
+    rowsEl.innerHTML = '';
+    DEFAULTS.forEach(function(d){ rowsEl.appendChild(makeRow(d)); });
+    cancelDateEl.value = '';
+    render();
+  }
+
+  function readRows(){
+    var out = [];
+    rowsEl.querySelectorAll('.subrow').forEach(function(r){
+      var name = r.querySelector('.svc').value.trim();
+      var amt = parseFloat(r.querySelector('.amt').value);
+      if (!isFinite(amt) || amt < 0) amt = 0;
+      var cycle = r.querySelector('.cycle').value;
+      var use = r.querySelector('.use').value;
+      if (!name && amt === 0) return;
+      var monthly = cycle === 'Y' ? amt / 12 : amt;
+      out.push({name: name || '이름 없음', amt: amt, cycle: cycle, use: use, monthly: monthly, annual: monthly * 12});
+    });
+    return out;
+  }
+
+  function render(){
+    var rows = readRows();
+    var totalMonthly = 0, totalAnnual = 0, rareAnnual = 0, someAnnual = 0, rareCount = 0, someCount = 0;
+    rows.forEach(function(r){
+      totalMonthly += r.monthly; totalAnnual += r.annual;
+      if (r.use === 'rare'){ rareAnnual += r.annual; rareCount++; }
+      else if (r.use === 'some'){ someAnnual += r.annual; someCount++; }
+    });
+    var cutAnnual = rareAnnual + someAnnual * 0.5;
+
+    document.getElementById('kpiMonthly').textContent = won(totalMonthly);
+    document.getElementById('kpiCount').textContent = '구독 ' + rows.length + '개 · 연 ' + won(totalAnnual);
+    document.getElementById('kpiAnnual').textContent = won(totalAnnual);
+    document.getElementById('kpiRare').textContent = won(rareAnnual);
+    document.getElementById('kpiCut').textContent = won(cutAnnual);
+
+    var sorted = rows.slice().sort(function(a,b){
+      var p = {rare:0, some:1, often:2};
+      if (p[a.use] !== p[b.use]) return p[a.use] - p[b.use];
+      return b.annual - a.annual;
+    });
+
+    breakdownEl.innerHTML = '';
+    if (sorted.length === 0){
+      var tr0 = document.createElement('tr');
+      var td0 = document.createElement('td'); td0.colSpan = 4; td0.className = 'empty'; td0.style.textAlign = 'left';
+      td0.textContent = '구독을 한 줄 이상 입력해 주세요.';
+      tr0.appendChild(td0); breakdownEl.appendChild(tr0);
+    } else {
+      sorted.forEach(function(r){
+        var tr = document.createElement('tr');
+        var td1 = document.createElement('td'); td1.textContent = r.name;
+        var td2 = document.createElement('td'); td2.className = 'num'; td2.textContent = won(r.monthly);
+        var td3 = document.createElement('td'); td3.className = 'num'; td3.textContent = won(r.annual);
+        var td4 = document.createElement('td');
+        var b = document.createElement('span'); b.className = 'badge ' + VERDICT[r.use].cls; b.textContent = VERDICT[r.use].label;
+        td4.appendChild(b);
+        tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
+        breakdownEl.appendChild(tr);
+      });
+    }
+
+    var note = document.getElementById('resNote');
+    if (rows.length === 0){
+      note.innerHTML = '구독을 입력하면 판정 기준이 표시됩니다.';
+    } else {
+      note.innerHTML = '1년 누수액은 모든 구독을 12개월 유지했을 때 나가는 돈입니다. <b>해지 1순위</b>는 ‘거의 안 씀’ ' + rareCount + '개의 연간 금액, <b>줄일 수 있는 금액</b>은 ‘거의 안 씀’ 전액 + ‘가끔 씀’ ' + someCount + '개의 절반(남긴다고 가정)입니다. 줄이고 나면 남는 구독료는 연 ' + won(totalAnnual - cutAnnual) + '입니다.';
+    }
+
+    // cancellation service select
+    var prev = cancelSvcEl.value;
+    cancelSvcEl.innerHTML = '';
+    if (rows.length === 0){
+      var o0 = document.createElement('option'); o0.value = '구독 서비스'; o0.textContent = '구독 서비스';
+      cancelSvcEl.appendChild(o0);
+    } else {
+      sorted.forEach(function(r){
+        var o = document.createElement('option'); o.value = r.name; o.textContent = r.name + ' (' + won(r.monthly) + '/월)';
+        cancelSvcEl.appendChild(o);
+      });
+    }
+    if (prev){
+      for (var i = 0; i < cancelSvcEl.options.length; i++){
+        if (cancelSvcEl.options[i].value === prev){ cancelSvcEl.value = prev; break; }
+      }
+    }
+    renderCancel();
+  }
+
+  function renderCancel(){
+    var name = cancelSvcEl.value || '구독 서비스';
+    var date = cancelDateEl.value.trim();
+    var lines = [];
+    lines.push('[메시지·이메일용]');
+    lines.push('안녕하세요. \'' + name + '\' 정기 구독을 오늘부로 해지 요청드립니다.');
+    lines.push('다음 결제가 진행되지 않도록 해지 처리해 주시고, 해지 완료 확인과 남은 기간·환불 기준을 회신해 주세요.');
+    if (date) lines.push('(다음 결제 예정일: ' + date + ')');
+    lines.push('감사합니다.');
+    lines.push('');
+    lines.push('[전화 해지용]');
+    lines.push('"' + name + ' 정기 구독을 지금 해지해 주세요. 해지 확인 메일이나 확인 번호를 문자로 보내 주세요."');
+    cancelOutEl.textContent = lines.join('\n');
+  }
+
+  document.getElementById('addRow').addEventListener('click', function(){
+    var row = makeRow({name:'', amt:'', cycle:'M', use:'often'});
+    rowsEl.appendChild(row);
+    row.querySelector('.svc').focus();
+    render();
+  });
+  document.getElementById('resetRows').addEventListener('click', loadDefaults);
+  cancelSvcEl.addEventListener('change', renderCancel);
+  cancelDateEl.addEventListener('input', renderCancel);
+
+  // copy buttons
+  document.querySelectorAll('.copybtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      var text = el ? el.textContent : '';
+      function done(){
+        var old = btn.textContent;
+        btn.textContent = '복사됨 ✓'; btn.classList.add('ok');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('ok'); }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text); done();
+      }
+    });
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  // checklist
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#checklist input[type=checkbox]'));
+  function updateCheck(){
+    var n = boxes.filter(function(b){ return b.checked; }).length;
+    document.getElementById('chkBar').style.width = (n / boxes.length * 100) + '%';
+    document.getElementById('chkText').textContent = n + ' / ' + boxes.length + '단계' + (n === boxes.length ? ' 완료' : '');
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', updateCheck); });
+  updateCheck();
+
+  loadDefaults();
+})();
+</script>
+</body>
+</html>

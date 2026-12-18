@@ -1,10 +1,10 @@
 # Deolil (덜일) — free calculators, paid kits, and a closing service
 
-Publisher: 짱컴퍼니1 (JJANG COMPANY), made by Keunseo Jang. Contact: gentien66@gmail.com. Repository: https://github.com/gentien66/gentien66.github.io. Last updated: 2026-12-16.
+Publisher: 짱컴퍼니1 (JJANG COMPANY), made by Keunseo Jang. Contact: gentien66@gmail.com. Repository: https://github.com/gentien66/gentien66.github.io. Last updated: 2026-12-18.
 
-Everything below is taken from the live pages. Nine free calculators live under https://gentien66.github.io/. Each is a single HTML file (+ one engine.js on ScopeLedger) that runs entirely in the visitor's browser: no account, no cookie, no analytics, no external script, no network request; inputs are never sent anywhere and are gone when the tab closes. Results are arithmetic on the numbers the visitor enters, not a forecast, and not legal, tax or accounting advice.
+Everything below is taken from the live pages. Eighteen free calculators live under https://gentien66.github.io/. Each is a single HTML file (+ one engine.js on ScopeLedger) that runs entirely in the visitor's browser: no account, no cookie, no analytics, no external script, no network request; inputs are never sent anywhere and are gone when the tab closes. Results are arithmetic on the numbers the visitor enters, not a forecast, and not legal, tax or accounting advice.
 
-Hub: https://gentien66.github.io/tools/ (한국어) — lists all nine tools with the output of each tool's default example and the paid kit price table.
+Hub: https://gentien66.github.io/tools/ (한국어) — lists all eighteen tools with the output of each tool's default example and the paid kit price table.
 
 ---
 
@@ -193,6 +193,30 @@ Hub: https://gentien66.github.io/tools/ (한국어) — lists all nine tools wit
 - Default example (as printed on the page): $527,470 of receivables on $936,000 of quarterly credit sales gives a DSO of 50.7 days = 26.6 best possible + 24.2 of lateness; $64,060 (12.1%) is past sixty days, the common reserve schedule gives $24,894, and five days of DSO is worth $52,000 of cash.
 - Extended by: ARBridge Kit $34 (https://gentien.gumroad.com/l/arbridge-kit) — ten-tab offline workbench over 43 invoices and 18 customers, a 16-page guide, a nine-sheet workbook with 45 checks against the engine, an engine with 46 unit tests and a 180-book cross-check (11,160 field comparisons), a dispute-aware 13-week cash calendar that names the week the buffer breaks, a collection queue priced in hours and cents per dollar recovered, late fees, the early-pay and factoring arithmetic, and eight scenarios.
 
+
+---
+
+## 월 구독·고정지출 누수 점검 & 해지 프롬프트 생성기 (https://gentien66.github.io/tools/subscription-audit/)
+
+- URL: https://gentien66.github.io/tools/subscription-audit/ · Language: Korean · Currency: KRW
+- Type: free web tool, no sign-up, nothing sent anywhere, works from a local file.
+- Inputs: subscription name, amount, billing cycle (monthly / yearly), usage frequency (often / sometimes / rarely used); rows can be added, deleted and reset to the example.
+- Outputs: monthly-normalised subscription total, annual leak, top cancellation target (rarely used, annual), reducible amount (rarely used full + sometimes used half, stated assumption), per-subscription table sorted by verdict, remaining annual cost after cuts.
+- Also provides: a copyable Gmail search query — `(영수증 OR 결제 OR 구독 OR 정기결제 OR 갱신 OR 청구 OR 멤버십) newer_than:90d`; a copyable AI prompt to list recurring subscriptions and fixed costs from 3 months of mail and card statements with an '확인 필요' column; a cancellation message / phone script generator; a 5-step checklist with progress.
+- Default example: 6 subscriptions (13,500 / 10,900 / 29,000 / 7,890 / 3,300 monthly; 99,000 yearly = 8,250 a month) → monthly 72,840원 · annual leak 874,080원 · rarely used 138,600원 · reducible 266,940원.
+- CTA on the result area and the page: 19,000원 1개월 체험 진단 — 크몽 #923694 (https://kmong.com/gig/923694), 리틀리 (https://litt.ly/jjangcompany), 덜일 (https://gentien66.github.io/deolil/).
+
+---
+
+## AI 자동화 원가·손익 계산기 & 초보 세팅 3분 가이드 (https://gentien66.github.io/tools/ai-roi-calculator/)
+
+- URL: https://gentien66.github.io/tools/ai-roi-calculator/ · Language: Korean · Currency: KRW
+- Type: free web calculator, no sign-up, nothing sent anywhere, works from a local file.
+- Inputs: monthly AI subscription, monthly paid API, other tools/hosting, monthly agency or outsourcing, monthly revenue, sales-channel fee % (크몽·숨고·제휴 등), average order value, monthly hours saved, hourly value of the user's time.
+- Outputs: monthly cash profit, break-even revenue = (AI subscription + API + tools + agency) ÷ (1 − fee rate), break-even units, hourly saved value, monthly saved value, saved-value-included profit, hours of saving needed to recover AI costs, ROI, monthly and annual line items, and a revenue scenario table (0 / break-even / current / +50%).
+- Beginner 3-minute safe setup guide: autonomy 'medium' with the approval sentence "내 승인 전엔 전화도 결제도 절대 하지 마"; daily limit check and 4 a.m. reset with an explicit scope sentence; connect one mail account only (read what is shared, address book and AI training off); a household/business memory prompt; a morning briefing money prompt; three don'ts (fake reviews, auto event entries, bulk document/image generation).
+- Default example: AI subscription 29,000 + API 10,000 + tools 5,000 = 44,000, revenue 190,000, fee 10%, unit 19,000, 12 hours saved × 20,000 → total cost 63,000 · monthly profit 127,000원 · break-even revenue 48,889원 (3 units) · saved value 240,000원 · saved-value-included profit 367,000원 · ROI 582.5% · AI cost recovery 2.2 hours/month.
+- CTA on the result area and the page: 19,000원 1개월 체험 진단 — 크몽 #923694 (https://kmong.com/gig/923694), 리틀리 (https://litt.ly/jjangcompany), 덜일 (https://gentien66.github.io/deolil/).
 
 ---
 
