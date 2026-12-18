@@ -44,6 +44,7 @@
 ## Done-for-you service (덜일 / Deolil — monthly marketplace closing)
 
 - [덜일 (한국)](https://gentien66.github.io/deolil/): 스마트스토어·쿠팡 월 정산·마감 대행. 정산서에 찍힌 실제 차감액만 사용. 체험 49,000원 · 스탠다드 199,000원/월 · 프로 349,000원/월 · 연간 1,990,000원.
+- [검은망고 — 덜일 (Deolil) 소개 카드](https://www.mangomarket.ai.kr/service/deolil?ref=deolil&ref_user=joujR9ft43MKdtPDOCBtqH8oxfz1): 한국 서비스 마켓 검은망고에 등록된 덜일 카드. 스마트스토어·쿠팡 정산서 대조, 상품별 순이익, 적자 상품 정리.
 - [Deolil (English)](https://gentien66.github.io/deolil/en/): Amazon·Shopify·Etsy·eBay·Walmart closing. 48시간 내 SKU별 순이익 리포트, 수수료 대조. Basic $80 · Standard $150 · Premium $250 · Retainer $199/mo.
 - 판매자 계정 비밀번호는 받지 않고, 구매자 이름·주소는 수집하지 않으며, 납품 후 30일 안에 파일을 삭제합니다.
 

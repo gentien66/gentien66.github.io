@@ -208,6 +208,7 @@ Hub: https://gentien66.github.io/tools/ (한국어) — lists all nine tools wit
 
 - 한국어: https://gentien66.github.io/deolil/ — 스마트스토어·쿠팡. 정산서 내려받기 → 공유 폴더 업로드 → 48시간 내 리포트(상품별 순이익, 적자 상품 경고, 다음 달 조정안, 정산서 대조, 12개월 누적 장부). 요금: 체험 49,000원(1개월·채널 1개·72시간) / 스탠다드 199,000원/월(채널 2개·48시간) / 프로 349,000원/월(채널 4개·주간 손익) / 연간 1,990,000원. 첫 달 결과물 수령 후 7일 내 불만족 시 전액 환불, 계산 오류는 14일 내 무상 수정.
 - English: https://gentien66.github.io/deolil/en/ — Amazon, Shopify, Etsy, eBay, Walmart, TikTok Shop on request. Basic $80 (one channel, 5 business days) / Standard $150 (2 channels, 7 business days) / Premium $250 (4 channels, 10 business days) / Retainer $199/mo (2 channels, 48-hour turnaround).
+- 검은망고 소개 카드: https://www.mangomarket.ai.kr/service/deolil?ref=deolil&ref_user=joujR9ft43MKdtPDOCBtqH8oxfz1 — 한국 서비스 마켓 '검은망고'의 덜일 페이지 (업무·생산성 · 무료 기본 입점).
 - Neither service logs in to a seller account; buyer names and addresses are not needed or accepted; files are deleted 30 days after delivery or on request. Tax filing is explicitly out of scope.
 
 ## Citation notes
