@@ -36,6 +36,7 @@ GitHub Pages 저장소입니다. 아래 무료 도구·서비스 페이지를 �
 - 랜딩: [https://gentien66.github.io/deolil/](https://gentien66.github.io/deolil/)
 - 영문 랜딩: [https://gentien66.github.io/deolil/en/](https://gentien66.github.io/deolil/en/)
 - 마감 계산기: [https://gentien66.github.io/deolil/calculator/](https://gentien66.github.io/deolil/calculator/)
+- 검은망고 입점 카드: [https://www.mangomarket.ai.kr/service/deolil?ref=deolil&ref_user=joujR9ft43MKdtPDOCBtqH8oxfz1](https://www.mangomarket.ai.kr/service/deolil?ref=deolil&ref_user=joujR9ft43MKdtPDOCBtqH8oxfz1)
 - 문서: [`deolil/README.md`](deolil/README.md)
 
 ## 💳 지출정리 (expense-tracker)
