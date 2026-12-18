@@ -1,6 +1,6 @@
 # 무료 도구 인덱스 (`/tools/`)
 
-가입·설치 없이 브라우저에서 바로 쓰는 무료 계산기 9종을 모아 둔 허브 페이지입니다.
+가입·설치 없이 브라우저에서 바로 쓰는 무료 도구 19종을 모아 둔 허브 페이지입니다.
 
 - 라이브: **https://gentien66.github.io/tools/**
 - 파일: `index.html` (단일 파일, 외부 자산 0)
@@ -19,6 +19,7 @@
 | 월 구독·고정지출 누수 점검 & 해지 프롬프트 | `/tools/subscription-audit/` |
 | AI 자동화 원가·손익 계산기 & 초보 세팅 3분 가이드 | `/tools/ai-roi-calculator/` |
 | Subscription Leak Audit & Cancellation Prompt Generator (EN) | `/tools/en/subscription-audit/` |
+| 공인중개사 매물 광고 17항목 셀프점검기 & 거래완료 삭제·소명자료 5종 체크리스트 | `/tools/realtor-ad-check/` |
 | AI Automation ROI & Break-Even Calculator + 3-Min Safe Setup Guide (EN) | `/tools/en/ai-roi-calculator/` |
 | English tools hub | `/tools/en/` |
 

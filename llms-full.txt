@@ -2,9 +2,9 @@
 
 Publisher: 짱컴퍼니1 (JJANG COMPANY), made by Keunseo Jang. Contact: gentien66@gmail.com. Repository: https://github.com/gentien66/gentien66.github.io. Last updated: 2026-12-18.
 
-Everything below is taken from the live pages. Eighteen free calculators live under https://gentien66.github.io/. Each is a single HTML file (+ one engine.js on ScopeLedger) that runs entirely in the visitor's browser: no account, no cookie, no analytics, no external script, no network request; inputs are never sent anywhere and are gone when the tab closes. Results are arithmetic on the numbers the visitor enters, not a forecast, and not legal, tax or accounting advice.
+Everything below is taken from the live pages. Nineteen free tools live under https://gentien66.github.io/. Each is a single HTML file (+ one engine.js on ScopeLedger) that runs entirely in the visitor's browser: no account, no cookie, no analytics, no external script, no network request; inputs are never sent anywhere. All except the realtor ad checklist keep nothing after the tab closes; that checklist stores its form only in the browser's localStorage and has a clear button on the page. Results are arithmetic on the numbers the visitor enters (or checklist state), not a forecast, and not legal, tax or accounting advice — the realtor ad checklist is a practical aid based on the current statutes and notices, not legal advice.
 
-Hub: https://gentien66.github.io/tools/ (한국어) — lists all eighteen tools with the output of each tool's default example and the paid kit price table.
+Hub: https://gentien66.github.io/tools/ (한국어) — lists all nineteen tools with the output of each tool's default example and the paid kit price table.
 
 ---
 
@@ -217,6 +217,20 @@ Hub: https://gentien66.github.io/tools/ (한국어) — lists all eighteen tools
 - Beginner 3-minute safe setup guide: autonomy 'medium' with the approval sentence "내 승인 전엔 전화도 결제도 절대 하지 마"; daily limit check and 4 a.m. reset with an explicit scope sentence; connect one mail account only (read what is shared, address book and AI training off); a household/business memory prompt; a morning briefing money prompt; three don'ts (fake reviews, auto event entries, bulk document/image generation).
 - Default example: AI subscription 29,000 + API 10,000 + tools 5,000 = 44,000, revenue 190,000, fee 10%, unit 19,000, 12 hours saved × 20,000 → total cost 63,000 · monthly profit 127,000원 · break-even revenue 48,889원 (3 units) · saved value 240,000원 · saved-value-included profit 367,000원 · ROI 582.5% · AI cost recovery 2.2 hours/month.
 - CTA on the result area and the page: 19,000원 1개월 체험 진단 — 크몽 #923694 (https://kmong.com/gig/923694), 리틀리 (https://litt.ly/jjangcompany), 덜일 (https://gentien66.github.io/deolil/).
+
+---
+
+## 공인중개사 매물 광고 17항목 셀프점검기 & 거래완료 삭제·소명자료 5종 체크리스트 (https://gentien66.github.io/tools/realtor-ad-check/)
+
+- URL: https://gentien66.github.io/tools/realtor-ad-check/ · Language: Korean · Currency: KRW
+- Type: free web tool, no sign-up, no network request; inputs are stored only in the browser's localStorage (clear button on the page).
+- Legal basis shown on the page: 공인중개사법 제18조의2, 제51조; 시행령 제17조의2, 별표2; 국토교통부고시 제2024-748호 (2025.1.1 시행); 제2026-345호 (2026.7.3 시행); 2026.2.27 개정법 (소규모 주택 공동관리비 확인·설명 의무, 2026.8.28 시행). Date checked: 2026-12-18. Not legal advice.
+- Part A — pre-ad checklist of 17 mandatory disclosure items: office/opening broker 5 items (office name, address, phone, registration number, opening broker name; brokerage assistant details must not be shown; an affiliated broker's phone may be added only when labelled '소속공인중개사') and internet building-ad 12 items (location, exclusive area ㎡, price, property type, transaction type, total floors / floor — low/mid/high band allowed for quasi-housing such as officetels, move-in date, rooms/bathrooms, use-approval date, parking spaces, maintenance fee — note on the shared maintenance-fee duty for small housing from 2026.8.28, direction in 8 points with a reference). Every field is validated live; missing items are flagged one by one and listed with item numbers. Auto-generates a copyable '[중개사무소 필수정보]' block and '[매물 광고문 초안]' from the inputs (missing fields show '⚠ 누락'). A sample button fills all 17 items.
+- Part B — post-listing deletion & off-portal channel checklist: 11 channels (네이버부동산, 직방, 다방, 한방, 당근마켓, 네이버 블로그, 유튜브, 카페, 오픈채팅, 인스타그램 등 SNS, 문자·전단·게시물) with checkbox + deletion-record memo; 3-day deadline calculator from a notice date (deadline = notice date + 3 days, days remaining vs today; bogus-ad fine reference 4,000,000원, statutory cap 5,000,000원 이하); landlord status-check SMS draft generator with 4 statuses (normal check, price/terms change, contract done, on hold) and copy button. The tool sends no messages.
+- Part C — false-listing report response: 5-item evidence checklist with progress bar — ① business registration / brokerage office registration certificate, ② listing intake record (landlord text / KakaoTalk), ③ confirmation that no contract was signed, ④ landlord's consent to advertise, ⑤ site photos with capture date. Notes: Naver Real Estate asks for evidence within 2 business days (practitioner guidance), KISO clean-listing center gives 48 hours from the next day; keep the five items in one folder per listing at listing time.
+- Fine table shown (법 제51조, 시행령 별표2, 기준금액): non-existent listing 500만 원; false/exaggerated 300만 원; exists but not a brokerage target (bait ads, not deleted within 3 days of notice) 400만 원; no intent to broker 250만 원; concealment/deception 300만 원; missing mandatory items 50만 원 (cap 100만 원 이하). Actual imposition is up to the competent authority; no intent or negligence means no fine (질서위반행위규제법 제7조).
+- Example (sample button): 17/17 items filled → 0 missing; office block and ad draft generated; sample channels 6/11 checked; evidence 5/5 (100%). With 16/17 (direction missing): '누락 1개 — 17. 방향'.
+- CTA on the result area and the page: "매물 확인·만기 관리 구글시트 보드와 임대인 확인 문자 25종 키트가 필요하시면 19,000원 체험 키트/세팅으로 바로 시작하세요" — 크몽 #923694 (https://kmong.com/gig/923694), 리틀리 (https://litt.ly/jjangcompany), 덜일 (https://gentien66.github.io/deolil/).
 
 ---
 
