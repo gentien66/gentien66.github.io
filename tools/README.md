@@ -16,5 +16,10 @@
 | RunwayLedger — 구독 런웨이 | `/runwayledger/` |
 | 2026년 1월 부가세 시뮬레이터 | `/vat2026/` |
 | StayLedger — 단기임대 1박당 순수익 | `/stayledger/` |
+| 월 구독·고정지출 누수 점검 & 해지 프롬프트 | `/tools/subscription-audit/` |
+| AI 자동화 원가·손익 계산기 & 초보 세팅 3분 가이드 | `/tools/ai-roi-calculator/` |
+| Subscription Leak Audit & Cancellation Prompt Generator (EN) | `/tools/en/subscription-audit/` |
+| AI Automation ROI & Break-Even Calculator + 3-Min Safe Setup Guide (EN) | `/tools/en/ai-roi-calculator/` |
+| English tools hub | `/tools/en/` |
 
 페이지의 예시 숫자는 각 도구 엔진의 실제 출력값이며, 도구를 고치면 이 페이지의 예시도 함께 맞춰야 합니다.

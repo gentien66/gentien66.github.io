@@ -1,6 +1,6 @@
 # Deolil (덜일) — free calculators for sellers, freelancers and small businesses
 
-> Eighteen free browser calculators at https://gentien66.github.io/tools/ plus paid offline kits. Each calculator is a single HTML file that runs entirely in the visitor's browser: no account, no cookie, no analytics, no external script, and inputs are never sent to a server. Built for online sellers (Korea and global), freelancers, AI-app founders, subscription businesses, short-term rental hosts, small agencies, D2C brands buying paid traffic, import sellers, creators earning from ads, sponsorships, memberships and affiliate links, and small freight carriers, 3PLs and freight brokers. Publisher: 짱컴퍼니1 (JJANG COMPANY), contact gentien66@gmail.com.
+> Eighteen free browser calculators at https://gentien66.github.io/tools/ plus paid offline kits, and an English hub at https://gentien66.github.io/tools/en/ (English/USD editions of the two newest tools and links to all English calculators). Each calculator is a single HTML file that runs entirely in the visitor's browser: no account, no cookie, no analytics, no external script, and inputs are never sent to a server. Built for online sellers (Korea and global), freelancers, AI-app founders, subscription businesses, short-term rental hosts, small agencies, D2C brands buying paid traffic, import sellers, creators earning from ads, sponsorships, memberships and affiliate links, and small freight carriers, 3PLs and freight brokers. Publisher: 짱컴퍼니1 (JJANG COMPANY), contact gentien66@gmail.com.
 
 ## Free tools (18)
 
@@ -24,6 +24,10 @@
 - [ARBridge — DSO 분해·연체 채권·13주 현금 달력](https://gentien66.github.io/arbridge/): 매출채권을 다섯 구간으로 나눠 DSO를 계산하고 최선의 DSO와 연체(ADD)로 분해, 60일 초과 잔액·구간별 대손충당금·고객 결제이력 기반 13주 현금 달력·완충선이 깨지는 주. 지급기일에서 나이를 계산. English interface, USD.
 - [월 구독·고정지출 누수 점검 & 해지 프롬프트 생성기](https://gentien66.github.io/tools/subscription-audit/): 구독 서비스·금액·사용 빈도로 월 환산 구독료·1년 누수액·해지 1순위·줄일 수 있는 금액을 계산. Gmail·카드 내역에서 숨은 구독을 찾는 복사용 프롬프트, 해지 요청 문구, 5단계 점검 체크리스트. Korean, KRW.
 - [AI 자동화 원가·손익 계산기 & 초보 세팅 3분 가이드](https://gentien66.github.io/tools/ai-roi-calculator/): 월 AI 구독료·유료 API·대행/수수료와 매출·절감 시간으로 손익분기 매출·판매량, 시간당 절감 가치, AI 비용 회수 시간을 계산. 자율성 중간·승인 문장·메일 1개 연결·한도 4시 초기화 초보 안전 세팅 가이드. Korean, KRW.
+- [Free money tools hub (EN)](https://gentien66.github.io/tools/en/): English hub for the two new English/USD tools plus links to every English calculator. English, USD.
+- [Subscription Leak Audit & Cancellation Prompt Generator (EN)](https://gentien66.github.io/tools/en/subscription-audit/): 구독 서비스·금액·주기·사용 빈도로 월 환산 비용, 연간 누수액, 해지 1순위, 줄일 수 있는 금액을 계산. Gmail 영수증 검색어, 숨은 구독 찾기 AI 프롬프트, 해지 이메일·채팅·전화 템플릿 생성기, 5단계 체크리스트. English, USD.
+- [AI Automation ROI & Break-Even Calculator + 3-Min Safe Setup Guide (EN)](https://gentien66.github.io/tools/en/ai-roi-calculator/): 월 AI 구독료·유료 API·호스팅·대행비와 매출·채널 수수료·절감 시간으로 월 현금 순이익, 손익분기 매출·주문 수, 시간당 절감 가치, AI 비용 회수 시간을 계산. 초보 안전 세팅 3분 가이드(자율성 중간·승인 문장·메일 1개·범위 지정·아침 브리핑) 포함. English, USD.
+
 ## Paid kits (one-time, Gumroad / Taling)
 
 - [월간 정산 마감 스타터 키트 — $19](https://gentien.gumroad.com/l/magam-kit): 파이썬 엔진 + 오프라인 계산기 + 32쪽 가이드(반품 3분류·원가 커버리지 규칙).

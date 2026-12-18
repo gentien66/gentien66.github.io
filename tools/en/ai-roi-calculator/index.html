@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation ROI &amp; Break-Even Calculator + 3-Min Safe Setup Guide — Free | Deolil Tools</title>
+<meta name="description" content="Enter monthly AI subscription, paid API, hosting and agency costs against revenue, channel fees and hours saved to get break-even revenue, break-even units and AI cost recovery time. Includes a 3-minute safe setup guide for AI beginners. Free, no sign-up, nothing leaves your browser.">
+<link rel="canonical" href="https://gentien66.github.io/tools/en/ai-roi-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gentien66.github.io/tools/en/ai-roi-calculator/">
+<meta property="og:site_name" content="Deolil Tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="AI Automation ROI &amp; Break-Even Calculator + 3-Min Safe Setup Guide (Free)">
+<meta property="og:description" content="Put your AI subscription, API, hosting and fees against revenue and hours saved. See break-even revenue and how long until AI pays for itself.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311150f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c8f04b'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#11150f;--paper:#f7f4ec;--card:#fff;--lime:#c8f04b;--line:#dcd6c6;--muted:#6b6a5f;--neg:#c0392b;--ok:#2e7d32;--soft:#efeade;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.62;font-size:16px;letter-spacing:-.005em}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+nav{background:rgba(247,244,236,.94);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo i{display:inline-block;width:7px;height:7px;background:var(--lime);border-radius:50%;margin-left:3px;vertical-align:super;font-style:normal}
+nav .links a{color:var(--ink);text-decoration:none;font-size:13.5px;margin-left:16px}
+nav .links a:hover{text-decoration:underline}
+header.hero{padding:44px 0 26px}
+.eyebrow{display:inline-block;background:var(--lime);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.14;letter-spacing:-.04em;margin:14px 0 12px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 62%)}
+.lede{font-size:17px;color:#3c4038;max-width:780px;margin:0 0 14px}
+.note{font-size:13.5px;color:var(--muted);margin:0}
+section{padding:34px 0}
+h2{font-size:clamp(21px,2.8vw,28px);letter-spacing:-.03em;margin:0 0 6px;font-weight:800}
+.section-sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px}
+.card h3{margin:0 0 4px;font-size:16px;letter-spacing:-.02em}
+.card .hint{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.grid2>*{min-width:0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.fld{display:block;min-width:0}
+.fld>span{display:block;font-size:12.5px;font-weight:700;color:#3e4239;margin-bottom:2px}
+.fld small{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4}
+input[type=number]{width:100%;padding:9px 10px;border:1px solid #c9c3b2;border-radius:9px;background:#fcfbf6;font:14px/1.3 var(--mono);color:var(--ink);text-align:right;min-width:0}
+input[type=number]:focus{outline:2px solid rgba(17,21,15,.16);border-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fcfbf6}
+.kpi .k{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.kpi .v{font:800 20px/1.25 var(--mono);margin-top:4px;letter-spacing:-.02em}
+.kpi .n{font-size:11.5px;color:var(--muted);margin-top:2px}
+.kpi.bad .v{color:var(--neg)}
+.kpi.good .v{color:var(--ok)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:4px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:320px}
+th,td{padding:7px 7px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th:first-child,td:first-child{text-align:left;font-weight:600}
+thead th{background:var(--soft);font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);white-space:nowrap}
+th{white-space:nowrap}
+tr.total td{font-weight:800;background:#faf7ee}
+.resnote{background:var(--soft);border-left:3px solid var(--ink);border-radius:0 8px 8px 0;padding:10px 12px;font-size:13px;color:#3c4038;margin:0 0 10px}
+.resnote b{color:var(--ink)}
+.resnote.warn{background:#fbe9e5;border-left-color:var(--neg)}
+.statline{font-size:12.5px;color:var(--muted);margin:0 0 4px}
+.statline b{color:var(--ink)}
+.cta{background:#0f2b24;color:#eaf3f0;border-radius:14px;padding:20px 22px;margin:16px 0 0}
+.cta h2{color:#fff;font-size:20px;line-height:1.35;letter-spacing:-.02em;margin:0 0 8px}
+.cta p{color:#c8dcd5;font-size:13.5px;margin:0 0 12px;max-width:76ch}
+.cta .btns{display:flex;gap:8px;flex-wrap:wrap}
+.cta a{display:inline-block;background:#fff;color:#0d3a30;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 14px;border-radius:8px;line-height:1.25}
+.cta a.alt{background:var(--lime);color:#11150f}
+.cta a.line{background:transparent;color:#eaf3f0;border:1px solid #6f9b8e}
+.cta .fine{color:#9fc0b6;font-size:12px;margin:10px 0 0}
+.step{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px 18px;margin:0 0 12px}
+.step .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.step .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--lime);font:800 13px/1 var(--mono);flex:none}
+.step h3{margin:0;font-size:16.5px;letter-spacing:-.02em}
+.step .time{font:700 11px/1 var(--mono);color:#4b4f45;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 8px}
+.step p{margin:6px 0 10px;font-size:14px;color:#3f433a}
+pre.code{white-space:pre-wrap;word-break:break-word;background:#fcfbf6;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font:12.5px/1.6 var(--mono);margin:0 0 10px;color:#252a22}
+pre.code.txt{font-family:inherit;font-size:13.5px}
+.copybtn{display:inline-block;border:1px solid var(--ink);background:var(--lime);color:var(--ink);padding:8px 12px;border-radius:8px;font:700 13px/1.2 inherit;cursor:pointer}
+.copybtn.ok{background:var(--ink);color:var(--lime)}
+.dont{border:1px solid #efc4ba;background:#fbe9e5;border-radius:14px;padding:14px 18px;margin:4px 0 0}
+.dont h3{margin:0 0 6px;font-size:15px;color:#7c2416}
+.dont ul{margin:0;padding-left:20px;font-size:13.5px;color:#5c2a20}
+.dont li{margin:4px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:0 0 8px;background:#fff}
+summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details p{margin:8px 0 0;font-size:13.5px;color:#3f433a}
+footer{padding:28px 0 56px;color:var(--muted);font-size:12.5px}
+footer a{color:var(--ink)}
+footer p{margin:4px 0}
+.small{font-size:12.5px;color:var(--muted)}
+@media (max-width:900px){
+  .grid2{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
+  h1{font-size:28px}
+}
+@media (max-width:560px){
+  .fields{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi .v{font-size:17px}
+  nav .links a{margin-left:0;margin-right:12px;font-size:12.5px}
+}
+@media (max-width:360px){.kpis{grid-template-columns:1fr}}
+
+.cta a.inline{display:inline;background:transparent;color:#c8f04b;padding:0;border-radius:0;font-weight:700;font-size:12px;text-decoration:underline}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="/tools/en/">Deolil<i></i></a>
+  <div class="links">
+    <a href="/tools/en/">All free tools</a>
+    <a href="/tools/en/subscription-audit/">Subscription leak audit</a>
+    <a href="/deolil/en/">Deolil</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Free web tool · No sign-up · No install</span>
+  <h1>AI subscription costs: <em>are you earning them back?</em></h1>
+  <p class="lede">Enter monthly AI subscriptions, paid API, hosting and agency costs against revenue and hours saved. You'll get the <b>break-even revenue</b>, <b>break-even units</b> and <b>hours needed to recover your AI cost</b>. Below is a <b>3-minute safe setup guide</b> for anyone just starting with an AI assistant.</p>
+  <p class="note">Everything is calculated inside your browser and never sent anywhere. Zero accounts, cookies or analytics scripts.</p>
+</div></header>
+
+<main class="wrap">
+
+<section style="padding-top:6px">
+  <div class="grid2">
+
+    <div class="card">
+      <h3>Cost &amp; revenue inputs</h3>
+      <p class="hint">Example numbers are USD reference values. Replace them with the amounts on your actual invoices and payout statements.</p>
+      <div class="fields">
+        <label class="fld"><span>Monthly AI subscriptions ($)</span>
+          <input id="subMonthly" type="number" min="0" step="1" inputmode="decimal" value="20">
+          <small>ChatGPT Plus, writing, image tools, etc.</small></label>
+        <label class="fld"><span>Monthly paid API ($)</span>
+          <input id="apiMonthly" type="number" min="0" step="1" inputmode="decimal" value="10">
+          <small>Usage-based API charges</small></label>
+        <label class="fld"><span>Other tools &amp; hosting ($)</span>
+          <input id="toolsMonthly" type="number" min="0" step="1" inputmode="decimal" value="5">
+          <small>Automation tools, domain, server</small></label>
+        <label class="fld"><span>Monthly agency / outsourcing ($)</span>
+          <input id="agencyMonthly" type="number" min="0" step="1" inputmode="decimal" value="0">
+          <small>Paid to agencies or freelancers each month</small></label>
+        <label class="fld"><span>Monthly revenue ($)</span>
+          <input id="revenue" type="number" min="0" step="1" inputmode="decimal" value="200">
+          <small>Revenue this automation brought in this month</small></label>
+        <label class="fld"><span>Sales-channel fee (%)</span>
+          <input id="feeRate" type="number" min="0" max="99" step="0.1" inputmode="decimal" value="10">
+          <small>Etsy, Fiverr, Stripe, affiliate, etc. — use the real rate</small></label>
+        <label class="fld"><span>Average order value ($)</span>
+          <input id="unitPrice" type="number" min="0" step="1" inputmode="decimal" value="25">
+          <small>Average amount per sale</small></label>
+        <label class="fld"><span>Hours saved per month</span>
+          <input id="hoursSaved" type="number" min="0" step="0.5" inputmode="decimal" value="12">
+          <small>Time the AI took off your hands</small></label>
+        <label class="fld"><span>Your hourly value ($/hr)</span>
+          <input id="hourlyValue" type="number" min="0" step="1" inputmode="decimal" value="25">
+          <small>What you earn or would pay for that hour</small></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Break-even result</h3>
+      <p class="hint">Every recurring cost is treated as a monthly fixed cost.</p>
+      <div class="kpis">
+        <div class="kpi" id="kpiProfitBox">
+          <div class="k">Monthly cash profit</div>
+          <div class="v" id="kpiProfit">—</div>
+          <div class="n">Revenue − total cost</div>
+        </div>
+        <div class="kpi">
+          <div class="k">Break-even revenue</div>
+          <div class="v" id="kpiBeRev">—</div>
+          <div class="n">Revenue needed to turn profitable</div>
+        </div>
+        <div class="kpi">
+          <div class="k">Break-even units</div>
+          <div class="v" id="kpiBeUnits">—</div>
+          <div class="n" id="kpiBeUnitsNote">At average order value</div>
+        </div>
+        <div class="kpi">
+          <div class="k">Hourly saved value</div>
+          <div class="v" id="kpiHourly">—</div>
+          <div class="n" id="kpiHourlyNote">—</div>
+        </div>
+        <div class="kpi" id="kpiInclBox">
+          <div class="k">Profit incl. saved value</div>
+          <div class="v" id="kpiIncl">—</div>
+          <div class="n">Cash profit + monthly saved value</div>
+        </div>
+        <div class="kpi">
+          <div class="k">AI cost recovery time</div>
+          <div class="v" id="kpiRecoup">—</div>
+          <div class="n">Hours saved needed to cover AI &amp; tool cost</div>
+        </div>
+      </div>
+
+      <p class="resnote" id="resNote">Change any input and the result recalculates instantly.</p>
+
+      <div class="tblwrap">
+        <table aria-label="Monthly and annual profit breakdown">
+          <thead><tr><th>Line item</th><th>Monthly</th><th>Annual</th></tr></thead>
+          <tbody id="breakdown"></tbody>
+        </table>
+      </div>
+      <p class="statline" id="statLine"></p>
+
+      <div class="tblwrap" style="margin-top:10px">
+        <table aria-label="Profit by revenue scenario">
+          <thead><tr><th>Revenue scenario</th><th>Revenue</th><th>Cash profit</th><th>Incl. saved value</th></tr></thead>
+          <tbody id="scenarios"></tbody>
+        </table>
+      </div>
+
+      <div class="cta" style="margin-top:14px">
+        <h2>Need hands-on automation setup or settlement audit? Start with a $29–$39 kit or 1:1 trial.</h2>
+        <p>If you'd rather not set it up yourself: order the Deolil settlement audit (from $80) or a 1:1 Fiverr package. Prefer to run it yourself? Grab a one-time Gumroad kit.</p>
+        <div class="btns">
+          <a class="alt" href="https://gentien66.github.io/deolil/en/" target="_blank" rel="noopener">Deolil — settlement audit (EN)</a>
+          <a href="https://gentien.gumroad.com/l/tokenmargin-kit" target="_blank" rel="noopener">TokenMargin Kit — $29</a>
+          <a href="https://gentien.gumroad.com/l/scopeledger-studio-kit" target="_blank" rel="noopener">ScopeLedger Studio Kit — $39</a>
+          <a class="line" href="https://www.fiverr.com/s/xrE684l" target="_blank" rel="noopener">1:1 on Fiverr</a>
+        </div>
+        <p class="fine">Kits are one-time purchases on Gumroad, no subscription. Deolil settlement audit is priced per close (Basic $80 · Standard $150 · Premium $250 · Retainer $199/mo) and Fiverr 1:1 orders are priced per package — confirm scope before ordering. We never log in to your accounts, and we don't guarantee savings or revenue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <h2>3-minute safe setup guide for AI beginners</h2>
+  <p class="section-sub">Five things to do the first time you connect an AI assistant. Menu names differ by product — look for the same values under “autonomy / permissions / limits”. Copy the sentences and paste them as they are.</p>
+
+  <div class="step">
+    <div class="top"><span class="num">1</span><h3>Set autonomy to “medium” and add one approval line</h3><span class="time">0:30</span></div>
+    <p>On “high” autonomy the assistant will do things you didn't ask for. Start on “medium”, and make it remember the line below. Sending, paying, booking and deleting stay in your hands.</p>
+    <pre class="code txt" id="g1">Never make calls or payments without my explicit approval.</pre>
+    <button class="copybtn" type="button" data-copy="g1">Copy approval line</button>
+  </div>
+
+  <div class="step">
+    <div class="top"><span class="num">2</span><h3>Check your daily limit and set the scope</h3><span class="time">0:20</span></div>
+    <p>Find your plan's daily limit on the account screen and when it resets. Defining “how far” the assistant may go stops it from wandering and saves your quota.</p>
+    <pre class="code txt" id="g2">Research: list only. Shopping: add to cart only. Booking: stop at the booking screen. Then I take over. Keep answers short — a table or three lines.</pre>
+    <button class="copybtn" type="button" data-copy="g2">Copy scope line</button>
+  </div>
+
+  <div class="step">
+    <div class="top"><span class="num">3</span><h3>Connect one mailbox only</h3><span class="time">1:00</span></div>
+    <p>Start with the one mailbox you check most (e.g. Gmail). Read what is being shared on the consent screen, and turn address-book sync and AI training off. Disconnecting may not erase what was already read — don't connect a sensitive mailbox. After connecting, use this prompt to find hidden subscriptions first.</p>
+    <pre class="code txt" id="g3">Read my last month of emails and list recurring subscriptions and fixed costs in a table. Flag anything where you can't tell whether it was cancelled.</pre>
+    <button class="copybtn" type="button" data-copy="g3">Copy mailbox prompt</button>
+  </div>
+
+  <div class="step">
+    <div class="top"><span class="num">4</span><h3>Teach it your household or business context first</h3><span class="time">0:40</span></div>
+    <p>The more specific you are, the fewer follow-up questions it asks — which saves quota. Leave out sensitive details like children's names or school addresses, and keep sharing private.</p>
+    <pre class="code txt" id="g4">We're a household of two adults and two kids. Dinner out: within a 10-minute walk and under $25 per person. Groceries: compare two stores. Quality and safety are not negotiable. Do not store my kids' names or school addresses.</pre>
+    <button class="copybtn" type="button" data-copy="g4">Copy context line</button>
+  </div>
+
+  <div class="step">
+    <div class="top"><span class="num">5</span><h3>Put “money” in your morning briefing</h3><span class="time">0:30</span></div>
+    <p>Briefings often don't consume much of your limit. Make it show you money leaks and free-trial end dates first, every morning.</p>
+    <pre class="code txt" id="g5">In my morning briefing, list subscriptions and automatic payments due this week and any free trials ending soon. Warn me one day before a trial ends.</pre>
+    <button class="copybtn" type="button" data-copy="g5">Copy briefing line</button>
+  </div>
+
+  <div class="dont">
+    <h3>Don't do these at first</h3>
+    <ul>
+      <li>Writing reviews for things you never bought — fake reviews can get accounts banned and carry legal risk.</li>
+      <li>Auto-entering giveaways or “check-in” events — real risk of account suspension.</li>
+      <li>Generating documents or images in bulk — burns your quota and leaves nothing for the work that matters.</li>
+    </ul>
+  </div>
+  <p class="small" style="margin-top:10px">Setting names and defaults vary by app version. Never automate payments, sends, bookings or deletions — approve those yourself.</p>
+</section>
+
+<section>
+  <h2>FAQ</h2>
+  <details><summary>How is break-even revenue calculated?</summary><p>(AI subscription + paid API + other tools &amp; hosting + monthly agency/outsourcing) ÷ (1 − sales-channel fee rate). Every recurring cost is treated as a monthly fixed cost. Break-even units is break-even revenue divided by the average order value, rounded up.</p></details>
+  <details><summary>What are “hourly saved value” and “monthly saved value”?</summary><p>Hourly saved value is the hourly value you entered; monthly saved value is hours saved per month × hourly value. It is not cash revenue, so it is shown separately as “profit incl. saved value”.</p></details>
+  <details><summary>What does “AI cost recovery time” mean?</summary><p>The hours you need to save in a month for saved value alone to cover all monthly AI and tool costs (AI subscription + paid API + other tools &amp; hosting + agency/outsourcing). Channel fees scale with revenue, so they are excluded here.</p></details>
+  <details><summary>Which fee rate should I enter?</summary><p>Use your actual contract or platform rate. Marketplace, freelance and affiliate fees differ by product, tier and contract — the rate printed on your payout statement is the most accurate.</p></details>
+  <details><summary>My AI subscription keeps charging even with $0 revenue — is that okay?</summary><p>If revenue is zero, saved value doesn't stop your bank balance from shrinking. If “monthly cash profit” is negative on this screen, cut subscriptions or sell enough to reach break-even units first.</p></details>
+  <details><summary>Is anything I enter sent to a server?</summary><p>No. This page is a single HTML file with no server, account, cookie, analytics script or external request. Inputs are calculated in your browser only and are not saved.</p></details>
+  <details><summary>Do you guarantee returns?</summary><p>No. This calculator is arithmetic on the numbers you enter and does not guarantee revenue or savings. It is not tax or legal advice.</p></details>
+</section>
+
+<div class="cta" style="margin-top:0">
+  <h2>Need hands-on automation setup or settlement audit? Start with a $29–$39 kit or 1:1 trial.</h2>
+  <p>If you'd rather have it done for you, Deolil recomputes your marketplace payout report line by line — SKU-level profit, fee audit and next month's corrections in 48 hours. Or start with a one-time kit on Gumroad.</p>
+  <div class="btns">
+    <a class="alt" href="https://gentien66.github.io/deolil/en/" target="_blank" rel="noopener">Deolil — settlement audit (EN)</a>
+    <a href="https://gentien.gumroad.com/l/tokenmargin-kit" target="_blank" rel="noopener">TokenMargin Kit — $29</a>
+    <a href="https://gentien.gumroad.com/l/scopeledger-studio-kit" target="_blank" rel="noopener">ScopeLedger Studio Kit — $39</a>
+    <a class="line" href="https://www.fiverr.com/s/xrE684l" target="_blank" rel="noopener">1:1 on Fiverr</a>
+  </div>
+  <p class="fine">Also on Gumroad: Marketplace Monthly Closing Kit — $24 (<a class="inline" href="https://gentien.gumroad.com/l/marketplace-closing-kit" target="_blank" rel="noopener">gentien.gumroad.com/l/marketplace-closing-kit</a>). Kits are one-time purchases. Deolil close from $80; Retainer $199/mo. We don't guarantee savings or revenue.</p>
+</div>
+
+</main>
+
+<footer><div class="wrap">
+  <p>Deolil · JJANG COMPANY · Built by Keunseo Jang · Contact <a href="mailto:gentien66@gmail.com">gentien66@gmail.com</a></p>
+  <p>This page was written with AI assistance. The figures are arithmetic on the numbers you enter and do not guarantee savings or revenue. Payments and refunds follow the terms of each service.</p>
+  <p><a href="/tools/en/">All free tools (EN)</a> · <a href="/tools/">무료 도구 (한국어)</a> · <a href="/deolil/en/">Deolil service (EN)</a> · <a href="https://www.fiverr.com/s/xrE684l" target="_blank" rel="noopener">Fiverr</a> · <a href="https://gentien.gumroad.com/l/marketplace-closing-kit" target="_blank" rel="noopener">Marketplace Closing Kit $24</a></p>
+</div></footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AI Automation ROI & Break-Even Calculator + 3-Min Safe Setup Guide",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (single HTML file)",
+  "inLanguage": "en",
+  "url": "https://gentien66.github.io/tools/en/ai-roi-calculator/",
+  "description": "Enter monthly AI subscriptions, paid API, hosting and agency costs against revenue, channel fees, average order value and hours saved to get monthly cash profit, break-even revenue, break-even units, hourly saved value, saved-value-included profit and AI cost recovery time. Includes a 3-minute safe setup guide for AI beginners.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Deolil" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How is break-even revenue calculated?",
+     "acceptedAnswer": {"@type": "Answer", "text": "(AI subscription + paid API + other tools & hosting + monthly agency/outsourcing) ÷ (1 − sales-channel fee rate)."}},
+    {"@type": "Question", "name": "What are “hourly saved value” and “monthly saved value”?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Hourly saved value is the hourly value you entered; monthly saved value is hours saved per month × hourly value. It is not cash revenue."}},
+    {"@type": "Question", "name": "What does “AI cost recovery time” mean?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The hours you need to save in a month for saved value alone to cover all monthly AI and tool costs."}},
+    {"@type": "Question", "name": "Which fee rate should I enter?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Use your actual contract or platform rate — the rate printed on your payout statement is the most accurate."}},
+    {"@type": "Question", "name": "Is anything I enter sent to a server?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. This is a single HTML file with no server, account, cookie, analytics script or external request."}},
+    {"@type": "Question", "name": "Do you guarantee returns?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. This calculator is arithmetic on the numbers you enter and does not guarantee revenue or savings."}}
+  ]
+}
+</script>
+<script>
+(function(){
+  var IDS = ['subMonthly','apiMonthly','toolsMonthly','agencyMonthly','revenue','feeRate','unitPrice','hoursSaved','hourlyValue'];
+  var el = {};
+  IDS.forEach(function(id){ el[id] = document.getElementById(id); });
+
+  function num(id){
+    var v = parseFloat(el[id].value);
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+  function usd(n){
+    if (n == null || !isFinite(n)) return '—';
+    var v = Math.round(n * 100) / 100;
+    var neg = v < 0;
+    var abs = Math.abs(v);
+    var hasCents = Math.round(abs * 100) % 100 !== 0;
+    return (neg ? '-' : '') + '$' + abs.toLocaleString('en-US', {minimumFractionDigits: hasCents ? 2 : 0, maximumFractionDigits: 2});
+  }
+  function tr(cells, cls){
+    var t = document.createElement('tr');
+    if (cls) t.className = cls;
+    cells.forEach(function(c, i){
+      var td = document.createElement('td');
+      if (i > 0) td.className = 'num';
+      td.textContent = c;
+      t.appendChild(td);
+    });
+    return t;
+  }
+
+  function render(){
+    var sub = num('subMonthly'), api = num('apiMonthly'), tools = num('toolsMonthly'), agency = num('agencyMonthly');
+    var rev = num('revenue');
+    var ratePct = Math.min(99, Math.max(0, parseFloat(el.feeRate.value) || 0));
+    var rate = ratePct / 100;
+    var unit = num('unitPrice'), hrs = num('hoursSaved'), hv = num('hourlyValue');
+
+    var aiCost = sub + api + tools;
+    var fixedAll = aiCost + agency;
+    var fees = rev * rate;
+    var totalCost = fixedAll + fees;
+    var profit = rev - totalCost;
+    var beRev = fixedAll / (1 - rate);
+    var beUnits = unit > 0 ? Math.ceil(beRev / unit - 1e-9) : null;
+    var savedValue = hrs * hv;
+    var inclProfit = profit + savedValue;
+    var roi = totalCost > 0 ? (rev + savedValue - totalCost) / totalCost * 100 : null;
+    var recoupHours = hv > 0 ? fixedAll / hv : null;
+    var perDollar = totalCost > 0 ? (rev + savedValue) / totalCost : null;
+
+    // KPIs
+    var pBox = document.getElementById('kpiProfitBox');
+    document.getElementById('kpiProfit').textContent = usd(profit);
+    pBox.classList.toggle('bad', profit < 0);
+    pBox.classList.toggle('good', profit > 0);
+    document.getElementById('kpiBeRev').textContent = usd(beRev);
+    document.getElementById('kpiBeUnits').textContent = beUnits != null ? beUnits.toLocaleString('en-US') + ' orders' : '—';
+    document.getElementById('kpiBeUnitsNote').textContent = unit > 0 ? 'At ' + usd(unit) + ' average · per month' : 'Enter an average order value';
+    document.getElementById('kpiHourly').textContent = hv > 0 ? usd(hv) + '/hr' : '—';
+    document.getElementById('kpiHourlyNote').textContent = hrs.toLocaleString('en-US') + ' hrs/mo → ' + usd(savedValue) + ' saved value';
+    document.getElementById('kpiIncl').textContent = usd(inclProfit);
+    document.getElementById('kpiInclBox').classList.toggle('good', inclProfit > 0);
+    document.getElementById('kpiInclBox').classList.toggle('bad', inclProfit < 0);
+    document.getElementById('kpiRecoup').textContent = recoupHours != null ? (Math.round(recoupHours * 10) / 10).toLocaleString('en-US') + ' hrs/mo' : '—';
+
+    // note
+    var note = document.getElementById('resNote');
+    note.classList.remove('warn');
+    if (rev === 0){
+      note.classList.add('warn');
+      note.innerHTML = 'Revenue is $0. Your AI and tool cost of <b>' + usd(fixedAll) + '</b> still goes out, and “saved value” is time converted to money — it does not add to your bank balance.';
+    } else if (profit < 0){
+      note.classList.add('warn');
+      note.innerHTML = 'Total cost <b>' + usd(totalCost) + '</b> is larger than revenue <b>' + usd(rev) + '</b>, so you are <b>' + usd(-profit) + ' short this month</b>. Break-even revenue is <b>' + usd(beRev) + '</b>' + (beUnits != null ? ' (' + beUnits.toLocaleString('en-US') + ' orders at your average price)' : '') + '.';
+    } else {
+      note.innerHTML = 'Revenue <b>' + usd(rev) + '</b> minus total cost <b>' + usd(totalCost) + '</b> leaves a monthly cash profit of <b>' + usd(profit) + '</b>. Break-even revenue is <b>' + usd(beRev) + '</b>' + (beUnits != null ? ' (' + beUnits.toLocaleString('en-US') + ' orders at your average price)' : '') + ', and adding ' + usd(savedValue) + ' of saved value gives ' + usd(inclProfit) + '.';
+    }
+
+    // breakdown
+    var body = document.getElementById('breakdown');
+    body.innerHTML = '';
+    body.appendChild(tr(['AI subscriptions', usd(sub), usd(sub * 12)]));
+    body.appendChild(tr(['Paid API', usd(api), usd(api * 12)]));
+    body.appendChild(tr(['Other tools & hosting', usd(tools), usd(tools * 12)]));
+    body.appendChild(tr(['Agency / outsourcing', usd(agency), usd(agency * 12)]));
+    body.appendChild(tr(['Sales-channel fees (' + (Math.round(ratePct * 10) / 10) + '%)', usd(fees), usd(fees * 12)]));
+    body.appendChild(tr(['Total cost', usd(totalCost), usd(totalCost * 12)], 'total'));
+    body.appendChild(tr(['Monthly revenue', usd(rev), usd(rev * 12)]));
+    body.appendChild(tr(['Monthly cash profit', usd(profit), usd(profit * 12)], 'total'));
+    body.appendChild(tr(['Monthly saved value (not cash)', usd(savedValue), usd(savedValue * 12)]));
+    body.appendChild(tr(['Profit incl. saved value', usd(inclProfit), usd(inclProfit * 12)], 'total'));
+
+    // stat line
+    var st = 'AI &amp; tool cost <b>' + usd(aiCost) + '/mo</b> (' + usd(aiCost * 12) + '/yr)';
+    if (roi != null) st += ' · ROI incl. saved value <b>' + (Math.round(roi * 10) / 10).toLocaleString('en-US') + '%</b>';
+    if (perDollar != null) st += ' · Value returned per $1 spent <b>' + (Math.round(perDollar * 100) / 100).toLocaleString('en-US') + 'x</b>';
+    document.getElementById('statLine').innerHTML = st;
+
+    // scenarios
+    var sc = document.getElementById('scenarios');
+    sc.innerHTML = '';
+    var list = [
+      {label:'$0 revenue (no sales)', rev:0},
+      {label:'Break-even revenue', rev:beRev},
+      {label:'Current revenue', rev:rev},
+      {label:'Current revenue +50%', rev:rev * 1.5}
+    ];
+    var seen = {};
+    list.forEach(function(s){
+      var key = Math.round(s.rev * 100);
+      if (seen[key]) return;
+      seen[key] = true;
+      var f = s.rev * rate;
+      var p = s.rev - fixedAll - f;
+      sc.appendChild(tr([s.label, usd(s.rev), usd(p), usd(p + savedValue)], s.label === 'Current revenue' ? 'total' : ''));
+    });
+  }
+
+  IDS.forEach(function(id){ el[id].addEventListener('input', render); });
+  render();
+
+  // copy buttons
+  document.querySelectorAll('.copybtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var elc = document.getElementById(btn.getAttribute('data-copy'));
+      var text = elc ? elc.textContent : '';
+      function done(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied ✓'; btn.classList.add('ok');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('ok'); }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text); done();
+      }
+    });
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>

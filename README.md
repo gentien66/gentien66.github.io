@@ -2,7 +2,7 @@
 
 GitHub Pages 저장소입니다. 아래 무료 도구·서비스 페이지를 하위 폴더로 배포합니다.
 
-> **무료 계산기 18종 한눈에 보기 → [https://gentien66.github.io/tools/](https://gentien66.github.io/tools/)**
+> **무료 계산기 18종 + 영문(EN) 버전 2종 한눈에 보기 → [https://gentien66.github.io/tools/](https://gentien66.github.io/tools/) · English hub → [https://gentien66.github.io/tools/en/](https://gentien66.github.io/tools/en/)**
 > 정산·마진(한/영), 프리랜서 고정가 실질 시급, AI 앱 토큰 원가, 재고가 잡아먹는 현금, 구독 서비스의 현금 소진일, 2026년 연말정산 환급, 2026년 1월 부가세, 단기임대 1박당 순수익, 에이전시 가용률·시간당 원가, 카페·음식점 메뉴 마진·배달 수수료, 크리에이터 4개 수익원(광고·스폰서·멤버십·제휴) 실수령액, 화물 구간 마진, DSO·연체 채권, 월 구독·고정지출 누수 점검, AI 자동화 원가·손익 계산기. 전부 가입 없이 브라우저에서만 동작합니다.
 >
 > AI·검색 엔진용 안내: [`/llms.txt`](https://gentien66.github.io/llms.txt) · [`/llms-full.txt`](https://gentien66.github.io/llms-full.txt) · [`/sitemap.xml`](https://gentien66.github.io/sitemap.xml)
@@ -27,6 +27,8 @@ GitHub Pages 저장소입니다. 아래 무료 도구·서비스 페이지를 �
 | ARBridge — DSO 분해·연체 채권 | 지급기일 기준 에이징, DSO를 최선의 DSO와 연체(ADD)로 분해, 60일 초과 잔액, 구간별 대손충당금, 고객 결제이력 기반 13주 현금 달력, 완충선이 깨지는 주 | https://gentien66.github.io/arbridge/ | [`arbridge/`](arbridge/) |
 | 월 구독·고정지출 누수 점검 &amp; 해지 프롬프트 | 월 환산 구독료·1년 누수액·해지 1순위, Gmail·카드 내역에서 숨은 구독을 찾는 복사용 프롬프트, 해지 요청 문구, 5단계 점검 체크리스트 | https://gentien66.github.io/tools/subscription-audit/ | [`tools/subscription-audit/`](tools/subscription-audit/) |
 | AI 자동화 원가·손익 계산기 &amp; 초보 세팅 3분 가이드 | 손익분기 매출·판매량, 시간당 절감 가치, AI 비용 회수 시간, 자율성 중간·승인 문장·메일 1개 연결·한도 4시 초기화 초보 안전 세팅 | https://gentien66.github.io/tools/ai-roi-calculator/ | [`tools/ai-roi-calculator/`](tools/ai-roi-calculator/) |
+| Subscription Leak Audit &amp; Cancellation Prompt Generator (EN) | USD 구독 누수 점검(월 환산·연간 누수·해지 1순위·줄일 금액), Gmail 검색어·숨은 구독 AI 프롬프트·해지 메시지 생성기·5단계 체크리스트 | https://gentien66.github.io/tools/en/subscription-audit/ | [`tools/en/subscription-audit/`](tools/en/subscription-audit/) |
+| AI Automation ROI &amp; Break-Even Calculator + 3-Min Safe Setup Guide (EN) | 월 AI 구독/API/호스팅/대행비 vs 매출·수수료·절감 시간 → 월 현금 순이익, 손익분기 매출·주문, 시간당 절감 가치, AI 비용 회수 시간, 초보 안전 세팅 3분 가이드 | https://gentien66.github.io/tools/en/ai-roi-calculator/ | [`tools/en/ai-roi-calculator/`](tools/en/ai-roi-calculator/) |
 | 2026년 1월 부가세 시뮬레이터 | 매출·매입 증빙별 매출세액/매입세액, 카드 발행세액공제, 간이과세·일반과세 비교, 별도통장 적립액, 가산세 | https://gentien66.github.io/vat2026/ | [`vat2026/`](vat2026/) |
 
 모든 도구는 **의존성 0의 단일 HTML**(ScopeLedger는 `engine.js` 동봉)이고, 입력값은 서버로 전송되지 않습니다. 계정·쿠키·분석 스크립트를 쓰지 않으며 `file://`로 열어도 동작합니다.
@@ -76,6 +78,9 @@ GitHub Pages 저장소입니다. 아래 무료 도구·서비스 페이지를 �
 tools/index.html        무료 도구 인덱스(허브)
 tools/subscription-audit/  월 구독·고정지출 누수 점검 & 해지 프롬프트 생성기
 tools/ai-roi-calculator/   AI 자동화 원가·손익 계산기 & 초보 세팅 3분 가이드
+tools/en/index.html     English tools 허브 (EN)
+tools/en/subscription-audit/  Subscription Leak Audit & Cancellation Prompt Generator (EN, USD)
+tools/en/ai-roi-calculator/   AI Automation ROI & Break-Even Calculator + 3-Min Safe Setup Guide (EN, USD)
 deolil/                 서비스 랜딩·계산기 (한국어)
 deolil/en/              서비스 랜딩·계산기 (영문)
 scopeledger/            고정가 실질 시급 계산기 + engine.js

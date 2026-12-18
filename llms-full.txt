@@ -220,6 +220,36 @@ Hub: https://gentien66.github.io/tools/ (한국어) — lists all eighteen tools
 
 ---
 
+## Subscription Leak Audit & Cancellation Prompt Generator (EN) (https://gentien66.github.io/tools/en/subscription-audit/)
+
+- URL: https://gentien66.github.io/tools/en/subscription-audit/ · Language: English · Currency: USD
+- Type: free web tool, no sign-up, nothing sent anywhere, works from a local file.
+- Inputs: subscription name, amount (USD), billing cycle (monthly / yearly), usage frequency (often / sometimes / rarely); rows can be added, removed and reset to the example.
+- Outputs: monthly-normalised subscription total, annual leak, first cancellation target (rarely used, annual), could-be-cut amount (rarely used full + half of sometimes used, stated assumption), per-subscription table sorted by verdict (Cancel first / Review / Keep), remaining annual cost after cuts.
+- Also provides: a copyable Gmail search query — `(receipt OR invoice OR subscription OR "auto-renew" OR renewal OR billing OR membership OR "your payment") newer_than:90d`; a copyable AI prompt to find hidden subscriptions from 3 months of emails and card statements (unconfirmed amounts stay 'unconfirmed', uncertain cancellations flagged 'needs check', free trials listed with dates); an email/chat + phone cancellation message generator; a 5-step checklist with progress.
+- Default example: 6 subscriptions — ChatGPT Plus $20, Midjourney $10, Notion $10, Adobe Creative Cloud $22.99, Cloud storage 2 TB $9.99 (monthly), Newsletter $99/year (= $8.25/mo) → monthly $81.23 · annual leak $974.76 · rarely used (first to cancel) $218.88 · could be cut $416.82 · remaining $557.94/yr.
+- CTA on the result area and the page: "Need hands-on automation setup or settlement audit? Start with a $29–$39 kit or 1:1 trial." — Deolil EN (https://gentien66.github.io/deolil/en/), TokenMargin Kit $29 (https://gentien.gumroad.com/l/tokenmargin-kit), ScopeLedger Studio Kit $39 (https://gentien.gumroad.com/l/scopeledger-studio-kit), Fiverr 1:1 (https://www.fiverr.com/s/xrE684l); footer also links Marketplace Closing Kit $24 (https://gentien.gumroad.com/l/marketplace-closing-kit).
+
+---
+
+## AI Automation ROI & Break-Even Calculator + 3-Min Safe Setup Guide (EN) (https://gentien66.github.io/tools/en/ai-roi-calculator/)
+
+- URL: https://gentien66.github.io/tools/en/ai-roi-calculator/ · Language: English · Currency: USD
+- Type: free web calculator, no sign-up, nothing sent anywhere, works from a local file.
+- Inputs: monthly AI subscriptions ($), monthly paid API ($), other tools & hosting ($), monthly agency/outsourcing ($), monthly revenue ($), sales-channel fee %, average order value ($), hours saved per month, hourly value ($/hr).
+- Outputs: monthly cash profit, break-even revenue = (AI subscriptions + API + tools & hosting + agency) ÷ (1 − fee rate), break-even units, hourly saved value, monthly saved value, profit incl. saved value, hours saved per month needed to recover AI & tool cost, ROI incl. saved value, value returned per $1 spent, monthly and annual breakdown, and a revenue scenario table ($0 / break-even / current / current +50%).
+- Beginner 3-minute safe setup guide (English): autonomy 'medium' with the approval line "Never make calls or payments without my explicit approval."; check the daily limit and set the scope ("Research: list only. Shopping: add to cart only. Booking: stop at the booking screen."); connect one mailbox only (read what is shared, address-book sync and AI training off); teach household/business context without sensitive names/addresses; add money items to the morning briefing (subscriptions due this week, free trials ending, one-day warning); three don'ts (fake reviews, auto event entries, bulk document/image generation).
+- Default example: AI subscriptions $20 + API $10 + tools $5 = $35, agency $0, revenue $200, fee 10%, average order $25, 12 hours saved × $25/hr → total cost $55 · monthly cash profit $145 · break-even revenue $38.89 (2 orders) · saved value $300 · profit incl. saved value $445 · ROI 809.1% · AI cost recovery 1.4 hrs/mo · value returned per $1 spent 9.09x.
+- CTA on the result area and the page: "Need hands-on automation setup or settlement audit? Start with a $29–$39 kit or 1:1 trial." — Deolil EN (https://gentien66.github.io/deolil/en/), TokenMargin Kit $29 (https://gentien.gumroad.com/l/tokenmargin-kit), ScopeLedger Studio Kit $39 (https://gentien.gumroad.com/l/scopeledger-studio-kit), Fiverr 1:1 (https://www.fiverr.com/s/xrE684l); footer also links Marketplace Closing Kit $24 (https://gentien.gumroad.com/l/marketplace-closing-kit).
+
+---
+
+## English tools hub (https://gentien66.github.io/tools/en/)
+
+- English hub listing the two new English/USD tools (Subscription Leak Audit, AI Automation ROI Calculator) and linking all English calculators (Marketplace Profit & Fee Calculator, ScopeLedger, TokenMargin, CashShelf, RunwayLedger, StayLedger, AgencyPulse, MenuMargin, AdPayback, LandedCost, CreatorPayout, FreightMargin, ARBridge).
+
+---
+
 ## 허브(/tools/)의 계산기 원칙 (page: "이 도구들이 지키는 것")
 
 - 가정을 숨기지 않습니다 — 수수료율을 모르면 기본값으로 밀어붙이지 않고, 어느 값을 넣었는지 화면에 남깁니다.

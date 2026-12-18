@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription Leak Audit &amp; Cancellation Prompt Generator — Free | Deolil Tools</title>
+<meta name="description" content="Enter your subscriptions, amounts and how often you use them to see the annual leak and your first subscription to cancel. Copy-ready Gmail receipt search query, an AI prompt to find hidden subscriptions, a cancellation email/chat template generator, and a 5-step checklist. Free, no sign-up, nothing leaves your browser.">
+<link rel="canonical" href="https://gentien66.github.io/tools/en/subscription-audit/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gentien66.github.io/tools/en/subscription-audit/">
+<meta property="og:site_name" content="Deolil Tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Subscription Leak Audit &amp; Cancellation Prompt Generator (Free)">
+<meta property="og:description" content="See how much your subscriptions leak in a year, then copy a Gmail search query, an AI hidden-subscription prompt and a cancellation message.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311150f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c8f04b'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#11150f;--paper:#f7f4ec;--card:#fff;--lime:#c8f04b;--line:#dcd6c6;--muted:#6b6a5f;--neg:#c0392b;--ok:#2e7d32;--soft:#efeade;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.62;font-size:16px;letter-spacing:-.005em}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+nav{background:rgba(247,244,236,.94);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo i{display:inline-block;width:7px;height:7px;background:var(--lime);border-radius:50%;margin-left:3px;vertical-align:super;font-style:normal}
+nav .links a{color:var(--ink);text-decoration:none;font-size:13.5px;margin-left:16px}
+nav .links a:hover{text-decoration:underline}
+header.hero{padding:44px 0 26px}
+.eyebrow{display:inline-block;background:var(--lime);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.14;letter-spacing:-.04em;margin:14px 0 12px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 62%)}
+.lede{font-size:17px;color:#3c4038;max-width:780px;margin:0 0 14px}
+.note{font-size:13.5px;color:var(--muted);margin:0}
+section{padding:34px 0}
+h2{font-size:clamp(21px,2.8vw,28px);letter-spacing:-.03em;margin:0 0 6px;font-weight:800}
+.section-sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px}
+.card h3{margin:0 0 4px;font-size:16px;letter-spacing:-.02em}
+.card .hint{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1.12fr .88fr;gap:18px;align-items:start}
+.grid2>*{min-width:0}
+.subhead{display:grid;grid-template-columns:minmax(0,1.6fr) 88px 92px 128px 30px;gap:5px;font-size:11.5px;font-weight:700;color:var(--muted);padding:0 2px 6px;letter-spacing:.02em}
+.subrow{display:grid;grid-template-columns:minmax(0,1.6fr) 88px 92px 128px 30px;gap:5px;align-items:center;margin:0 0 8px}
+.subrow .f{display:block;min-width:0}
+.subrow .f>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input[type=text],input[type=number],select{width:100%;padding:9px 8px;border:1px solid #c9c3b2;border-radius:9px;background:#fcfbf6;font:13.5px/1.3 inherit;color:var(--ink);min-width:0}
+input[type=number]{font-family:var(--mono);text-align:right}
+input:focus,select:focus{outline:2px solid rgba(17,21,15,.16);border-color:var(--ink)}
+.del{border:1px solid var(--line);background:var(--soft);border-radius:8px;height:34px;cursor:pointer;color:#5b5545;font-size:13px;line-height:1}
+.del:hover{background:#e6dfcd;color:var(--neg)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+button.btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 14px;border-radius:9px;font:700 13.5px/1.2 inherit;cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--ink);border-color:#bdb6a2}
+button.btn.lime{background:var(--lime);border-color:var(--ink);color:var(--ink)}
+button.btn:hover{opacity:.9}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fcfbf6}
+.kpi .k{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.kpi .v{font:800 21px/1.25 var(--mono);margin-top:4px;letter-spacing:-.02em}
+.kpi .n{font-size:11.5px;color:var(--muted);margin-top:2px}
+.kpi.bad .v{color:var(--neg)}
+.kpi.good .v{color:var(--ok)}
+.kpi.wide{grid-column:1/-1}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:4px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:300px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th:first-child,td:first-child{text-align:left;font-weight:600;word-break:keep-all}
+thead th{background:var(--soft);font-size:11px;color:var(--muted);letter-spacing:.01em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);white-space:nowrap}
+th{white-space:nowrap}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px;border:1px solid var(--line);white-space:nowrap}
+.badge.rare{background:#fbe9e5;border-color:#efc4ba;color:var(--neg)}
+.badge.some{background:#fbf2da;border-color:#e8d6a2;color:#77560b}
+.badge.often{background:#e3f1ec;border-color:#c4dfd5;color:#145244}
+.resnote{background:var(--soft);border-left:3px solid var(--ink);border-radius:0 8px 8px 0;padding:10px 12px;font-size:13px;color:#3c4038;margin:0}
+.resnote b{color:var(--ink)}
+.empty{font-size:13.5px;color:var(--muted);padding:12px 0}
+.cta{background:#0f2b24;color:#eaf3f0;border-radius:14px;padding:20px 22px;margin:16px 0 0}
+.cta h2{color:#fff;font-size:20px;line-height:1.35;letter-spacing:-.02em;margin:0 0 8px}
+.cta p{color:#c8dcd5;font-size:13.5px;margin:0 0 12px;max-width:76ch}
+.cta .btns{display:flex;gap:8px;flex-wrap:wrap}
+.cta a{display:inline-block;background:#fff;color:#0d3a30;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 14px;border-radius:8px;line-height:1.25}
+.cta a.alt{background:var(--lime);color:#11150f}
+.cta a.line{background:transparent;color:#eaf3f0;border:1px solid #6f9b8e}
+.cta .fine{color:#9fc0b6;font-size:12px;margin:10px 0 0}
+.promptbox{border:1px solid var(--line);border-radius:12px;background:#fcfbf6;padding:14px 14px;margin:0 0 12px}
+.promptbox h3{margin:0 0 4px;font-size:15px}
+.promptbox .hint{margin:0 0 8px}
+pre.code{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font:12.5px/1.6 var(--mono);margin:0 0 10px;color:#252a22}
+pre.code.txt{font-family:inherit;font-size:13.5px}
+.copybtn{display:inline-block;border:1px solid var(--ink);background:var(--lime);color:var(--ink);padding:8px 12px;border-radius:8px;font:700 13px/1.2 inherit;cursor:pointer}
+.copybtn.ok{background:var(--ink);color:var(--lime)}
+.chk{list-style:none;padding:0;margin:0;counter-reset:step}
+.chk li{border:1px solid var(--line);border-radius:12px;background:#fcfbf6;padding:11px 12px;margin:0 0 8px;display:flex;gap:10px;align-items:flex-start}
+.chk li input{width:18px;height:18px;margin:3px 0 0;accent-color:#11150f;flex:none}
+.chk li b{display:block;font-size:14.5px}
+.chk li span{display:block;font-size:13px;color:#4a4e44}
+.progress{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin:0 0 12px}
+.pbar{flex:1;height:8px;border-radius:5px;background:#e7e1cf;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--lime);border:1px solid #a9c93e;border-radius:5px;transition:width .2s}
+details{border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:0 0 8px;background:#fff}
+summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details p{margin:8px 0 0;font-size:13.5px;color:#3f433a}
+footer{padding:28px 0 56px;color:var(--muted);font-size:12.5px}
+footer a{color:var(--ink)}
+footer p{margin:4px 0}
+.small{font-size:12.5px;color:var(--muted)}
+@media (max-width:900px){
+  .grid2{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
+  h1{font-size:28px}
+}
+@media (max-width:640px){
+  .subhead{display:none}
+  .subrow{grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fcfbf6;gap:8px}
+  .subrow .f>span{position:static;width:auto;height:auto;clip:auto;display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+  .subrow .del{grid-column:1/-1;height:32px;width:100%}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi .v{font-size:18px}
+  nav .links a{margin-left:0;margin-right:12px;font-size:12.5px}
+}
+@media (max-width:380px){.kpis{grid-template-columns:1fr}}
+
+.cta a.inline{display:inline;background:transparent;color:#c8f04b;padding:0;border-radius:0;font-weight:700;font-size:12px;text-decoration:underline}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="/tools/en/">Deolil<i></i></a>
+  <div class="links">
+    <a href="/tools/en/">All free tools</a>
+    <a href="/tools/en/ai-roi-calculator/">AI ROI calculator</a>
+    <a href="/deolil/en/">Deolil</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Free web tool · No sign-up · No install</span>
+  <h1>Unused subscriptions: <em>how much leaks out in a year?</em></h1>
+  <p class="lede">Enter each subscription, its amount and how often you actually use it. You'll see the <b>monthly-normalised cost</b>, the <b>annual leak</b> and the <b>first subscription to cancel</b>. Then copy the prompts below to hunt for hidden subscriptions in your inbox and card statements.</p>
+  <p class="note">Everything is calculated inside your browser and never sent anywhere. Zero accounts, cookies or analytics scripts.</p>
+</div></header>
+
+<main class="wrap">
+
+<section style="padding-top:6px">
+  <div class="grid2">
+
+    <div class="card">
+      <h3>Your subscriptions</h3>
+      <p class="hint">Use the amount on your most recent bill and how often you really used it. Example amounts are USD reference values — replace them with your own.</p>
+      <div class="subhead" aria-hidden="true">
+        <div>Service</div><div>Amount ($)</div><div>Billing</div><div>Usage frequency</div><div></div>
+      </div>
+      <div id="rows"></div>
+      <div class="actions">
+        <button class="btn lime" type="button" id="addRow">+ Add subscription</button>
+        <button class="btn ghost" type="button" id="resetRows">Reset to example</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Audit result</h3>
+      <p class="hint">Ranked by usage frequency to set your cancellation order.</p>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="k">Monthly subscription cost</div>
+          <div class="v" id="kpiMonthly">—</div>
+          <div class="n" id="kpiCount">—</div>
+        </div>
+        <div class="kpi bad">
+          <div class="k">Annual leak</div>
+          <div class="v" id="kpiAnnual">—</div>
+          <div class="n">If you keep every subscription for 12 months</div>
+        </div>
+        <div class="kpi">
+          <div class="k">First to cancel (rarely used)</div>
+          <div class="v" id="kpiRare">—</div>
+          <div class="n">Annual amount</div>
+        </div>
+        <div class="kpi good">
+          <div class="k">Could be cut</div>
+          <div class="v" id="kpiCut">—</div>
+          <div class="n">Annual · assumes half of “sometimes” stays</div>
+        </div>
+      </div>
+      <div class="tblwrap">
+        <table aria-label="Annual cost and verdict per subscription">
+          <thead><tr><th>Service</th><th>Monthly</th><th>Annual</th><th>Verdict</th></tr></thead>
+          <tbody id="breakdown"></tbody>
+        </table>
+      </div>
+      <p class="resnote" id="resNote">Enter a subscription and the verdict basis will appear here.</p>
+
+      <div class="cta" style="margin-top:14px">
+        <h2>Need hands-on automation setup or settlement audit? Start with a $29–$39 kit or 1:1 trial.</h2>
+        <p>If you'd rather have someone check the numbers for you, order the Deolil settlement audit (from $80) or a 1:1 Fiverr package. Prefer to run it yourself? Grab a one-time Gumroad kit.</p>
+        <div class="btns">
+          <a class="alt" href="https://gentien66.github.io/deolil/en/" target="_blank" rel="noopener">Deolil — settlement audit (EN)</a>
+          <a href="https://gentien.gumroad.com/l/tokenmargin-kit" target="_blank" rel="noopener">TokenMargin Kit — $29</a>
+          <a href="https://gentien.gumroad.com/l/scopeledger-studio-kit" target="_blank" rel="noopener">ScopeLedger Studio Kit — $39</a>
+          <a class="line" href="https://www.fiverr.com/s/xrE684l" target="_blank" rel="noopener">1:1 on Fiverr</a>
+        </div>
+        <p class="fine">Kits are one-time purchases on Gumroad, no subscription. Deolil settlement audit is priced per close (Basic $80 · Standard $150 · Premium $250 · Retainer $199/mo) and Fiverr 1:1 orders are priced per package — confirm scope before ordering. We never log in to your accounts, and we don't guarantee savings or revenue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Find hidden subscriptions — copy and paste</h2>
+  <p class="section-sub">Card statements often hide the merchant name, and free trials convert quietly the day before you notice. Sweep your inbox and card statements once.</p>
+
+  <div class="promptbox">
+    <h3>① Inbox search query (paste into the Gmail search bar)</h3>
+    <p class="hint">Searches the last 3 months. For Outlook or Apple Mail, search “receipt, invoice, subscription, auto-renew, billing” one at a time.</p>
+    <pre class="code" id="gmailQuery">(receipt OR invoice OR subscription OR "auto-renew" OR renewal OR billing OR membership OR "your payment") newer_than:90d</pre>
+    <button class="copybtn" type="button" data-copy="gmailQuery">Copy search query</button>
+  </div>
+
+  <div class="promptbox">
+    <h3>② AI prompt to find hidden subscriptions</h3>
+    <p class="hint">Paste it together with the last 3 months of inbox search results or a card-statement export (CSV, PDF or copied text). Never share your card or mailbox password.</p>
+    <pre class="code txt" id="aiPrompt">From my last 3 months of emails and card transactions, find every recurring subscription or fixed charge and put them in this table:
+| Service | Billing date | Amount | Cycle (monthly/yearly) | Used recently? | Cancellation effort | Verdict |
+- If an amount is not in the emails or statements, write "unconfirmed" instead of guessing.
+- Flag anything where you can't tell whether it was cancelled as "needs check".
+- List free trials and upcoming charges separately, with dates.
+- Finish with the monthly total, the annual total, and the top 3 subscriptions to cancel first.</pre>
+    <button class="copybtn" type="button" data-copy="aiPrompt">Copy prompt</button>
+  </div>
+
+  <div class="promptbox">
+    <h3>③ Cancellation message generator</h3>
+    <p class="hint">Pick the service to cancel and, if you know it, the next billing date — you'll get an email/chat message and a phone script.</p>
+    <div class="actions" style="margin:0 0 10px">
+      <label style="flex:1 1 200px;font-size:12px;color:var(--muted)">Service to cancel
+        <select id="cancel-svc" style="margin-top:3px"></select>
+      </label>
+      <label style="flex:1 1 150px;font-size:12px;color:var(--muted)">Next billing date (optional)
+        <input type="text" id="cancel-date" placeholder="e.g. Jan 25" autocomplete="off" style="margin-top:3px">
+      </label>
+    </div>
+    <pre class="code txt" id="cancelOut"></pre>
+    <button class="copybtn" type="button" data-copy="cancelOut">Copy cancellation message</button>
+  </div>
+</section>
+
+<section>
+  <h2>5-step audit checklist</h2>
+  <p class="section-sub">Work through it in order — about 15–20 minutes for one full pass. Checkboxes live on this screen only and are not saved.</p>
+  <div class="progress">
+    <div class="pbar"><i id="chkBar"></i></div>
+    <span id="chkText">0 / 5 steps</span>
+  </div>
+  <ul class="chk" id="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1"><b>1. Download the last 3 months of card and bank transactions</b><span>Card app → statements → CSV/PDF export. Highlight recurring charges and automatic payments only.</span></label></li>
+    <li><input type="checkbox" id="c2"><label for="c2"><b>2. Search your inbox for “receipt · invoice · subscription · auto-renew”</b><span>Use the query in ① above, and note anything marked “needs check”. Look for free-trial-ending emails too.</span></label></li>
+    <li><input type="checkbox" id="c3"><label for="c3"><b>3. Enter each subscription's amount, cycle and usage frequency</b><span>The table up top turns that into your annual leak and first cancellation target.</span></label></li>
+    <li><input type="checkbox" id="c4"><label for="c4"><b>4. Cancel “rarely used” subscriptions first</b><span>Sort them into in-app cancellation, email/chat, and phone. Copy the message from ③ above and send it.</span></label></li>
+    <li><input type="checkbox" id="c5"><label for="c5"><b>5. Keep the cancellation confirmation and check next month's statement</b><span>Save the confirmation email or reference number, then verify the same amount doesn't appear on next month's statement.</span></label></li>
+  </ul>
+</section>
+
+<section>
+  <h2>FAQ</h2>
+  <details><summary>How is the annual leak calculated?</summary><p>Monthly billing is multiplied by 12; yearly billing is used as-is for one year. The monthly-normalised figure divides a yearly charge by 12. Figures on screen are rounded to cents.</p></details>
+  <details><summary>What assumption is behind “could be cut”?</summary><p>“Rarely used” counts the full annual amount, and “sometimes used” counts half (assuming you keep half of it). Whether you actually keep a “sometimes” subscription changes the real saving — the assumption is written on screen so you can judge it against your own habits.</p></details>
+  <details><summary>How is the “first to cancel” chosen?</summary><p>Subscriptions marked “rarely used” come first, and within that group the largest annual amount is listed first. “Sometimes used” is shown as review, and “often used” as keep.</p></details>
+  <details><summary>Can I send the cancellation message as is?</summary><p>Yes — just swap in the service name and next billing date. Always keep the cancellation confirmation email or reference number, and check next month's card statement for a re-charge. Penalty and refund rules follow the service's own terms.</p></details>
+  <details><summary>Are the amounts USD only?</summary><p>The example amounts are in US dollars (e.g. ChatGPT Plus $20, Midjourney $10, Notion $10, Adobe Creative Cloud $22.99), but the arithmetic works for any currency — just enter your own numbers in the same currency.</p></details>
+  <details><summary>Is anything I enter sent to a server?</summary><p>No. This page is a single HTML file with no server, account, cookie, analytics script or external request. Inputs are calculated in your browser only and are not saved.</p></details>
+</section>
+
+<div class="cta" style="margin-top:0">
+  <h2>Need hands-on automation setup or settlement audit? Start with a $29–$39 kit or 1:1 trial.</h2>
+  <p>Cutting the leak is step one. If you want the books closed properly each month, Deolil recomputes your marketplace payout report line by line — SKU-level profit, fee audit and next month's corrections in 48 hours.</p>
+  <div class="btns">
+    <a class="alt" href="https://gentien66.github.io/deolil/en/" target="_blank" rel="noopener">Deolil — settlement audit (EN)</a>
+    <a href="https://gentien.gumroad.com/l/tokenmargin-kit" target="_blank" rel="noopener">TokenMargin Kit — $29</a>
+    <a href="https://gentien.gumroad.com/l/scopeledger-studio-kit" target="_blank" rel="noopener">ScopeLedger Studio Kit — $39</a>
+    <a class="line" href="https://www.fiverr.com/s/xrE684l" target="_blank" rel="noopener">1:1 on Fiverr</a>
+  </div>
+  <p class="fine">Also on Gumroad: Marketplace Monthly Closing Kit — $24 (<a class="inline" href="https://gentien.gumroad.com/l/marketplace-closing-kit" target="_blank" rel="noopener">gentien.gumroad.com/l/marketplace-closing-kit</a>). Kits are one-time purchases. Deolil close from $80; Retainer $199/mo. We don't guarantee savings or revenue.</p>
+</div>
+
+</main>
+
+<footer><div class="wrap">
+  <p>Deolil · JJANG COMPANY · Built by Keunseo Jang · Contact <a href="mailto:gentien66@gmail.com">gentien66@gmail.com</a></p>
+  <p>This page was written with AI assistance. The figures are arithmetic on the numbers you enter and do not guarantee savings or revenue. Payments and refunds follow the terms of each service.</p>
+  <p><a href="/tools/en/">All free tools (EN)</a> · <a href="/tools/">무료 도구 (한국어)</a> · <a href="/deolil/en/">Deolil service (EN)</a> · <a href="https://www.fiverr.com/s/xrE684l" target="_blank" rel="noopener">Fiverr</a> · <a href="https://gentien.gumroad.com/l/marketplace-closing-kit" target="_blank" rel="noopener">Marketplace Closing Kit $24</a></p>
+</div></footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Subscription Leak Audit & Cancellation Prompt Generator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (single HTML file)",
+  "inLanguage": "en",
+  "url": "https://gentien66.github.io/tools/en/subscription-audit/",
+  "description": "Enter subscriptions, amounts, billing cycle and usage frequency to see the monthly-normalised cost, annual leak, first cancellation target and how much could be cut. Includes a Gmail receipt search query, an AI prompt to find hidden subscriptions, a cancellation message generator and a 5-step checklist.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Deolil" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How is the annual leak calculated?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Monthly billing is multiplied by 12; yearly billing is used as-is for one year. The monthly-normalised figure divides a yearly charge by 12."}},
+    {"@type": "Question", "name": "What assumption is behind “could be cut”?",
+     "acceptedAnswer": {"@type": "Answer", "text": "“Rarely used” counts the full annual amount and “sometimes used” counts half (assuming you keep half of it)."}},
+    {"@type": "Question", "name": "How is the “first to cancel” chosen?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Subscriptions marked “rarely used” come first, and within that group the largest annual amount is listed first."}},
+    {"@type": "Question", "name": "Can I send the cancellation message as is?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes — swap in the service name and next billing date. Keep the confirmation email or reference number and check next month's card statement for a re-charge."}},
+    {"@type": "Question", "name": "Is anything I enter sent to a server?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. This is a single HTML file with no server, account, cookie, analytics script or external request."}}
+  ]
+}
+</script>
+<script>
+(function(){
+  var DEFAULTS = [
+    {name:'ChatGPT Plus', amt:20, cycle:'M', use:'often'},
+    {name:'Midjourney', amt:10, cycle:'M', use:'some'},
+    {name:'Notion', amt:10, cycle:'M', use:'often'},
+    {name:'Adobe Creative Cloud', amt:22.99, cycle:'M', use:'some'},
+    {name:'Cloud storage 2 TB', amt:9.99, cycle:'M', use:'rare'},
+    {name:'Newsletter (annual)', amt:99, cycle:'Y', use:'rare'}
+  ];
+  var VERDICT = {
+    rare:{label:'Cancel first', cls:'rare'},
+    some:{label:'Review', cls:'some'},
+    often:{label:'Keep', cls:'often'}
+  };
+  var rowsEl = document.getElementById('rows');
+  var breakdownEl = document.getElementById('breakdown');
+  var cancelSvcEl = document.getElementById('cancel-svc');
+  var cancelDateEl = document.getElementById('cancel-date');
+  var cancelOutEl = document.getElementById('cancelOut');
+
+  function usd(n){
+    if (n == null || !isFinite(n)) return '—';
+    var v = Math.round(n * 100) / 100;
+    var neg = v < 0;
+    return (neg ? '-' : '') + '$' + Math.abs(v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+
+  function makeRow(data){
+    var row = document.createElement('div');
+    row.className = 'subrow';
+
+    var l1 = document.createElement('label'); l1.className = 'f';
+    var s1 = document.createElement('span'); s1.textContent = 'Service';
+    var i1 = document.createElement('input'); i1.className = 'svc'; i1.type = 'text'; i1.placeholder = 'Service name'; i1.autocomplete = 'off'; i1.setAttribute('aria-label','Service name');
+    if (data && data.name) i1.value = data.name;
+    l1.appendChild(s1); l1.appendChild(i1);
+
+    var l2 = document.createElement('label'); l2.className = 'f';
+    var s2 = document.createElement('span'); s2.textContent = 'Amount ($)';
+    var i2 = document.createElement('input'); i2.className = 'amt'; i2.type = 'number'; i2.min = '0'; i2.step = '0.01'; i2.inputMode = 'decimal'; i2.placeholder = '0'; i2.setAttribute('aria-label','Amount in USD');
+    if (data && data.amt != null) i2.value = data.amt;
+    l2.appendChild(s2); l2.appendChild(i2);
+
+    var l3 = document.createElement('label'); l3.className = 'f';
+    var s3 = document.createElement('span'); s3.textContent = 'Billing';
+    var sel3 = document.createElement('select'); sel3.className = 'cycle'; sel3.setAttribute('aria-label','Billing cycle');
+    sel3.innerHTML = '<option value="M">Monthly</option><option value="Y">Yearly</option>';
+    sel3.value = (data && data.cycle) || 'M';
+    l3.appendChild(s3); l3.appendChild(sel3);
+
+    var l4 = document.createElement('label'); l4.className = 'f';
+    var s4 = document.createElement('span'); s4.textContent = 'Usage frequency';
+    var sel4 = document.createElement('select'); sel4.className = 'use'; sel4.setAttribute('aria-label','Usage frequency');
+    sel4.innerHTML = '<option value="often">Often</option><option value="some">Sometimes</option><option value="rare">Rarely</option>';
+    sel4.value = (data && data.use) || 'often';
+    l4.appendChild(s4); l4.appendChild(sel4);
+
+    var del = document.createElement('button');
+    del.type = 'button'; del.className = 'del'; del.title = 'Remove'; del.setAttribute('aria-label','Remove this row'); del.textContent = '✕';
+    del.addEventListener('click', function(){ row.remove(); render(); });
+
+    row.appendChild(l1); row.appendChild(l2); row.appendChild(l3); row.appendChild(l4); row.appendChild(del);
+    row.addEventListener('input', render);
+    row.addEventListener('change', render);
+    return row;
+  }
+
+  function loadDefaults(){
+    rowsEl.innerHTML = '';
+    DEFAULTS.forEach(function(d){ rowsEl.appendChild(makeRow(d)); });
+    cancelDateEl.value = '';
+    render();
+  }
+
+  function readRows(){
+    var out = [];
+    rowsEl.querySelectorAll('.subrow').forEach(function(r){
+      var name = r.querySelector('.svc').value.trim();
+      var amt = parseFloat(r.querySelector('.amt').value);
+      if (!isFinite(amt) || amt < 0) amt = 0;
+      var cycle = r.querySelector('.cycle').value;
+      var use = r.querySelector('.use').value;
+      if (!name && amt === 0) return;
+      var monthly = cycle === 'Y' ? amt / 12 : amt;
+      out.push({name: name || 'Unnamed', amt: amt, cycle: cycle, use: use, monthly: monthly, annual: monthly * 12});
+    });
+    return out;
+  }
+
+  function render(){
+    var rows = readRows();
+    var totalMonthly = 0, totalAnnual = 0, rareAnnual = 0, someAnnual = 0, rareCount = 0, someCount = 0;
+    rows.forEach(function(r){
+      totalMonthly += r.monthly; totalAnnual += r.annual;
+      if (r.use === 'rare'){ rareAnnual += r.annual; rareCount++; }
+      else if (r.use === 'some'){ someAnnual += r.annual; someCount++; }
+    });
+    var cutAnnual = rareAnnual + someAnnual * 0.5;
+
+    document.getElementById('kpiMonthly').textContent = usd(totalMonthly);
+    document.getElementById('kpiCount').textContent = rows.length + ' subscription' + (rows.length === 1 ? '' : 's') + ' · ' + usd(totalAnnual) + '/yr';
+    document.getElementById('kpiAnnual').textContent = usd(totalAnnual);
+    document.getElementById('kpiRare').textContent = usd(rareAnnual);
+    document.getElementById('kpiCut').textContent = usd(cutAnnual);
+
+    var sorted = rows.slice().sort(function(a,b){
+      var p = {rare:0, some:1, often:2};
+      if (p[a.use] !== p[b.use]) return p[a.use] - p[b.use];
+      return b.annual - a.annual;
+    });
+
+    breakdownEl.innerHTML = '';
+    if (sorted.length === 0){
+      var tr0 = document.createElement('tr');
+      var td0 = document.createElement('td'); td0.colSpan = 4; td0.className = 'empty'; td0.style.textAlign = 'left';
+      td0.textContent = 'Enter at least one subscription.';
+      tr0.appendChild(td0); breakdownEl.appendChild(tr0);
+    } else {
+      sorted.forEach(function(r){
+        var tr = document.createElement('tr');
+        var td1 = document.createElement('td'); td1.textContent = r.name;
+        var td2 = document.createElement('td'); td2.className = 'num'; td2.textContent = usd(r.monthly);
+        var td3 = document.createElement('td'); td3.className = 'num'; td3.textContent = usd(r.annual);
+        var td4 = document.createElement('td');
+        var b = document.createElement('span'); b.className = 'badge ' + VERDICT[r.use].cls; b.textContent = VERDICT[r.use].label;
+        td4.appendChild(b);
+        tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
+        breakdownEl.appendChild(tr);
+      });
+    }
+
+    var note = document.getElementById('resNote');
+    if (rows.length === 0){
+      note.innerHTML = 'Enter a subscription and the verdict basis will appear here.';
+    } else {
+      note.innerHTML = 'The annual leak is what goes out if you keep every subscription for 12 months. <b>First to cancel</b> is the annual total of ' + rareCount + ' rarely used subscription' + (rareCount === 1 ? '' : 's') + '. <b>Could be cut</b> is all “rarely used” plus half of the ' + someCount + ' “sometimes used” (assumed kept half). After the cuts, the remaining subscriptions cost ' + usd(totalAnnual - cutAnnual) + ' a year.';
+    }
+
+    // cancellation service select
+    var prev = cancelSvcEl.value;
+    cancelSvcEl.innerHTML = '';
+    if (rows.length === 0){
+      var o0 = document.createElement('option'); o0.value = 'the subscription'; o0.textContent = 'the subscription';
+      cancelSvcEl.appendChild(o0);
+    } else {
+      sorted.forEach(function(r){
+        var o = document.createElement('option'); o.value = r.name; o.textContent = r.name + ' (' + usd(r.monthly) + '/mo)';
+        cancelSvcEl.appendChild(o);
+      });
+    }
+    if (prev){
+      for (var i = 0; i < cancelSvcEl.options.length; i++){
+        if (cancelSvcEl.options[i].value === prev){ cancelSvcEl.value = prev; break; }
+      }
+    }
+    renderCancel();
+  }
+
+  function renderCancel(){
+    var name = cancelSvcEl.value || 'the subscription';
+    var date = cancelDateEl.value.trim();
+    var lines = [];
+    lines.push('[Email / chat message]');
+    lines.push('Hello,');
+    lines.push('I would like to cancel my \'' + name + '\' subscription effective immediately.');
+    lines.push('Please stop any future charges and confirm the cancellation in writing, including the effective date and any refund or remaining-period terms.');
+    if (date) lines.push('(Next billing date on file: ' + date + ')');
+    lines.push('Thank you.');
+    lines.push('');
+    lines.push('[Phone script]');
+    lines.push('"Please cancel my \'' + name + '\' subscription today. Please send me a cancellation confirmation by email or text, including a confirmation number."');
+    cancelOutEl.textContent = lines.join('\n');
+  }
+
+  document.getElementById('addRow').addEventListener('click', function(){
+    var row = makeRow({name:'', amt:'', cycle:'M', use:'often'});
+    rowsEl.appendChild(row);
+    row.querySelector('.svc').focus();
+    render();
+  });
+  document.getElementById('resetRows').addEventListener('click', loadDefaults);
+  cancelSvcEl.addEventListener('change', renderCancel);
+  cancelDateEl.addEventListener('input', renderCancel);
+
+  // copy buttons
+  document.querySelectorAll('.copybtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      var text = el ? el.textContent : '';
+      function done(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied ✓'; btn.classList.add('ok');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('ok'); }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text); done();
+      }
+    });
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  // checklist
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#checklist input[type=checkbox]'));
+  function updateCheck(){
+    var n = boxes.filter(function(b){ return b.checked; }).length;
+    document.getElementById('chkBar').style.width = (n / boxes.length * 100) + '%';
+    document.getElementById('chkText').textContent = n + ' / ' + boxes.length + ' steps' + (n === boxes.length ? ' — done' : '');
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', updateCheck); });
+  updateCheck();
+
+  loadDefaults();
+})();
+</script>
+</body>
+</html>
