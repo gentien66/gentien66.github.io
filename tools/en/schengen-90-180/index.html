@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schengen 90/180 Calculator &amp; 183-Day Tax Residency Counter — Free | Deolil Tools</title>
+<meta name="description" content="Free Schengen 90/180 calculator: enter your entry and exit dates to see days used in the last 180 days, days remaining, the maximum stay from any date and the latest allowed exit date. Includes a 183-day calendar-year tax residency counter, CSV and print export. No sign-up, no location access; data stays in your browser. Reference simulation only, not an official immigration or tax decision.">
+<link rel="canonical" href="https://gentien66.github.io/tools/en/schengen-90-180/">
+<link rel="alternate" hreflang="ko" href="https://gentien66.github.io/tools/schengen-90-180/">
+<link rel="alternate" hreflang="en" href="https://gentien66.github.io/tools/en/schengen-90-180/">
+<link rel="alternate" hreflang="x-default" href="https://gentien66.github.io/tools/en/schengen-90-180/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gentien66.github.io/tools/en/schengen-90-180/">
+<meta property="og:site_name" content="Deolil Tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Schengen 90/180 Calculator &amp; 183-Day Tax Residency Counter (Free)">
+<meta property="og:description" content="Days used in the last 180 days, days remaining, max stay from any date and the latest exit date — plus a 183-day calendar-year counter. Free, browser only.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311150f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c8f04b'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#11150f;--paper:#f7f4ec;--card:#fff;--lime:#c8f04b;--line:#dcd6c6;--muted:#6b6a5f;--neg:#c0392b;--ok:#2e7d32;--warn:#8a5a00;--soft:#efeade;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Malgun Gothic",sans-serif;line-height:1.62;font-size:16px;letter-spacing:-.005em}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+nav{background:rgba(247,244,236,.94);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo i{display:inline-block;width:7px;height:7px;background:var(--lime);border-radius:50%;margin-left:3px;vertical-align:super;font-style:normal}
+nav .links a{color:var(--ink);text-decoration:none;font-size:13.5px;margin-left:16px}
+nav .links a:hover{text-decoration:underline}
+header.hero{padding:44px 0 26px}
+.eyebrow{display:inline-block;background:var(--lime);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.14;letter-spacing:-.04em;margin:14px 0 12px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 62%)}
+.lede{font-size:17px;color:#3c4038;max-width:800px;margin:0 0 14px}
+.note{font-size:13.5px;color:var(--muted);margin:0}
+section{padding:30px 0}
+h2{font-size:clamp(21px,2.8vw,28px);letter-spacing:-.03em;margin:0 0 6px;font-weight:800}
+h4{font-size:14px;letter-spacing:-.01em;margin:16px 0 6px;font-weight:800}
+.section-sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px}
+.card h3{margin:0 0 4px;font-size:16px;letter-spacing:-.02em}
+.card h3 span{font-weight:600;color:var(--muted);font-size:13px}
+.card .hint{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+.grid2>*{min-width:0}
+.disclaimer{background:#fff8e6;border:1px solid #e6cf92;border-left:4px solid #b8860b;border-radius:10px;padding:12px 14px;font-size:13px;color:#4a3a12;margin:0 0 16px}
+.disclaimer b{color:#3a2c08}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tab{border:1px solid var(--line);background:var(--soft);color:#4a4e44;border-radius:999px;padding:9px 16px;font:700 13.5px/1.2 inherit;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.toolpanel{display:none}
+.toolpanel.on{display:block}
+.refbar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 16px}
+.refnote{font-size:12.5px;color:var(--muted);padding-bottom:8px}
+label.f{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.01em;min-width:0}
+label.f>span{display:block}
+label.f input,label.f select{margin-top:3px}
+input[type=text],input[type=number],input[type=date],select{width:100%;padding:9px 8px;border:1px solid #c9c3b2;border-radius:9px;background:#fcfbf6;font:13.5px/1.3 inherit;color:var(--ink);min-width:0}
+input[type=number]{font-family:var(--mono);text-align:right}
+input:focus,select:focus{outline:2px solid rgba(17,21,15,.16);border-color:var(--ink)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+button.btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 14px;border-radius:9px;font:700 13.5px/1.2 inherit;cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--ink);border-color:#bdb6a2}
+button.btn.lime{background:var(--lime);border-color:var(--ink);color:var(--ink)}
+button.btn:hover{opacity:.9}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 112px 34px;gap:6px;align-items:end;margin:0 0 8px}
+.row .f>span{position:static;width:auto;height:auto;clip:auto;display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.row .out{font:700 12.5px/1.25 var(--mono);padding:10px 2px;color:#3c4038;word-break:keep-all}
+.row .out.err{color:var(--neg)}
+.row .del{border:1px solid var(--line);background:var(--soft);border-radius:8px;height:36px;cursor:pointer;color:#5b5545;font-size:13px;line-height:1}
+.row .del:hover{background:#e6dfcd;color:var(--neg)}
+.rowerr{grid-column:1/-1;font-size:12px;color:var(--neg);margin-top:-4px}
+.rowerr:empty{display:none}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fcfbf6;min-width:0}
+.kpi .k{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.01em}
+.kpi .v{font:800 21px/1.25 var(--mono);margin-top:4px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.kpi .n{font-size:11.5px;color:var(--muted);margin-top:2px}
+.kpi.bad .v{color:var(--neg)}
+.kpi.good .v{color:var(--ok)}
+.kpi.warn .v{color:var(--warn)}
+.kpi.wide{grid-column:1/-1}
+.resnote{background:var(--soft);border-left:3px solid var(--ink);border-radius:0 8px 8px 0;padding:10px 12px;font-size:13px;color:#3c4038;margin:0}
+.resnote.ok{border-left-color:var(--ok);background:#e8f3ea}
+.resnote.bad{border-left-color:var(--neg);background:#fbe9e5;color:#6b1b12}
+.resnote.warn{border-left-color:#b8860b;background:#fff8e6;color:#5a4410}
+.alert{background:#fbe9e5;border:1px solid #efc4ba;border-radius:9px;padding:9px 11px;font-size:12.5px;color:#7a1f14;margin:8px 0 0}
+.maptitle{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--muted);margin:14px 0 0;letter-spacing:.01em}
+.map{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;margin:6px 0 4px}
+.map i{display:block;height:10px;border-radius:2px;background:#e6f3bd;border:1px solid #d4e4a5}
+.map i.u{background:var(--ink);border-color:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:2px 0 4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:#e6f3bd;border:1px solid #d4e4a5;vertical-align:-1px;margin-right:4px}
+.legend i.u{background:var(--ink);border-color:var(--ink)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:4px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:280px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th:first-child,td:first-child{text-align:left;font-weight:600;word-break:keep-all}
+thead th{background:var(--soft);font-size:11px;color:var(--muted);letter-spacing:.01em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);white-space:nowrap}
+td.empty{text-align:left;color:var(--muted);font-weight:400}
+.drops{list-style:none;padding:0;margin:4px 0 0;font-size:12.5px;color:#3c4038}
+.drops li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.drops li:last-child{border-bottom:0}
+.planin{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.planin label.f{flex:1 1 170px;max-width:320px}
+.cta{background:#0f2b24;color:#eaf3f0;border-radius:14px;padding:20px 22px;margin:14px 0 0}
+.cta h2{color:#fff;font-size:20px;line-height:1.35;letter-spacing:-.02em;margin:0 0 8px}
+.cta p{color:#c8dcd5;font-size:13.5px;margin:0 0 12px;max-width:78ch}
+.cta .btns{display:flex;gap:8px;flex-wrap:wrap}
+.cta a{display:inline-block;background:#fff;color:#0d3a30;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 14px;border-radius:8px;line-height:1.25}
+.cta a.alt{background:var(--lime);color:#11150f}
+.cta a.line{background:transparent;color:#eaf3f0;border:1px solid #6f9b8e}
+.cta .fine{color:#9fc0b6;font-size:12px;margin:10px 0 0}
+details{border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:0 0 8px;background:#fff}
+summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details p{margin:8px 0 0;font-size:13.5px;color:#3f433a}
+details a,p a{color:var(--ink)}
+footer{padding:28px 0 56px;color:var(--muted);font-size:12.5px}
+footer a{color:var(--ink)}
+footer p{margin:4px 0}
+.small{font-size:12.5px;color:var(--muted)}
+ul.checks{list-style:none;padding:0;margin:14px 0 0}
+ul.checks li{padding-left:26px;position:relative;margin:9px 0;font-size:14.5px}
+ul.checks li:before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:5px;background:var(--lime)}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}.wrap{padding:0 16px}h1{font-size:28px}}
+@media (max-width:640px){
+ .row{grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fcfbf6;gap:8px}
+ .row .out{grid-column:1/2;padding:2px 0}
+ .row .del{grid-column:2/3;width:100%;height:32px}
+ .rowerr{grid-column:1/-1}
+ .kpis{grid-template-columns:1fr 1fr}
+ .kpi .v{font-size:18px}
+ nav .links a{margin-left:0;margin-right:12px;font-size:12.5px}
+ .refnote{padding-bottom:0}
+ .map i{height:9px}
+}
+@media (max-width:380px){.kpis{grid-template-columns:1fr}}
+@media print{
+ nav,.tabs,.no-print,button,.cta,footer{display:none!important}
+ body{background:#fff;font-size:12px}
+ .wrap{max-width:none;padding:0}
+ .card{break-inside:avoid;border-color:#999}
+ section{padding:12px 0}
+ .toolpanel{display:block!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Schengen 90/180 Calculator & 183-Day Tax Residency Counter",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any (single HTML file, browser only)",
+  "inLanguage": "en",
+  "url": "https://gentien66.github.io/tools/en/schengen-90-180/",
+  "description": "Free Schengen 90/180 calculator with a rolling 180-day window: days used, days remaining, maximum stay from any date, latest exit date and a 183-day calendar-year tax residency counter. Reference simulation only; not an official decision.",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Deolil (덜일)"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do the entry day and the exit day both count?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Under the EU Schengen Borders Code the date of entry is the first day of stay and the date of exit is the last day of stay. A trip from 1 to 3 January counts as 3 days."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the 180-day window counted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For every day of a stay, count back 180 calendar days including that day (the window ending on that day) and add up the days spent in the Schengen area. The total must be 90 or less on every day of your stay. The tool merges overlapping and back-to-back stays so a day is never counted twice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which countries count, and which do not?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 29 Schengen countries: 25 EU members (all except Ireland and Cyprus) plus Iceland, Liechtenstein, Norway and Switzerland. The UK, Ireland and Cyprus do not count. Days under a residence permit or a long-stay (D) visa do not count either."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 183-day tax residency counter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter the days you were present in one country. The tool adds up the days inside one calendar year (arrival and departure day both count) and shows how far you are from 183. Many countries use 183 days as one factor for tax residency, but each country’s rules differ (12-month windows, half-day counting, tie-breakers, the US Substantial Presence Test). It is a plain day count for reference, not tax advice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this the official EU calculator or a legal / tax decision?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is an independent tool that follows the published 90/180 rule as described by the European Commission. Results are a reference simulation with no legal or tax effect. Border authorities decide on your stay and tax authorities on residency, based on your documents and their own rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Inputs and stays are stored only in your browser’s localStorage so they survive a reload; there is no account, cookie, analytics script, external request or location permission. The page works offline. Use “Clear all” to erase a ledger."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Free money tools (EN)",
+      "item": "https://gentien66.github.io/tools/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Schengen 90/180 Calculator & 183-Day Tax Residency Counter",
+      "item": "https://gentien66.github.io/tools/en/schengen-90-180/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="/tools/en/">Deolil<i></i></a>
+  <div class="links">
+    <a href="/tools/en/">All free tools</a>
+    <a href="/tools/schengen-90-180/">한국어</a>
+    <a href="/deolil/en/">Deolil</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Free web tool · No sign-up · No install · No location access</span>
+  <h1>Schengen 90/180 calculator: <em>how many days do you have left?</em></h1>
+  <p class="lede">Add your entry and exit dates and the tool counts your days in the Schengen area the way the EU 90/180 rule works — <b>the day you enter is day 1 and the day you leave is the last day</b>. See days used in the last 180 days, days remaining, the maximum stay from a chosen date, the latest allowed exit date, and a <b>183-day calendar-year tax residency counter</b> for any country.</p>
+  <p class="note">Everything is calculated and stored in your browser only (localStorage): no account, cookies, analytics or location permission. Independent tool, not affiliated with the EU or any government. Reference simulation only, not an official immigration or tax decision.</p>
+</div></header>
+
+<main class="wrap">
+
+<div class="disclaimer" role="note"><b>Reference simulation only — not an official decision.</b> These results are a plain arithmetic simulation of published rules (the EU rolling 90-days-in-180 rule; a simple calendar-year 183-day sum). They have no legal or tax effect and are not legal, immigration, tax or accounting advice. Border officers and tax authorities decide based on your documents and their own rules. Always confirm with the official immigration authority or the EU short-stay calculator, and for tax with a qualified tax adviser.</div>
+
+<div class="tabs" role="tablist" aria-label="Calculators">
+  <button class="tab" id="tabSch" role="tab" aria-selected="true" aria-controls="panelSch" type="button">Schengen 90/180</button>
+  <button class="tab" id="tabTax" role="tab" aria-selected="false" aria-controls="panelTax" type="button">183-day tax residency</button>
+</div>
+
+<section id="panelSch" class="toolpanel on" role="tabpanel" aria-labelledby="tabSch" style="padding-top:0">
+
+  <div class="refbar no-print">
+    <label class="f" for="refDate">Check date (today, or a future date to simulate)
+      <input type="date" id="refDate">
+    </label>
+    <button class="btn ghost" type="button" id="refToday">Use today</button>
+    <span class="refnote">Blank exit date = still there, counted through the check date.</span>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Your stays in the Schengen area</h3>
+      <p class="hint">Enter each trip’s entry and exit date. Leave the exit date blank if you are still there (counted through the check date). Overlapping or back-to-back trips are merged and counted once.</p>
+      <div id="schRows"></div>
+      <div class="actions no-print">
+        <button class="btn lime" type="button" id="schAdd">+ Add stay</button>
+        <button class="btn ghost" type="button" id="schExample">Load example</button>
+        <button class="btn ghost" type="button" id="schClear">Clear all</button>
+      </div>
+      <div class="actions no-print" style="margin-top:10px">
+        <button class="btn ghost" type="button" id="exportCsv">Export CSV</button>
+        <button class="btn ghost" type="button" id="printBtn">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Result <span id="refEcho"></span></h3>
+      <p class="hint">Entry day = day 1, exit day = last day. For every day of a stay, the 180 days ending on that day (that day included) must add up to 90 days or less.</p>
+      <div class="kpis">
+        <div class="kpi" id="kpiUsedBox"><div class="k">Days used in the last 180</div><div class="v" id="kpiUsed">—</div><div class="n" id="kpiUsedSub"></div></div>
+        <div class="kpi" id="kpiRemBox"><div class="k">Days remaining</div><div class="v" id="kpiRem">—</div><div class="n">90 − used</div></div>
+        <div class="kpi"><div class="k">Max continuous stay from the check date</div><div class="v" id="kpiMax">—</div><div class="n" id="kpiMaxSub"></div></div>
+        <div class="kpi"><div class="k">Last allowed day (possible stay until)</div><div class="v" id="kpiLast">—</div><div class="n">if you stay on from the check date</div></div>
+      </div>
+      <p class="resnote" id="checkNote"></p>
+      <p class="alert" id="overstayBox" style="display:none"></p>
+      <div class="maptitle"><span>Last 180 days</span><span id="mapEnds"></span></div>
+      <div class="map" id="map" aria-hidden="true"></div>
+      <div class="legend"><span><i></i> not counted</span><span><i class="u"></i> counted (in Schengen)</span></div>
+
+      <h4>Counted stays (merged)</h4>
+      <div class="tblwrap">
+        <table aria-label="Counted stays (merged)">
+          <thead><tr><th>Entry</th><th>Exit</th><th>Days</th><th>In window</th></tr></thead>
+          <tbody id="mergedBody"></tbody>
+        </table>
+      </div>
+
+      <h4>Days falling out of the window (if you don’t travel)</h4>
+      <ul class="drops" id="dropList"></ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Plan a stay (future simulation)</h3>
+    <p class="hint">Pick the date you would enter and the number of days you want to stay. Blank entry date = the check date above.</p>
+    <div class="planin">
+      <label class="f" for="planEntry">Entry date<input type="date" id="planEntry"></label>
+      <label class="f" for="planDays">Days you want to stay<input type="number" id="planDays" min="1" max="365" inputmode="numeric" value="30"></label>
+    </div>
+    <div class="kpis" style="margin-top:12px">
+      <div class="kpi"><div class="k">Max continuous stay from <span id="planEntryEcho">—</span></div><div class="v" id="planMax">—</div><div class="n">entry day counts as day 1</div></div>
+      <div class="kpi"><div class="k">Last allowed day if you stay the maximum</div><div class="v" id="planLast">—</div><div class="n">exit on or before this date</div></div>
+    </div>
+    <p class="resnote" id="planVerdict"></p>
+    <p class="resnote" id="planEarliest" style="margin-top:8px"></p>
+  </div>
+</section>
+
+<section id="panelTax" class="toolpanel" role="tabpanel" aria-labelledby="tabTax" style="padding-top:0">
+  <div class="grid2">
+    <div class="card">
+      <h3>183-day tax residency counter (calendar year)</h3>
+      <p class="hint">Enter days you were present in one country. Both the arrival day and the departure day count as days present. Leave the exit date blank if you are still there (counted through today). Overlaps are merged.</p>
+      <div class="planin">
+        <label class="f" for="taxCountry">Country / region (label only)<input type="text" id="taxCountry" placeholder="e.g. Portugal" autocomplete="off"></label>
+        <label class="f" for="taxYear">Calendar year<select id="taxYear"></select></label>
+      </div>
+      <div id="taxRows" style="margin-top:12px"></div>
+      <div class="actions no-print">
+        <button class="btn lime" type="button" id="taxAdd">+ Add stay</button>
+        <button class="btn ghost" type="button" id="taxExample">Load example</button>
+        <button class="btn ghost" type="button" id="taxClear">Clear all</button>
+      </div>
+      <div class="actions no-print" style="margin-top:10px">
+        <button class="btn ghost" type="button" id="exportCsv2">Export CSV</button>
+        <button class="btn ghost" type="button" id="printBtn2">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Result <span id="taxEcho"></span></h3>
+      <p class="hint">Plain calendar-day count of presence in the selected year. It does not apply any country’s specific tax-residency tests.</p>
+      <div class="kpis">
+        <div class="kpi" id="taxDaysBox"><div class="k">Days present in <span id="taxYearEcho">—</span></div><div class="v" id="taxDays">—</div><div class="n">target threshold: 183</div></div>
+        <div class="kpi" id="taxShortBox"><div class="k">Days short of 183</div><div class="v" id="taxShort">—</div><div class="n">0 = at or above 183</div></div>
+      </div>
+      <p class="resnote" id="taxStatus"></p>
+      <h4>Year · Days present</h4>
+      <div class="tblwrap">
+        <table aria-label="Days present">
+          <thead><tr><th>Year</th><th>Days present</th><th>vs 183</th></tr></thead>
+          <tbody id="taxYearBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>What the 183-day count means — and what it doesn’t</h3>
+    <p class="small" style="font-size:13.5px;color:#3f433a">Many countries use “183 days or more” as one test for tax residency, but the details differ: some count a calendar year, some any 12-month period, some weigh arrival and departure days as half days, and most have tie-breakers (home, centre of vital interests) and exemptions. The US uses a weighted 3-year Substantial Presence Test. This counter is a plain calendar-year day count for reference only — it is not a tax determination or tax advice; confirm your position with a tax adviser and the national tax authority.</p>
+  </div>
+</section>
+
+<section>
+  <h2>How this calculator follows the rule</h2>
+  <ul class="checks">
+    <li><b>Entry date = first day of stay, exit date = last day of stay.</b> A one-day trip counts as 1 day.</li>
+    <li><b>Rolling 180-day window.</b> For every day of stay, count back 180 calendar days including that day (the window ending on that day): the total must be 90 days or less. This is the moving reference period described in Regulation (EU) 2016/399 (Schengen Borders Code) and on the European Commission’s short-stay calculator page.</li>
+    <li><b>Overlaps are merged.</b> Overlapping and back-to-back stays are counted once, and the planner checks every day of a proposed stay, not only the last one.</li>
+    <li><b>90 days out resets the window.</b> An absence of 90 consecutive days outside the Schengen area frees a new stay of up to 90 days.</li>
+    <li><b>29 Schengen countries:</b> 25 EU members (all except Ireland and Cyprus) plus Iceland, Liechtenstein, Norway and Switzerland. The UK, Ireland and Cyprus do not count. Time under a residence permit or a long-stay (D) visa does not count.</li>
+    <li><b>EES:</b> the EU Entry/Exit System has been in full operation since 10 April 2026 and records entry and exit automatically. Stays before it started may not appear in EES records, and travellers have reported EES stay-checkers flagging windows wrongly — keep your own ledger and compare with the official calculator.</li>
+  </ul>
+  <p class="small" style="margin-top:12px">Sources: <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en" target="_blank" rel="noopener">European Commission — Short-stay calculator</a> · <a href="https://travel-europe.europa.eu/ees/check-how-long-you-can-stay" target="_blank" rel="noopener">EU EES — Check how long you can stay</a> · see also the <a href="https://ec.europa.eu/assets/home/visa-calculator/docs/short_stay_schengen_calculator_user_manual_en.pdf" target="_blank" rel="noopener">European Commission user manual (PDF)</a>. Rules reviewed 2026-12-19.</p>
+</section>
+
+<section>
+  <h2>FAQ</h2>
+  <details><summary>Do the entry day and the exit day both count?</summary><p>Yes. Under the EU Schengen Borders Code the date of entry is the first day of stay and the date of exit is the last day of stay. A trip from 1 to 3 January counts as 3 days.</p></details>
+  <details><summary>How is the 180-day window counted?</summary><p>For every day of a stay, count back 180 calendar days including that day (the window ending on that day) and add up the days spent in the Schengen area. The total must be 90 or less on every day of your stay. The tool merges overlapping and back-to-back stays so a day is never counted twice.</p></details>
+  <details><summary>I left after 90 days. When can I re-enter?</summary><p>An absence of 90 consecutive days outside the Schengen area frees a new stay of up to 90 days. In the planner, enter the date you want to enter and the length of stay: “Earliest safe entry” scans forward day by day and finds the first date on which a stay of that length would be valid.</p></details>
+  <details><summary>Which countries count, and which do not?</summary><p>The 29 Schengen countries: 25 EU members (all except Ireland and Cyprus) plus Iceland, Liechtenstein, Norway and Switzerland. The UK, Ireland and Cyprus do not count. Days under a residence permit or a long-stay (D) visa do not count either.</p></details>
+  <details><summary>What about the EU Entry/Exit System (EES)?</summary><p>The EES has been in full operation since 10 April 2026 and records entry and exit automatically. Stays before it started may not appear in EES records, and travellers have reported EES stay-checkers flagging windows wrongly. Keep your own ledger here and compare it against the official EU calculator.</p></details>
+  <details><summary>What is the 183-day tax residency counter?</summary><p>Enter the days you were present in one country. The tool adds up the days inside one calendar year (arrival and departure day both count) and shows how far you are from 183. Many countries use 183 days as one factor for tax residency, but each country’s rules differ (12-month windows, half-day counting, tie-breakers, the US Substantial Presence Test). It is a plain day count for reference, not tax advice.</p></details>
+  <details><summary>Is this the official EU calculator or a legal / tax decision?</summary><p>No. It is an independent tool that follows the published 90/180 rule as described by the European Commission. Results are a reference simulation with no legal or tax effect. Border authorities decide on your stay and tax authorities on residency, based on your documents and their own rules.</p></details>
+  <details><summary>Is my data sent anywhere?</summary><p>No. Inputs and stays are stored only in your browser’s localStorage so they survive a reload; there is no account, cookie, analytics script, external request or location permission. The page works offline. Use “Clear all” to erase a ledger.</p></details>
+  <details><summary>Is there an Android app?</summary><p>An offline Android app (same rules, reminders, PDF/CSV export, no account, no GPS) is in planning. Tap the “Notify me” button below to open an email with the subject filled in — we count those emails to decide whether to build it.</p></details>
+</section>
+
+<div class="cta">
+  <h2>📱 Android offline app — get a launch email</h2>
+  <p>The Android app (same 90/180 and 183-day rules, offline, no account, no GPS, reminders and PDF/CSV export) is being planned. Leave your email with one tap and you’ll hear when it is released.</p>
+  <div class="btns">
+    <a class="alt" id="notifyBtn" href="mailto:gentien66@gmail.com?subject=Notify%20me%3A%20Schengen%2090/180%20Android%20app&amp;body=Please%20email%20me%20when%20the%20offline%20Android%20app%20is%20out.%0A%0A%28Optional%29%20Country%3A%20">Notify me — Android app</a>
+    <a href="/tools/en/">All free tools (EN)</a>
+    <a class="line" href="/tools/">무료 도구 (한국어)</a>
+    <a class="line" href="/deolil/en/">Deolil — settlement audit (EN)</a>
+  </div>
+  <p class="fine">The button opens your email app with the subject filled in — nothing is sent automatically and the page collects no data. We use the number of emails to decide whether to build the app. Independent tool, not affiliated with the EU. <span id="notifyNote" style="color:#c8f04b"></span></p>
+</div>
+
+</main>
+
+<footer><div class="wrap">
+  <p>Deolil · JJANG COMPANY · Built by Keunseo Jang · Contact <a href="mailto:gentien66@gmail.com">gentien66@gmail.com</a></p>
+  <p>This page was written with AI assistance. Reference simulation only — not legal, immigration or tax advice; border and tax authorities make the final decision.</p>
+  <p><a href="/tools/en/">All free tools (EN)</a> · <a href="/tools/">무료 도구 (한국어)</a> · <a href="/deolil/en/">Deolil service (EN)</a> · <a href="/tools/schengen-90-180/">셀겐 90/180 (한국어)</a></p>
+</div></footer>
+
+<script>
+
+/* ==== SCHENGEN_CORE_START ==== */
+var SCH = (function(){
+  var DAY = 86400000;
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function dayNum(s){
+    if (typeof s !== 'string') return NaN;
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s.trim());
+    if (!m) return NaN;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (y < 1900 || y > 2200 || mo < 1 || mo > 12 || d < 1 || d > 31) return NaN;
+    var t = Date.UTC(y, mo - 1, d);
+    var dt = new Date(t);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return NaN;
+    return Math.round(t / DAY);
+  }
+  function dayStr(n){
+    var dt = new Date(n * DAY);
+    return dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate());
+  }
+  function todayNum(){
+    var d = new Date();
+    return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY);
+  }
+  function yearOf(n){ return new Date(n * DAY).getUTCFullYear(); }
+
+  function mergeIntervals(list){
+    if (!list.length) return [];
+    var a = list.map(function(x){ return [x[0], x[1]]; }).sort(function(x, y){ return x[0] - y[0] || x[1] - y[1]; });
+    var out = [a[0]];
+    for (var i = 1; i < a.length; i++){
+      var cur = out[out.length - 1];
+      if (a[i][0] <= cur[1] + 1){ if (a[i][1] > cur[1]) cur[1] = a[i][1]; }
+      else out.push(a[i]);
+    }
+    return out;
+  }
+  function countInWindow(intervals, a, b){
+    var t = 0;
+    for (var i = 0; i < intervals.length; i++){
+      var lo = Math.max(intervals[i][0], a), hi = Math.min(intervals[i][1], b);
+      if (hi >= lo) t += hi - lo + 1;
+    }
+    return t;
+  }
+  function totalDays(intervals){ return countInWindow(intervals, -Infinity, Infinity); }
+  function usedOn(intervals, d){ return countInWindow(intervals, d - 179, d); }
+
+  // rows: [{start:'YYYY-MM-DD', end:'YYYY-MM-DD' or ''}]; asOf: dayNum for open-ended (blank exit) rows
+  function build(rows, asOf){
+    var res = { intervals: [], rows: [], errors: 0, rawDays: 0, mergedDays: 0, mergedDuplicateDays: 0, openCount: 0, validRows: 0 };
+    var list = [];
+    for (var i = 0; i < rows.length; i++){
+      var r = rows[i] || {};
+      var sTxt = String(r.start == null ? '' : r.start).trim();
+      var eTxt = String(r.end == null ? '' : r.end).trim();
+      var out = { i: i, start: null, end: null, days: 0, err: '', ongoing: false, blank: false };
+      if (!sTxt && !eTxt){ out.blank = true; res.rows.push(out); continue; }
+      if (!sTxt){ out.err = 'start_missing'; res.rows.push(out); continue; }
+      var s = dayNum(sTxt);
+      if (isNaN(s)){ out.err = 'start_invalid'; res.rows.push(out); continue; }
+      out.start = s;
+      var e;
+      if (!eTxt){
+        if (s > asOf){ out.err = 'open_after_asof'; res.rows.push(out); continue; }
+        e = asOf; out.ongoing = true; res.openCount++;
+      } else {
+        e = dayNum(eTxt);
+        if (isNaN(e)){ out.err = 'end_invalid'; res.rows.push(out); continue; }
+        if (e < s){ out.err = 'end_before_start'; res.rows.push(out); continue; }
+      }
+      out.end = e;
+      out.days = e - s + 1;
+      res.rawDays += out.days;
+      res.validRows++;
+      list.push([s, e]);
+      res.rows.push(out);
+    }
+    res.intervals = mergeIntervals(list);
+    res.mergedDays = totalDays(res.intervals);
+    res.mergedDuplicateDays = res.rawDays - res.mergedDays;
+    res.errors = 0;
+    for (var j = 0; j < res.rows.length; j++){ if (res.rows[j].err) res.errors++; }
+    return res;
+  }
+
+  function usedInWindow(intervals, refDay){ return countInWindow(intervals, refDay - 179, refDay); }
+
+  function maxStayFrom(intervals, entryDay, cap){
+    cap = cap || 730;
+    var best = 0;
+    for (var k = 1; k <= cap; k++){
+      var d = entryDay + k - 1;
+      var merged = mergeIntervals(intervals.concat([[entryDay, d]]));
+      if (countInWindow(merged, d - 179, d) > 90) break;
+      best = k;
+    }
+    return best;
+  }
+  function stayUsage(intervals, entryDay, nDays){
+    var d = entryDay + nDays - 1;
+    var merged = mergeIntervals(intervals.concat([[entryDay, d]]));
+    return { usedOnLastDay: countInWindow(merged, d - 179, d), exitDay: d };
+  }
+  function earliestSafeEntry(intervals, fromDay, nDays, horizon){
+    horizon = horizon || 540;
+    for (var d = fromDay; d <= fromDay + horizon; d++){
+      if (maxStayFrom(intervals, d, nDays) >= nDays) return d;
+    }
+    return null;
+  }
+  function findOverstay(intervals, asOf){
+    var first = null, last = null, days = 0, maxExcess = 0, maxDay = null;
+    for (var i = 0; i < intervals.length; i++){
+      var s = Math.max(intervals[i][0], asOf - 1500), e = Math.min(intervals[i][1], asOf);
+      if (e < s) continue;
+      for (var d = s; d <= e; d++){
+        var u = usedOn(intervals, d);
+        if (u > 90){
+          if (first === null) first = d;
+          last = d; days++;
+          if (u - 90 > maxExcess){ maxExcess = u - 90; maxDay = d; }
+        }
+      }
+    }
+    return { has: days > 0, from: first, to: last, days: days, maxExcess: maxExcess, maxDay: maxDay };
+  }
+  function dropsAhead(intervals, asOf, horizon, limit){
+    horizon = horizon || 180; limit = limit || 12;
+    var out = [], prev = usedOn(intervals, asOf);
+    for (var d = asOf + 1; d <= asOf + horizon; d++){
+      var u = usedOn(intervals, d);
+      if (u < prev){
+        out.push({ day: d, from: prev, to: u, remaining: 90 - u });
+        if (out.length >= limit) break;
+      }
+      prev = u;
+    }
+    return out;
+  }
+  function daysInYear(intervals, year){
+    var a = Math.round(Date.UTC(year, 0, 1) / DAY), b = Math.round(Date.UTC(year, 11, 31) / DAY);
+    return countInWindow(intervals, a, b);
+  }
+
+  return { DAY: DAY, dayNum: dayNum, dayStr: dayStr, todayNum: todayNum, yearOf: yearOf,
+    mergeIntervals: mergeIntervals, countInWindow: countInWindow, usedOn: usedOn, totalDays: totalDays,
+    build: build, usedInWindow: usedInWindow, maxStayFrom: maxStayFrom, stayUsage: stayUsage,
+    earliestSafeEntry: earliestSafeEntry, findOverstay: findOverstay, dropsAhead: dropsAhead,
+    daysInYear: daysInYear };
+})();
+/* ==== SCHENGEN_CORE_END ==== */
+
+</script>
+<script>
+
+(function(){
+  var T = {"lang": "en", "entryLabel": "Entry date", "exitLabel": "Exit date (blank = still here)", "entryAria": "Entry date, stay", "exitAria": "Exit date, stay", "removeAria": "Remove stay", "ongoingSuffix": " · ongoing", "ongoingWord": "ongoing", "mapUsed": "in Schengen", "errMsg": {"start_missing": "Enter an entry date", "start_invalid": "Invalid entry date", "end_invalid": "Invalid exit date", "end_before_start": "Exit date is before the entry date — this row is not counted", "open_after_asof": "A stay with no exit date must have started on or before the check date"}, "errSummary": "{n} row(s) need fixing and are not counted.", "overlapNote": "{n} overlapping day(s) were merged and counted once.", "statusOk": "Within the 90-day limit: {n} available in the current window.", "statusZero": "At the 90-day limit: 0 days left in the current window.", "statusOver": "Over the 90-day limit by {n} in the current window.", "statusFuture": "Simulating the 180-day window ending on {date} (future date).", "statusPast": "Checking the 180-day window ending on {date} (past date).", "overstayNote": "Possible overstay: {from} → {to} ({days} in total, at most {max} over the limit on {maxday}).", "noStays": "No stays recorded yet.", "noDrops": "No counted days fall out of the window in the next 180 days.", "dropItem": "On {date}: {from} → {to} used — {rem} available", "plannerBadDate": "Enter a valid entry date.", "planCannot": "You cannot enter on this date — the 90-day limit is already used up in the 180-day window ending that day.", "planOk": "{n} fits. Exit on or before {exit} — {rem} left in the window on that day (used {used}/90).", "planTooLong": "Too long by {over}. The longest continuous stay from this date is {max}; the last allowed day is {last}.", "earliestOk": "This entry date already works for a {n} stay.", "earliestDate": "Earliest safe entry for a {n} stay: {date} (wait {wait} first).", "earliestNone": "No safe entry date for a {n} stay was found within 540 days.", "taxEmpty": "Add at least one stay period to count days.", "taxMeet": "{d} — at or above the common calendar-year 183-day threshold. Many countries use this as one factor for tax residency; it is not a tax-residency determination.", "taxShort": "{d} — {n} short of 183.", "noTaxYears": "No stays recorded yet.", "notifyClicked": "Email app opened — send the message to join the launch list.", "asOf": "as of {d}", "windowRange": "Window {a} → {b} (inclusive)", "kpiMaxSub": "entry day counts as day 1"};
+  var LS_KEY = 'deolil.schengen90180.v1';
+  var state = null;
+  var schRowsEl, taxRowsEl;
+
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function isEn(){ return T.lang !== 'ko'; }
+  function fmtDays(n){ return isEn() ? (n + (n === 1 ? ' day' : ' days')) : (n + '\uC77C'); }
+  function rpl(s, m){ return String(s).replace(/\{(\w+)\}/g, function(x, k){ return (m && m[k] != null) ? m[k] : x; }); }
+  function rangesOf(rows){ var out = []; for (var i = 0; i < rows.length; i++) out.push({ start: rows[i].s, end: rows[i].e }); return out; }
+
+  function defaultState(){
+    var t = SCH.todayNum();
+    return {
+      v: 1, tab: 'sch', ref: '',
+      sch: [
+        { s: SCH.dayStr(t - 120), e: SCH.dayStr(t - 100) },
+        { s: SCH.dayStr(t - 40), e: SCH.dayStr(t - 20) },
+        { s: SCH.dayStr(t - 10), e: '' }
+      ],
+      tax: { country: '', year: SCH.yearOf(t), rows: [] }
+    };
+  }
+  function loadState(){
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (raw){
+        var o = JSON.parse(raw);
+        if (o && o.v === 1 && Array.isArray(o.sch) && o.tax && Array.isArray(o.tax.rows)){
+          if (!o.tax.year) o.tax.year = SCH.yearOf(SCH.todayNum());
+          if (o.tab !== 'tax') o.tab = 'sch';
+          return o;
+        }
+      }
+    } catch(e){}
+    return defaultState();
+  }
+  function save(){ try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){} }
+  function getRef(){
+    var r = state.ref ? SCH.dayNum(state.ref) : NaN;
+    return isNaN(r) ? SCH.todayNum() : r;
+  }
+
+  function setTab(tab){
+    state.tab = tab; save();
+    var isSch = tab !== 'tax';
+    $('tabSch').setAttribute('aria-selected', isSch ? 'true' : 'false');
+    $('tabTax').setAttribute('aria-selected', isSch ? 'false' : 'true');
+    $('panelSch').className = 'toolpanel' + (isSch ? ' on' : '');
+    $('panelTax').className = 'toolpanel' + (isSch ? '' : ' on');
+  }
+
+  function renderRows(kind){
+    var rows = kind === 'sch' ? state.sch : state.tax.rows;
+    var host = kind === 'sch' ? schRowsEl : taxRowsEl;
+    host.innerHTML = '';
+    rows.forEach(function(row, i){
+      var r = el('div','row');
+      var l1 = el('label','f'); l1.appendChild(el('span', null, T.entryLabel));
+      var i1 = document.createElement('input'); i1.type = 'date'; i1.value = row.s || ''; i1.setAttribute('aria-label', T.entryAria + ' ' + (i + 1)); l1.appendChild(i1);
+      var l2 = el('label','f'); l2.appendChild(el('span', null, T.exitLabel));
+      var i2 = document.createElement('input'); i2.type = 'date'; i2.value = row.e || ''; i2.setAttribute('aria-label', T.exitAria + ' ' + (i + 1)); l2.appendChild(i2);
+      var out = el('span','out',''); out.setAttribute('aria-hidden','true');
+      var del = el('button','del','\u2715'); del.type = 'button'; del.setAttribute('aria-label', T.removeAria + ' ' + (i + 1));
+      var err = el('div','rowerr');
+      r.appendChild(l1); r.appendChild(l2); r.appendChild(out); r.appendChild(del); r.appendChild(err);
+      host.appendChild(r);
+      i1.addEventListener('input', function(){ row.s = i1.value; save(); recalcAll(); });
+      i2.addEventListener('input', function(){ row.e = i2.value; save(); recalcAll(); });
+      del.addEventListener('click', function(){ rows.splice(i, 1); save(); renderRows(kind); recalcAll(); });
+    });
+  }
+
+  function paintRows(kind, built){
+    var host = kind === 'sch' ? schRowsEl : taxRowsEl;
+    var els = host.querySelectorAll('.row');
+    for (var i = 0; i < built.rows.length; i++){
+      var br = built.rows[i], re = els[i]; if (!re) continue;
+      var out = re.querySelector('.out'), err = re.querySelector('.rowerr');
+      err.textContent = '';
+      out.className = 'out';
+      if (br.err){ err.textContent = T.errMsg[br.err] || br.err; out.textContent = '\u2014'; out.className = 'out err'; }
+      else if (br.blank){ out.textContent = ''; }
+      else { out.textContent = fmtDays(br.days) + (br.ongoing ? T.ongoingSuffix : ''); }
+    }
+  }
+
+  function recalcSch(){
+    var today = SCH.todayNum();
+    var ref = getRef();
+    var asOf = Math.max(ref, today);
+    var built = SCH.build(rangesOf(state.sch), asOf);
+    paintRows('sch', built);
+
+    var used = SCH.usedInWindow(built.intervals, ref);
+    var rem = 90 - used;
+    $('refDate').value = SCH.dayStr(ref);
+    $('refEcho').textContent = rpl(T.asOf, { d: SCH.dayStr(ref) });
+    $('kpiUsed').textContent = used + ' / 90';
+    $('kpiUsedSub').textContent = rpl(T.windowRange, { a: SCH.dayStr(ref - 179), b: SCH.dayStr(ref) });
+    $('kpiRem').textContent = String(rem);
+    $('kpiRemBox').className = 'kpi ' + (rem < 0 ? 'bad' : (rem === 0 ? 'warn' : 'good'));
+    var maxRef = SCH.maxStayFrom(built.intervals, ref, 400);
+    $('kpiMax').textContent = fmtDays(maxRef);
+    $('kpiMaxSub').textContent = T.kpiMaxSub;
+    $('kpiLast').textContent = maxRef > 0 ? SCH.dayStr(ref + maxRef - 1) : '\u2014';
+
+    var bits = [];
+    if (state.ref && ref !== today) bits.push(rpl(ref > today ? T.statusFuture : T.statusPast, { date: SCH.dayStr(ref) }));
+    if (rem < 0) bits.push(rpl(T.statusOver, { n: fmtDays(-rem) }));
+    else if (rem === 0) bits.push(T.statusZero);
+    else bits.push(rpl(T.statusOk, { n: fmtDays(rem) }));
+    if (built.mergedDuplicateDays > 0) bits.push(rpl(T.overlapNote, { n: built.mergedDuplicateDays }));
+    if (built.errors > 0) bits.push(rpl(T.errSummary, { n: built.errors }));
+    var noteEl = $('checkNote');
+    noteEl.textContent = bits.join(' ');
+    noteEl.className = 'resnote ' + (rem < 0 ? 'bad' : (rem === 0 ? 'warn' : 'ok'));
+
+    var ov = SCH.findOverstay(built.intervals, ref);
+    var ovBox = $('overstayBox');
+    if (ov.has){
+      ovBox.style.display = 'block';
+      ovBox.textContent = rpl(T.overstayNote, { from: SCH.dayStr(ov.from), to: SCH.dayStr(ov.to), days: fmtDays(ov.days), max: fmtDays(ov.maxExcess), maxday: SCH.dayStr(ov.maxDay) });
+    } else {
+      ovBox.style.display = 'none';
+    }
+
+    var map = $('map'); map.innerHTML = '';
+    for (var d = ref - 179; d <= ref; d++){
+      var c = document.createElement('i');
+      if (SCH.countInWindow(built.intervals, d, d) > 0) c.className = 'u';
+      c.title = SCH.dayStr(d) + (c.className === 'u' ? ' \u00b7 ' + T.mapUsed : '');
+      map.appendChild(c);
+    }
+    $('mapEnds').textContent = SCH.dayStr(ref - 179) + ' \u2192 ' + SCH.dayStr(ref);
+
+    var tb = $('mergedBody'); tb.innerHTML = '';
+    if (!built.intervals.length){
+      var tr0 = document.createElement('tr'); var td0 = el('td','empty', T.noStays); td0.colSpan = 4; tr0.appendChild(td0); tb.appendChild(tr0);
+    } else {
+      built.intervals.forEach(function(iv){
+        var open = built.rows.some(function(r){ return r.ongoing && r.end === iv[1]; });
+        var tr = document.createElement('tr');
+        tr.appendChild(el('td', null, SCH.dayStr(iv[0])));
+        tr.appendChild(el('td', null, SCH.dayStr(iv[1]) + (open ? ' \u00b7 ' + T.ongoingWord : '')));
+        tr.appendChild(el('td','num', fmtDays(iv[1] - iv[0] + 1)));
+        tr.appendChild(el('td','num', fmtDays(SCH.countInWindow([iv], ref - 179, ref))));
+        tb.appendChild(tr);
+      });
+    }
+
+    var drops = SCH.dropsAhead(built.intervals, ref, 180, 8);
+    var dl = $('dropList'); dl.innerHTML = '';
+    if (!drops.length){
+      dl.appendChild(el('li', null, T.noDrops));
+    } else {
+      drops.forEach(function(x){
+        dl.appendChild(el('li', null, rpl(T.dropItem, { date: SCH.dayStr(x.day), from: x.from, to: x.to, rem: fmtDays(x.remaining) })));
+      });
+    }
+
+    recalcPlanner(built, ref);
+  }
+
+  function recalcPlanner(built, ref){
+    var eTxt = $('planEntry').value;
+    var entry = eTxt ? SCH.dayNum(eTxt) : ref;
+    var n = parseInt($('planDays').value, 10);
+    var verdict = $('planVerdict'), earliest = $('planEarliest');
+    if (isNaN(entry)){
+      $('planEntryEcho').textContent = '\u2014';
+      $('planMax').textContent = '\u2014'; $('planLast').textContent = '\u2014';
+      verdict.className = 'resnote bad'; verdict.textContent = T.plannerBadDate;
+      earliest.textContent = ''; return;
+    }
+    if (isNaN(n) || n < 1) n = 1;
+    if (n > 365) n = 365;
+    $('planEntryEcho').textContent = SCH.dayStr(entry);
+    var M = SCH.maxStayFrom(built.intervals, entry, 400);
+    $('planMax').textContent = fmtDays(M);
+    $('planLast').textContent = M > 0 ? SCH.dayStr(entry + M - 1) : '\u2014';
+    if (M === 0){
+      verdict.className = 'resnote bad'; verdict.textContent = T.planCannot;
+      earliest.textContent = '';
+      return;
+    }
+    if (n <= M){
+      var u = SCH.stayUsage(built.intervals, entry, n);
+      verdict.className = 'resnote ok';
+      verdict.textContent = rpl(T.planOk, { n: fmtDays(n), exit: SCH.dayStr(u.exitDay), rem: fmtDays(90 - u.usedOnLastDay), used: u.usedOnLastDay });
+    } else {
+      verdict.className = 'resnote bad';
+      verdict.textContent = rpl(T.planTooLong, { over: fmtDays(n - M), max: fmtDays(M), last: SCH.dayStr(entry + M - 1) });
+    }
+    if (M >= n){
+      earliest.textContent = rpl(T.earliestOk, { n: fmtDays(n) });
+    } else {
+      var ed = SCH.earliestSafeEntry(built.intervals, entry, n, 540);
+      if (ed === null) earliest.textContent = rpl(T.earliestNone, { n: fmtDays(n) });
+      else earliest.textContent = rpl(T.earliestDate, { n: fmtDays(n), date: SCH.dayStr(ed), wait: fmtDays(ed - entry) });
+    }
+  }
+
+  function recalcTax(){
+    var today = SCH.todayNum();
+    var built = SCH.build(rangesOf(state.tax.rows), today);
+    paintRows('tax', built);
+    if ($('taxCountry').value !== (state.tax.country || '')) $('taxCountry').value = state.tax.country || '';
+    var ySel = $('taxYear');
+    if (String(ySel.value) !== String(state.tax.year)) ySel.value = String(state.tax.year);
+    var year = parseInt(ySel.value, 10) || SCH.yearOf(today);
+    var days = SCH.daysInYear(built.intervals, year);
+    $('taxYearEcho').textContent = String(year);
+    $('taxEcho').textContent = state.tax.country ? ('\u00b7 ' + state.tax.country) : '';
+    $('taxDays').textContent = days + ' / 183';
+    $('taxShort').textContent = String(Math.max(0, 183 - days));
+    $('taxDaysBox').className = 'kpi' + (days >= 183 ? ' warn' : '');
+    var st = $('taxStatus');
+    if (built.validRows === 0){
+      st.className = 'resnote'; st.textContent = T.taxEmpty;
+    } else if (days >= 183){
+      st.className = 'resnote warn'; st.textContent = rpl(T.taxMeet, { d: fmtDays(days) });
+    } else {
+      st.className = 'resnote ok'; st.textContent = rpl(T.taxShort, { d: fmtDays(days), n: fmtDays(183 - days) });
+    }
+    var tb = $('taxYearBody'); tb.innerHTML = '';
+    var years = {};
+    built.intervals.forEach(function(iv){
+      var y1 = SCH.yearOf(iv[0]), y2 = SCH.yearOf(iv[1]);
+      for (var y = y1; y <= y2; y++){ years[y] = (years[y] || 0) + SCH.daysInYear([iv], y); }
+    });
+    if (!built.intervals.length){
+      var tr0 = document.createElement('tr'); var td0 = el('td','empty', T.noTaxYears); td0.colSpan = 3; tr0.appendChild(td0); tb.appendChild(tr0);
+    } else {
+      years[year] = years[year] || 0;
+      Object.keys(years).map(Number).sort(function(a, b){ return b - a; }).forEach(function(y){
+        var tr = document.createElement('tr');
+        tr.appendChild(el('td', null, String(y)));
+        tr.appendChild(el('td','num', fmtDays(years[y])));
+        tr.appendChild(el('td','num', (years[y] >= 183 ? '+' : '\u2212') + fmtDays(Math.abs(183 - years[y]))));
+        tb.appendChild(tr);
+      });
+    }
+  }
+
+  function csvCell(v){
+    v = String(v == null ? '' : v);
+    if (/[",\n\r]/.test(v)) return '"' + v.replace(/"/g, '""') + '"';
+    return v;
+  }
+  function exportCsv(){
+    var today = SCH.todayNum();
+    var ref = getRef(), asOf = Math.max(ref, today);
+    var b = SCH.build(rangesOf(state.sch), asOf);
+    var lines = ['section,country,start,end,days,note'];
+    b.intervals.forEach(function(iv){
+      var open = b.rows.some(function(r){ return r.ongoing && r.end === iv[1]; });
+      lines.push(['schengen', '', SCH.dayStr(iv[0]), SCH.dayStr(iv[1]), iv[1] - iv[0] + 1, open ? 'ongoing as of ' + SCH.dayStr(asOf) : ''].map(csvCell).join(','));
+    });
+    var used = SCH.usedInWindow(b.intervals, ref);
+    lines.push(['summary-schengen', '', SCH.dayStr(ref), '', used, 'window ' + SCH.dayStr(ref - 179) + ' to ' + SCH.dayStr(ref) + '; remaining ' + (90 - used) + '; reference only, not an official decision'].map(csvCell).join(','));
+    var tb = SCH.build(rangesOf(state.tax.rows), today);
+    var year = parseInt($('taxYear').value, 10) || SCH.yearOf(today);
+    var country = state.tax.country || '';
+    tb.intervals.forEach(function(iv){
+      var open = tb.rows.some(function(r){ return r.ongoing && r.end === iv[1]; });
+      lines.push(['tax-183', country, SCH.dayStr(iv[0]), SCH.dayStr(iv[1]), iv[1] - iv[0] + 1, open ? 'ongoing as of ' + SCH.dayStr(today) : ''].map(csvCell).join(','));
+    });
+    lines.push(['summary-tax-183', country, String(year), '', SCH.daysInYear(tb.intervals, year), 'calendar-year count; 183-day threshold; reference only, not tax advice'].map(csvCell).join(','));
+    var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'schengen-90-180_' + SCH.dayStr(today) + '.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  }
+
+  function recalcAll(){ recalcSch(); recalcTax(); }
+
+  function addRow(kind){
+    if (kind === 'sch') state.sch.push({ s: '', e: '' }); else state.tax.rows.push({ s: '', e: '' });
+    save(); renderRows(kind); recalcAll();
+    var host = kind === 'sch' ? schRowsEl : taxRowsEl;
+    var inputs = host.querySelectorAll('.row input');
+    if (inputs.length) inputs[inputs.length - 2].focus();
+  }
+
+  function init(){
+    state = loadState();
+    schRowsEl = $('schRows'); taxRowsEl = $('taxRows');
+
+    var ySel = $('taxYear'); var cy = SCH.yearOf(SCH.todayNum());
+    var ys = []; for (var y = cy - 5; y <= cy + 1; y++) ys.push(y);
+    if (ys.indexOf(+state.tax.year) < 0) ys.push(+state.tax.year);
+    ys.sort(function(a, b){ return a - b; });
+    ys.forEach(function(y){ var o = document.createElement('option'); o.value = String(y); o.textContent = String(y); ySel.appendChild(o); });
+    ySel.value = String(state.tax.year);
+    $('taxCountry').value = state.tax.country || '';
+    $('planDays').value = '30';
+    $('refDate').value = SCH.dayStr(getRef());
+
+    renderRows('sch'); renderRows('tax');
+    setTab(state.tab);
+
+    $('tabSch').addEventListener('click', function(){ setTab('sch'); });
+    $('tabTax').addEventListener('click', function(){ setTab('tax'); });
+    $('refDate').addEventListener('change', function(){ state.ref = $('refDate').value || ''; save(); recalcSch(); });
+    $('refToday').addEventListener('click', function(){ state.ref = ''; save(); $('refDate').value = SCH.dayStr(SCH.todayNum()); recalcSch(); });
+    $('planEntry').addEventListener('input', recalcSch);
+    $('planEntry').addEventListener('change', recalcSch);
+    $('planDays').addEventListener('input', recalcSch);
+
+    $('schAdd').addEventListener('click', function(){ addRow('sch'); });
+    $('schExample').addEventListener('click', function(){ state.sch = defaultState().sch; save(); renderRows('sch'); recalcSch(); });
+    $('schClear').addEventListener('click', function(){ state.sch = []; save(); renderRows('sch'); recalcSch(); });
+    $('taxAdd').addEventListener('click', function(){ addRow('tax'); });
+    $('taxExample').addEventListener('click', function(){
+      var y = parseInt($('taxYear').value, 10) || SCH.yearOf(SCH.todayNum());
+      state.tax.rows = [
+        { s: y + '-01-10', e: y + '-02-05' },
+        { s: y + '-04-01', e: y + '-05-20' },
+        { s: y + '-09-10', e: y + '-11-30' }
+      ];
+      save(); renderRows('tax'); recalcTax();
+    });
+    $('taxClear').addEventListener('click', function(){ state.tax.rows = []; save(); renderRows('tax'); recalcTax(); });
+    $('taxCountry').addEventListener('input', function(){ state.tax.country = $('taxCountry').value; save(); recalcTax(); });
+    $('taxYear').addEventListener('change', function(){ state.tax.year = parseInt($('taxYear').value, 10); save(); recalcTax(); });
+
+    $('exportCsv').addEventListener('click', exportCsv);
+    $('exportCsv2').addEventListener('click', exportCsv);
+    $('printBtn').addEventListener('click', function(){ window.print(); });
+    $('printBtn2').addEventListener('click', function(){ window.print(); });
+
+    var notifyBtn = $('notifyBtn');
+    if (notifyBtn){
+      notifyBtn.addEventListener('click', function(){
+        var n = $('notifyNote'); if (n) n.textContent = T.notifyClicked;
+        try { localStorage.setItem('deolil.schengen90180.notifyClicked', new Date().toISOString()); } catch(e){}
+      });
+    }
+
+    recalcAll();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>

@@ -1,10 +1,10 @@
 # Deolil (덜일) — free calculators, paid kits, and a closing service
 
-Publisher: 짱컴퍼니1 (JJANG COMPANY), made by Keunseo Jang. Contact: gentien66@gmail.com. Repository: https://github.com/gentien66/gentien66.github.io. Last updated: 2026-12-18.
+Publisher: 짱컴퍼니1 (JJANG COMPANY), made by Keunseo Jang. Contact: gentien66@gmail.com. Repository: https://github.com/gentien66/gentien66.github.io. Last updated: 2026-12-19.
 
-Everything below is taken from the live pages. Nineteen free tools live under https://gentien66.github.io/. Each is a single HTML file (+ one engine.js on ScopeLedger) that runs entirely in the visitor's browser: no account, no cookie, no analytics, no external script, no network request; inputs are never sent anywhere. All except the realtor ad checklist keep nothing after the tab closes; that checklist stores its form only in the browser's localStorage and has a clear button on the page. Results are arithmetic on the numbers the visitor enters (or checklist state), not a forecast, and not legal, tax or accounting advice — the realtor ad checklist is a practical aid based on the current statutes and notices, not legal advice.
+Everything below is taken from the live pages. Twenty free tools live under https://gentien66.github.io/. Each is a single HTML file (+ one engine.js on ScopeLedger) that runs entirely in the visitor's browser: no account, no cookie, no analytics, no external script, no network request; inputs are never sent anywhere. The Schengen 90/180 calculator and the realtor ad checklist store their form only in the browser's localStorage (each has a clear button); all other tools keep nothing after the tab closes. Results are arithmetic on the numbers the visitor enters (or checklist state), not a forecast, and not legal, tax or accounting advice — the realtor ad checklist is a practical aid based on the current statutes and notices, not legal advice.
 
-Hub: https://gentien66.github.io/tools/ (한국어) — lists all nineteen tools with the output of each tool's default example and the paid kit price table.
+Hub: https://gentien66.github.io/tools/ (한국어) — lists all twenty tools with the output of each tool's default example and the paid kit price table.
 
 ---
 
@@ -258,9 +258,33 @@ Hub: https://gentien66.github.io/tools/ (한국어) — lists all nineteen tools
 
 ---
 
+## 셍겐 90/180 계산기 & 183일 세금거주 카운터 (https://gentien66.github.io/tools/schengen-90-180/)
+
+- URL: https://gentien66.github.io/tools/schengen-90-180/ · Language: Korean · No currency. Reference simulation only — not an official immigration or tax decision; border and tax authorities make the final decision.
+- Type: free web calculator, no sign-up, no network request; inputs are kept in the browser's localStorage (clear buttons on the page); no location permission.
+- Tab 1 — Schengen 90/180: add entry and exit date rows (blank exit = still there, counted through the check date); overlapping or back-to-back stays are merged so a day is counted once; invalid rows (exit before entry, invalid date, open stay after check date) are flagged and excluded. Check date can be today or a future date. Outputs: days used in the last 180 days (window = the 180 days ending on the check date, inclusive), days remaining (90 − used), max continuous stay from the check date, last allowed day ("possible stay until"), 180-day window map, merged-stay table (days in window), dates when counted days fall out of the window (if you don't travel), overstay detection (range, days, max excess), and a planner: entry date + desired length → whether it fits, exit-by date, days used on the last day, max continuous stay from that date, earliest safe entry for that length (searches up to 540 days ahead; 90 consecutive days outside the Schengen area frees a new 90-day stay).
+- Rule implemented: entry date = first day of stay, exit date = last day of stay; for every day of stay, the 180 days ending on that day (day included) must total 90 days or less (moving 180-day reference period; Regulation (EU) 2016/399; European Commission short-stay calculator method). Verified against the European Commission user-manual examples (e.g. 10 + 30 + 40 days: max stay from 19 Jun 2024 = 20 days; from 8 Aug 2024 = 50 days; from 8 Sep 2024 = 90 days) and randomized brute-force cross-checks.
+- Tab 2 — 183-day tax residency counter (calendar year): country label, calendar year, stay rows (arrival and departure day both count; overlaps merged); outputs days present in that year, days short of 183, status, per-year table. Plain calendar-year day count only; no country-specific tax-residency tests (12-month windows, US SPT, tie-breakers) — not tax advice.
+- Default example (Schengen tab, relative to today): −120~−100 days 21 · −40~−20 days 21 · −10~today ongoing 11 → used 53 / 90 · remaining 37 · max continuous stay from today 38 days · last allowed day D+37 · 183-day example (10 Jan–5 Feb, 1 Apr–20 May, 10 Sep–30 Nov of the selected year) = 27 + 50 + 82 = 159 days (24 short of 183).
+- Exports: CSV (merged Schengen stays + summaries, 183-day stays + summary) and Print / Save PDF.
+- CTA on the page: "Android offline app — get a launch email" mailto button (prefilled subject, nothing sent automatically; emails counted to decide whether to build the app), links Deolil (https://gentien66.github.io/deolil/), all free tools, English page.
+- Explicit disclaimer on the page: reference simulation only, no legal or tax effect, not legal/immigration/tax advice; confirm with the official immigration authority or the EU short-stay calculator and, for tax, a qualified tax adviser.
+
+---
+
+## Schengen 90/180 Calculator & 183-Day Tax Residency Counter (EN) (https://gentien66.github.io/tools/en/schengen-90-180/)
+
+- URL: https://gentien66.github.io/tools/en/schengen-90-180/ · Language: English · Reference simulation only — not an official immigration or tax decision.
+- Same engine and features as the Korean page: Schengen 90/180 rolling-window calculator (days used in the last 180, days remaining, max continuous stay and last allowed day from the check date, planner with exit-by date and earliest safe entry, merged overlaps, 180-day map, overstay detection, future check date) and a 183-day calendar-year tax residency counter for any country; CSV and print export; localStorage only; no account, cookie, analytics, external request or location permission.
+- Default example: same relative stays → used 53 / 90 · remaining 37 · max stay from today 38 days · exit by D+37 · 183-day example 159 days.
+- CTA on the page: "Notify me — Android app" mailto button, Deolil EN (https://gentien66.github.io/deolil/en/), all free tools (EN), Korean page.
+- Disclaimers: reference simulation only, not legal/immigration/tax advice; official authorities decide; confirm with the EU short-stay calculator and a tax adviser.
+
+---
+
 ## English tools hub (https://gentien66.github.io/tools/en/)
 
-- English hub listing the two new English/USD tools (Subscription Leak Audit, AI Automation ROI Calculator) and linking all English calculators (Marketplace Profit & Fee Calculator, ScopeLedger, TokenMargin, CashShelf, RunwayLedger, StayLedger, AgencyPulse, MenuMargin, AdPayback, LandedCost, CreatorPayout, FreightMargin, ARBridge).
+- English hub listing the three new English/USD tools (Schengen 90/180 Calculator, Subscription Leak Audit, AI Automation ROI Calculator) and linking all English calculators (Marketplace Profit & Fee Calculator, ScopeLedger, TokenMargin, CashShelf, RunwayLedger, StayLedger, AgencyPulse, MenuMargin, AdPayback, LandedCost, CreatorPayout, FreightMargin, ARBridge).
 
 ---
 
