@@ -20,7 +20,7 @@
 | AI 자동화 원가·손익 계산기 & 초보 세팅 3분 가이드 | `/tools/ai-roi-calculator/` |
 | Subscription Leak Audit & Cancellation Prompt Generator (EN) | `/tools/en/subscription-audit/` |
 | 공인중개사 매물 광고 17항목 셀프점검기 & 거래완료 삭제·소명자료 5종 체크리스트 | `/tools/realtor-ad-check/` |
-| 셍겐 90/180 계산기 & 183일 세금거주 카운터 | `/tools/schengen-90-180/` |
+| 솅겐 90/180 계산기 & 183일 세금거주 카운터 | `/tools/schengen-90-180/` |
 | Schengen 90/180 Calculator & 183-Day Tax Residency Counter (EN) | `/tools/en/schengen-90-180/` |
 | AI Automation ROI & Break-Even Calculator + 3-Min Safe Setup Guide (EN) | `/tools/en/ai-roi-calculator/` |
 | English tools hub | `/tools/en/` |

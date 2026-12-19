@@ -258,7 +258,7 @@ Hub: https://gentien66.github.io/tools/ (한국어) — lists all twenty tools w
 
 ---
 
-## 셍겐 90/180 계산기 & 183일 세금거주 카운터 (https://gentien66.github.io/tools/schengen-90-180/)
+## 솅겐 90/180 계산기 & 183일 세금거주 카운터 (https://gentien66.github.io/tools/schengen-90-180/)
 
 - URL: https://gentien66.github.io/tools/schengen-90-180/ · Language: Korean · No currency. Reference simulation only — not an official immigration or tax decision; border and tax authorities make the final decision.
 - Type: free web calculator, no sign-up, no network request; inputs are kept in the browser's localStorage (clear buttons on the page); no location permission.
